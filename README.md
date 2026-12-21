@@ -56,7 +56,8 @@ docker compose exec php php bin/phpunit
 
 - [x] Setup Symfony + React + Docker
 - [x] Première route API consommée par le front
-- [ ] Entités Doctrine (quêtes, pelotes, progression)
+- [x] Entités Doctrine : Quest + fixtures + route `GET /api/quests`
+- [ ] Générer les types front depuis OpenAPI
 - [ ] Authentification
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA

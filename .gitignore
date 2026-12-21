@@ -1,0 +1,12 @@
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+.env.local
+.env.*.local
+
+# Logs
+*.log
