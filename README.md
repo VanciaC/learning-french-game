@@ -57,8 +57,12 @@ docker compose exec php php bin/phpunit
 - [x] Setup Symfony + React + Docker
 - [x] Première route API consommée par le front
 - [x] Entités Doctrine : Quest + fixtures + route `GET /api/quests`
-- [ ] Générer les types front depuis OpenAPI
+- [x] CI GitHub Actions : tests, lint et build
 - [ ] Authentification
+  - [x] Inscription : entité User + route `POST /api/register`
+  - [ ] Connexion avec JWT et protection des routes
+  - [ ] Pages d'inscription et de connexion côté React
+- [ ] Générer les types front depuis OpenAPI
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
-- [ ] CI/CD et déploiement
+- [ ] Déploiement
