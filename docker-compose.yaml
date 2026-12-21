@@ -1,6 +1,9 @@
 services:
   php:
     build: ./backend
+    user: "1000:1000"
+    environment:
+      COMPOSER_HOME: /tmp/composer
     volumes:
       - ./backend:/var/www/html
     depends_on:

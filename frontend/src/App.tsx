@@ -1,16 +1,12 @@
-import { useEffect, useState } from 'react'
+import QuestList from './components/QuestList'
 
 function App() {
-  const [message, setMessage] = useState('Chargement...')
-
-  useEffect(() => {
-    fetch('/api/hello')
-      .then((res) => res.json())
-      .then((data) => setMessage(data.message))
-      .catch(() => setMessage("Erreur : l'API ne répond pas"))
-  }, [])
-
-  return <h1>{message}</h1>
+  return (
+    <main>
+      <h1>L'atelier DALF 🧶</h1>
+      <QuestList />
+    </main>
+  )
 }
 
 export default App
