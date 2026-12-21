@@ -1,0 +1,63 @@
+# Learning French Game 🧶
+
+Application web pour préparer le **DALF C1** en s'amusant : quêtes, pelotes à gagner et mini-jeux autour de la couture et du tricot.
+
+Projet personnel pour monter en compétence sur **Symfony** et **React**, de la création jusqu'au déploiement.
+
+## Stack
+
+- **Back** : Symfony 7.4 LTS (API), PHP 8.4, Doctrine ORM
+- **Front** : React + TypeScript, Vite
+- **Base de données** : MySQL 8.4
+- **Environnement** : Docker (Nginx + PHP-FPM, MySQL, Node)
+- **Tests** : PHPUnit
+
+## Structure
+
+```
+learning-french-game/
+├── backend/            # API Symfony
+├── frontend/           # App React (Vite)
+├── docker/nginx/       # Config Nginx
+└── docker-compose.yml
+```
+
+## Lancer le projet
+
+Prérequis : Docker.
+
+```bash
+docker compose up -d --build
+```
+
+Créer `backend/.env.local` :
+
+```
+DATABASE_URL="mysql://app:app@db:3306/app?serverVersion=8.4&charset=utf8mb4"
+```
+
+Installer les dépendances et appliquer les migrations :
+
+```bash
+docker compose exec php composer install
+docker compose exec php php bin/console doctrine:migrations:migrate
+```
+
+- Front : http://localhost:5173
+- API : http://localhost:8000/api/hello
+
+## Tests
+
+```bash
+docker compose exec php php bin/phpunit
+```
+
+## Roadmap
+
+- [x] Setup Symfony + React + Docker
+- [x] Première route API consommée par le front
+- [ ] Entités Doctrine (quêtes, pelotes, progression)
+- [ ] Authentification
+- [ ] Mini-jeux
+- [ ] Correction des exercices par IA
+- [ ] CI/CD et déploiement
