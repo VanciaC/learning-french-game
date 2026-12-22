@@ -7,6 +7,7 @@ const TOKEN_KEY = 'token'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(() => localStorage.getItem(TOKEN_KEY) !== null)
 
   useEffect(() => {
     const token = localStorage.getItem(TOKEN_KEY)
@@ -18,6 +19,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(me)
       })
       .catch(() => setUser(null))
+      .finally(() => setLoading(false))
   }, [])
 
   async function signIn(email: string, password: string) {
@@ -34,5 +36,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }
 
-  return <AuthContext value={{ user, signIn, signOut }}>{children}</AuthContext>
+  return <AuthContext value={{ user, loading, signIn, signOut }}>{children}</AuthContext>
 }
