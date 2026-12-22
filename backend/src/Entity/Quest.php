@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\QuestRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: QuestRepository::class)]
 class Quest
@@ -26,7 +25,6 @@ class Quest
     ) {
     }
 
-    #[Groups('quest:read')]
     public function getId(): ?int
     {
         return $this->id;
@@ -37,25 +35,21 @@ class Quest
         return $this->activity;
     }
 
-    #[Groups('quest:read')]
     public function getTitle(): string
     {
         return $this->title;
     }
 
-    #[Groups('quest:read')]
     public function getDescription(): string
     {
         return $this->description;
     }
 
-    #[Groups('quest:read')]
     public function getSkill(): string
     {
         return $this->activity->getName();
     }
 
-    #[Groups('quest:read')]
     public function getRewardCoins(): int
     {
         return $this->activity->getReward();

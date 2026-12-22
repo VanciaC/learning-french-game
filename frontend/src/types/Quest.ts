@@ -4,4 +4,5 @@ export type Quest = {
   description: string
   skill: string
   rewardCoins: number
+  completed: boolean
 }

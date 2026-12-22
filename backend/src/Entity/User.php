@@ -120,10 +120,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->coins;
     }
 
-    public function setCoins(int $coins): static
+        public function earnCoins(int $amount): void
     {
-        $this->coins = $coins;
+        if ($amount < 0) {
+            throw new \InvalidArgumentException('Un gain ne peut pas être négatif.');
+        }
 
-        return $this;
+        $this->coins += $amount;
     }
 }
