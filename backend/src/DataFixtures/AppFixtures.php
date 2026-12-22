@@ -2,7 +2,11 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Activity;
+use App\Entity\Course;
 use App\Entity\Quest;
+use App\Enum\Difficulty;
+use App\Enum\Place;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -10,20 +14,37 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $quests = [
-            ['Les connecteurs logiques', 'Complète 6 phrases avec le bon connecteur.', 'connecteurs', 5],
-            ['Synthèse express', 'Rédige une synthèse de 220 à 240 mots.', 'écrit', 15],
-            ['Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.', 'oral', 10],
+        $course = new Course(Course::DEFAULT_CODE, 'fr', 'C1', 'DALF');
+        $manager->persist($course);
+
+        $rows = [
+            [Place::Field, 'Révision du jour', 10, Difficulty::Review, 120],
+            [Place::Cafe, 'Expressions françaises', 10, Difficulty::Review, 24],
+            [Place::Market, 'Vocabulaire par thème', 10, Difficulty::Review, 30],
+            [Place::Bridge, 'Connecteurs logiques', 10, Difficulty::Practice, 20],
+            [Place::Radio, 'Compréhension orale', 20, Difficulty::Practice, 30],
+            [Place::Library, 'Compréhension écrite', 30, Difficulty::Practice, 20],
+            [Place::Stage, 'Exposé', 60, Difficulty::Practice, 12],
+            [Place::Gazette, 'Synthèse', 75, Difficulty::Practice, 12],
+            [Place::Mill, 'Essai argumenté', 75, Difficulty::Practice, 12],
+            [Place::Academy, 'Examen blanc complet', 330, Difficulty::Exam, 4],
         ];
 
-        foreach ($quests as [$title, $description, $skill, $reward]) {
-            $quest = (new Quest())
-                ->setTitle($title)
-                ->setDescription($description)
-                ->setSkill($skill)
-                ->setRewardCoins($reward);
-                
-            $manager->persist($quest);
+        $activities = [];
+        foreach ($rows as [$place, $name, $minutes, $difficulty, $goal]) {
+            $activity = new Activity($course, $place, $name, $minutes, $difficulty, $goal);
+            $manager->persist($activity);
+            $activities[$place->value] = $activity;
+        }
+
+        $quests = [
+            [Place::Bridge, 'Les connecteurs logiques', 'Complète 6 phrases avec le bon connecteur.'],
+            [Place::Gazette, 'Synthèse express', 'Rédige une synthèse de 220 à 240 mots.'],
+            [Place::Stage, 'Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.'],
+        ];
+
+        foreach ($quests as [$place, $title, $description]) {
+            $manager->persist(new Quest($activities[$place->value], $title, $description));
         }
 
         $manager->flush();

@@ -19,14 +19,14 @@ class QuestControllerTest extends WebTestCase
 
     public function testIndexRequiresToken(): void
     {
-        $this->client->request('GET', '/api/quests');
+        $this->client->request('GET', '/api/courses/fr-c1/quests');
 
         self::assertResponseStatusCodeSame(401);
     }
 
     public function testIndexReturnsQuests(): void
     {
-        $this->client->request('GET', '/api/quests', server: [
+        $this->client->request('GET', '/api/courses/fr-c1/quests', server: [
             'HTTP_AUTHORIZATION' => 'Bearer '.$this->createToken(),
         ]);
 
@@ -38,6 +38,8 @@ class QuestControllerTest extends WebTestCase
         self::assertCount(3, $quests);
         self::assertArrayHasKey('title', $quests[0]);
         self::assertArrayHasKey('rewardCoins', $quests[0]);
+        self::assertSame(20, $quests[0]['rewardCoins']);
+        self::assertArrayNotHasKey('activity', $quests[0]);
     }
 
     private function createToken(): string
@@ -55,5 +57,14 @@ class QuestControllerTest extends WebTestCase
         $em->flush();
 
         return $container->get(JWTTokenManagerInterface::class)->create($user);
+    }
+
+    public function testIndexReturns404ForUnknownCourse(): void
+    {
+        $this->client->request('GET', '/api/courses/inconnu/quests', server: [
+            'HTTP_AUTHORIZATION' => 'Bearer '.$this->createToken(),
+        ]);
+
+        self::assertResponseStatusCodeSame(404);
     }
 }

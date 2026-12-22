@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Enrollment;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -35,6 +36,13 @@ class RegisterControllerTest extends WebTestCase
 
         $this->assertNotNull($user);
         $this->assertNotSame(self::PASSWORD, $user->getPassword());
+        
+        $enrollment = static::getContainer()->get(EntityManagerInterface::class)
+            ->getRepository(Enrollment::class)
+            ->findOneBy(['user' => $user]);
+
+        $this->assertNotNull($enrollment);
+        $this->assertSame('fr-c1', $enrollment->getCourse()->getCode());
     }
 
     public function testRegisterRejectsExistingEmail(): void

@@ -3,12 +3,14 @@ import type { Quest } from '../types/Quest'
 import { fetchQuests } from '../api/quests'
 import Coins from './Coins'
 
+const COURSE_CODE = 'fr-c1'
+
 function QuestList() {
   const [quests, setQuests] = useState<Quest[]>([])
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchQuests()
+    fetchQuests(COURSE_CODE)
       .then((data) => setQuests(data))
       .catch(() => setError('Impossible de charger les quêtes'))
   }, [])

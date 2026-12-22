@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Dto\RegisterRequest;
+use App\Entity\Course;
+use App\Entity\Enrollment;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -30,7 +32,11 @@ class RegisterController extends AbstractController
         $user->setEmail($request->email);
         $user->setPassword($hasher->hashPassword($user, $request->password));
 
+        $course = $em->getRepository(Course::class)->findOneBy(['code' => Course::DEFAULT_CODE])
+            ?? throw new \LogicException('Parcours introuvable : as-tu chargé les fixtures ?');
+
         $em->persist($user);
+        $em->persist(new Enrollment($user, $course));
         $em->flush();
 
         return $this->json(

@@ -1,7 +1,7 @@
 import type { Quest } from '../types/Quest'
 
-export async function fetchQuests(): Promise<Quest[]> {
-  const res = await fetch('/api/quests', {
+export async function fetchQuests(courseCode: string): Promise<Quest[]> {
+  const res = await fetch(`/api/courses/${courseCode}/quests`, {
     headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
   })
 

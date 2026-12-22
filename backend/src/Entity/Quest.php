@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\QuestRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: QuestRepository::class)]
 class Quest
@@ -14,68 +15,49 @@ class Quest
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $title = null;
+    public function __construct(
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false)]
+        private Activity $activity,
+        #[ORM\Column(length: 255)]
+        private string $title,
+        #[ORM\Column(type: Types::TEXT)]
+        private string $description,
+    ) {
+    }
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $description = null;
-
-    #[ORM\Column(length: 50)]
-    private ?string $skill = null;
-
-    #[ORM\Column]
-    private ?int $rewardCoins = null;
-
+    #[Groups('quest:read')]
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getActivity(): Activity
+    {
+        return $this->activity;
+    }
+
+    #[Groups('quest:read')]
+    public function getTitle(): string
     {
         return $this->title;
     }
 
-    public function setTitle(string $title): static
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
+    #[Groups('quest:read')]
+    public function getDescription(): string
     {
         return $this->description;
     }
 
-    public function setDescription(string $description): static
+    #[Groups('quest:read')]
+    public function getSkill(): string
     {
-        $this->description = $description;
-
-        return $this;
+        return $this->activity->getName();
     }
 
-    public function getSkill(): ?string
+    #[Groups('quest:read')]
+    public function getRewardCoins(): int
     {
-        return $this->skill;
-    }
-
-    public function setSkill(string $skill): static
-    {
-        $this->skill = $skill;
-
-        return $this;
-    }
-
-    public function getRewardCoins(): ?int
-    {
-        return $this->rewardCoins;
-    }
-
-    public function setRewardCoins(int $rewardCoins): static
-    {
-        $this->rewardCoins = $rewardCoins;
-
-        return $this;
+        return $this->activity->getReward();
     }
 }

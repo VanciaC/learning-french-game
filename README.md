@@ -43,6 +43,12 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
+Charger les données de départ (parcours, activités, quêtes), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
+
+```bash
+docker compose exec php php bin/console doctrine:fixtures:load
+```
+
 Générer les clés JWT (non versionnées) :
 
 ```bash
@@ -62,7 +68,7 @@ docker compose exec php php bin/phpunit
 
 - [x] Setup Symfony + React + Docker
 - [x] Première route API consommée par le front
-- [x] Entités Doctrine : Quest + fixtures + route `GET /api/quests`
+- [x] Entité Quest + fixtures
 - [x] CI GitHub Actions : tests, lint et build
 - [x] Authentification
   - [x] Inscription : entité User + route `POST /api/register`
@@ -71,6 +77,7 @@ docker compose exec php php bin/phpunit
   - [x] Quêtes réservées aux joueuses connectées (API + React)
 - [ ] Générer les types front depuis OpenAPI
 - [x] Monnaie du jeu : les pelotes deviennent des sous
+- [x] Parcours : entités Course, Activity et Enrollment + route `GET /api/courses/{code}/quests`
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
 - [ ] Déploiement
