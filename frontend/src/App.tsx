@@ -1,10 +1,34 @@
+import { NavLink, Route, Routes } from 'react-router'
+import { useAuth } from './auth/AuthContext'
 import QuestList from './components/QuestList'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 
 function App() {
+  const { user, signOut } = useAuth()
+
   return (
     <main>
       <h1>L'atelier DALF 🧶</h1>
-      <QuestList />
+      <nav>
+        <NavLink to="/">Quêtes</NavLink>
+        {user ? (
+          <>
+            {' '}· {user.email} · 🧶 {user.yarn} pelotes{' '}
+            <button type="button" onClick={signOut}>Se déconnecter</button>
+          </>
+        ) : (
+          <>
+            {' '}· <NavLink to="/login">Connexion</NavLink>
+            {' '}· <NavLink to="/register">Inscription</NavLink>
+          </>
+        )}
+      </nav>
+      <Routes>
+        <Route path="/" element={<QuestList />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/login" element={<LoginPage />} />
+      </Routes>
     </main>
   )
 }

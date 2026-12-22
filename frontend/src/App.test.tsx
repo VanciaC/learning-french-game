@@ -1,0 +1,89 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { MemoryRouter } from 'react-router'
+import { afterEach, expect, it, vi } from 'vitest'
+import App from './App'
+import { AuthProvider } from './auth/AuthProvider'
+
+const USER = { id: 1, email: 'joueuse@example.com', yarn: 15 }
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  localStorage.clear()
+})
+
+function mockApi(responses: Record<string, { status: number; body: unknown }>) {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const { status, body } = responses[String(url)] ?? { status: 200, body: [] }
+    return new Response(JSON.stringify(body), { status })
+  })
+}
+
+function renderApp(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </MemoryRouter>,
+  )
+}
+
+function submitForm(buttonName: string) {
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: USER.email } })
+  fireEvent.change(screen.getByLabelText(/Mot de passe/), { target: { value: 'motdepasse123' } })
+  fireEvent.click(screen.getByRole('button', { name: buttonName }))
+}
+
+it('redirige vers la connexion après l’inscription', async () => {
+  mockApi({ '/api/register': { status: 201, body: {} } })
+  renderApp('/register')
+
+  submitForm("S'inscrire")
+
+  expect(await screen.findByRole('heading', { name: 'Me connecter' })).toBeInTheDocument()
+})
+
+it('affiche une erreur si l’email est déjà utilisé', async () => {
+  mockApi({ '/api/register': { status: 409, body: {} } })
+  renderApp('/register')
+
+  submitForm("S'inscrire")
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Cet email est déjà utilisé')
+})
+
+it('connecte la joueuse et affiche ses pelotes', async () => {
+  mockApi({
+    '/api/login': { status: 200, body: { token: 'faux-token' } },
+    '/api/me': { status: 200, body: USER },
+  })
+  renderApp('/login')
+
+  submitForm('Se connecter')
+
+  expect(await screen.findByText(/15 pelotes/)).toBeInTheDocument()
+  expect(localStorage.getItem('token')).toBe('faux-token')
+})
+
+it('affiche une erreur si le mot de passe est faux', async () => {
+  mockApi({ '/api/login': { status: 401, body: {} } })
+  renderApp('/login')
+
+  submitForm('Se connecter')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Email ou mot de passe incorrect')
+  expect(localStorage.getItem('token')).toBeNull()
+})
+
+it('déconnecte la joueuse et supprime le token', async () => {
+  localStorage.setItem('token', 'faux-token')
+  mockApi({ '/api/me': { status: 200, body: USER } })
+  renderApp('/')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Se déconnecter' }))
+
+  expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
+  expect(localStorage.getItem('token')).toBeNull()
+})

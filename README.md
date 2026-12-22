@@ -10,7 +10,7 @@ Projet personnel pour monter en compétence sur **Symfony** et **React**, de la 
 - **Front** : React + TypeScript, Vite
 - **Base de données** : MySQL 8.4
 - **Environnement** : Docker (Nginx + PHP-FPM, MySQL, Node)
-- **Tests** : PHPUnit
+- **Tests** : PHPUnit, Vitest + React Testing Library
 
 ## Structure
 
@@ -64,10 +64,10 @@ docker compose exec php php bin/phpunit
 - [x] Première route API consommée par le front
 - [x] Entités Doctrine : Quest + fixtures + route `GET /api/quests`
 - [x] CI GitHub Actions : tests, lint et build
-- [ ] Authentification
+- [x] Authentification
   - [x] Inscription : entité User + route `POST /api/register`
   - [x] Connexion avec JWT : `POST /api/login` + route protégée `GET /api/me`
-  - [ ] Pages d'inscription et de connexion côté React
+  - [x] Pages d'inscription et de connexion côté React
 - [ ] Générer les types front depuis OpenAPI
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
