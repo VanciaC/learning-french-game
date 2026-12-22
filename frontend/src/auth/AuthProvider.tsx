@@ -36,5 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }
 
-  return <AuthContext value={{ user, loading, signIn, signOut }}>{children}</AuthContext>
+  function updateCoins(coins: number) {
+    setUser((current) => current && { ...current, coins })
+  }
+
+    return <AuthContext value={{ user, loading, signIn, signOut, updateCoins }}>{children}</AuthContext>
 }

@@ -78,6 +78,7 @@ docker compose exec php php bin/phpunit
 - [ ] Générer les types front depuis OpenAPI
 - [x] Monnaie du jeu : les pelotes deviennent des sous
 - [x] Parcours : entités Course, Activity et Enrollment + route `GET /api/courses/{code}/quests`
+- [x] Terminer une quête et gagner ses sous : `POST /api/quests/{id}/complete`
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
 - [ ] Déploiement

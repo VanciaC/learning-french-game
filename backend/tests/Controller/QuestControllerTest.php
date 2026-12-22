@@ -40,6 +40,7 @@ class QuestControllerTest extends WebTestCase
         self::assertArrayHasKey('rewardCoins', $quests[0]);
         self::assertSame(20, $quests[0]['rewardCoins']);
         self::assertArrayNotHasKey('activity', $quests[0]);
+        self::assertFalse($quests[0]['completed']);
     }
 
     private function createToken(): string

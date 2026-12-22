@@ -7,7 +7,7 @@ import RequireAuth from './auth/RequireAuth'
 import Coins from './components/Coins'
 
 function App() {
-  const { user, signOut } = useAuth()
+    const { user, signOut, updateCoins } = useAuth()
 
   return (
     <main>
@@ -26,7 +26,7 @@ function App() {
       </nav>
       <Routes>
         <Route element={<RequireAuth />}>
-          <Route path="/" element={<QuestList />} />
+          <Route path="/" element={<QuestList onCoinsChange={updateCoins} />} />
         </Route>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />

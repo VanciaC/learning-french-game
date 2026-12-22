@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Dto;
+
+use App\Entity\Quest;
+
+final readonly class QuestResponse
+{
+    public function __construct(
+        public int $id,
+        public string $title,
+        public string $description,
+        public string $skill,
+        public int $rewardCoins,
+        public bool $completed,
+    ) {
+    }
+
+    public static function fromQuest(Quest $quest, bool $completed): self
+    {
+        return new self(
+            $quest->getId(),
+            $quest->getTitle(),
+            $quest->getDescription(),
+            $quest->getSkill(),
+            $quest->getRewardCoins(),
+            $completed,
+        );
+    }
+}

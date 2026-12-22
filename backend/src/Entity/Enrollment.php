@@ -45,4 +45,13 @@ class Enrollment
     {
         return $this->totalEarned;
     }
+
+    public function addEarnings(int $amount): void
+    {
+        if ($amount < 0) {
+            throw new \InvalidArgumentException('Un gain ne peut pas être négatif.');
+        }
+
+        $this->totalEarned += $amount;
+    }
 }
