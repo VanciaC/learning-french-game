@@ -99,7 +99,7 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
   localStorage.setItem('token', 'faux-token')
   mockApi({
     '/api/me': { status: 200, body: USER },
-    '/api/quests': {
+    '/api/courses/fr-c1/quests': {
       status: 200,
       body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardCoins: 15 }],
     },
