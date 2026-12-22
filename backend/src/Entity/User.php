@@ -104,8 +104,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __serialize(): array
     {
         $data = (array) $this;
-        $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
-        
+        $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+
         return $data;
     }
 
@@ -120,7 +120,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->coins;
     }
 
-        public function earnCoins(int $amount): void
+    public function earnCoins(int $amount): void
     {
         if ($amount < 0) {
             throw new \InvalidArgumentException('Un gain ne peut pas être négatif.');
