@@ -36,7 +36,7 @@ class RegisterControllerTest extends WebTestCase
 
         $this->assertNotNull($user);
         $this->assertNotSame(self::PASSWORD, $user->getPassword());
-        
+
         $enrollment = static::getContainer()->get(EntityManagerInterface::class)
             ->getRepository(Enrollment::class)
             ->findOneBy(['user' => $user]);

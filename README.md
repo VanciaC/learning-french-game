@@ -66,6 +66,14 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 docker compose exec php php bin/phpunit
 ```
 
+## Style du code
+
+```bash
+docker compose exec php composer lint       # vérifie le PHP
+docker compose exec php composer lint:fix   # corrige le PHP
+docker compose exec front npm run lint      # vérifie React
+```
+
 ## Roadmap
 
 - [x] Setup Symfony + React + Docker

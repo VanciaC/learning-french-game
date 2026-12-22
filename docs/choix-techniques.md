@@ -140,6 +140,14 @@ Une interface sert quand plusieurs classes font la même chose de façons diffé
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
+### Le style est vérifié par un outil
+
+ESLint vérifie le code React, et PHP-CS-Fixer vérifie le code PHP avec les règles officielles de Symfony (`backend/.php-cs-fixer.dist.php`). C'est l'équivalent de Pint dans Laravel.
+
+L'intérêt : le style est le même partout, sans y penser, et une PR ne montre que les vrais changements. La CI refuse une PR dont le style n'est pas bon. `composer lint` vérifie, `composer lint:fix` corrige.
+
+PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôle des tests.
+
 ## SOLID, avec des exemples du projet
 
 | Principe | En une phrase | Dans ce projet |
