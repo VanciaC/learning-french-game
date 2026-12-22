@@ -43,6 +43,12 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
+Générer les clés JWT (non versionnées) :
+
+```bash
+docker compose exec php php bin/console lexik:jwt:generate-keypair
+```
+
 - Front : http://localhost:5173
 - API : http://localhost:8000/api/hello
 
@@ -60,7 +66,7 @@ docker compose exec php php bin/phpunit
 - [x] CI GitHub Actions : tests, lint et build
 - [ ] Authentification
   - [x] Inscription : entité User + route `POST /api/register`
-  - [ ] Connexion avec JWT et protection des routes
+  - [x] Connexion avec JWT : `POST /api/login` + route protégée `GET /api/me`
   - [ ] Pages d'inscription et de connexion côté React
 - [ ] Générer les types front depuis OpenAPI
 - [ ] Mini-jeux

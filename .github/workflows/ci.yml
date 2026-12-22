@@ -39,6 +39,8 @@ jobs:
       - run: php bin/console doctrine:database:create --env=test
       - run: php bin/console doctrine:migrations:migrate --env=test -n
       - run: php bin/console doctrine:fixtures:load --env=test -n
+
+      - run: php bin/console lexik:jwt:generate-keypair --skip-if-exists
       
       - run: php bin/phpunit
 
