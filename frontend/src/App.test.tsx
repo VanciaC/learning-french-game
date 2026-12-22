@@ -87,3 +87,24 @@ it('déconnecte la joueuse et supprime le token', async () => {
   expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBeNull()
 })
+
+it('renvoie une visiteuse vers la connexion', async () => {
+  mockApi({})
+  renderApp('/')
+
+  expect(await screen.findByRole('heading', { name: 'Me connecter' })).toBeInTheDocument()
+})
+
+it('garde la joueuse sur ses quêtes après un rechargement', async () => {
+  localStorage.setItem('token', 'faux-token')
+  mockApi({
+    '/api/me': { status: 200, body: USER },
+    '/api/quests': {
+      status: 200,
+      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardYarn: 15 }],
+    },
+  })
+  renderApp('/')
+
+  expect(await screen.findByText('Synthèse express')).toBeInTheDocument()
+})

@@ -2,22 +2,58 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\User;
+use Doctrine\ORM\EntityManagerInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class QuestControllerTest extends WebTestCase
 {
+    private KernelBrowser $client;
+
+    protected function setUp(): void
+    {
+        $this->client = static::createClient();
+    }
+
+    public function testIndexRequiresToken(): void
+    {
+        $this->client->request('GET', '/api/quests');
+
+        self::assertResponseStatusCodeSame(401);
+    }
+
     public function testIndexReturnsQuests(): void
     {
-        $client = static::createClient();
-        $client->request('GET', '/api/quests');
+        $this->client->request('GET', '/api/quests', server: [
+            'HTTP_AUTHORIZATION' => 'Bearer '.$this->createToken(),
+        ]);
 
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('content-type', 'application/json');
 
-        $quests = json_decode($client->getResponse()->getContent(), true);
+        $quests = json_decode($this->client->getResponse()->getContent(), true);
 
         self::assertCount(3, $quests);
         self::assertArrayHasKey('title', $quests[0]);
         self::assertArrayHasKey('rewardYarn', $quests[0]);
+    }
+
+    private function createToken(): string
+    {
+        $container = static::getContainer();
+        $em = $container->get(EntityManagerInterface::class);
+
+        $em->createQuery('DELETE FROM '.User::class.' u')->execute();
+
+        $user = new User();
+        $user->setEmail('joueuse@example.com');
+        $user->setPassword('inutile-ici');
+
+        $em->persist($user);
+        $em->flush();
+
+        return $container->get(JWTTokenManagerInterface::class)->create($user);
     }
 }

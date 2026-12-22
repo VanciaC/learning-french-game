@@ -3,8 +3,10 @@ import type { User } from '../types/User'
 
 type AuthContextValue = {
   user: User | null
+  loading: boolean
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => void
+  
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

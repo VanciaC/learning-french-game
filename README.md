@@ -68,6 +68,7 @@ docker compose exec php php bin/phpunit
   - [x] Inscription : entité User + route `POST /api/register`
   - [x] Connexion avec JWT : `POST /api/login` + route protégée `GET /api/me`
   - [x] Pages d'inscription et de connexion côté React
+  - [x] Quêtes réservées aux joueuses connectées (API + React)
 - [ ] Générer les types front depuis OpenAPI
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA

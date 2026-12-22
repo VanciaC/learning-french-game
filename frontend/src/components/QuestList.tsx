@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import type { Quest } from '../types/Quest'
+import { fetchQuests } from '../api/quests'
 
 function QuestList() {
   const [quests, setQuests] = useState<Quest[]>([])
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/quests')
-      .then((res) => res.json())
-      .then((data: Quest[]) => setQuests(data))
+    fetchQuests()
+      .then((data) => setQuests(data))
       .catch(() => setError('Impossible de charger les quêtes'))
   }, [])
 
