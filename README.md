@@ -4,6 +4,8 @@ Application web pour préparer le **DALF C1** en s'amusant : quêtes, sous à ga
 
 Projet personnel pour monter en compétence sur **Symfony** et **React**, de la création jusqu'au déploiement.
 
+Documentation technique : [docs/](docs/README.md) (architecture, rôle de chaque classe, choix techniques).
+
 ## Stack
 
 - **Back** : Symfony 7.4 LTS (API), PHP 8.4, Doctrine ORM

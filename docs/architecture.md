@@ -1,0 +1,211 @@
+# Architecture
+
+## Vue d'ensemble
+
+L'application est coupée en deux :
+
+- **le front** (`frontend/`), en React : il affiche les pages et réagit aux clics ;
+- **le back** (`backend/`), en Symfony : c'est une API, elle reçoit des requêtes et répond en JSON.
+
+Le front ne parle jamais à la base de données. Il passe toujours par l'API, et c'est l'API qui décide de ce qui est permis.
+
+```mermaid
+flowchart LR
+    N["Navigateur"] -->|"localhost:5173"| F["front<br/>Vite + React"]
+    F -->|"/api (proxy)"| W["nginx"]
+    W -->|"FastCGI, port 9000"| P["php<br/>Symfony"]
+    P -->|"Doctrine"| D[("db<br/>MySQL")]
+```
+
+### Les conteneurs Docker
+
+Ils sont décrits dans `docker-compose.yaml`.
+
+| Conteneur | Rôle | Port sur le PC |
+| --- | --- | --- |
+| `front` | Serveur de développement Vite, qui sert React | 5173 |
+| `nginx` | Serveur web : reçoit les requêtes HTTP et les passe à PHP | 8000 |
+| `php` | Exécute Symfony avec PHP-FPM | aucun |
+| `db` | Base MySQL. Ses données restent dans le volume `db_data` | 3306 |
+
+### Le proxy Vite
+
+React appelle `/api/...` sans préciser de serveur. Dans `frontend/vite.config.ts`, un proxy envoie tout ce qui commence par `/api` vers `nginx`.
+
+Pour le navigateur, tout vient donc de `localhost:5173`. Cela évite les blocages CORS, c'est-à-dire la protection du navigateur contre les appels vers un autre site.
+
+Ce proxy n'existe qu'en développement. En production, il faudra que le serveur web joue ce rôle.
+
+## Où se range le code
+
+### Back : `backend/src`
+
+```
+backend/src/
+├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
+├── Service/        Les règles du jeu : inscrire, terminer une quête.
+├── Entity/         Les objets enregistrés en base.
+├── Repository/     Les requêtes vers la base.
+├── Dto/            La forme des données qui entrent et qui sortent.
+├── Enum/           Les listes de valeurs fixes (lieux, difficultés).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée).
+└── DataFixtures/   Les données de départ.
+```
+
+À côté : `backend/migrations/` contient l'historique des changements de la base, et `backend/tests/` les tests.
+
+### Front : `frontend/src`
+
+```
+frontend/src/
+├── main.tsx        Point d'entrée : branche le routeur et l'authentification.
+├── App.tsx         Le menu et les routes.
+├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
+├── auth/           Qui est connectée, et quelles pages sont protégées.
+├── pages/          Les pages connexion et inscription.
+├── components/     Les morceaux d'écran : liste des quêtes, sous.
+├── types/          La forme des données reçues de l'API.
+└── assets/         Les images.
+```
+
+### Repères si tu connais Laravel
+
+| Symfony | Laravel |
+| --- | --- |
+| Entité Doctrine + Repository | Modèle Eloquent |
+| `RegisterRequest` avec `#[MapRequestPayload]` | Form Request |
+| `QuestResponse` | API Resource |
+| `{code:course}` dans une route | Route model binding |
+| Fixtures | Seeders |
+| `access_control` dans `security.yaml` | Middleware `auth` |
+| Injection de dépendances automatique (autowiring) | Service container |
+
+Une différence compte plus que les autres. Avec Eloquent, l'objet s'enregistre lui-même : `$user->save()`. Avec Doctrine, l'objet ne connaît pas la base : on le confie à l'`EntityManager` avec `persist()`, puis `flush()` écrit tout d'un coup.
+
+## Les entités
+
+```mermaid
+erDiagram
+    COURSE ||--o{ ACTIVITY : "contient"
+    ACTIVITY ||--o{ QUEST : "regroupe"
+    USER ||--o{ ENROLLMENT : "suit"
+    COURSE ||--o{ ENROLLMENT : "est suivi par"
+    USER ||--o{ QUEST_COMPLETION : "termine"
+    QUEST ||--o{ QUEST_COMPLETION : "est terminée dans"
+
+    USER {
+        string email
+        string password
+        int coins
+    }
+    COURSE {
+        string code
+        string language
+        string level
+        string exam
+    }
+    ACTIVITY {
+        string place
+        string name
+        int minutes
+        int difficulty
+        int goal
+    }
+    QUEST {
+        string title
+        text description
+    }
+    ENROLLMENT {
+        int total_earned
+    }
+    QUEST_COMPLETION {
+        datetime completed_at
+        int coins_earned
+    }
+```
+
+En mots :
+
+- un **parcours** (`Course`) est une langue, un niveau et un examen : `fr-c1` pour le DALF C1 ;
+- il contient des **activités** (`Activity`), chacune dans un lieu différent ;
+- une activité regroupe des **quêtes** (`Quest`) ;
+- une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
+- une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain.
+
+Il y a deux compteurs, à ne pas confondre :
+
+- `User.coins` est le **porte-monnaie** : ce que la joueuse possède ;
+- `Enrollment.totalEarned` est le **total gagné** dans un parcours.
+
+Pour l'instant, ils augmentent ensemble. Ils seront différents le jour où la joueuse pourra dépenser ses sous.
+
+## Le trajet d'une requête : terminer une quête
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant Q as QuestList
+    participant A as api/quests.ts
+    participant S as Sécurité Symfony
+    participant C as QuestCompletionController
+    participant M as QuestCompleter
+    participant D as MySQL
+
+    J->>Q: clique sur « Terminer la quête »
+    Q->>A: completeQuest(id)
+    A->>S: POST /api/quests/id/complete + token
+    S->>D: charge la joueuse du token
+    S->>C: joueuse reconnue, quête chargée
+    C->>M: complete(user, quest)
+    M->>D: ouvre la transaction, verrouille la joueuse
+    M->>D: quête déjà terminée ? inscrite au parcours ?
+    M->>D: enregistre les gains et la quête terminée
+    M-->>C: QuestCompletion
+    C-->>A: 201, coinsEarned et coins
+    A-->>Q: le nouveau solde
+    Q-->>J: « ✓ Terminée » et le menu à jour
+```
+
+Étape par étape :
+
+1. **`QuestList`** désactive les boutons pendant l'envoi, puis appelle `completeQuest`.
+2. **`api/quests.ts`** envoie la requête avec le token dans l'en-tête `Authorization`.
+3. **La sécurité Symfony** vérifie le token. S'il est absent ou invalide, la réponse est 401 et le contrôleur n'est jamais appelé.
+4. **Symfony** charge la quête à partir de l'`id` de l'adresse. Si elle n'existe pas, la réponse est 404.
+5. **`QuestCompletionController`** appelle le service. Il ne contient aucune règle.
+6. **`QuestCompleter`** applique les règles dans une transaction : pas deux fois la même quête, et il faut suivre le parcours. Puis il ajoute les gains.
+7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée, 403 si la joueuse ne suit pas le parcours.
+8. **`QuestList`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
+
+## L'authentification
+
+L'API est « stateless » : elle ne garde aucune session. La joueuse doit donc prouver qui elle est à chaque requête, grâce à un **token JWT**. C'est un texte signé par le serveur : on peut le lire, mais pas le modifier sans casser la signature.
+
+### Se connecter
+
+1. `LoginPage` appelle `signIn(email, password)`.
+2. `AuthProvider` envoie `POST /api/login`. Aucun contrôleur ne s'en occupe : c'est Symfony qui vérifie le mot de passe (`json_login` dans `security.yaml`), et le bundle Lexik qui crée le token.
+3. `AuthProvider` appelle `GET /api/me` pour connaître l'email et le solde.
+4. Le token est gardé dans le `localStorage` du navigateur.
+
+### Utiliser le token
+
+Le front ajoute l'en-tête `Authorization: Bearer <token>`. Symfony vérifie la signature, lit l'email dans le token, puis charge la joueuse en base avec `app_user_provider`. Les contrôleurs la reçoivent avec `#[CurrentUser] User $user`.
+
+### Qui a le droit d'entrer
+
+Côté API, dans `backend/config/packages/security.yaml` :
+
+```yaml
+access_control:
+    - { path: ^/api/(login|register|hello)$, roles: PUBLIC_ACCESS }
+    - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+```
+
+Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf trois adresses. Une nouvelle route est protégée sans rien ajouter.
+
+Côté React, `RequireAuth` renvoie les visiteuses vers la page de connexion. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
+
+### Après un rechargement
+
+React perd son état quand on recharge la page, mais le token est toujours dans le `localStorage`. `AuthProvider` rappelle donc `/api/me`. Pendant ce temps, `loading` vaut `true` et `RequireAuth` affiche « Chargement... », sinon la joueuse serait renvoyée à tort vers la connexion.
