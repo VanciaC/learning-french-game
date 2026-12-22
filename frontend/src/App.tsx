@@ -4,6 +4,7 @@ import QuestList from './components/QuestList'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import RequireAuth from './auth/RequireAuth'
+import Coins from './components/Coins'
 
 function App() {
   const { user, signOut } = useAuth()
@@ -14,7 +15,7 @@ function App() {
       <nav>
         {user ? (
           <>
-            <NavLink to="/">Quêtes</NavLink> · {user.email} · 🧶 {user.yarn} pelotes{' '}
+            <NavLink to="/">Quêtes</NavLink> · {user.email} · <Coins amount={user.coins} />{' '}
             <button type="button" onClick={signOut}>Se déconnecter</button>
           </>
         ) : (

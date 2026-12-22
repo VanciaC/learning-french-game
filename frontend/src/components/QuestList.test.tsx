@@ -11,7 +11,7 @@ it('affiche les quêtes renvoyées par l’API', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(
     new Response(
       JSON.stringify([
-        { id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardYarn: 15 },
+        { id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardCoins: 15 },
       ]),
     ),
   )
@@ -19,7 +19,7 @@ it('affiche les quêtes renvoyées par l’API', async () => {
   render(<QuestList />)
 
   expect(await screen.findByText('Synthèse express')).toBeInTheDocument()
-  expect(screen.getByText(/15 pelotes/)).toBeInTheDocument()
+  expect(await screen.findByText(/15 sous/)).toBeInTheDocument()
 })
 
 it('affiche un message si l’API ne répond pas', async () => {

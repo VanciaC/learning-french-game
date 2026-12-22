@@ -24,7 +24,7 @@ class Quest
     private ?string $skill = null;
 
     #[ORM\Column]
-    private ?int $rewardYarn = null;
+    private ?int $rewardCoins = null;
 
     public function getId(): ?int
     {
@@ -67,14 +67,14 @@ class Quest
         return $this;
     }
 
-    public function getRewardYarn(): ?int
+    public function getRewardCoins(): ?int
     {
-        return $this->rewardYarn;
+        return $this->rewardCoins;
     }
 
-    public function setRewardYarn(int $rewardYarn): static
+    public function setRewardCoins(int $rewardCoins): static
     {
-        $this->rewardYarn = $rewardYarn;
+        $this->rewardCoins = $rewardCoins;
 
         return $this;
     }

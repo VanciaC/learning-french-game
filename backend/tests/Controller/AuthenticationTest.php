@@ -67,6 +67,7 @@ class AuthenticationTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSame(self::EMAIL, $this->responseData()['email']);
+        $this->assertSame(0, $this->responseData()['coins']);
     }
 
     private function login(string $password): void

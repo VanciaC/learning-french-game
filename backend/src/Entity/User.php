@@ -32,7 +32,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column]
-    private int $yarn = 0;
+    private int $coins = 0;
 
     public function getId(): ?int
     {
@@ -115,14 +115,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // @deprecated, to be removed when upgrading to Symfony 8
     }
 
-    public function getYarn(): ?int
+    public function getCoins(): int
     {
-        return $this->yarn;
+        return $this->coins;
     }
 
-    public function setYarn(int $yarn): static
+    public function setCoins(int $coins): static
     {
-        $this->yarn = $yarn;
+        $this->coins = $coins;
 
         return $this;
     }

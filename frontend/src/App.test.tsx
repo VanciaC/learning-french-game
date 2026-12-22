@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import App from './App'
 import { AuthProvider } from './auth/AuthProvider'
 
-const USER = { id: 1, email: 'joueuse@example.com', yarn: 15 }
+const USER = { id: 1, email: 'joueuse@example.com', coins: 15 }
 
 afterEach(() => {
   cleanup()
@@ -54,7 +54,7 @@ it('affiche une erreur si l’email est déjà utilisé', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('Cet email est déjà utilisé')
 })
 
-it('connecte la joueuse et affiche ses pelotes', async () => {
+it('connecte la joueuse et affiche ses sous', async () => {
   mockApi({
     '/api/login': { status: 200, body: { token: 'faux-token' } },
     '/api/me': { status: 200, body: USER },
@@ -63,7 +63,7 @@ it('connecte la joueuse et affiche ses pelotes', async () => {
 
   submitForm('Se connecter')
 
-  expect(await screen.findByText(/15 pelotes/)).toBeInTheDocument()
+  expect(await screen.findByText(/15 sous/)).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBe('faux-token')
 })
 
@@ -101,7 +101,7 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
     '/api/me': { status: 200, body: USER },
     '/api/quests': {
       status: 200,
-      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardYarn: 15 }],
+      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardCoins: 15 }],
     },
   })
   renderApp('/')

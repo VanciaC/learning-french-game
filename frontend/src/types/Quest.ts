@@ -3,5 +3,5 @@ export type Quest = {
   title: string
   description: string
   skill: string
-  rewardYarn: number
+  rewardCoins: number
 }

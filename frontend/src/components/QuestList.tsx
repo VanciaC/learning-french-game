@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Quest } from '../types/Quest'
 import { fetchQuests } from '../api/quests'
+import Coins from './Coins'
 
 function QuestList() {
   const [quests, setQuests] = useState<Quest[]>([])
@@ -20,7 +21,7 @@ function QuestList() {
         <li key={quest.id}>
           <h2>{quest.title}</h2>
           <p>{quest.description}</p>
-          <small>{quest.skill} · 🧶 {quest.rewardYarn} pelotes</small>
+          <small>{quest.skill} · <Coins amount={quest.rewardCoins} /></small>
         </li>
       ))}
     </ul>
