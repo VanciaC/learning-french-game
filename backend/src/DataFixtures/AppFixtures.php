@@ -21,8 +21,8 @@ class AppFixtures extends Fixture
                 ->setTitle($title)
                 ->setDescription($description)
                 ->setSkill($skill)
-                ->setRewardYarn($reward);
-
+                ->setRewardCoins($reward);
+                
             $manager->persist($quest);
         }
 

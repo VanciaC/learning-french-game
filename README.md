@@ -1,6 +1,6 @@
 # Learning French Game 🧶
 
-Application web pour préparer le **DALF C1** en s'amusant : quêtes, pelotes à gagner et mini-jeux autour de la couture et du tricot.
+Application web pour préparer le **DALF C1** en s'amusant : quêtes, sous à gagner et mini-jeux autour de la couture et du tricot.
 
 Projet personnel pour monter en compétence sur **Symfony** et **React**, de la création jusqu'au déploiement.
 
@@ -70,6 +70,7 @@ docker compose exec php php bin/phpunit
   - [x] Pages d'inscription et de connexion côté React
   - [x] Quêtes réservées aux joueuses connectées (API + React)
 - [ ] Générer les types front depuis OpenAPI
+- [x] Monnaie du jeu : les pelotes deviennent des sous
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
 - [ ] Déploiement
