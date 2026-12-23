@@ -31,4 +31,18 @@ class UserItemRepository extends ServiceEntityRepository
 
         return array_map('intval', $ids);
     }
+
+    /**
+     * @return list<string>
+     */
+    public function findOwnedItemCodes(User $user): array
+    {
+        return $this->createQueryBuilder('ui')
+            ->select('i.code')
+            ->join('ui.item', 'i')
+            ->andWhere('ui.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
 }

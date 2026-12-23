@@ -36,8 +36,8 @@ class ShopControllerTest extends WebTestCase
     {
         $items = $this->items();
 
-        self::assertCount(10, $items);
-        self::assertSame('gauge', $items[0]['code']);
+        self::assertCount(11, $items);
+        self::assertSame('basket', $items[0]['code']);
         self::assertFalse($items[0]['owned']);
     }
 

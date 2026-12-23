@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Controller;
+
+use App\Dto\MaterialResponse;
+use App\Entity\Material;
+use App\Entity\User;
+use App\Enum\MaterialType;
+use App\Repository\UserItemRepository;
+use App\Repository\UserMaterialRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
+
+final class MaterialController extends AbstractController
+{
+    #[Route('/api/materials', name: 'api_materials', methods: ['GET'])]
+    public function index(
+        #[CurrentUser] User $user,
+        EntityManagerInterface $em,
+        UserItemRepository $userItems,
+        UserMaterialRepository $userMaterials,
+    ): JsonResponse {
+        $ownedItemCodes = $userItems->findOwnedItemCodes($user);
+        $stock = $userMaterials->findStock($user);
+
+        $capacities = [];
+        foreach (MaterialType::cases() as $type) {
+            $capacities[$type->value] = $type->getCapacityWith($ownedItemCodes);
+        }
+
+        return $this->json([
+            'capacities' => $capacities,
+            'materials' => array_map(
+                fn (Material $material) => MaterialResponse::fromMaterial(
+                    $material,
+                    $ownedItemCodes,
+                    $stock[$material->getId()] ?? [],
+                ),
+                $em->getRepository(Material::class)->findBy([], ['id' => 'ASC']),
+            ),
+        ]);
+    }
+}
