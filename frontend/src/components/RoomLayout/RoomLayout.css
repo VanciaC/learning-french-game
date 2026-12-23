@@ -1,4 +1,4 @@
-.shop {
+.room-layout {
   box-sizing: border-box;
   display: flex;
   justify-content: center;
@@ -9,7 +9,7 @@
   background: #5c3d30;
 }
 
-.shop-panel {
+.room-panel {
   flex: 1 1 320px;
   box-sizing: border-box;
   display: flex;
@@ -23,51 +23,46 @@
   background: var(--paper);
 }
 
-.shop-title {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-
-.shop-title h2 {
+.room-panel h2 {
   font-size: 34px;
 }
 
-.shop-title a {
-  color: var(--teal-dark);
-  text-underline-offset: 4px;
+.room-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.shop-aisles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+.room-nav a {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 14px 7px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  color: var(--cream);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 25%), inset 0 3px 0 rgb(255 255 255 / 20%);
+  text-decoration: none;
 }
 
-.shop-aisles button {
-  padding: 6px 8px;
-  border: 3px solid var(--paper-edge);
-  background: #fdf4dc;
+.room-nav a:hover {
+  filter: brightness(1.12);
 }
 
-.shop-aisles button[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--gold);
-}
-
-.shop-panel :focus-visible {
+.room-panel :focus-visible {
   outline-color: var(--teal);
   outline-offset: 2px;
 }
 
 @media (min-width: 861px) {
-  .shop {
+  .room-layout {
     height: 100svh;
   }
 
-  .shop-panel {
+  .room-panel {
     overflow-y: auto;
     scrollbar-gutter: stable;
     scrollbar-color: var(--wood) transparent;
@@ -75,13 +70,13 @@
 }
 
 @media (max-width: 860px) {
-  .shop {
+  .room-layout {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
   }
 
-  .shop-panel {
+  .room-panel {
     flex: none;
     width: 100%;
     max-width: 560px;
@@ -89,7 +84,7 @@
 }
 
 @media (max-width: 640px) {
-  .shop {
-    padding-top: 132px;
+  .room-layout {
+    padding-top: 76px;
   }
 }

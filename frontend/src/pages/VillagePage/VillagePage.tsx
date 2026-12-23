@@ -5,6 +5,7 @@ import VillageMap from '../../components/VillageMap/VillageMap'
 import { useQuests } from '../../hooks/useQuests'
 import { getPlace, type PlaceId } from '../../village/places'
 import { useWalk } from '../../village/useWalk'
+import { useLocation } from 'react-router'
 
 const COURSE_CODE = 'fr-c1'
 const START: PlaceId = 'bridge'
@@ -12,8 +13,10 @@ const START: PlaceId = 'bridge'
 function VillagePage() {
   const { updateCoins } = useAuth()
   const { quests, error, completing, complete } = useQuests(COURSE_CODE, updateCoins)
-  const [selectedId, setSelectedId] = useState<PlaceId>(START)
-  const { walk, walkTo } = useWalk(getPlace(START).door)
+  const location = useLocation()
+  const start: PlaceId = location.state?.from ?? START
+  const [selectedId, setSelectedId] = useState<PlaceId>(start)
+  const { walk, walkTo } = useWalk(getPlace(start).door)
 
   const place = getPlace(selectedId)
   const quest = quests.find((candidate) => candidate.place === selectedId)

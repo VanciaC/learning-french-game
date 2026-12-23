@@ -1,0 +1,42 @@
+.workshop-room {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.workshop-room img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.workshop-wall {
+  width: 100%;
+}
+
+.furniture {
+  position: absolute;
+  animation: furniture-drop 0.35s steps(4);
+}
+
+@keyframes furniture-drop {
+  from {
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .furniture {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .workshop-room {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}
