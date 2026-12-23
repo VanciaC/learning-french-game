@@ -34,7 +34,8 @@ class ShopControllerTest extends WebTestCase
 
     public function testIndexReturnsItemsFromCheapest(): void
     {
-        $items = $this->items();
+        $this->send('GET', '/api/items?category=tool');
+        $items = $this->responseData();
 
         self::assertCount(11, $items);
         self::assertSame('basket', $items[0]['code']);

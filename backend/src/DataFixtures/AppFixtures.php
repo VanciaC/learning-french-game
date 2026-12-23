@@ -8,6 +8,7 @@ use App\Entity\Item;
 use App\Entity\Material;
 use App\Entity\Quest;
 use App\Enum\Difficulty;
+use App\Enum\ItemCategory;
 use App\Enum\MaterialType;
 use App\Enum\Place;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -66,8 +67,21 @@ class AppFixtures extends Fixture
 
         $tools = [];
         foreach ($items as [$code, $name, $effect, $description, $price]) {
-            $tools[$code] = new Item($code, $name, $effect, $description, $price);
+            $tools[$code] = new Item($code, ItemCategory::Tool, $name, $effect, $description, $price);
             $manager->persist($tools[$code]);
+        }
+
+        $decorations = [
+            ['plant', 'Pilea', 'Un peu de vert', 'Une plante ronde et facile à vivre, qui pousse vers la fenêtre.', 230],
+            ['garland', 'Guirlande lumineuse', 'Pour coudre le soir', 'De petites lumières tout le long du plafond.', 340],
+            ['curtains', 'Rideaux framboise', 'Avec leurs embrasses', 'Ils encadrent la fenêtre et réchauffent toute la pièce.', 460],
+            ['rug', 'Tapis au crochet', 'Doux sous les pieds', 'Un grand tapis ovale, crocheté avec des restes de laine.', 680],
+            ['armchair', 'Fauteuil de lecture', 'Pour relire tes textes', 'Un fauteuil bien rembourré, avec son coussin moutarde.', 910],
+            ['cat', 'Chat de l’atelier', 'Il dort sur le tapis', 'Il a choisi l’atelier tout seul. Il dort beaucoup.', 1140],
+        ];
+
+        foreach ($decorations as [$code, $name, $effect, $description, $price]) {
+            $manager->persist(new Item($code, ItemCategory::Decor, $name, $effect, $description, $price));
         }
 
         $materials = [

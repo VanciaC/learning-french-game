@@ -17,6 +17,9 @@ class UserItem
     #[ORM\Column]
     private \DateTimeImmutable $boughtAt;
 
+    #[ORM\Column(options: ['default' => true])]
+    private bool $placed = true;
+
     public function __construct(
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -53,5 +56,20 @@ class UserItem
     public function getBoughtAt(): \DateTimeImmutable
     {
         return $this->boughtAt;
+    }
+
+    public function isPlaced(): bool
+    {
+        return $this->placed;
+    }
+
+    public function place(): void
+    {
+        $this->placed = true;
+    }
+
+    public function store(): void
+    {
+        $this->placed = false;
     }
 }

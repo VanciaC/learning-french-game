@@ -18,18 +18,16 @@ class UserItemRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return list<int>
+     * @return array<int, UserItem> les objets de la joueuse, rangés par id d'objet
      */
-    public function findOwnedItemIds(User $user): array
+    public function findByUserIndexedByItem(User $user): array
     {
-        $ids = $this->createQueryBuilder('ui')
-            ->select('IDENTITY(ui.item)')
-            ->andWhere('ui.user = :user')
-            ->setParameter('user', $user)
-            ->getQuery()
-            ->getSingleColumnResult();
+        $indexed = [];
+        foreach ($this->findBy(['user' => $user]) as $userItem) {
+            $indexed[$userItem->getItem()->getId()] = $userItem;
+        }
 
-        return array_map('intval', $ids);
+        return $indexed;
     }
 
     /**
