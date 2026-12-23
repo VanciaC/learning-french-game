@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Exception\NotEnoughCoinsException;
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -127,5 +128,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         $this->coins += $amount;
+    }
+
+    public function spendCoins(int $amount): void
+    {
+        if ($amount < 0) {
+            throw new \InvalidArgumentException('Une dépense ne peut pas être négative.');
+        }
+
+        if ($amount > $this->coins) {
+            throw new NotEnoughCoinsException();
+        }
+
+        $this->coins -= $amount;
     }
 }

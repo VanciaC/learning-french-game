@@ -83,7 +83,7 @@ QuestResponse::fromQuest($quest, in_array($quest->getId(), $completedIds, true))
 
 **L'intérêt.** L'objet protège ses propres règles. Il est impossible de les oublier ailleurs.
 
-**Comment ça marche ici.** `setCoins()` a disparu. Il reste `earnCoins()`, qui ajoute un gain et refuse un nombre négatif. `Enrollment::addEarnings()` suit la même idée.
+**Comment ça marche ici.** `setCoins()` a disparu. `earnCoins()` ajoute un gain et refuse un nombre négatif. `spendCoins()`, qui retire une dépense, est expliqué juste après. `Enrollment::addEarnings()` suit la même idée.
 
 ```php
 public function earnCoins(int $amount): void
@@ -95,6 +95,45 @@ public function earnCoins(int $amount): void
     $this->coins += $amount;
 }
 ```
+
+### Tell, don't ask : demander à l'objet d'agir
+
+**Le problème.** On pourrait écrire la règle dans le service : lire le solde, le comparer au prix, puis le modifier.
+
+```php
+// À éviter
+if ($user->getCoins() < $price) {
+    throw new NotEnoughCoinsException();
+}
+$user->setCoins($user->getCoins() - $price);
+```
+
+Chaque endroit qui dépense des sous devrait recopier ce test. Un seul oubli, et le solde devient négatif.
+
+**L'intérêt.** « Tell, don't ask » veut dire « dis à l'objet quoi faire, ne lui demande pas ses données pour décider à sa place ». La règle est écrite une seule fois, à côté de la donnée qu'elle protège.
+
+**Comment ça marche ici.** Le service dit `$user->spendCoins($price)`. C'est `User` qui accepte ou refuse :
+
+```php
+public function spendCoins(int $amount): void
+{
+    if ($amount < 0) {
+        throw new \InvalidArgumentException('Une dépense ne peut pas être négative.');
+    }
+
+    if ($amount > $this->coins) {
+        throw new NotEnoughCoinsException();
+    }
+
+    $this->coins -= $amount;
+}
+```
+
+Les deux refus sont différents. Un montant négatif est une erreur de programmation, donc elle n'est pas rattrapée. Un solde trop petit est une situation normale du jeu, donc le contrôleur la traduit en 409.
+
+C'est la suite logique de l'encapsulation : l'encapsulation cache la donnée, « tell, don't ask » met la décision au même endroit.
+
+Pour aller plus loin : [TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html), de Martin Fowler. Il explique aussi que ce n'est pas une règle absolue : lire une valeur pour l'afficher est normal.
 
 ### Enums
 
@@ -121,6 +160,23 @@ const { walk, walkTo } = useWalk(getPlace(START).door)
 
 Pour aller plus loin : [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
 
+### État remonté dans le parent
+
+**Le problème.** À la mercerie, on peut choisir un outil dans la boutique (`ShopRoom`) ou dans la liste (`ItemList`). Si chacun retenait son propre choix, ils pourraient montrer deux outils différents.
+
+**L'intérêt.** Le choix est gardé à un seul endroit : le parent commun. Tous les composants affichent donc la même chose.
+
+**Comment ça marche ici.** `ShopPage` garde `selectedCode`. Elle le donne aux deux composants, avec `onSelect` pour le changer :
+
+```tsx
+const [selectedCode, setSelectedCode] = useState<ItemCode>('scissors')
+const selected = items.find((item) => item.code === selectedCode)
+```
+
+Les données descendent par les props, les clics remontent par les fonctions. `VillagePage` fait pareil avec la carte et la boîte de dialogue. On ne remonte l'état que jusqu'au premier parent commun : pas besoin de contexte ici.
+
+Pour aller plus loin : [Sharing State Between Components](https://react.dev/learn/sharing-state-between-components).
+
 ### Fonction pure
 
 **Le problème.** Un calcul mélangé à l'affichage est difficile à vérifier : il faut simuler un écran pour le tester.
@@ -139,7 +195,7 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 
 Le gain d'une quête vaut `minutes × difficulté`. Il est calculé dans `Activity::getReward()`, donc il ne peut pas être en désaccord avec la durée ou la difficulté.
 
-`QuestCompletion`, lui, **enregistre** le gain. C'est de l'histoire : si une activité rapporte plus demain, ce qui a été gagné hier ne doit pas changer.
+`QuestCompletion`, lui, **enregistre** le gain, et `UserItem` enregistre le prix payé. C'est de l'histoire : si une activité rapporte plus demain, ce qui a été gagné hier ne doit pas changer.
 
 ### Transaction, verrou et contrainte unique
 
@@ -151,6 +207,52 @@ Le risque : deux clics presque en même temps. Les deux requêtes vérifient que
 
 Côté React, le bouton est désactivé pendant l'envoi. C'est du confort, pas une protection.
 
+#### Le verrou en détail
+
+Imagine une **cabine d'essayage**. Une personne entre et ferme la porte. La suivante attend dehors. Quand la première sort, la suivante entre et voit la cabine telle qu'elle est maintenant, pas telle qu'elle était avant d'attendre.
+
+La cabine, c'est la ligne de la joueuse dans la table `user`. La porte, c'est cette ligne de `ItemPurchaser` :
+
+```php
+$this->em->refresh($user, LockMode::PESSIMISTIC_WRITE);
+```
+
+Doctrine envoie alors un `SELECT … FOR UPDATE` à MySQL. Tant que la transaction n'est pas finie, une autre requête qui veut verrouiller ou modifier cette ligne doit attendre. Les autres joueuses ne sont pas bloquées : chacune a sa ligne.
+
+**Exemple.** Une joueuse a 500 sous. Dans deux onglets, elle achète presque en même temps les ciseaux (460) et la jauge (270).
+
+Sans verrou, les deux requêtes lisent 500 :
+
+| Requête A : ciseaux | Requête B : jauge | Solde en base |
+| --- | --- | --- |
+| Lit 500 | Lit 500 | 500 |
+| 460 ≤ 500 : d'accord | 270 ≤ 500 : d'accord | 500 |
+| Écrit 40 | | 40 |
+| | Écrit 230 | 230 |
+
+Elle a 730 sous d'outils, et il lui en reste 230. L'achat de A a été oublié par B : c'est une « mise à jour perdue ».
+
+Avec le verrou, B attend :
+
+| Requête A : ciseaux | Requête B : jauge | Solde en base |
+| --- | --- | --- |
+| Verrouille, lit 500 | Attend | 500 |
+| Écrit 40, termine | Attend | 40 |
+| | Verrouille, lit 40 | 40 |
+| | 270 > 40 : refusé, réponse 409 | 40 |
+
+**Pourquoi `refresh` ?** Symfony a déjà chargé la joueuse pour vérifier son token, donc avant le verrou. Le solde en mémoire peut être ancien. `refresh` pose le verrou **et** relit la ligne. Verrouiller sans relire laisserait B décider avec ses 500 sous du début.
+
+**Pourquoi en premier ?** Une vérification faite avant le verrou peut devenir fausse pendant l'attente. On ferme la porte, puis on regarde.
+
+**Quand le verrou s'ouvre-t-il ?** À la fin de la transaction, que l'achat réussisse ou qu'une exception annule tout. C'est pour ça que la transaction doit rester courte.
+
+**Et la contrainte unique ?** Elle protège d'autre chose. Elle empêche d'avoir deux fois **le même** outil, mais ne dit rien sur deux outils différents : dans l'exemple, elle n'aurait rien vu. Le verrou protège le solde ; la contrainte est le dernier filet contre les doublons, même si un autre code oubliait le verrou.
+
+On dit « pessimiste » parce qu'on suppose que le conflit va arriver, et qu'on bloque d'avance. Avec Laravel, l'équivalent est `lockForUpdate()`, dans un `DB::transaction()`.
+
+Pour aller plus loin : [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) (MySQL) et [Transactions and Concurrency](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/transactions-and-concurrency.html) (Doctrine).
+
 ### `Enrollment` plutôt qu'un simple ManyToMany
 
 Un ManyToMany relie une joueuse et un parcours, sans rien de plus. Or l'inscription a ses propres données : `totalEarned`. Elle mérite donc son entité. C'est comme une table pivot Laravel qui aurait son propre modèle.
@@ -161,7 +263,15 @@ Une migration déjà exécutée ne sera pas rejouée. La modifier créerait des 
 
 ### `onCoinsChange` passé en paramètre
 
-`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`.
+`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop` fait pareil avec `ShopPage`.
+
+### `authFetch` est partagé, `useShop` et `useQuests` restent séparés
+
+Les appels des quêtes et de la mercerie ajoutaient tous le même en-tête `Authorization`. `authFetch` l'écrit une seule fois. Si la façon d'envoyer le token change, on corrige un seul fichier. `fetchMe` ne l'utilise pas : elle reçoit le token en paramètre, car elle sert aussi à vérifier un token qui vient d'arriver.
+
+`useShop` et `useQuests` se ressemblent aussi, mais on ne les a pas fusionnés. Ils ont la même **forme**, pas la même **raison de changer** : la mercerie vendra peut-être du fil en quantité, une quête aura un mini-jeu. Un hook commun aurait besoin d'options pour chaque cas, et serait plus dur à lire que deux hooks simples.
+
+La question à se poser : « si je change l'un, dois-je toujours changer l'autre ? » Oui pour le token, non pour les hooks.
 
 ### Un itinéraire simple, sans Dijkstra
 
@@ -204,7 +314,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter` n'a qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter` et `ItemPurchaser` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
@@ -235,6 +345,9 @@ Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
+- **Les outils n'ont pas encore d'effet.** On peut les acheter, et leur effet est affiché, mais il agira seulement avec les mini-jeux.
+- **Les outils n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie est vide.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `VillagePage.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.

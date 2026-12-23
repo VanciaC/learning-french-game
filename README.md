@@ -45,7 +45,7 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
-Charger les données de départ (parcours, activités, quêtes), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
+Charger les données de départ (parcours, activités, quêtes, outils de la mercerie), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
 
 ```bash
 docker compose exec php php bin/console doctrine:fixtures:load
@@ -64,6 +64,7 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 
 ```bash
 docker compose exec php php bin/phpunit
+docker compose exec front npm test -- --run
 ```
 
 ## Style du code
@@ -90,6 +91,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Parcours : entités Course, Activity et Enrollment + route `GET /api/courses/{code}/quests`
 - [x] Terminer une quête et gagner ses sous : `POST /api/quests/{id}/complete`
 - [x] Village : carte cliquable, héroïne qui se déplace et quête de chaque lieu
+- [x] Mercerie : acheter des outils avec ses sous, `GET /api/items` et `POST /api/items/{id}/buy`
+- [ ] Effets des outils dans les mini-jeux
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
 - [ ] Déploiement

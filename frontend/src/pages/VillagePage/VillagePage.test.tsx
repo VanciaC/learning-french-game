@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
+import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import VillagePage from './VillagePage'
@@ -31,7 +32,9 @@ function renderVillage(updateCoins = vi.fn()) {
     <AuthContext
       value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}
     >
-      <VillagePage />
+      <MemoryRouter>
+        <VillagePage />
+      </MemoryRouter>
     </AuthContext>,
   )
 }
@@ -74,4 +77,16 @@ it('affiche un message si l’API ne répond pas', async () => {
   renderVillage()
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Impossible de charger les quêtes')
+})
+
+it('ouvre la mercerie quand l’héroïne arrive devant la porte', async () => {
+  mockApi()
+  renderVillage()
+
+  fireEvent.click(screen.getByRole('button', { name: 'La mercerie' }))
+
+  expect(screen.getByRole('button', { name: 'En chemin…' })).toBeDisabled()
+
+  const door = await screen.findByRole('link', { name: 'Entrer' }, { timeout: 4000 })
+  expect(door).toHaveAttribute('href', '/mercerie')
 })

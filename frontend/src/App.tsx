@@ -5,6 +5,7 @@ import Coins from './components/Coins/Coins'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
+import ShopPage from './pages/ShopPage/ShopPage'
 
 function App() {
   const { user, signOut } = useAuth()
@@ -31,6 +32,7 @@ function App() {
         <Routes>
           <Route element={<RequireAuth />}>
             <Route path="/" element={<VillagePage />} />
+            <Route path="/mercerie" element={<ShopPage />} />
           </Route>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />

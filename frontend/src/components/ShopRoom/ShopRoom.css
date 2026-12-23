@@ -1,0 +1,37 @@
+.shop-room {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.shop-room img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.good {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.good:hover {
+  filter: brightness(1.08);
+}
+
+.good[aria-pressed='true'] {
+  outline: 4px solid var(--cream);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .shop-room {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}

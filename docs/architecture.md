@@ -43,12 +43,12 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête.
+├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter un outil.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, pas assez de sous).
 └── DataFixtures/   Les données de départ.
 ```
 
@@ -62,10 +62,11 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, la connexion et l'inscription.
-├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les sous.
+├── pages/          Les pages : le village, la mercerie, la connexion et l'inscription.
+├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
-├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes.
+├── shop/           L'image de chaque outil et sa place dans la boutique.
+├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
@@ -96,6 +97,8 @@ erDiagram
     COURSE ||--o{ ENROLLMENT : "est suivi par"
     USER ||--o{ QUEST_COMPLETION : "termine"
     QUEST ||--o{ QUEST_COMPLETION : "est terminée dans"
+    USER ||--o{ USER_ITEM : "possède"
+    ITEM ||--o{ USER_ITEM : "est acheté dans"
 
     USER {
         string email
@@ -126,6 +129,17 @@ erDiagram
         datetime completed_at
         int coins_earned
     }
+    ITEM {
+        string code
+        string name
+        string effect
+        string description
+        int price
+    }
+    USER_ITEM {
+        int price_paid
+        datetime bought_at
+    }
 ```
 
 En mots :
@@ -134,14 +148,16 @@ En mots :
 - il contient des **activités** (`Activity`), chacune dans un lieu différent ;
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
-- une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain.
+- une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
+- un **outil** (`Item`) est vendu à la mercerie ;
+- un **outil acheté** (`UserItem`) relie une joueuse à un outil, avec la date et le prix payé.
 
 Il y a deux compteurs, à ne pas confondre :
 
 - `User.coins` est le **porte-monnaie** : ce que la joueuse possède ;
 - `Enrollment.totalEarned` est le **total gagné** dans un parcours.
 
-Pour l'instant, ils augmentent ensemble. Ils seront différents le jour où la joueuse pourra dépenser ses sous.
+Terminer une quête augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais.
 
 ## Le trajet d'un clic : choisir un lieu
 
@@ -173,9 +189,11 @@ sequenceDiagram
 3. **`findRoute`** calcule les points de passage : les rues, les allées et le pont.
 4. **`useWalk`** avance d'un point à l'autre. À chaque étape, il donne la prochaine position et le temps pour y arriver.
 5. **Le CSS** fait glisser l'héroïne jusqu'à cette position. React ne calcule pas les images intermédiaires.
-6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas.
+6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant la mercerie, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
 
 Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en cours, puis prend le nouveau chemin.
+
+Le détail du calcul et de la marche, avec un exemple complet, est dans [deplacement.md](deplacement.md).
 
 ## Le trajet d'une requête : terminer une quête
 
@@ -250,3 +268,50 @@ Côté React, `RequireAuth` renvoie les visiteuses vers la page de connexion. C'
 ### Après un rechargement
 
 React perd son état quand on recharge la page, mais le token est toujours dans le `localStorage`. `AuthProvider` rappelle donc `/api/me`. Pendant ce temps, `loading` vaut `true` et `RequireAuth` affiche « Chargement... », sinon la joueuse serait renvoyée à tort vers la connexion.
+
+## Le trajet d'un achat : du clic au nouveau solde
+
+À l'ouverture de `/mercerie`, `useShop` a déjà chargé les outils avec `GET /api/items`. Chaque outil arrive avec `owned`, qui dit si la joueuse le possède.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant I as ItemDetails
+    participant H as useShop
+    participant A as api/items.ts
+    participant S as Sécurité Symfony
+    participant C as ItemPurchaseController
+    participant M as ItemPurchaser
+    participant D as MySQL
+
+    J->>I: clique sur « Acheter »
+    I->>H: onBuy(id)
+    H->>A: buyItem(id)
+    A->>S: POST /api/items/id/buy + token
+    S->>D: charge la joueuse du token
+    S->>C: joueuse reconnue, outil chargé
+    C->>M: buy(user, item)
+    M->>D: ouvre la transaction, verrouille et relit la joueuse
+    M->>D: outil déjà acheté ?
+    M->>M: spendCoins(prix)
+    M->>D: enregistre le solde et l'outil acheté
+    M-->>C: UserItem
+    C-->>A: 201, coins
+    A-->>H: le nouveau solde
+    H-->>I: outil marqué comme acheté
+    I-->>J: « ✓ Déjà dans ton atelier » et le menu à jour
+```
+
+Étape par étape :
+
+1. **`ItemDetails`** affiche le bouton « Acheter ». S'il manque des sous, le bouton est désactivé et dit combien.
+2. **`useShop`** passe `buying` à vrai, ce qui désactive le bouton pendant l'envoi, puis appelle `buyItem`.
+3. **`api/items.ts`** envoie la requête avec `authFetch`, qui ajoute le token.
+4. **Symfony** vérifie le token (sinon 401) et charge l'outil à partir de l'`id` de l'adresse (sinon 404).
+5. **`ItemPurchaser`** ouvre une transaction, verrouille la joueuse et relit son solde.
+6. Il vérifie qu'elle n'a pas déjà l'outil, puis **`User::spendCoins()`** retire le prix, ou refuse.
+7. Il crée un **`UserItem`** avec le prix payé. Le solde et l'achat sont enregistrés ensemble.
+8. **`ItemPurchaseController`** répond 201 avec le nouveau solde, ou 409 si l'outil est déjà acheté ou s'il manque des sous.
+9. **`useShop`** marque l'outil comme acheté et transmet le solde avec `onCoinsChange`. L'outil quitte la boutique, et le menu se met à jour.
+
+Le verrou de l'étape 5 est expliqué dans [choix-techniques.md](choix-techniques.md#transaction-verrou-et-contrainte-unique).
