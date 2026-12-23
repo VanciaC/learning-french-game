@@ -1,0 +1,85 @@
+.dialog-box {
+  position: absolute;
+  inset: auto clamp(12px, 2vw, 28px) 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  max-width: 1010px;
+  margin: 0 auto;
+  padding: clamp(10px, 1.4vw, 18px);
+  border: 6px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
+  background: var(--paper);
+}
+
+.dialog-portrait {
+  width: clamp(76px, 8vw, 112px);
+  border: 3px solid var(--ink);
+  image-rendering: pixelated;
+}
+
+.dialog-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.dialog-text small {
+  font-size: 22px;
+  color: var(--teal-dark);
+}
+
+.dialog-text h2 {
+  font-size: 34px;
+}
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 28px;
+}
+
+.dialog-actions .coins img {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 640px) {
+  .dialog-box {
+    bottom: 10px;
+  }
+
+  .dialog-portrait {
+    display: none;
+  }
+
+  .dialog-text {
+    flex-basis: 100%;
+  }
+
+  .dialog-actions {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  .dialog-text h2 {
+    font-size: 28px;
+  }
+
+  .dialog-text p {
+    font-size: 21px;
+  }
+
+  .dialog-actions button {
+    min-height: 48px;
+    padding: 4px 14px;
+    font-size: 23px;
+  }
+
+  .dialog-actions .coins img {
+    width: 32px;
+    height: 32px;
+  }
+}
