@@ -20,7 +20,7 @@ function DialogBox({ place, quest, error, completing, arrived, onComplete }: Dia
       <img className="dialog-portrait" src={portrait} alt="" />
 
       <div className="dialog-text">
-        <small>{quest ? `${place.name} · ${quest.skill}` : 'Village'}</small>
+        {quest && <small>{place.name} · {quest.skill}</small>}
         <h2>{quest ? quest.title : place.name}</h2>
         <p>{quest ? quest.description : place.text}</p>
         {error && <p role="alert">{error}</p>}

@@ -120,7 +120,7 @@ Deux détails à connaître :
 
 ### Le bouton « Entrer » attend l'arrivée
 
-Devant la mercerie, `DialogBox` affiche un bouton. Pendant la marche, il dit « En chemin… » et il est désactivé. À l'arrivée, il devient un lien « Entrer » vers `/mercerie`.
+Devant la mercerie ou l'atelier, `DialogBox` affiche un bouton. Pendant la marche, il dit « En chemin… » et il est désactivé. À l'arrivée, il devient un lien « Entrer » vers la page du lieu, par exemple `/mercerie`.
 
 `VillagePage` le sait grâce à une seule ligne :
 
@@ -134,7 +134,27 @@ arrived={walk.seconds === 0}
 
 **Pourquoi un bouton, puis un lien ?** Un lien ne peut pas être désactivé en HTML. Pendant la marche, on affiche donc un vrai bouton désactivé.
 
-Un lieu a ce bouton s'il a un `path` dans `places.ts`. Aujourd'hui, seule la mercerie en a un.
+Un lieu a ce bouton s'il a un `path` dans `places.ts`. Aujourd'hui, la mercerie et l'atelier en ont un.
+
+### L'héroïne ressort devant la bonne porte
+
+Quand on entre à la mercerie, la page du village disparaît, avec tout ce qu'elle retenait. Au retour, React en crée une nouvelle. Sans rien faire, l'héroïne réapparaîtrait toujours au pont.
+
+Le lien « Retour au village » transmet donc le lieu quitté :
+
+```tsx
+<Link to="/" state={{ from: placeId }}>Retour au village</Link>
+```
+
+`state` est une petite donnée attachée à la navigation. Elle n'apparaît pas dans l'adresse. `VillagePage` la lit avec `useLocation` :
+
+```tsx
+const start: PlaceId = location.state?.from ?? START
+```
+
+S'il n'y a pas de `from`, par exemple à la connexion, on part du pont. `start` sert deux fois : pour le lieu choisi et pour la position de l'héroïne. Les deux sont donc toujours d'accord.
+
+**Pourquoi pas dans l'adresse, comme `/?from=shop` ?** Ce serait visible, et on pourrait partager ce lien par erreur. Ici, l'information ne sert qu'à ce retour.
 
 ## Un exemple complet : du marché à la gazette
 
@@ -161,7 +181,7 @@ Après l'étape 5, `path` est vide : `seconds` passe à 0, et l'héroïne s'arr�
 | Ajouter une rue, une allée ou un pont | `findRoute.ts` et ses tests |
 | Permettre d'entrer dans un lieu | `path` dans `places.ts`, et une route dans `App.tsx` |
 | Changer la vitesse | `PIXELS_PER_SECOND` dans `useWalk.ts` |
-| Changer le lieu de départ | `START` dans `VillagePage.tsx` |
+| Changer le lieu de départ | `START` dans `VillagePage.tsx`. Après une visite, c'est le lieu quitté qui compte |
 | Redessiner la carte | Remesurer tous les nombres de `places.ts` et de `findRoute.ts` |
 
 ## Questions qu'on peut te poser

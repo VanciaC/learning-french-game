@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\ItemCategory;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -16,6 +17,8 @@ class Item
     public function __construct(
         #[ORM\Column(length: 20)]
         private string $code,
+        #[ORM\Column(length: 20, enumType: ItemCategory::class, options: ['default' => 'tool'])]
+        private ItemCategory $category,
         #[ORM\Column(length: 100)]
         private string $name,
         #[ORM\Column(length: 100)]
@@ -35,6 +38,11 @@ class Item
     public function getCode(): string
     {
         return $this->code;
+    }
+
+    public function getCategory(): ItemCategory
+    {
+        return $this->category;
     }
 
     public function getName(): string

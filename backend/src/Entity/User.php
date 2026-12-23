@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\Wallpaper;
 use App\Exception\NotEnoughCoinsException;
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -34,6 +35,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private int $coins = 0;
+
+    #[ORM\Column(length: 20, enumType: Wallpaper::class, options: ['default' => 'cream'])]
+    private Wallpaper $wallpaper = Wallpaper::Cream;
 
     public function getId(): ?int
     {
@@ -141,5 +145,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         $this->coins -= $amount;
+    }
+
+    public function getWallpaper(): Wallpaper
+    {
+        return $this->wallpaper;
+    }
+
+    public function changeWallpaper(Wallpaper $wallpaper): void
+    {
+        $this->wallpaper = $wallpaper;
     }
 }

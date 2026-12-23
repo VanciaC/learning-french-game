@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
 import ShopPage from './pages/ShopPage/ShopPage'
+import WorkshopPage from './pages/WorkshopPage/WorkshopPage'
 
 function App() {
   const { user, signOut } = useAuth()
@@ -18,7 +19,7 @@ function App() {
           {user ? (
             <>
               <Coins amount={user.coins} />
-              <button type="button" onClick={signOut}>Se déconnecter</button>
+              <button type="button" onClick={signOut}>Déconnexion</button>
             </>
           ) : (
             <>
@@ -33,6 +34,7 @@ function App() {
           <Route element={<RequireAuth />}>
             <Route path="/" element={<VillagePage />} />
             <Route path="/mercerie" element={<ShopPage />} />
+            <Route path="/atelier" element={<WorkshopPage />} />
           </Route>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />

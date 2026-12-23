@@ -90,3 +90,20 @@ it('ouvre la mercerie quand l’héroïne arrive devant la porte', async () => {
   const door = await screen.findByRole('link', { name: 'Entrer' }, { timeout: 4000 })
   expect(door).toHaveAttribute('href', '/mercerie')
 })
+
+it('ressort devant le lieu que l’héroïne vient de quitter', async () => {
+  mockApi()
+  render(
+    <AuthContext
+      value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}
+    >
+      <MemoryRouter initialEntries={[{ pathname: '/', state: { from: 'shop' } }]}>
+        <VillagePage />
+      </MemoryRouter>
+    </AuthContext>,
+  )
+
+  expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/mercerie')
+  await screen.findByRole('button', { name: 'La gazette, quête du jour' })
+})

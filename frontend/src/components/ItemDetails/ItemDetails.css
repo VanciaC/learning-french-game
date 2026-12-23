@@ -44,6 +44,10 @@
   height: 32px;
 }
 
+.item-details .main-button {
+  flex: 1 0 auto;
+}
+
 @media (max-width: 480px) {
   .item-details {
     min-height: 476px;

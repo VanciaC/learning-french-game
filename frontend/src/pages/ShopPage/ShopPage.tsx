@@ -1,15 +1,20 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
 import ItemDetails from '../../components/ItemDetails/ItemDetails'
 import ItemList from '../../components/ItemList/ItemList'
 import MaterialAisle from '../../components/MaterialAisle/MaterialAisle'
+import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import ShopRoom from '../../components/ShopRoom/ShopRoom'
+import Tabs from '../../components/Tabs/Tabs'
 import { useShop } from '../../hooks/useShop'
 import type { ItemCode } from '../../shop/goods'
-import './ShopPage.css'
 
 type Aisle = 'tools' | 'materials'
+
+const AISLES: { id: Aisle; name: string }[] = [
+  { id: 'tools', name: 'Outils' },
+  { id: 'materials', name: 'Fils et tissus' },
+]
 
 function ShopPage() {
   const { user, updateCoins } = useAuth()
@@ -26,35 +31,24 @@ function ShopPage() {
   }
 
   return (
-    <div className="shop">
-      <ShopRoom items={items} selectedCode={selectedCode} onSelect={handleSelect} />
+    <RoomLayout
+      title="La mercerie"
+      placeId="shop"
+      shortcut={{ path: '/atelier', label: 'Aller à l’atelier' }}
+      room={<ShopRoom items={items} selectedCode={selectedCode} onSelect={handleSelect} />}
+    >
+      <Tabs label="Rayons" options={AISLES} selectedId={aisle} onSelect={setAisle} />
 
-      <div className="shop-panel">
-        <div className="shop-title">
-          <h2>La mercerie</h2>
-          <Link to="/">Retour au village</Link>
-        </div>
-
-        <div className="shop-aisles" role="group" aria-label="Rayons">
-          <button type="button" aria-pressed={aisle === 'tools'} onClick={() => setAisle('tools')}>
-            Outils
-          </button>
-          <button type="button" aria-pressed={aisle === 'materials'} onClick={() => setAisle('materials')}>
-            Fils et tissus
-          </button>
-        </div>
-
-        {aisle === 'materials' ? (
-          <MaterialAisle coins={coins} onCoinsChange={updateCoins} />
-        ) : (
-          <>
-            {error && <p role="alert">{error}</p>}
-            {selected && <ItemDetails item={selected} coins={coins} buying={buying} onBuy={buy} />}
-            <ItemList items={items} selectedCode={selectedCode} onSelect={setSelectedCode} />
-          </>
-        )}
-      </div>
-    </div>
+      {aisle === 'materials' ? (
+        <MaterialAisle coins={coins} onCoinsChange={updateCoins} />
+      ) : (
+        <>
+          {error && <p role="alert">{error}</p>}
+          {selected && <ItemDetails item={selected} coins={coins} buying={buying} onBuy={buy} />}
+          <ItemList items={items} selectedCode={selectedCode} onSelect={setSelectedCode} />
+        </>
+      )}
+    </RoomLayout>
   )
 }
 

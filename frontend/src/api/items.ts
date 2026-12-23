@@ -2,7 +2,7 @@ import type { Item } from '../types/Item'
 import { authFetch } from './authFetch'
 
 export async function fetchItems(): Promise<Item[]> {
-  const res = await authFetch('/api/items')
+  const res = await authFetch('/api/items?category=tool')
 
   if (!res.ok) throw new Error('Impossible de charger la mercerie')
 

@@ -197,6 +197,29 @@ Les données descendent par les props, les clics remontent par les fonctions. `V
 
 Pour aller plus loin : [Sharing State Between Components](https://react.dev/learn/sharing-state-between-components).
 
+### Composition : une mise en page à remplir
+
+**Le problème.** La mercerie et l'atelier ont le même cadre : une pièce à gauche, un panneau à droite, un retour au village. Copier ce cadre dans les deux pages obligerait à tout corriger deux fois.
+
+**L'intérêt.** Le cadre est écrit une fois, et chaque page le remplit avec ce qu'elle veut. Le cadre n'a pas besoin de savoir ce qu'il contient.
+
+**Comment ça marche ici.** `RoomLayout` reçoit des morceaux d'écran en paramètres :
+
+```tsx
+<RoomLayout title="Mon atelier" placeId="workshop" room={<WorkshopRoom … />}>
+  <Tabs … />
+  <FurnitureList … />
+</RoomLayout>
+```
+
+`room` est la pièce. Tout ce qui est entre les balises arrive dans `children`. C'est comme `@yield` et `@section` dans Blade, ou un composant Blade avec ses « slots ».
+
+`shortcut` est facultatif : la mercerie s'en sert pour « Aller à l'atelier ».
+
+`Tabs` suit la même idée avec un **type générique**, `Tabs<Id extends string>`. Il accepte n'importe quels onglets, mais TypeScript vérifie que l'onglet choisi fait partie de la liste.
+
+Pour aller plus loin : [Passing JSX as children](https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children).
+
 ### Fonction pure
 
 **Le problème.** Un calcul mélangé à l'affichage est difficile à vérifier : il faut simuler un écran pour le tester.
@@ -240,6 +263,48 @@ L'API envoie le résultat dans `capacities`. React l'affiche, mais ne connaît p
 - une **matière** a une couleur et une quantité, qui monte à l'achat et baissera avec la couture.
 
 Dans une seule table, un outil aurait une couleur et une quantité vides. La contrainte unique serait différente aussi : joueuse + outil d'un côté, joueuse + matière + couleur de l'autre.
+
+### Une seule table pour les outils et les décorations
+
+Un outil et une décoration s'achètent de la même façon : une fois, à un prix fixe, puis on les pose ou on les range. Ils partagent donc la table `item`, avec une colonne `category`. `ItemPurchaser` n'a pas changé d'une ligne pour vendre des décorations.
+
+C'est l'inverse du choix fait pour les matières, qui ont une couleur et une quantité. La question est la même : est-ce que ça se comporte pareil ?
+
+### Posé ou rangé : `place()` et `store()`
+
+`UserItem` n'a pas de `setPlaced(true)`. Il a deux méthodes qui disent ce qui se passe dans le jeu, comme `spendCoins()` pour `User`. Ranger un objet ne le supprime pas : il reste acheté, et un outil rangé garde son effet.
+
+`UserItemController` et `WorkshopController` n'ont pas de service. Il n'y a ni calcul, ni argent, ni verrou : un service ne ferait que répéter le contrôleur. S'il arrive une vraie règle, elle aura sa classe.
+
+Les deux routes sont en `PATCH`, le verbe HTTP pour modifier **une partie** de quelque chose. `PUT` remplacerait l'objet entier : il faudrait tout renvoyer, même la date et le prix payé.
+
+L'achat, lui, garde son verrou : il lit un solde, décide, puis écrit. Ici, on écrit simplement une valeur. Si deux clics arrivent ensemble, le dernier gagne, et ce n'est pas grave.
+
+### On ne touche qu'à ses propres objets
+
+L'adresse contient l'`id` d'un objet, et n'importe qui peut changer un `id` dans une requête. `UserItemController` ne cherche donc jamais par cet `id` seul, mais avec la joueuse du token :
+
+```php
+$userItem = $userItems->findOneBy(['user' => $user, 'item' => $item]);
+```
+
+Oublier `user` serait une faille connue : on pourrait modifier les données de quelqu'un d'autre. On l'appelle IDOR, pour « Insecure Direct Object Reference ». Avec Laravel, on écrirait `$request->user()->items()->findOrFail($id)`.
+
+Pour aller plus loin : [Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/), la première catégorie du Top 10 de l'OWASP en 2021.
+
+### Un filtre dans l'adresse, avec `#[MapQueryParameter]`
+
+`GET /api/items?category=decor` ne renvoie que les décorations. L'attribut lit ce paramètre et le transforme directement en `ItemCategory` :
+
+```php
+#[MapQueryParameter] ?ItemCategory $category = null,
+```
+
+Sans paramètre, `$category` vaut `null` et tous les objets sont renvoyés. Une valeur inconnue est refusée par Symfony avec une 404, sans code de notre part.
+
+### Des valeurs par défaut pour les lignes déjà en base
+
+La migration ajoute des colonnes obligatoires à des tables qui contiennent déjà des données. Chaque colonne a donc une valeur par défaut : `category` vaut `tool`, `placed` vaut vrai, `wallpaper` vaut `cream`. Les outils déjà achetés sont ainsi posés dans l'atelier, et aucun compte n'est perdu.
 
 ### Transaction, verrou et contrainte unique
 
@@ -309,7 +374,7 @@ Une migration déjà exécutée ne sera pas rejouée. La modifier créerait des 
 
 ### `onCoinsChange` passé en paramètre
 
-`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop` fait pareil avec `ShopPage`.
+`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop` et `useWorkshop` font pareil avec leur page.
 
 ### `authFetch` est partagé, les hooks restent séparés
 
@@ -399,13 +464,54 @@ Chaque tissu a sa forme et sa texture : trame et franges pour le lin, mailles po
 
 Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
 
+### Une fonction pour les trois actions de l'atelier
+
+Dans `useWorkshop`, acheter, déplacer et décorer ont les mêmes étapes : bloquer les boutons, essayer, afficher une erreur si besoin, débloquer. `run` écrit ces étapes une seule fois, et reçoit l'action à faire :
+
+```ts
+function move(itemId: number, placed: boolean) {
+  return run(async () => {
+    await moveItem(itemId, placed)
+    updateItem(itemId, { placed })
+  })
+}
+```
+
+L'écran ne change qu'**après** la réponse de l'API. Si elle échoue, rien n'a bougé dans la pièce.
+
+### Charger deux choses en même temps, avec `Promise.all`
+
+L'atelier a besoin des objets et du papier peint. L'un ne dépend pas de l'autre : on lance donc les deux requêtes ensemble, au lieu d'attendre la première pour commencer la seconde. `Promise.all` attend que les deux soient arrivées. Si l'une échoue, on affiche une seule erreur.
+
+### Un type construit à partir d'un autre, avec `Omit`
+
+Un objet de l'atelier ressemble à un outil, mais son code peut aussi être `rug` ou `cat` :
+
+```ts
+export type WorkshopItem = Omit<Item, 'code'> & { code: FurnitureCode }
+```
+
+`Omit` reprend tout `Item` sauf `code`, puis on ajoute le nouveau `code`. Si `Item` reçoit un champ un jour, `WorkshopItem` l'aura aussi.
+
+### L'ordre des meubles est celui de la liste
+
+Dans `furniture.ts`, les meubles sont rangés du fond de la pièce vers l'avant. Le navigateur dessine chaque image par-dessus la précédente : le chat apparaît donc sur le tapis, sans utiliser `z-index`.
+
 ### Des positions en pourcentages
 
 Dans `places.ts`, les positions sont en pixels de l'image d'origine (720 × 405). `VillageMap` les transforme en pourcentages. Les zones cliquables restent donc au bon endroit, quelle que soit la taille de l'écran.
 
-### La mercerie ne bouge pas quand on choisit un outil
+### La pièce ne bouge pas quand on choisit un objet
 
-Les textes des outils n'ont pas tous la même longueur. Si la page grandissait avec eux, la barre de défilement du navigateur apparaîtrait par moments et décalerait tout le jeu. Sur grand écran, la page a donc la hauteur de l'écran, et c'est le panneau de droite qui défile. `scrollbar-gutter: stable` garde la place de sa barre de défilement, même quand elle est cachée.
+Les textes des outils n'ont pas tous la même longueur. Si la page grandissait avec eux, la barre de défilement du navigateur apparaîtrait par moments et décalerait tout le jeu. Sur grand écran, la page a donc la hauteur de l'écran, et c'est le panneau de droite qui défile. `scrollbar-gutter: stable` garde la place de sa barre de défilement, même quand elle est cachée. Ces règles sont dans `RoomLayout.css`, donc l'atelier en profite aussi.
+
+Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la même raison : la plupart des lieux gardent la même hauteur de boîte.
+
+### Sur téléphone, chaque pixel compte
+
+- **L'en-tête tient sur une ligne.** À 385 px de large ou moins, le titre du jeu est caché à l'œil, mais reste dans la page : un lecteur d'écran le lit toujours. `display: none` l'aurait supprimé pour tout le monde.
+- **Les boutons restent assez grands pour un doigt** : 40 px de haut dans l'en-tête, 44 px dans la boîte de dialogue.
+- **Le bouton de la boîte prend toute la largeur** : il est facile à atteindre avec les deux mains.
 
 ### L'animation est confiée au CSS
 
@@ -457,8 +563,9 @@ Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O
 - **Trois outils seulement agissent déjà** : l'étagère, le panier et le rouet. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
 - **Le stock ne sert pas encore.** On achète du fil et du tissu, mais on ne coud pas encore. Il est prévu qu'un vêtement prenne ses matières au départ, pour pouvoir le laisser en suspens.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
-- **Les outils et les matières n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie est vide.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Les outils, les décorations et les matières n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
+- **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `VillagePage.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.

@@ -45,7 +45,7 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
-Charger les données de départ (parcours, activités, quêtes, outils et matières de la mercerie), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
+Charger les données de départ (parcours, activités, quêtes, outils, décorations et matières), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
 
 ```bash
 docker compose exec php php bin/console doctrine:fixtures:load
@@ -93,6 +93,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Village : carte cliquable, héroïne qui se déplace et quête de chaque lieu
 - [x] Mercerie : acheter des outils avec ses sous, `GET /api/items` et `POST /api/items/{id}/buy`
 - [x] Fils et tissus : quatorze couleurs, stock limité, `GET /api/materials` et `POST /api/materials/{id}/buy`
+- [x] Atelier : décorer sa pièce, ranger ses outils et changer le papier peint, `/api/me/workshop` et `PATCH /api/me/items/{id}`
+- [ ] Confection : coudre des vêtements avec son fil et ses tissus
 - [ ] Effets des outils dans les mini-jeux
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA

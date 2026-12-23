@@ -62,11 +62,12 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, la mercerie, la connexion et l'inscription.
-├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, les sous.
+├── pages/          Les pages : le village, la mercerie, l'atelier, la connexion et l'inscription.
+├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, l'atelier, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
-├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie.
+├── workshop/       Les meubles de l'atelier (image et place) et les papiers peints.
+├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
@@ -108,6 +109,7 @@ erDiagram
         string email
         string password
         int coins
+        string wallpaper
     }
     COURSE {
         string code
@@ -135,6 +137,7 @@ erDiagram
     }
     ITEM {
         string code
+        string category
         string name
         string effect
         string description
@@ -143,6 +146,7 @@ erDiagram
     USER_ITEM {
         int price_paid
         datetime bought_at
+        bool placed
     }
     MATERIAL {
         string code
@@ -164,8 +168,8 @@ En mots :
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
-- un **outil** (`Item`) est vendu à la mercerie ;
-- un **outil acheté** (`UserItem`) relie une joueuse à un outil, avec la date et le prix payé ;
+- un **objet** (`Item`) est un outil, vendu à la mercerie, ou une décoration, vendue dans l'atelier ;
+- un **objet acheté** (`UserItem`) relie une joueuse à un objet, avec la date, le prix payé, et `placed`, qui dit s'il est posé dans l'atelier ;
 - une **matière** (`Material`) est du fil ou un tissu. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
 - un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur.
 
@@ -206,7 +210,7 @@ sequenceDiagram
 3. **`findRoute`** calcule les points de passage : les rues, les allées et le pont.
 4. **`useWalk`** avance d'un point à l'autre. À chaque étape, il donne la prochaine position et le temps pour y arriver.
 5. **Le CSS** fait glisser l'héroïne jusqu'à cette position. React ne calcule pas les images intermédiaires.
-6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant la mercerie, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
+6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant la mercerie et l'atelier, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
 
 Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en cours, puis prend le nouveau chemin.
 
@@ -288,7 +292,7 @@ React perd son état quand on recharge la page, mais le token est toujours dans 
 
 ## Le trajet d'un achat : du clic au nouveau solde
 
-À l'ouverture de `/mercerie`, `useShop` a déjà chargé les outils avec `GET /api/items`. Chaque outil arrive avec `owned`, qui dit si la joueuse le possède.
+À l'ouverture de `/mercerie`, `useShop` a déjà chargé les outils avec `GET /api/items?category=tool`. Chaque outil arrive avec `owned`, qui dit si la joueuse le possède.
 
 ```mermaid
 sequenceDiagram
@@ -381,3 +385,37 @@ sequenceDiagram
 8. **`useMaterials`** met à jour le stock de cette couleur et transmet le solde avec `onCoinsChange`.
 
 Les règles de place sont expliquées dans [choix-techniques.md](choix-techniques.md#la-place-disponible-est-calculée-pas-stockée).
+
+## Le trajet d'un meuble : ranger ou poser
+
+À l'ouverture de `/atelier`, `useWorkshop` charge deux choses en même temps : tous les objets (`GET /api/items`) et le papier peint (`GET /api/me/workshop`).
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant L as FurnitureList
+    participant H as useWorkshop
+    participant A as api/workshop.ts
+    participant C as UserItemController
+    participant D as MySQL
+    participant R as WorkshopRoom
+
+    J->>L: clique sur « Ranger »
+    L->>H: onMove(id, false)
+    H->>A: moveItem(id, false)
+    A->>C: PATCH /api/me/items/id, placed = false
+    C->>D: cherche l'objet de cette joueuse
+    C->>D: enregistre placed = false
+    C-->>A: 200, placed
+    A-->>H: c'est fait
+    H-->>L: le bouton devient « Poser »
+    H-->>R: le meuble disparaît de la pièce
+```
+
+1. **`FurnitureList`** affiche « Ranger » si l'objet est posé, « Poser » sinon.
+2. **`useWorkshop`** désactive les boutons pendant l'envoi, avec `busy`.
+3. **`UserItemController`** cherche l'objet **de cette joueuse**. Si elle ne l'a pas acheté, la réponse est 404.
+4. **`UserItem`** change d'état avec `place()` ou `store()`.
+5. **`useWorkshop`** met à jour l'objet dans sa liste. La pièce et la liste lisent les mêmes données : elles changent donc ensemble.
+
+Changer le papier peint suit le même chemin, avec `PATCH /api/me/workshop`. Acheter une décoration utilise la même route que les outils, `POST /api/items/{id}/buy` : l'objet acheté est posé tout de suite.
