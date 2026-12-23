@@ -12,10 +12,16 @@
 | `POST /api/quests/{id}/complete` | Connectée | 201 : `coinsEarned`, `coins` | 401, 403 parcours non suivi, 404 quête inconnue, 409 déjà terminée |
 | `GET /api/items` | Connectée | 200 : liste d'outils, du moins cher au plus cher | 401 |
 | `POST /api/items/{id}/buy` | Connectée | 201 : `coins`, le nouveau solde | 401, 404 outil inconnu, 409 déjà acheté ou pas assez de sous |
+| `GET /api/materials` | Connectée | 200 : `capacities` et `materials` | 401 |
+| `POST /api/materials/{id}/buy` | Connectée | 201 : `coins` et `quantity`, le stock de cette couleur | 401, 404 matière inconnue, 409 outil manquant, plus de place ou pas assez de sous, 422 couleur ou quantité invalide |
 
 Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins` et `completed`. `place` est le code du lieu, par exemple `gazette`.
 
 Un outil est renvoyé avec `id`, `code`, `name`, `effect`, `description`, `price` et `owned`. `owned` vaut vrai si la joueuse l'a déjà acheté.
+
+Une matière est renvoyée avec `id`, `code`, `type` (`fabric` ou `thread`), `name`, `description`, `price`, `lockedBy` et `stock`. `price` tient déjà compte du rouet. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4}`.
+
+Pour acheter une matière, on envoie `color` et `quantity` (de 1 à 20).
 
 ## Back : `backend/src`
 
@@ -32,6 +38,8 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `QuestCompletionController` | Reçoit « j'ai terminé cette quête » et répond 201, 403 ou 409 | `completeQuest()` dans `api/quests.ts` |
 | `ItemController` | Renvoie les outils de la mercerie, avec ceux déjà achetés | `fetchItems()` dans `api/items.ts` |
 | `ItemPurchaseController` | Reçoit « j'achète cet outil » et répond 201 ou 409 | `buyItem()` dans `api/items.ts` |
+| `MaterialController` | Renvoie les fils et tissus, le stock de la joueuse et la place dont elle dispose | `fetchMaterials()` dans `api/materials.ts` |
+| `MaterialPurchaseController` | Reçoit « j'achète cette matière » et répond 201 ou 409 | `buyMaterial()` dans `api/materials.ts` |
 
 Il n'y a pas de contrôleur pour `/api/login` : c'est la sécurité de Symfony qui répond.
 
@@ -44,6 +52,7 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `UserRegistration` | Crée le compte, hache le mot de passe et inscrit au parcours par défaut | `RegisterController` |
 | `QuestCompleter` | Vérifie les règles, verse les sous et garde une trace de la quête terminée | `QuestCompletionController` |
 | `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
+| `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController` |
 
 ### Entity
 
@@ -59,6 +68,8 @@ Une entité correspond à une table de la base.
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
 | `Item` | Un outil vendu à la mercerie : nom, effet, description, prix | `code` est unique, et relie l'outil à son image côté React |
 | `UserItem` | Un outil acheté par une joueuse, avec la date et le prix payé | Un seul par joueuse et par outil ; supprimé avec le compte |
+| `Material` | Un fil ou un tissu : type, nom, description, prix | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
+| `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` refuse moins d'une unité |
 
 ### Repository
 
@@ -69,9 +80,10 @@ Un repository regroupe les requêtes d'une entité.
 | `UserRepository` | Cherche une joueuse, et met à jour le hachage du mot de passe si besoin | `UserRegistration`, sécurité Symfony |
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité | `QuestController` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter` |
-| `UserItemRepository` | `findOwnedItemIds()` : les outils déjà achetés par une joueuse | `ItemController`, `ItemPurchaser` |
+| `UserItemRepository` | `findOwnedItemIds()` et `findOwnedItemCodes()` : les outils déjà achetés par une joueuse | `ItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser` |
+| `UserMaterialRepository` | `findStock()` : le stock par matière et par couleur ; `countStored()` : le total rangé pour un type | `MaterialController`, `MaterialPurchaser` |
 
-`Course`, `Activity`, `Enrollment` et `Item` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
+`Course`, `Activity`, `Enrollment`, `Item` et `Material` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
 
 ### Dto
 
@@ -82,6 +94,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête | `QuestController` |
 | `ItemResponse` | Ce qu'on renvoie pour un outil, avec `owned` | `ItemController` |
+| `BuyMaterialRequest` | Ce qu'on accepte pour acheter une matière : une couleur connue, une quantité de 1 à 20 | `MaterialPurchaseController` |
+| `MaterialResponse` | Ce qu'on renvoie pour une matière, avec son prix réel, `lockedBy` et le stock | `MaterialController` |
 
 ### Enum
 
@@ -89,6 +103,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…) | `Activity`, `AppFixtures` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
+| `Color` | Les quatorze couleurs de fil et de tissu | `UserMaterial`, `BuyMaterialRequest`, `MaterialPurchaser` |
+| `MaterialType` | Tissu ou fil. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `UserMaterialRepository`, `AppFixtures` |
 
 ### Exception
 
@@ -99,12 +115,14 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
 | `ItemAlreadyOwnedException` | L'outil est déjà acheté | 409 |
 | `NotEnoughCoinsException` | Le solde est plus petit que le prix | 409 |
+| `MaterialLockedException` | Il manque l'outil qui débloque cette matière | 409 |
+| `StorageFullException` | Il n'y a pas assez de place pour cette quantité | 409 |
 
 ### DataFixtures
 
 | Classe | Rôle |
 | --- | --- |
-| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes et les dix outils de la mercerie. **La charger vide toute la base**, comptes compris |
+| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes, les onze outils de la mercerie et ses cinq matières. **La charger vide toute la base**, comptes compris |
 
 ## Front : `frontend/src`
 
@@ -122,9 +140,10 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
-| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée | `quests.ts`, `items.ts` |
+| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `items.ts`, `materials.ts` |
 | `quests.ts` | `fetchQuests()`, `completeQuest()` | `useQuests` |
 | `items.ts` | `fetchItems()`, `buyItem()` | `useShop` |
+| `materials.ts` | `fetchMaterials()`, `buyMaterial()` | `useMaterials` |
 
 ### auth
 
@@ -140,6 +159,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `useQuests.ts` | Charge les quêtes d'un parcours, en termine une et garde le message d'erreur | `VillagePage` |
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
+| `useMaterials.ts` | Charge les matières et la place, en achète et met le stock à jour | `MaterialAisle` |
 
 ### village
 
@@ -156,8 +176,10 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `goods.ts` | Pour chaque code d'outil : son image et sa place dans la boutique, en pourcentages | `ShopRoom`, `ItemList`, `ItemDetails`, `ShopPage`, `Item.ts` |
+| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `useMaterials`, `materials.ts`, `Material.ts` |
+| `storage.ts` | `countStock()` : le stock d'une matière ; `countStored()` : le total rangé pour un type | `MaterialAisle` |
 
-L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés.
+L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés. C'est pareil pour une couleur : `Color.php` et `colors.ts` doivent rester identiques.
 
 ### components
 
@@ -170,14 +192,18 @@ Chaque composant a son dossier, avec son CSS.
 | `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
-| `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `ItemDetails` |
+| `MaterialAisle/MaterialAisle.tsx` | Le rayon « Fils et tissus » : retient la matière, la couleur et la quantité, et dit ce qui empêche d'acheter | `ShopPage` |
+| `MaterialIcon/MaterialIcon.tsx` | Affiche une bobine ou un tissu dans la couleur choisie | `MaterialAisle` |
+| `ColorPicker/ColorPicker.tsx` | Affiche les couleurs, avec la quantité en stock | `MaterialAisle` |
+| `QuantityPicker/QuantityPicker.tsx` | Les boutons − et +, entre 1 et la place restante | `MaterialAisle` |
+| `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `ItemDetails`, `MaterialAisle` |
 
 ### pages
 
 | Fichier | Rôle | Adresse |
 | --- | --- | --- |
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
-| `ShopPage/ShopPage.tsx` | La mercerie : retient l'outil choisi et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
+| `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
@@ -190,8 +216,9 @@ Les pages `/` et `/mercerie` sont réservées aux joueuses connectées.
 | `User.ts` | La réponse de `/api/me` |
 | `Quest.ts` | Une quête renvoyée par l'API |
 | `Item.ts` | Un outil renvoyé par l'API |
+| `Material.ts` | Une matière, et la réponse complète de `/api/materials` |
 
-Ces types sont écrits à la main : si `QuestResponse` ou `ItemResponse` change côté PHP, il faut penser à changer `Quest.ts` ou `Item.ts`.
+Ces types sont écrits à la main : si un DTO de réponse change côté PHP, comme `ItemResponse`, il faut penser à changer le type correspondant, ici `Item.ts`.
 
 ## Les tests
 
@@ -203,9 +230,11 @@ Ces types sont écrits à la main : si `QuestResponse` ou `ItemResponse` change 
 | `QuestControllerTest` | Liste des quêtes, token obligatoire, parcours inconnu |
 | `QuestCompletionControllerTest` | Le gain est versé, une seule fois ; le token et l'inscription au parcours sont obligatoires |
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
+| `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère et panier, soie débloquée, mérinos moitié prix, couleur inconnue |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne |
+| `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |
 | `useWalk.test.ts` | L'héroïne s'arrête à la porte, et finit son bout de rue si elle change d'avis |
 | `Coins.test.tsx` | Singulier et pluriel |

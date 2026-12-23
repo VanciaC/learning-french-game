@@ -43,11 +43,11 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter un outil.
+├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter un outil ou une matière.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
-├── Enum/           Les listes de valeurs fixes (lieux, difficultés).
+├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière).
 ├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, pas assez de sous).
 └── DataFixtures/   Les données de départ.
 ```
@@ -65,7 +65,7 @@ frontend/src/
 ├── pages/          Les pages : le village, la mercerie, la connexion et l'inscription.
 ├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
-├── shop/           L'image de chaque outil et sa place dans la boutique.
+├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
@@ -99,6 +99,10 @@ erDiagram
     QUEST ||--o{ QUEST_COMPLETION : "est terminée dans"
     USER ||--o{ USER_ITEM : "possède"
     ITEM ||--o{ USER_ITEM : "est acheté dans"
+    USER ||--o{ USER_MATERIAL : "a en stock"
+    MATERIAL ||--o{ USER_MATERIAL : "est rangée dans"
+    ITEM |o--o{ MATERIAL : "débloque"
+    ITEM |o--o{ MATERIAL : "rend moitié moins chère"
 
     USER {
         string email
@@ -140,6 +144,17 @@ erDiagram
         int price_paid
         datetime bought_at
     }
+    MATERIAL {
+        string code
+        string type
+        string name
+        string description
+        int price
+    }
+    USER_MATERIAL {
+        string color
+        int quantity
+    }
 ```
 
 En mots :
@@ -150,7 +165,9 @@ En mots :
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
 - un **outil** (`Item`) est vendu à la mercerie ;
-- un **outil acheté** (`UserItem`) relie une joueuse à un outil, avec la date et le prix payé.
+- un **outil acheté** (`UserItem`) relie une joueuse à un outil, avec la date et le prix payé ;
+- une **matière** (`Material`) est du fil ou un tissu. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
+- un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur.
 
 Il y a deux compteurs, à ne pas confondre :
 
@@ -315,3 +332,52 @@ sequenceDiagram
 9. **`useShop`** marque l'outil comme acheté et transmet le solde avec `onCoinsChange`. L'outil quitte la boutique, et le menu se met à jour.
 
 Le verrou de l'étape 5 est expliqué dans [choix-techniques.md](choix-techniques.md#transaction-verrou-et-contrainte-unique).
+
+## Le trajet d'un achat de fil : du clic au stock
+
+Le début ressemble à l'achat d'un outil. Deux choses changent : la requête transporte une couleur et une quantité, et il faut avoir de la place.
+
+Quand la joueuse ouvre le rayon « Fils et tissus », `useMaterials` appelle `GET /api/materials`. La réponse contient les matières, leur stock par couleur, et `capacities` : la place pour chaque type.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant I as MaterialAisle
+    participant H as useMaterials
+    participant A as api/materials.ts
+    participant S as Symfony
+    participant C as MaterialPurchaseController
+    participant M as MaterialPurchaser
+    participant D as MySQL
+
+    J->>I: choisit une couleur et une quantité
+    J->>I: clique sur « Acheter »
+    I->>H: buy(id, couleur, quantité)
+    H->>A: buyMaterial(id, couleur, quantité)
+    A->>S: POST /api/materials/id/buy + token + JSON
+    S->>S: vérifie le token, la couleur et la quantité
+    S->>C: joueuse, matière et demande valides
+    C->>M: buy(user, material, color, quantity)
+    M->>D: ouvre la transaction, verrouille et relit la joueuse
+    M->>D: quels outils a-t-elle ? combien est déjà rangé ?
+    M->>M: matière débloquée ? assez de place ? assez de sous ?
+    M->>D: enregistre le solde et le stock
+    M-->>C: UserMaterial
+    C-->>A: 201, coins et quantity
+    A-->>H: le nouveau solde et le nouveau stock
+    H-->>I: stock de cette couleur mis à jour
+    I-->>J: « Bobines rangées : 3 / 4 » et le menu à jour
+```
+
+Étape par étape :
+
+1. **`MaterialAisle`** retient la matière, la couleur et la quantité voulues. S'il y a un obstacle, le bouton est désactivé et dit lequel.
+2. **`useMaterials`** passe `buying` à vrai et appelle `buyMaterial`.
+3. **`api/materials.ts`** envoie la couleur et la quantité en JSON, avec `authFetch`.
+4. **Symfony** vérifie le token (sinon 401) et charge la matière (sinon 404). `BuyMaterialRequest` vérifie que la couleur existe et que la quantité est entre 1 et 20 (sinon 422).
+5. **`MaterialPurchaser`** ouvre une transaction, verrouille la joueuse, puis fait trois vérifications : matière débloquée, place suffisante, sous suffisants.
+6. S'il existe déjà une ligne de stock pour cette matière et cette couleur, il l'augmente. Sinon, il la crée.
+7. **`MaterialPurchaseController`** répond 201 avec le nouveau solde et la nouvelle quantité, ou 409 avec la raison du refus.
+8. **`useMaterials`** met à jour le stock de cette couleur et transmet le solde avec `onCoinsChange`.
+
+Les règles de place sont expliquées dans [choix-techniques.md](choix-techniques.md#la-place-disponible-est-calculée-pas-stockée).
