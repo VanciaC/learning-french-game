@@ -40,6 +40,23 @@
   text-underline-offset: 4px;
 }
 
+.shop-aisles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.shop-aisles button {
+  padding: 6px 8px;
+  border: 3px solid var(--paper-edge);
+  background: #fdf4dc;
+}
+
+.shop-aisles button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--gold);
+}
+
 .shop-panel :focus-visible {
   outline-color: var(--teal);
   outline-offset: 2px;

@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Tests\Controller;
+
+use App\Entity\User;
+use Doctrine\ORM\EntityManagerInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class MaterialControllerTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    private string $token;
+
+    protected function setUp(): void
+    {
+        $this->client = static::createClient();
+        $container = static::getContainer();
+        $em = $container->get(EntityManagerInterface::class);
+
+        $em->createQuery('DELETE FROM '.User::class.' u')->execute();
+
+        $user = new User();
+        $user->setEmail('joueuse@example.com');
+        $user->setPassword('inutile-ici');
+        $user->earnCoins(3000);
+
+        $em->persist($user);
+        $em->flush();
+
+        $this->token = $container->get(JWTTokenManagerInterface::class)->create($user);
+    }
+
+    public function testIndexStartsWithRoomForOneGarment(): void
+    {
+        $shop = $this->shop();
+
+        self::assertSame(['fabric' => 2, 'thread' => 4], $shop['capacities']);
+        self::assertCount(5, $shop['materials']);
+        self::assertSame([], $this->material('thread')['stock']);
+    }
+
+    public function testBuyAddsToStock(): void
+    {
+        $this->buyMaterial('thread', 'sage', 1);
+        $this->buyMaterial('thread', 'sage', 2);
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame(['coins' => 2985, 'quantity' => 3], $this->responseData());
+        self::assertSame(['sage' => 3], $this->material('thread')['stock']);
+    }
+
+    public function testBuyIsRefusedWhenStorageIsFull(): void
+    {
+        $this->buyMaterial('thread', 'sage', 4);
+        $this->buyMaterial('thread', 'cherry', 1);
+
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(['sage' => 4], $this->material('thread')['stock']);
+    }
+
+    public function testStorageItemsMakeRoomForFiveGarments(): void
+    {
+        $this->buyItem('basket');
+        $this->buyItem('shelf');
+
+        self::assertSame(['fabric' => 10, 'thread' => 20], $this->shop()['capacities']);
+    }
+
+    public function testShelfUnlocksSilk(): void
+    {
+        self::assertSame('Étagère à tissus', $this->material('silk')['lockedBy']);
+        $this->buyMaterial('silk', 'plum', 1);
+        self::assertResponseStatusCodeSame(409);
+
+        $this->buyItem('shelf');
+        $this->buyMaterial('silk', 'plum', 1);
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    public function testWheelHalvesMerinoPrice(): void
+    {
+        $this->buyItem('wheel');
+
+        self::assertSame(27, $this->material('merino')['price']);
+    }
+
+    public function testBuyRefusesUnknownColor(): void
+    {
+        $this->buyMaterial('thread', 'fluo', 1);
+
+        self::assertResponseStatusCodeSame(422);
+    }
+
+    private function shop(): array
+    {
+        $this->send('GET', '/api/materials');
+
+        return $this->responseData();
+    }
+
+    private function material(string $code): array
+    {
+        return array_column($this->shop()['materials'], null, 'code')[$code];
+    }
+
+    private function buyMaterial(string $code, string $color, int $quantity): void
+    {
+        $this->send('POST', '/api/materials/'.$this->material($code)['id'].'/buy', [
+            'color' => $color,
+            'quantity' => $quantity,
+        ]);
+    }
+
+    private function buyItem(string $code): void
+    {
+        $this->send('GET', '/api/items');
+        $item = array_column($this->responseData(), null, 'code')[$code];
+
+        $this->send('POST', '/api/items/'.$item['id'].'/buy');
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    private function send(string $method, string $uri, array $body = []): void
+    {
+        $this->client->jsonRequest($method, $uri, $body, [
+            'HTTP_AUTHORIZATION' => 'Bearer '.$this->token,
+        ]);
+    }
+
+    private function responseData(): array
+    {
+        return json_decode(
+            $this->client->getResponse()->getContent(),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+    }
+}

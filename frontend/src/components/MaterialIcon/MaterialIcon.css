@@ -1,0 +1,39 @@
+.material-icon {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+}
+
+.material-icon-color,
+.material-icon::after {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+
+.material-icon-color {
+  mask-size: 100% 100%;
+}
+
+.material-icon::after {
+  content: '';
+  background-size: 100% 100%;
+}
+
+.material-icon-fabric .material-icon-color {
+  mask-image: url('../../assets/materials/fabric-mask.png');
+}
+
+.material-icon-fabric::after {
+  background-image: url('../../assets/materials/fabric.png');
+}
+
+.material-icon-thread .material-icon-color {
+  mask-image: url('../../assets/materials/spool-mask.png');
+}
+
+.material-icon-thread::after {
+  background-image: url('../../assets/materials/spool.png');
+}

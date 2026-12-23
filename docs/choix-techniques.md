@@ -77,6 +77,8 @@ QuestResponse::fromQuest($quest, in_array($quest->getId(), $completedIds, true))
 
 **Comment ça marche ici.** Le service lance `QuestAlreadyCompletedException`, et le contrôleur la traduit en 409. La règle reste dans le service, le HTTP reste dans le contrôleur.
 
+**Une exception par refus.** L'achat d'une matière peut échouer pour trois raisons : `MaterialLockedException`, `StorageFullException` et `NotEnoughCoinsException`. Les trois donnent un 409, mais chacune a son message. Avec une seule exception, le contrôleur devrait lire un texte pour deviner la raison.
+
 ### Encapsulation
 
 **Le problème.** Avec `setCoins()`, n'importe quel code pouvait mettre n'importe quel solde.
@@ -143,6 +145,24 @@ Pour aller plus loin : [TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.
 
 **Comment ça marche ici.** `Place` liste les lieux. `Difficulty` associe un nombre à chaque niveau, et ce nombre sert à calculer le gain.
 
+`Color` liste les couleurs. Dans `BuyMaterialRequest`, la propriété est de type `Color` : si on envoie `fluo`, Symfony répond 422 tout seul, sans une ligne de vérification de notre part.
+
+**Un enum peut aussi porter une règle.** `MaterialType` sait combien de place il faut pour chaque type :
+
+```php
+private function getMaxPerGarment(): int
+{
+    return match ($this) {
+        self::Fabric => 2,
+        self::Thread => 4,
+    };
+}
+```
+
+Sans ça, on aurait des `if ($type === 'fabric')` dans plusieurs classes. Ici, tout ce qui dépend du type est au même endroit. Et si on ajoute un type en oubliant une ligne du `match`, PHP lance une erreur au lieu de continuer avec une mauvaise valeur.
+
+Avec Laravel, c'est le même enum PHP, branché avec `$casts` dans le modèle.
+
 ### Custom hook
 
 **Le problème.** `VillagePage` devrait charger les quêtes, en terminer une, gérer les erreurs, faire marcher l'héroïne et afficher la page. Tout serait mélangé dans un seul composant.
@@ -197,6 +217,30 @@ Le gain d'une quête vaut `minutes × difficulté`. Il est calculé dans `Activi
 
 `QuestCompletion`, lui, **enregistre** le gain, et `UserItem` enregistre le prix payé. C'est de l'histoire : si une activité rapporte plus demain, ce qui a été gagné hier ne doit pas changer.
 
+### La place disponible est calculée, pas stockée
+
+Une joueuse doit toujours pouvoir coudre au moins un vêtement. La place se compte donc en vêtements :
+
+| | Pour un vêtement | Avec le rangement (× 5) | Rangement |
+| --- | --- | --- | --- |
+| Tissu | 2 coupons | 10 coupons | Étagère à tissus |
+| Fil | 4 bobines | 20 bobines | Panier à bobines |
+
+Pourquoi 2 coupons ? Un coupon n'a qu'une couleur. Avec un seul, un sac bicolore serait impossible sans l'étagère.
+
+`MaterialType::getCapacityWith()` calcule la place à partir des outils de la joueuse. On aurait pu l'enregistrer dans `User`, mais il faudrait penser à la changer à chaque achat d'étagère ou de panier. Et pour passer de 5 à 6 vêtements, il faudrait corriger toute la base. Ici, on change un nombre.
+
+L'API envoie le résultat dans `capacities`. React l'affiche, mais ne connaît pas la règle.
+
+### Le stock a sa propre table
+
+`UserItem` et `UserMaterial` se ressemblent, mais ne disent pas la même chose :
+
+- un **outil** s'achète une fois : on l'a, ou pas ;
+- une **matière** a une couleur et une quantité, qui monte à l'achat et baissera avec la couture.
+
+Dans une seule table, un outil aurait une couleur et une quantité vides. La contrainte unique serait différente aussi : joueuse + outil d'un côté, joueuse + matière + couleur de l'autre.
+
 ### Transaction, verrou et contrainte unique
 
 Le risque : deux clics presque en même temps. Les deux requêtes vérifient que la quête n'est pas terminée, les deux disent « non », et la joueuse est payée deux fois. Trois protections se complètent :
@@ -245,6 +289,8 @@ Avec le verrou, B attend :
 
 **Pourquoi en premier ?** Une vérification faite avant le verrou peut devenir fausse pendant l'attente. On ferme la porte, puis on regarde.
 
+**La place aussi est vérifiée après le verrou.** Il reste une place, et deux achats d'une bobine arrivent ensemble. Si on comptait avant le verrou, les deux verraient une place libre, et la joueuse aurait une bobine de trop. `MaterialPurchaser` verrouille donc la joueuse, **puis** compte. La contrainte unique n'aiderait pas : elle ne sait pas compter.
+
 **Quand le verrou s'ouvre-t-il ?** À la fin de la transaction, que l'achat réussisse ou qu'une exception annule tout. C'est pour ça que la transaction doit rester courte.
 
 **Et la contrainte unique ?** Elle protège d'autre chose. Elle empêche d'avoir deux fois **le même** outil, mais ne dit rien sur deux outils différents : dans l'exemple, elle n'aurait rien vu. Le verrou protège le solde ; la contrainte est le dernier filet contre les doublons, même si un autre code oubliait le verrou.
@@ -265,11 +311,11 @@ Une migration déjà exécutée ne sera pas rejouée. La modifier créerait des 
 
 `useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop` fait pareil avec `ShopPage`.
 
-### `authFetch` est partagé, `useShop` et `useQuests` restent séparés
+### `authFetch` est partagé, les hooks restent séparés
 
-Les appels des quêtes et de la mercerie ajoutaient tous le même en-tête `Authorization`. `authFetch` l'écrit une seule fois. Si la façon d'envoyer le token change, on corrige un seul fichier. `fetchMe` ne l'utilise pas : elle reçoit le token en paramètre, car elle sert aussi à vérifier un token qui vient d'arriver.
+Les appels des quêtes et de la mercerie ajoutaient tous le même en-tête `Authorization`. `authFetch` l'écrit une seule fois. Si la façon d'envoyer le token change, on corrige un seul fichier. Quand l'achat de fil a eu besoin d'envoyer du JSON, il a suffi d'ajouter un paramètre facultatif, `body`. `fetchMe` ne l'utilise pas : elle reçoit le token en paramètre, car elle sert aussi à vérifier un token qui vient d'arriver.
 
-`useShop` et `useQuests` se ressemblent aussi, mais on ne les a pas fusionnés. Ils ont la même **forme**, pas la même **raison de changer** : la mercerie vendra peut-être du fil en quantité, une quête aura un mini-jeu. Un hook commun aurait besoin d'options pour chaque cas, et serait plus dur à lire que deux hooks simples.
+`useQuests`, `useShop` et `useMaterials` se ressemblent aussi, mais on ne les a pas fusionnés. Ils ont la même **forme**, pas la même **raison de changer** : un outil devient « acheté », une matière a une couleur et une quantité, une quête aura un mini-jeu. Un hook commun aurait besoin d'options pour chaque cas, et serait plus dur à lire que trois hooks simples.
 
 La question à se poser : « si je change l'un, dois-je toujours changer l'autre ? » Oui pour le token, non pour les hooks.
 
@@ -294,6 +340,63 @@ Si la quête était copiée dans un autre `useState`, il faudrait penser à mett
 
 Pour aller plus loin : [Avoid redundant state](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state).
 
+`MaterialAisle` suit la même idée. Il ne retient que trois choix : la matière, la couleur et la quantité voulue. La place restante, le prix et ce qui bloque l'achat sont calculés à chaque affichage :
+
+```tsx
+const room = capacity - stored
+const quantity = Math.max(1, Math.min(wanted, room))
+const price = material.price * quantity
+const obstacle = getObstacle(material, room, price - coins)
+```
+
+`getObstacle` est une fonction pure : elle renvoie le texte du premier problème trouvé, ou `null`. Ce résultat sert deux fois, pour désactiver le bouton et pour écrire son texte. Le bouton ne peut donc pas être bloqué sans dire pourquoi.
+
+Ces vérifications sont du confort. Le serveur refait les siennes, et c'est lui qui décide.
+
+### Des composants à responsabilité unique
+
+`ColorPicker` montre des couleurs, `QuantityPicker` change un nombre, `MaterialIcon` dessine une matière. Aucun ne connaît l'API ni les sous. `MaterialAisle` les relie.
+
+L'intérêt : chaque fichier se lit en une minute, et on peut les réutiliser. L'atelier de couture aura sûrement besoin de choisir une couleur, lui aussi. C'est le « S » de SOLID, côté React.
+
+### Le rayon se recharge à chaque ouverture
+
+`ShopPage` n'affiche `MaterialAisle` que si le rayon « Fils et tissus » est ouvert. Quand on change de rayon, React retire le composant ; quand on revient, il en crée un nouveau, et `useMaterials` recharge les données.
+
+C'est utile : si la joueuse vient d'acheter l'étagère, la nouvelle place et la soie débloquée arrivent toutes seules. L'inconvénient est une requête de plus à chaque ouverture, et le choix de couleur est oublié. C'est acceptable ici.
+
+### Un type tiré de la liste, avec `as const`
+
+Dans `colors.ts`, on n'écrit les codes qu'une fois :
+
+```ts
+export const COLORS = [
+  { code: 'white', name: 'Blanc', hex: '#f3f1ee' },
+  // …
+] as const
+
+export type ColorCode = (typeof COLORS)[number]['code']
+```
+
+Sans `as const`, TypeScript retiendrait seulement que `code` est un texte. Avec, il retient les valeurs exactes. `ColorCode` devient donc `'white' | 'cream' | …`, et une faute de frappe est signalée dans l'éditeur. Si on ajoute une couleur à la liste, le type suit tout seul.
+
+Dans le vrai fichier, on passe par un type `Color`, mais le résultat est le même.
+
+Pour aller plus loin : [Literal Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types).
+
+### Une seule image pour toutes les couleurs
+
+Avec quatorze couleurs, une bobine et un tissu, il faudrait 28 images. On en a quatre : pour chaque type, un dessin et un **masque**.
+
+Le masque est la silhouette de la partie à colorer. `MaterialIcon` superpose deux couches :
+
+1. un rectangle de la couleur choisie, découpé par `mask-image` : seule la partie couverte par la silhouette reste visible ;
+2. par-dessus, le dessin avec ses contours.
+
+Une nouvelle couleur ne demande donc aucune nouvelle image.
+
+Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
+
 ### Des positions en pourcentages
 
 Dans `places.ts`, les positions sont en pixels de l'image d'origine (720 × 405). `VillageMap` les transforme en pourcentages. Les zones cliquables restent donc au bon endroit, quelle que soit la taille de l'écran.
@@ -314,7 +417,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter` et `ItemPurchaser` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser` et `MaterialPurchaser` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
@@ -345,8 +448,10 @@ Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Les outils n'ont pas encore d'effet.** On peut les acheter, et leur effet est affiché, mais il agira seulement avec les mini-jeux.
-- **Les outils n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie est vide.
+- **Trois outils seulement agissent déjà** : l'étagère, le panier et le rouet. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **Le stock ne sert pas encore.** On achète du fil et du tissu, mais on ne coud pas encore. Il est prévu qu'un vêtement prenne ses matières au départ, pour pouvoir le laisser en suspens.
+- **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
+- **Les outils et les matières n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie est vide.
 - **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `VillagePage.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.

@@ -1,0 +1,21 @@
+.quantity-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-picker button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.quantity-picker output {
+  min-width: 28px;
+  font-size: 28px;
+  text-align: center;
+}

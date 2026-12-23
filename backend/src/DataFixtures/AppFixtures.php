@@ -5,8 +5,10 @@ namespace App\DataFixtures;
 use App\Entity\Activity;
 use App\Entity\Course;
 use App\Entity\Item;
+use App\Entity\Material;
 use App\Entity\Quest;
 use App\Enum\Difficulty;
+use App\Enum\MaterialType;
 use App\Enum\Place;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -49,11 +51,12 @@ class AppFixtures extends Fixture
         }
 
         $items = [
+            ['basket', 'Panier à bobines', 'Range 20 bobines', 'Assez de fil pour cinq vêtements. Sans lui, tu gardes seulement quatre bobines.', 120],
             ['gauge', 'Jauge à boutonnières', 'Boutons plus faciles', 'Elle marque la place de chaque bouton : l’aiguille va moins vite.', 270],
             ['needles', 'Aiguilles en bambou', 'Tricot plus facile', 'Le bambou accroche un peu la maille : tu as plus de temps pour tricoter.', 300],
             ['hoop', 'Tambour à broder', 'Broderie plus facile', 'La toile reste bien tendue : tu vois le motif plus longtemps avant de le broder.', 340],
             ['scissors', 'Ciseaux de tailleur', 'Coupe plus facile', 'Ils coupent droit : le trait de craie est plus facile à suivre.', 460],
-            ['shelf', 'Étagère à tissus', 'Débloque la soie', 'De quoi ranger les beaux tissus. Elle débloque la soie, qui se vend le plus cher.', 570],
+            ['shelf', 'Étagère à tissus', 'Range 10 tissus', 'Assez de tissu pour cinq vêtements. Elle débloque aussi la soie, qui se vend le plus cher.', 570],
             ['iron', 'Fer à vapeur', 'Repassage plus facile', 'La vapeur monte doucement : tu brûles beaucoup moins le tissu.', 680],
             ['mannequin', 'Mannequin', 'Ventes à +10 %', 'Tes créations sont mieux présentées : tout se vend 10 % plus cher.', 840],
             ['wheel', 'Rouet', 'Mérinos à moitié prix', 'Tu files ta laine toi-même : le mérinos coûte moitié moins.', 1220],
@@ -61,8 +64,22 @@ class AppFixtures extends Fixture
             ['machine', 'Machine à coudre', 'Piqûre plus facile', 'Elle avance moins vite et pardonne plus d’écarts dans le mini-jeu de piqûre.', 1710],
         ];
 
+        $tools = [];
         foreach ($items as [$code, $name, $effect, $description, $price]) {
-            $manager->persist(new Item($code, $name, $effect, $description, $price));
+            $tools[$code] = new Item($code, $name, $effect, $description, $price);
+            $manager->persist($tools[$code]);
+        }
+
+        $materials = [
+            new Material('thread', MaterialType::Thread, 'Fil', 'Compte une à quatre bobines par vêtement.', 5),
+            new Material('cotton', MaterialType::Fabric, 'Coton', 'Simple et solide, parfait pour débuter.', 20),
+            new Material('linen', MaterialType::Fabric, 'Lin', 'Léger et un peu froissé, pour les beaux jours.', 35),
+            new Material('merino', MaterialType::Fabric, 'Mérinos', 'Une laine très douce, qui tient bien chaud.', 55, halfPriceItem: $tools['wheel']),
+            new Material('silk', MaterialType::Fabric, 'Soie', 'La plus précieuse. Elle demande une bobine de plus.', 80, requiredItem: $tools['shelf']),
+        ];
+
+        foreach ($materials as $material) {
+            $manager->persist($material);
         }
 
         $manager->flush();
