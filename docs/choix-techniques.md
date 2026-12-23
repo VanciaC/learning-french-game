@@ -104,6 +104,35 @@ public function earnCoins(int $amount): void
 
 **Comment ça marche ici.** `Place` liste les lieux. `Difficulty` associe un nombre à chaque niveau, et ce nombre sert à calculer le gain.
 
+### Custom hook
+
+**Le problème.** `VillagePage` devrait charger les quêtes, en terminer une, gérer les erreurs, faire marcher l'héroïne et afficher la page. Tout serait mélangé dans un seul composant.
+
+**L'intérêt.** Un hook sort la logique du composant et lui donne un nom. La page se lit alors comme un résumé. C'est le même esprit que la couche service côté PHP.
+
+**Comment ça marche ici.** Un custom hook est une fonction dont le nom commence par `use`, et qui utilise d'autres hooks comme `useState`.
+
+```tsx
+const { quests, error, completing, complete } = useQuests(COURSE_CODE, updateCoins)
+const { walk, walkTo } = useWalk(getPlace(START).door)
+```
+
+À savoir : un hook partage la **logique**, pas les **données**. Si deux composants appellent `useQuests`, chacun aura sa propre liste. Pour partager des données, il faut un contexte, comme `AuthContext`.
+
+Pour aller plus loin : [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
+
+### Fonction pure
+
+**Le problème.** Un calcul mélangé à l'affichage est difficile à vérifier : il faut simuler un écran pour le tester.
+
+**L'intérêt.** Une fonction pure donne toujours le même résultat avec les mêmes données, et ne change rien autour d'elle. On la teste en une ligne.
+
+**Comment ça marche ici.** `findRoute(départ, arrivée)` reçoit deux points et renvoie une liste de points. Elle ne connaît ni React ni l'écran.
+
+```ts
+expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
+```
+
 ## Les autres choix
 
 ### Le gain est calculé, sauf dans l'historique
@@ -120,7 +149,7 @@ Le risque : deux clics presque en même temps. Les deux requêtes vérifient que
 2. **Le verrou** (`PESSIMISTIC_WRITE`) : la deuxième requête attend que la première ait fini. Il est posé **avant** la vérification, sinon il ne servirait à rien.
 3. **La contrainte unique** en base : même si le code avait un bug, MySQL refuserait une deuxième ligne pour la même joueuse et la même quête.
 
-Côté React, les boutons sont désactivés pendant l'envoi. C'est du confort, pas une protection.
+Côté React, le bouton est désactivé pendant l'envoi. C'est du confort, pas une protection.
 
 ### `Enrollment` plutôt qu'un simple ManyToMany
 
@@ -130,9 +159,48 @@ Un ManyToMany relie une joueuse et un parcours, sans rien de plus. Or l'inscript
 
 Une migration déjà exécutée ne sera pas rejouée. La modifier créerait des bases différentes selon les machines. Pour corriger, on en ajoute une nouvelle.
 
-### `onCoinsChange` passé en prop
+### `onCoinsChange` passé en paramètre
 
-`QuestList` doit prévenir le menu que le solde a changé. Elle pourrait appeler `useAuth()`, mais elle dépendrait alors de l'authentification. Avec une prop, elle dit seulement « voici le nouveau solde », et `App` décide quoi en faire. Dans les tests, il suffit de passer une fausse fonction.
+`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`.
+
+### Un itinéraire simple, sans Dijkstra
+
+Dijkstra est un algorithme qui trouve le chemin le plus court dans un réseau compliqué. Ici, le village a deux rues, une allée de chaque côté de la rivière et un seul pont. Il n'y a donc qu'un chemin possible à chaque fois, et quelques conditions suffisent. Si le village grandit, seul `findRoute` changera.
+
+### L'API envoie un code de lieu, pas une position
+
+L'API répond `"place": "gazette"`. C'est React qui sait où se trouve la gazette sur la carte. On peut donc redessiner la carte sans toucher au back.
+
+### Ce qui peut se calculer n'est pas stocké
+
+`VillagePage` ne retient que l'identifiant du lieu choisi. Le lieu et sa quête sont retrouvés à chaque affichage :
+
+```tsx
+const place = getPlace(selectedId)
+const quest = quests.find((candidate) => candidate.place === selectedId)
+```
+
+Si la quête était copiée dans un autre `useState`, il faudrait penser à mettre à jour les deux quand elle est terminée. Avec une seule source, elles ne peuvent pas se contredire. C'est la même idée que le gain calculé côté PHP.
+
+Pour aller plus loin : [Avoid redundant state](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state).
+
+### Des positions en pourcentages
+
+Dans `places.ts`, les positions sont en pixels de l'image d'origine (720 × 405). `VillageMap` les transforme en pourcentages. Les zones cliquables restent donc au bon endroit, quelle que soit la taille de l'écran.
+
+### L'animation est confiée au CSS
+
+React donne la position d'arrivée et la durée, et une transition CSS fait le mouvement. Sinon, il faudrait redessiner le composant des dizaines de fois par seconde.
+
+Certaines personnes demandent à leur ordinateur de limiter les animations. Le CSS respecte ce réglage avec `prefers-reduced-motion` : l'héroïne passe d'un point à l'autre sans glisser.
+
+### Les fichiers d'un composant sont rangés ensemble
+
+C'est la **colocation** : le composant, son CSS et son test changent ensemble, donc ils sont dans le même dossier. On voit tout de suite s'il manque un test.
+
+On n'utilise pas d'`index.ts` dans ces dossiers. L'import serait un peu plus court, mais l'éditeur serait vite rempli d'onglets portant tous le même nom.
+
+Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-structure.html).
 
 ### Pas d'interface quand il n'y a qu'une version
 
@@ -168,6 +236,7 @@ Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
-- **Le code du parcours est écrit en dur** dans `QuestList.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
-- **Le cas 403 n'a pas de test.** `NotEnrolledException` est codée, mais aucun test ne la vérifie.
+- **Le code du parcours est écrit en dur** dans `VillagePage.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
+- **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
+- **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.
 - **Le token n'est pas renouvelé.** Il expire au bout d'une heure, et la joueuse doit alors se reconnecter.
