@@ -48,7 +48,14 @@
 
 @media (max-width: 640px) {
   .dialog-box {
-    bottom: 10px;
+    inset: auto 11px 11px;
+    flex-flow: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 152px;
+    padding: 8px 12px 10px;
+    border-width: 4px;
   }
 
   .dialog-portrait {
@@ -56,30 +63,40 @@
   }
 
   .dialog-text {
-    flex-basis: 100%;
+    flex: none;
+    margin-block: auto;
   }
 
-  .dialog-actions {
-    flex: 1 0 100%;
-    justify-content: space-between;
+  .dialog-text small {
+    font-size: 18px;
   }
 
   .dialog-text h2 {
-    font-size: 28px;
+    font-size: 25px;
+    line-height: 1;
   }
 
   .dialog-text p {
-    font-size: 21px;
+    margin-top: 3px;
+    font-size: 19px;
+    line-height: 1.1;
+  }
+
+  .dialog-actions {
+    justify-content: center;
+    gap: 12px;
+    font-size: 23px;
   }
 
   .dialog-actions .main-button {
-    min-height: 48px;
-    padding: 4px 14px;
+    flex: 1;
+    min-height: 44px;
+    padding: 2px 14px 5px;
     font-size: 23px;
   }
 
   .dialog-actions .coins img {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 }

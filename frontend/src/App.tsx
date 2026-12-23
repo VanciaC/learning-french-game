@@ -19,7 +19,7 @@ function App() {
           {user ? (
             <>
               <Coins amount={user.coins} />
-              <button type="button" onClick={signOut}>Se déconnecter</button>
+              <button type="button" onClick={signOut}>Déconnexion</button>
             </>
           ) : (
             <>
