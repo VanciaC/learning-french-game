@@ -403,6 +403,10 @@ Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web
 
 Dans `places.ts`, les positions sont en pixels de l'image d'origine (720 × 405). `VillageMap` les transforme en pourcentages. Les zones cliquables restent donc au bon endroit, quelle que soit la taille de l'écran.
 
+### La mercerie ne bouge pas quand on choisit un outil
+
+Les textes des outils n'ont pas tous la même longueur. Si la page grandissait avec eux, la barre de défilement du navigateur apparaîtrait par moments et décalerait tout le jeu. Sur grand écran, la page a donc la hauteur de l'écran, et c'est le panneau de droite qui défile. `scrollbar-gutter: stable` garde la place de sa barre de défilement, même quand elle est cachée.
+
 ### L'animation est confiée au CSS
 
 React donne la position d'arrivée et la durée, et une transition CSS fait le mouvement. Sinon, il faudrait redessiner le composant des dizaines de fois par seconde.
