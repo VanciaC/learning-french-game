@@ -8,8 +8,10 @@ import needles from '../assets/shop/needles.png'
 import scissors from '../assets/shop/scissors.png'
 import shelf from '../assets/shop/shelf.png'
 import wheel from '../assets/shop/wheel.png'
+import basket from '../assets/shop/basket.png'
 
 export type ItemCode =
+  | 'basket'
   | 'gauge' | 'needles' | 'hoop' | 'scissors' | 'shelf'
   | 'iron' | 'mannequin' | 'wheel' | 'loom' | 'machine'
 
@@ -31,4 +33,5 @@ export const GOODS: Record<ItemCode, Good> = {
   wheel: { image: wheel, left: '75%', top: '49.259%', width: '24.062%' },
   loom: { image: loom, left: '4.375%', top: '49.63%', width: '14.062%' },
   machine: { image: machine, left: '64.062%', top: '23.704%', width: '20.312%' },
+  basket: { image: basket, left: '76.875%', top: '81.481%', width: '14.375%' },
 }
