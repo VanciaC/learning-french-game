@@ -193,7 +193,7 @@ Chaque composant a son dossier, avec son CSS.
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
 | `MaterialAisle/MaterialAisle.tsx` | Le rayon « Fils et tissus » : retient la matière, la couleur et la quantité, et dit ce qui empêche d'acheter | `ShopPage` |
-| `MaterialIcon/MaterialIcon.tsx` | Affiche une bobine ou un tissu dans la couleur choisie | `MaterialAisle` |
+| `MaterialIcon/MaterialIcon.tsx` | Affiche le dessin de la matière dans la couleur choisie | `MaterialAisle` |
 | `ColorPicker/ColorPicker.tsx` | Affiche les couleurs, avec la quantité en stock | `MaterialAisle` |
 | `QuantityPicker/QuantityPicker.tsx` | Les boutons − et +, entre 1 et la place restante | `MaterialAisle` |
 | `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `ItemDetails`, `MaterialAisle` |

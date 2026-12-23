@@ -386,7 +386,7 @@ Pour aller plus loin : [Literal Types](https://www.typescriptlang.org/docs/handb
 
 ### Une seule image pour toutes les couleurs
 
-Avec quatorze couleurs, une bobine et un tissu, il faudrait 28 images. On en a quatre : pour chaque type, un dessin et un **masque**.
+Avec quatorze couleurs, une bobine et quatre tissus, il faudrait 70 images. On en a dix : pour chaque matière, un dessin et un **masque**.
 
 Le masque est la silhouette de la partie à colorer. `MaterialIcon` superpose deux couches :
 
@@ -394,6 +394,8 @@ Le masque est la silhouette de la partie à colorer. `MaterialIcon` superpose de
 2. par-dessus, le dessin avec ses contours.
 
 Une nouvelle couleur ne demande donc aucune nouvelle image.
+
+Chaque tissu a sa forme et sa texture : trame et franges pour le lin, mailles pour le mérinos, reflets pour la soie. `MaterialIcon` pose deux classes CSS, une pour le type et une pour le code de la matière. Le CSS du type donne le dessin par défaut, le tissu plié (c'est celui du coton) ; celui du code le remplace. Un nouveau tissu sans dessin aura donc quand même une image.
 
 Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
 
