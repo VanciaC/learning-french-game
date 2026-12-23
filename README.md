@@ -9,7 +9,7 @@ Documentation technique : [docs/](docs/README.md) (architecture, rôle de chaque
 ## Stack
 
 - **Back** : Symfony 7.4 LTS (API), PHP 8.4, Doctrine ORM
-- **Front** : React + TypeScript, Vite
+- **Front** : React + TypeScript, Vite, police [Jersey 20](https://fontsource.org/fonts/jersey-20) (licence OFL)
 - **Base de données** : MySQL 8.4
 - **Environnement** : Docker (Nginx + PHP-FPM, MySQL, Node)
 - **Tests** : PHPUnit, Vitest + React Testing Library
@@ -21,7 +21,7 @@ learning-french-game/
 ├── backend/            # API Symfony
 ├── frontend/           # App React (Vite)
 ├── docker/nginx/       # Config Nginx
-└── docker-compose.yml
+└── docker-compose.yaml
 ```
 
 ## Lancer le projet
@@ -89,6 +89,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Monnaie du jeu : les pelotes deviennent des sous
 - [x] Parcours : entités Course, Activity et Enrollment + route `GET /api/courses/{code}/quests`
 - [x] Terminer une quête et gagner ses sous : `POST /api/quests/{id}/complete`
+- [x] Village : carte cliquable, héroïne qui se déplace et quête de chaque lieu
 - [ ] Mini-jeux
 - [ ] Correction des exercices par IA
 - [ ] Déploiement

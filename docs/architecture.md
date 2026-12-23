@@ -62,11 +62,15 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages connexion et inscription.
-├── components/     Les morceaux d'écran : liste des quêtes, sous.
+├── pages/          Les pages : le village, la connexion et l'inscription.
+├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les sous.
+├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
+├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
+
+Un composant qui a plusieurs fichiers a son propre dossier, avec son CSS et son test : `components/Coins/` contient `Coins.tsx`, `Coins.css` et `Coins.test.tsx`. Un fichier seul reste où il est, comme `pages/LoginPage.tsx`.
 
 ### Repères si tu connais Laravel
 
@@ -139,12 +143,47 @@ Il y a deux compteurs, à ne pas confondre :
 
 Pour l'instant, ils augmentent ensemble. Ils seront différents le jour où la joueuse pourra dépenser ses sous.
 
+## Le trajet d'un clic : choisir un lieu
+
+Ici, rien ne passe par l'API. Les quêtes ont déjà été chargées à l'ouverture de la page.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant V as VillageMap
+    participant P as VillagePage
+    participant W as useWalk
+    participant F as findRoute
+    participant B as DialogBox
+
+    J->>V: clique sur un lieu
+    V->>P: onSelect(id)
+    P->>P: retient le lieu choisi
+    P->>W: walkTo(porte du lieu)
+    W->>F: findRoute(départ, arrivée)
+    F-->>W: les points où tourner
+    P->>B: le lieu et sa quête
+    P->>V: la position de l'héroïne
+    V-->>J: l'héroïne marche, la carte se centre
+    B-->>J: la quête du lieu s'affiche
+```
+
+1. **`VillageMap`** ne décide de rien : elle prévient seulement `VillagePage` avec `onSelect`.
+2. **`VillagePage`** retient l'identifiant du lieu et demande à l'héroïne d'y aller.
+3. **`findRoute`** calcule les points de passage : les rues, les allées et le pont.
+4. **`useWalk`** avance d'un point à l'autre. À chaque étape, il donne la prochaine position et le temps pour y arriver.
+5. **Le CSS** fait glisser l'héroïne jusqu'à cette position. React ne calcule pas les images intermédiaires.
+6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas.
+
+Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en cours, puis prend le nouveau chemin.
+
 ## Le trajet d'une requête : terminer une quête
 
 ```mermaid
 sequenceDiagram
     actor J as Joueuse
-    participant Q as QuestList
+    participant Q as DialogBox
+    participant H as useQuests
     participant A as api/quests.ts
     participant S as Sécurité Symfony
     participant C as QuestCompletionController
@@ -152,7 +191,8 @@ sequenceDiagram
     participant D as MySQL
 
     J->>Q: clique sur « Terminer la quête »
-    Q->>A: completeQuest(id)
+    Q->>H: onComplete(id)
+    H->>A: completeQuest(id)
     A->>S: POST /api/quests/id/complete + token
     S->>D: charge la joueuse du token
     S->>C: joueuse reconnue, quête chargée
@@ -162,20 +202,21 @@ sequenceDiagram
     M->>D: enregistre les gains et la quête terminée
     M-->>C: QuestCompletion
     C-->>A: 201, coinsEarned et coins
-    A-->>Q: le nouveau solde
+    A-->>H: le nouveau solde
+    H-->>Q: quête terminée
     Q-->>J: « ✓ Terminée » et le menu à jour
 ```
 
 Étape par étape :
 
-1. **`QuestList`** désactive les boutons pendant l'envoi, puis appelle `completeQuest`.
+1. **`DialogBox`** prévient `VillagePage`, qui passe la demande à **`useQuests`**. Le bouton est désactivé pendant l'envoi.
 2. **`api/quests.ts`** envoie la requête avec le token dans l'en-tête `Authorization`.
 3. **La sécurité Symfony** vérifie le token. S'il est absent ou invalide, la réponse est 401 et le contrôleur n'est jamais appelé.
 4. **Symfony** charge la quête à partir de l'`id` de l'adresse. Si elle n'existe pas, la réponse est 404.
 5. **`QuestCompletionController`** appelle le service. Il ne contient aucune règle.
 6. **`QuestCompleter`** applique les règles dans une transaction : pas deux fois la même quête, et il faut suivre le parcours. Puis il ajoute les gains.
 7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée, 403 si la joueuse ne suit pas le parcours.
-8. **`QuestList`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
+8. **`useQuests`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
 
 ## L'authentification
 

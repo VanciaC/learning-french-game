@@ -11,6 +11,7 @@ final readonly class QuestResponse
         public string $title,
         public string $description,
         public string $skill,
+        public string $place,
         public int $rewardCoins,
         public bool $completed,
     ) {
@@ -23,6 +24,7 @@ final readonly class QuestResponse
             $quest->getTitle(),
             $quest->getDescription(),
             $quest->getSkill(),
+            $quest->getActivity()->getPlace()->value,
             $quest->getRewardCoins(),
             $completed,
         );

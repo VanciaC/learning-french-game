@@ -11,7 +11,7 @@
 | `GET /api/courses/{code}/quests` | Connectée | 200 : liste de quêtes | 401, 404 parcours inconnu |
 | `POST /api/quests/{id}/complete` | Connectée | 201 : `coinsEarned`, `coins` | 401, 403 parcours non suivi, 404 quête inconnue, 409 déjà terminée |
 
-Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `rewardCoins` et `completed`.
+Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins` et `completed`. `place` est le code du lieu, par exemple `gazette`.
 
 ## Back : `backend/src`
 
@@ -100,38 +100,60 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle |
 | --- | --- |
 | `main.tsx` | Démarre React avec le routeur et `AuthProvider` |
-| `App.tsx` | Affiche le menu, déclare les routes et relie `QuestList` au solde du menu |
+| `App.tsx` | Affiche le menu avec le solde, et déclare les routes |
+| `index.css` | Les couleurs, la police, le menu et les formulaires |
+| `test-setup.ts` | Ajoute aux tests une fausse fonction `scrollTo`, car le faux navigateur jsdom ne sait pas faire défiler |
 
 ### api
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
-| `quests.ts` | `fetchQuests()`, `completeQuest()` | `QuestList` |
+| `quests.ts` | `fetchQuests()`, `completeQuest()` | `useQuests` |
 
 ### auth
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `App`, `LoginPage`, `RequireAuth` |
+| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `App`, `LoginPage`, `RequireAuth`, `VillagePage` |
 | `AuthProvider.tsx` | Garde la joueuse connectée, et fournit `signIn`, `signOut` et `updateCoins` | `main.tsx` |
 | `RequireAuth.tsx` | Renvoie vers `/login` si personne n'est connecté | `App` |
 
-### components
+### hooks
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `QuestList.tsx` | Affiche les quêtes et le bouton « Terminer la quête » | `App` |
-| `Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `QuestList` |
+| `useQuests.ts` | Charge les quêtes d'un parcours, en termine une et garde le message d'erreur | `VillagePage` |
+
+### village
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `places.ts` | Les douze lieux : nom, texte, position de la porte et zone cliquable | `VillagePage`, `VillageMap`, `DialogBox`, `Quest.ts` |
+| `findRoute.ts` | Calcule les points de passage entre deux portes | `useWalk` |
+| `useWalk.ts` | Fait avancer l'héroïne d'un point à l'autre | `VillagePage` |
+
+Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité.
+
+### components
+
+Chaque composant a son dossier, avec son CSS.
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les marqueurs de quête et l'héroïne | `VillagePage` |
+| `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête » | `VillagePage` |
+| `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox` |
 
 ### pages
 
 | Fichier | Rôle | Adresse |
 | --- | --- | --- |
+| `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
-La page d'accueil `/` affiche directement `QuestList`.
+La page `/` est réservée aux joueuses connectées.
 
 ### types
 
@@ -150,7 +172,8 @@ Ces types sont écrits à la main : si `QuestResponse` change côté PHP, il fau
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
 | `QuestControllerTest` | Liste des quêtes, token obligatoire, parcours inconnu |
-| `QuestCompletionControllerTest` | Le gain est versé, une seule fois, et le token est obligatoire |
+| `QuestCompletionControllerTest` | Le gain est versé, une seule fois ; le token et l'inscription au parcours sont obligatoires |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
-| `QuestList.test.tsx` | Affichage, quête terminée et solde transmis, API en panne |
+| `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne |
+| `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |
 | `Coins.test.tsx` | Singulier et pluriel |

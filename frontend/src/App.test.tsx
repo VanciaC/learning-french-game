@@ -101,10 +101,10 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
     '/api/me': { status: 200, body: USER },
     '/api/courses/fr-c1/quests': {
       status: 200,
-      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', rewardCoins: 15 }],
+      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', place: 'gazette', rewardCoins: 15, completed: false }],
     },
   })
   renderApp('/')
 
-  expect(await screen.findByText('Synthèse express')).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'La gazette, quête du jour' })).toBeInTheDocument()
 })
