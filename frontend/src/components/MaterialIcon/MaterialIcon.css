@@ -37,3 +37,27 @@
 .material-icon-thread::after {
   background-image: url('../../assets/materials/spool.png');
 }
+
+.material-icon-linen .material-icon-color {
+  mask-image: url('../../assets/materials/linen-mask.png');
+}
+
+.material-icon-linen::after {
+  background-image: url('../../assets/materials/linen.png');
+}
+
+.material-icon-merino .material-icon-color {
+  mask-image: url('../../assets/materials/merino-mask.png');
+}
+
+.material-icon-merino::after {
+  background-image: url('../../assets/materials/merino.png');
+}
+
+.material-icon-silk .material-icon-color {
+  mask-image: url('../../assets/materials/silk-mask.png');
+}
+
+.material-icon-silk::after {
+  background-image: url('../../assets/materials/silk.png');
+}

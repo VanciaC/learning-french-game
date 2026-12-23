@@ -62,7 +62,7 @@ function MaterialAisle({ coins, onCoinsChange }: MaterialAisleProps) {
               aria-pressed={option.code === selectedCode}
               onClick={() => handleSelect(option.code)}
             >
-              <MaterialIcon type={option.type} color={color} />
+              <MaterialIcon code={option.code} type={option.type} color={color} />
               <span>{option.name}</span>
               {option.price}
             </button>

@@ -1,7 +1,11 @@
 .item-details {
+  box-sizing: border-box;
+  flex: none;
+  min-height: 418px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-content: flex-start;
   justify-content: space-between;
   gap: 8px 14px;
   padding: 14px;
@@ -38,4 +42,10 @@
 .item-details .coins img {
   width: 32px;
   height: 32px;
+}
+
+@media (max-width: 480px) {
+  .item-details {
+    min-height: 476px;
+  }
 }
