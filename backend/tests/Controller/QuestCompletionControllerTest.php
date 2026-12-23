@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Enrollment;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -78,5 +79,18 @@ class QuestCompletionControllerTest extends WebTestCase
             true,
             flags: JSON_THROW_ON_ERROR,
         );
+    }
+
+    public function testCompleteRequiresEnrollment(): void
+    {
+        $quest = $this->firstQuest();
+
+        static::getContainer()->get(EntityManagerInterface::class)
+            ->createQuery('DELETE FROM '.Enrollment::class.' e')
+            ->execute();
+
+        $this->send('POST', '/api/quests/'.$quest['id'].'/complete');
+
+        self::assertResponseStatusCodeSame(403);
     }
 }
