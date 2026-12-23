@@ -1,0 +1,65 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { MemoryRouter } from 'react-router'
+import { afterEach, expect, it, vi } from 'vitest'
+import { AuthContext } from '../../auth/AuthContext'
+import ShopPage from './ShopPage'
+
+const SCISSORS = {
+  id: 4,
+  code: 'scissors',
+  name: 'Ciseaux de tailleur',
+  effect: 'Coupe plus facile',
+  description: 'Ils coupent droit.',
+  price: 460,
+  owned: false,
+}
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+function mockApi() {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const isBuy = String(url).endsWith('/buy')
+    return new Response(JSON.stringify(isBuy ? { coins: 40 } : [SCISSORS]))
+  })
+}
+
+function renderShop(coins: number, updateCoins = vi.fn()) {
+  const user = { id: 1, email: 'joueuse@example.com', coins }
+
+  render(
+    <AuthContext value={{ user, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
+      <MemoryRouter>
+        <ShopPage />
+      </MemoryRouter>
+    </AuthContext>,
+  )
+}
+
+it('achète un outil et transmet le nouveau solde', async () => {
+  mockApi()
+  const updateCoins = vi.fn()
+  renderShop(500, updateCoins)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Acheter' }))
+
+  expect(await screen.findByText('✓ Déjà dans ton atelier')).toBeInTheDocument()
+  expect(updateCoins).toHaveBeenCalledWith(40)
+})
+
+it('bloque l’achat s’il manque des sous', async () => {
+  mockApi()
+  renderShop(400)
+
+  expect(await screen.findByRole('button', { name: 'Il te manque 60 sous' })).toBeDisabled()
+})
+
+it('affiche un message si l’API ne répond pas', async () => {
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network error'))
+  renderShop(500)
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Impossible de charger la mercerie')
+})

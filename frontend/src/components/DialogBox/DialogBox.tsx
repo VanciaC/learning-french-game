@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import portrait from '../../assets/village/portrait.png'
 import type { Quest } from '../../types/Quest'
 import type { Place } from '../../village/places'
@@ -9,10 +10,11 @@ type DialogBoxProps = {
   quest?: Quest
   error: string | null
   completing: boolean
+  arrived: boolean
   onComplete: (questId: number) => void
 }
 
-function DialogBox({ place, quest, error, completing, onComplete }: DialogBoxProps) {
+function DialogBox({ place, quest, error, completing, arrived, onComplete }: DialogBoxProps) {
   return (
     <section className="dialog-box" aria-live="polite">
       <img className="dialog-portrait" src={portrait} alt="" />
@@ -30,9 +32,19 @@ function DialogBox({ place, quest, error, completing, onComplete }: DialogBoxPro
           {quest.completed ? (
             <p>✓ Terminée</p>
           ) : (
-            <button type="button" disabled={completing} onClick={() => onComplete(quest.id)}>
+            <button type="button" className="main-button" disabled={completing} onClick={() => onComplete(quest.id)}>
               Terminer la quête
             </button>
+          )}
+        </div>
+      )}
+
+      {place.path && (
+        <div className="dialog-actions">
+          {arrived ? (
+            <Link className="main-button" to={place.path}>Entrer</Link>
+          ) : (
+            <button type="button" className="main-button" disabled>En chemin…</button>
           )}
         </div>
       )}

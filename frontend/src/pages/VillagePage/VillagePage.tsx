@@ -31,6 +31,7 @@ function VillagePage() {
         quest={quest}
         error={error}
         completing={completing}
+        arrived={walk.seconds === 0}
         onComplete={complete}
       />
     </div>
