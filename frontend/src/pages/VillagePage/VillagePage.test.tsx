@@ -1,0 +1,77 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { afterEach, expect, it, vi } from 'vitest'
+import { AuthContext } from '../../auth/AuthContext'
+import VillagePage from './VillagePage'
+
+const QUEST = {
+  id: 1,
+  title: 'Synthèse express',
+  description: 'Rédige une synthèse.',
+  skill: 'Synthèse',
+  place: 'gazette',
+  rewardCoins: 150,
+  completed: false,
+}
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+function mockApi() {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const isComplete = String(url).endsWith('/complete')
+    return new Response(JSON.stringify(isComplete ? { coinsEarned: 150, coins: 170 } : [QUEST]))
+  })
+}
+
+function renderVillage(updateCoins = vi.fn()) {
+  render(
+    <AuthContext
+      value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}
+    >
+      <VillagePage />
+    </AuthContext>,
+  )
+}
+
+it('affiche la quête du lieu choisi', async () => {
+  mockApi()
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, quête du jour' }))
+
+  expect(screen.getByRole('heading', { name: 'Synthèse express' })).toBeInTheDocument()
+  expect(screen.getByText(/150 sous/)).toBeInTheDocument()
+})
+
+it('présente un lieu sans quête', async () => {
+  mockApi()
+  renderVillage()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Moulin à idées' }))
+
+  expect(screen.getByRole('heading', { name: 'Moulin à idées' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Terminer la quête' })).not.toBeInTheDocument()
+  await screen.findByRole('button', { name: 'La gazette, quête du jour' })
+})
+
+it('termine une quête et transmet le nouveau solde', async () => {
+  mockApi()
+  const updateCoins = vi.fn()
+  renderVillage(updateCoins)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, quête du jour' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Terminer la quête' }))
+
+  expect(await screen.findByText('✓ Terminée')).toBeInTheDocument()
+  expect(updateCoins).toHaveBeenCalledWith(170)
+})
+
+it('affiche un message si l’API ne répond pas', async () => {
+  vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network error'))
+  renderVillage()
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Impossible de charger les quêtes')
+})

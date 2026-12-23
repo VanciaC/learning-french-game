@@ -1,4 +1,4 @@
-import coinIcon from '../assets/sou.png'
+import coinIcon from '../../assets/sou.png'
 import './Coins.css'
 
 function Coins({ amount }: { amount: number }) {

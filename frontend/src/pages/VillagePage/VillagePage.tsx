@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { useAuth } from '../../auth/AuthContext'
+import DialogBox from '../../components/DialogBox/DialogBox'
+import VillageMap from '../../components/VillageMap/VillageMap'
+import { useQuests } from '../../hooks/useQuests'
+import { getPlace, type PlaceId } from '../../village/places'
+import { useWalk } from '../../village/useWalk'
+
+const COURSE_CODE = 'fr-c1'
+const START: PlaceId = 'bridge'
+
+function VillagePage() {
+  const { updateCoins } = useAuth()
+  const { quests, error, completing, complete } = useQuests(COURSE_CODE, updateCoins)
+  const [selectedId, setSelectedId] = useState<PlaceId>(START)
+  const { walk, walkTo } = useWalk(getPlace(START).door)
+
+  const place = getPlace(selectedId)
+  const quest = quests.find((candidate) => candidate.place === selectedId)
+
+  function handleSelect(id: PlaceId) {
+    setSelectedId(id)
+    walkTo(getPlace(id).door)
+  }
+
+  return (
+    <div className="village">
+      <VillageMap quests={quests} selectedId={selectedId} walk={walk} onSelect={handleSelect} />
+      <DialogBox
+        place={place}
+        quest={quest}
+        error={error}
+        completing={completing}
+        onComplete={complete}
+      />
+    </div>
+  )
+}
+
+export default VillagePage
