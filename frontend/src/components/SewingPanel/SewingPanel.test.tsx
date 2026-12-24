@@ -34,6 +34,8 @@ const CREATION = {
   accentColor: null,
   threadColor: 'cream',
   steps: ['knitting', 'ironing'],
+  currentStep: 'knitting',
+  quality: null,
 }
 
 afterEach(() => {

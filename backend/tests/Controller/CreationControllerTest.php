@@ -39,15 +39,7 @@ class CreationControllerTest extends WebTestCase
         $this->start('scarf', 'cotton', 'sage', 'cream');
         self::assertResponseStatusCodeSame(201);
 
-        $container = static::getContainer();
-        $other = new User();
-        $other->setEmail('autre@example.com');
-        $other->setPassword('inutile-ici');
-        $em = $container->get(EntityManagerInterface::class);
-        $em->persist($other);
-        $em->flush();
-        $this->token = $container->get(JWTTokenManagerInterface::class)->create($other);
-
+        $this->switchToAnotherAccount();
         $this->send('GET', '/api/me/creations');
 
         self::assertResponseIsSuccessful();
@@ -143,6 +135,51 @@ class CreationControllerTest extends WebTestCase
         $this->start('tote', 'thread', 'sage', 'cream');
 
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testCompletingAStepMovesToTheNextOne(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 1);
+        $this->start('scrunchie', 'cotton', 'sage', 'cream');
+        $uri = '/api/me/creations/'.$this->responseData()['id'].'/steps';
+
+        $this->send('POST', $uri, ['step' => 'cutting', 'score' => 80]);
+        self::assertResponseIsSuccessful();
+        self::assertSame('stitching', $this->responseData()['currentStep']);
+
+        $this->send('POST', $uri, ['step' => 'cutting', 'score' => 100]);
+        self::assertResponseStatusCodeSame(409);
+
+        $this->send('POST', $uri, ['step' => 'stitching', 'score' => 101]);
+        self::assertResponseStatusCodeSame(422);
+    }
+
+    public function testStepOfAnotherAccountIsNotFound(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 1);
+        $this->start('scrunchie', 'cotton', 'sage', 'cream');
+        $uri = '/api/me/creations/'.$this->responseData()['id'].'/steps';
+
+        $this->switchToAnotherAccount();
+        $this->send('POST', $uri, ['step' => 'cutting', 'score' => 80]);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    private function switchToAnotherAccount(): void
+    {
+        $container = static::getContainer();
+        $other = new User();
+        $other->setEmail('autre@example.com');
+        $other->setPassword('inutile-ici');
+
+        $em = $container->get(EntityManagerInterface::class);
+        $em->persist($other);
+        $em->flush();
+
+        $this->token = $container->get(JWTTokenManagerInterface::class)->create($other);
     }
 
     private function start(

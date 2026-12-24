@@ -48,7 +48,7 @@ backend/src/
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, pas assez de sous ou de matières).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, mauvaise étape, pas assez de sous ou de matières).
 └── DataFixtures/   Les données de départ.
 ```
 
@@ -62,11 +62,12 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, la mercerie, l'atelier, la connexion et l'inscription.
+├── pages/          Les pages : le village, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
 ├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, l'atelier, la couture, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les étapes de couture et le calcul des matières nécessaires.
+├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et un dossier par jeu.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier, la couture.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
@@ -175,6 +176,7 @@ erDiagram
         string accent_color
         string thread_color
         datetime started_at
+        json scores
     }
 ```
 
@@ -190,7 +192,7 @@ En mots :
 - une **matière** (`Material`) est du fil ou un tissu. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
 - un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur ;
 - un **modèle** (`Pattern`) est un vêtement qu'on peut coudre : combien de bobines il demande, et ses étapes. Un outil peut le débloquer (le métier à tisser pour le plaid et le coussin) ;
-- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, et la couleur du fil.
+- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, la couleur du fil, et une note par étape terminée.
 
 Il y a deux compteurs, à ne pas confondre :
 
@@ -472,7 +474,7 @@ sequenceDiagram
     A-->>H: ajouté en haut de la liste
     H->>A: fetchMaterials()
     A-->>H: le stock à jour
-    H-->>J: le vêtement est « En cours »
+    H-->>J: le vêtement est dans « Mes vêtements »
 ```
 
 Étape par étape :
@@ -485,4 +487,49 @@ sequenceDiagram
 6. Il retire les matières du stock : un coupon par couleur, et les bobines du modèle, plus une si c'est de la soie. S'il en manque une seule, tout est annulé et la réponse est 409.
 7. **`useSewing`** ajoute le vêtement à la liste, puis recharge le stock.
 
-Les étapes (coupe, piqûre, tricot…) sont affichées, mais on ne peut pas encore les faire : elles arriveront avec les mini-jeux.
+La suite du trajet, les étapes, est juste après.
+
+## Le trajet d'une étape : jouer, puis enregistrer la note
+
+Dans la liste « Mes vêtements », « Continuer : Coupe » ouvre `/atelier/creations/{id}`. `useCreation` charge les vêtements et les outils de la joueuse, et `SewingGamePage` cherche dans `GAMES` le jeu de l'étape en cours.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant S as StepGame
+    participant V as MiniGameCanvas
+    participant G as CuttingGame
+    participant C as CreationStepController
+    participant E as Creation
+    participant D as MySQL
+
+    J->>S: clique sur « C'est parti »
+    S->>G: crée une nouvelle partie
+    loop à chaque image, jusqu'à la fin
+        J->>V: bouge la souris ou le doigt
+        V->>G: moveTo(point)
+        V->>G: update(secondes), puis draw()
+        V->>G: score ?
+        G-->>V: null, la partie continue
+    end
+    G-->>V: 80, la partie est finie
+    V->>S: onFinish(80)
+    S->>C: POST /api/me/creations/id/steps, cutting et 80
+    C->>E: completeStep(cutting, 80)
+    E->>E: est-ce bien l'étape en cours ?
+    C->>D: enregistre la note
+    C-->>S: 200, l'étape suivante
+    J->>S: clique sur « Continuer »
+```
+
+Étape par étape :
+
+1. **`StepGame`** montre les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
+2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue.
+3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API.
+4. **`CreationStepController`** vérifie que le vêtement est bien à la joueuse, sinon 404. `CompleteStepRequest` vérifie que l'étape existe et que la note est entre 0 et 100, sinon 422.
+5. **`Creation::completeStep()`** refuse une étape qui n'est pas celle à faire : 409. Sinon, elle ajoute la note.
+6. La réponse contient `currentStep`, l'étape suivante. Quand il n'y en a plus, `currentStep` vaut `null` et `quality` donne la moyenne des notes.
+7. Si l'envoi échoue, « Réessayer » renvoie la même note : pas besoin de rejouer.
+
+Pour l'instant, seule la coupe a son jeu. Pour les autres étapes, l'écran dit « arrive bientôt » et le vêtement attend.

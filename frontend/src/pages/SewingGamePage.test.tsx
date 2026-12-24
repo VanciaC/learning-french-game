@@ -1,0 +1,56 @@
+import { cleanup, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { afterEach, expect, it, vi } from 'vitest'
+import type { Creation } from '../types/Sewing'
+import SewingGamePage from './SewingGamePage'
+
+const TOTE: Creation = {
+  id: 9,
+  pattern: 'tote',
+  name: 'Tote bag',
+  fabric: 'cotton',
+  color: 'sage',
+  accentColor: null,
+  threadColor: 'cream',
+  steps: ['cutting', 'stitching'],
+  currentStep: 'stitching',
+  quality: null,
+}
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+function openGarment(creation: Creation, id = creation.id) {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
+    new Response(JSON.stringify(String(url).endsWith('/creations') ? [creation] : [])),
+  )
+
+  render(
+    <MemoryRouter initialEntries={[`/atelier/creations/${id}`]}>
+      <Routes>
+        <Route path="/atelier/creations/:id" element={<SewingGamePage />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+it('affiche la qualité d’un vêtement fini', async () => {
+  openGarment({ ...TOTE, currentStep: null, quality: 88 })
+
+  expect(await screen.findByText('C’est fini ! Qualité : 88 %')).toBeInTheDocument()
+})
+
+it('prévient quand l’étape n’a pas encore son mini-jeu', async () => {
+  openGarment(TOTE)
+
+  expect(await screen.findByText(/Étape suivante : Piqûre.*arrive bientôt/)).toBeInTheDocument()
+})
+
+it('refuse un vêtement inconnu', async () => {
+  openGarment(TOTE, 12)
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Ce vêtement n’existe pas')
+})

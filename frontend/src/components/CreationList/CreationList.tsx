@@ -1,5 +1,7 @@
+import { Link } from 'react-router'
+import { GAMES } from '../../minigames/games'
 import type { Creation } from '../../types/Sewing'
-import { listSteps } from '../../workshop/steps'
+import { listSteps, STEP_NAMES } from '../../workshop/steps'
 import GarmentIcon from '../GarmentIcon/GarmentIcon'
 import './CreationList.css'
 
@@ -7,10 +9,25 @@ type CreationListProps = {
   creations: Creation[]
 }
 
+function CreationProgress({ id, steps, currentStep, quality }: Creation) {
+  if (!currentStep) return <p>Terminé, qualité {quality} %</p>
+
+  return (
+    <>
+      <p>À faire : {listSteps(steps.slice(steps.indexOf(currentStep)))}</p>
+      {GAMES[currentStep] ? (
+        <Link to={`/atelier/creations/${id}`}>Continuer : {STEP_NAMES[currentStep]}</Link>
+      ) : (
+        <p>Le mini-jeu {STEP_NAMES[currentStep]} arrive bientôt.</p>
+      )}
+    </>
+  )
+}
+
 function CreationList({ creations }: CreationListProps) {
   return (
     <section className="creations">
-      <h3>En cours</h3>
+      <h3>Mes vêtements</h3>
 
       {creations.length === 0 ? (
         <p>Rien sur l’établi pour l’instant.</p>
@@ -21,7 +38,7 @@ function CreationList({ creations }: CreationListProps) {
               <GarmentIcon garment={creation} />
               <div>
                 <h4>{creation.name}</h4>
-                <p>À faire : {listSteps(creation.steps)}</p>
+                <CreationProgress {...creation} />
               </div>
             </li>
           ))}
