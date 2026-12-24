@@ -16,4 +16,10 @@ final readonly class MaterialNeed
         public int $quantity,
     ) {
     }
+
+    /** Au prix normal, même avec le rouet : c'est ce que vaut la matière, pas ce qu'on l'a payée. */
+    public function getValue(): int
+    {
+        return $this->material->getPrice() * $this->quantity;
+    }
 }

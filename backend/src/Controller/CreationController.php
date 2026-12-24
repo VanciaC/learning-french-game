@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Dto\CreationResponse;
 use App\Dto\StartCreationRequest;
+use App\Entity\Creation;
 use App\Entity\Pattern;
 use App\Entity\User;
 use App\Exception\MissingButtonColorException;
@@ -12,8 +13,11 @@ use App\Exception\PatternLockedException;
 use App\Exception\UnknownFabricException;
 use App\Exception\WorkbenchFullException;
 use App\Repository\CreationRepository;
+use App\Repository\UserItemRepository;
+use App\Service\Clientele;
 use App\Service\CreationStarter;
 use App\Service\GarmentPlanner;
+use App\Service\GarmentPricer;
 use App\Service\Workbench;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -25,13 +29,26 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class CreationController extends AbstractController
 {
     #[Route('/api/me/creations', name: 'api_me_creations', methods: ['GET'])]
-    public function index(#[CurrentUser] User $user, CreationRepository $creations, Workbench $workbench): JsonResponse
-    {
+    public function index(
+        #[CurrentUser] User $user,
+        CreationRepository $creations,
+        UserItemRepository $userItems,
+        Workbench $workbench,
+        Clientele $clientele,
+        GarmentPricer $pricer,
+    ): JsonResponse {
+        $ownedItemCodes = $userItems->findOwnedItemCodes($user);
+
         return $this->json([
             'capacity' => $workbench->getCapacityFor($user),
+            'clients' => $clientele->countWaitingFor($user),
+            'coinsBeforeNextClient' => $clientele->getCoinsBeforeNextFor($user),
             'creations' => array_map(
-                CreationResponse::fromCreation(...),
-                $creations->findByUser($user),
+                fn (Creation $creation) => CreationResponse::fromCreation(
+                    $creation,
+                    $pricer->getPrice($creation, $ownedItemCodes),
+                ),
+                $creations->findUnsoldByUser($user),
             ),
         ]);
     }
@@ -58,6 +75,6 @@ final class CreationController extends AbstractController
             return $this->json(['error' => 'Choisis la couleur des boutons'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return $this->json(CreationResponse::fromCreation($creation), Response::HTTP_CREATED);
+        return $this->json(CreationResponse::fromCreation($creation, null), Response::HTTP_CREATED);
     }
 }

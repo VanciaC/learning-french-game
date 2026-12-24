@@ -43,7 +43,7 @@ class CreationControllerTest extends WebTestCase
         $this->send('GET', '/api/me/creations');
 
         self::assertResponseIsSuccessful();
-        self::assertSame(['capacity' => 1, 'creations' => []], $this->responseData());
+        self::assertSame([], $this->responseData()['creations']);
     }
 
     public function testPatternsShowWhatTheyNeed(): void

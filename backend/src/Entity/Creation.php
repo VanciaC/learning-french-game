@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\Color;
 use App\Enum\SewingStep;
+use App\Exception\CreationAlreadySoldException;
+use App\Exception\CreationNotFinishedException;
 use App\Exception\UnexpectedStepException;
 use App\Repository\CreationRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -33,6 +35,12 @@ class Creation
     #[ORM\Column]
     private array $scores = [];
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $soldAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $soldPrice = null;
+
     public function __construct(
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -51,6 +59,8 @@ class Creation
         private Color $threadColor,
         #[ORM\Column(length: 20, nullable: true, enumType: Color::class)]
         private ?Color $buttonColor = null,
+        #[ORM\Column(options: ['default' => 0])]
+        private int $materialsValue = 0,
     ) {
         $this->startedAt = new \DateTimeImmutable();
     }
@@ -149,5 +159,29 @@ class Creation
     public function isFinished(): bool
     {
         return null === $this->getCurrentStep();
+    }
+
+    public function getMaterialsValue(): int
+    {
+        return $this->materialsValue;
+    }
+
+    public function getSoldPrice(): ?int
+    {
+        return $this->soldPrice;
+    }
+
+    public function sell(int $price): void
+    {
+        if (!$this->isFinished()) {
+            throw new CreationNotFinishedException();
+        }
+
+        if (null !== $this->soldAt) {
+            throw new CreationAlreadySoldException();
+        }
+
+        $this->soldAt = new \DateTimeImmutable();
+        $this->soldPrice = $price;
     }
 }

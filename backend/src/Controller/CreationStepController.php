@@ -7,6 +7,8 @@ use App\Dto\CreationResponse;
 use App\Entity\Creation;
 use App\Entity\User;
 use App\Exception\UnexpectedStepException;
+use App\Repository\UserItemRepository;
+use App\Service\GarmentPricer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -23,6 +25,8 @@ final class CreationStepController extends AbstractController
         #[MapRequestPayload] CompleteStepRequest $request,
         #[CurrentUser] User $user,
         EntityManagerInterface $em,
+        GarmentPricer $pricer,
+        UserItemRepository $userItems,
     ): JsonResponse {
         if ($creation->getUser() !== $user) {
             throw $this->createNotFoundException();
@@ -36,6 +40,8 @@ final class CreationStepController extends AbstractController
 
         $em->flush();
 
-        return $this->json(CreationResponse::fromCreation($creation));
+        $price = $pricer->getPrice($creation, $userItems->findOwnedItemCodes($user));
+
+        return $this->json(CreationResponse::fromCreation($creation, $price));
     }
 }
