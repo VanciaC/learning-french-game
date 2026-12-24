@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Enum\Color;
+use App\Exception\NotEnoughMaterialException;
 use App\Repository\UserMaterialRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -62,5 +63,18 @@ class UserMaterial
         }
 
         $this->quantity += $quantity;
+    }
+
+    public function take(int $quantity): void
+    {
+        if ($quantity < 1) {
+            throw new \InvalidArgumentException('On prend au moins une unité.');
+        }
+
+        if ($quantity > $this->quantity) {
+            throw new NotEnoughMaterialException();
+        }
+
+        $this->quantity -= $quantity;
     }
 }

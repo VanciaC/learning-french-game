@@ -17,3 +17,7 @@ export const COLORS = [
 
 export type Color = (typeof COLORS)[number]
 export type ColorCode = Color['code']
+
+export function getColor(code: ColorCode): Color {
+  return COLORS.find((color) => color.code === code)!
+}

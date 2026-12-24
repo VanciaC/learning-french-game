@@ -18,6 +18,7 @@ final readonly class MaterialResponse
         public int $price,
         public ?string $lockedBy,
         public array $stock,
+        public int $extraSpools,
     ) {
     }
 
@@ -36,6 +37,7 @@ final readonly class MaterialResponse
             $material->getPriceWith($ownedItemCodes),
             $material->isUnlockedWith($ownedItemCodes) ? null : $material->getRequiredItem()?->getName(),
             $stock,
+            $material->getExtraSpools(),
         );
     }
 }

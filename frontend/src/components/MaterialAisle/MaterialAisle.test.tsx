@@ -13,6 +13,7 @@ const THREAD: Material = {
   price: 5,
   lockedBy: null,
   stock: { cherry: 1 },
+  extraSpools: 0,
 }
 
 const SILK: Material = {
@@ -24,6 +25,7 @@ const SILK: Material = {
   price: 80,
   lockedBy: 'Étagère à tissus',
   stock: {},
+  extraSpools: 0,
 }
 
 afterEach(() => {

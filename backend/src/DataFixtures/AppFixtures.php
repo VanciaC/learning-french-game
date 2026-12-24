@@ -6,11 +6,13 @@ use App\Entity\Activity;
 use App\Entity\Course;
 use App\Entity\Item;
 use App\Entity\Material;
+use App\Entity\Pattern;
 use App\Entity\Quest;
 use App\Enum\Difficulty;
 use App\Enum\ItemCategory;
 use App\Enum\MaterialType;
 use App\Enum\Place;
+use App\Enum\SewingStep;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -89,11 +91,30 @@ class AppFixtures extends Fixture
             new Material('cotton', MaterialType::Fabric, 'Coton', 'Simple et solide, parfait pour débuter.', 20),
             new Material('linen', MaterialType::Fabric, 'Lin', 'Léger et un peu froissé, pour les beaux jours.', 35),
             new Material('merino', MaterialType::Fabric, 'Mérinos', 'Une laine très douce, qui tient bien chaud.', 55, halfPriceItem: $tools['wheel']),
-            new Material('silk', MaterialType::Fabric, 'Soie', 'La plus précieuse. Elle demande une bobine de plus.', 80, requiredItem: $tools['shelf']),
+            new Material('silk', MaterialType::Fabric, 'Soie', 'La plus précieuse. Elle demande une bobine de plus.', 80, requiredItem: $tools['shelf'], extraSpools: 1),
         ];
 
         foreach ($materials as $material) {
             $manager->persist($material);
+        }
+
+        $patterns = [
+            new Pattern('scrunchie', 'Chouchou', 1, [SewingStep::Cutting, SewingStep::Stitching]),
+            new Pattern('scarf', 'Écharpe', 2, [SewingStep::Knitting, SewingStep::Ironing]),
+            new Pattern('beanie', 'Bonnet à pompon', 1, [SewingStep::Knitting, SewingStep::Cutting]),
+            new Pattern('collar', 'Col brodé', 1, [SewingStep::Cutting, SewingStep::Embroidery]),
+            new Pattern('tote', 'Tote bag', 2, [SewingStep::Cutting, SewingStep::Stitching, SewingStep::Embroidery]),
+            new Pattern('skirt', 'Jupe', 2, [SewingStep::Cutting, SewingStep::Stitching, SewingStep::Ironing]),
+            new Pattern('cardigan', 'Gilet', 2, [SewingStep::Knitting, SewingStep::Buttons]),
+            new Pattern('shirt', 'Chemise', 2, [SewingStep::Cutting, SewingStep::Stitching, SewingStep::Buttons]),
+            new Pattern('dress', 'Robe', 3, [SewingStep::Cutting, SewingStep::Stitching, SewingStep::Embroidery, SewingStep::Ironing]),
+            new Pattern('coat', 'Manteau', 3, [SewingStep::Cutting, SewingStep::Stitching, SewingStep::Buttons, SewingStep::Ironing]),
+            new Pattern('blanket', 'Plaid tissé', 3, [SewingStep::Weaving, SewingStep::Ironing], $tools['loom']),
+            new Pattern('cushion', 'Coussin tissé', 2, [SewingStep::Weaving, SewingStep::Stitching, SewingStep::Buttons], $tools['loom']),
+        ];
+
+        foreach ($patterns as $pattern) {
+            $manager->persist($pattern);
         }
 
         $manager->flush();

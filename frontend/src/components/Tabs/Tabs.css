@@ -1,6 +1,6 @@
 .tabs {
   display: grid;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   gap: 6px;
 }
@@ -14,4 +14,11 @@
 .tabs button[aria-pressed='true'] {
   border-color: var(--ink);
   background: var(--gold);
+}
+
+@media (max-width: 380px) {
+  .tabs button {
+    padding-inline: 0;
+    font-size: 21px;
+  }
 }

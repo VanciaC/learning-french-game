@@ -135,6 +135,8 @@ Les deux refus sont différents. Un montant négatif est une erreur de programma
 
 C'est la suite logique de l'encapsulation : l'encapsulation cache la donnée, « tell, don't ask » met la décision au même endroit.
 
+Le stock suit la même règle : `UserMaterial::take(2)` retire deux unités, ou lance `NotEnoughMaterialException`. `CreationStarter` n'a pas besoin de comparer lui-même.
+
 Pour aller plus loin : [TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html), de Martin Fowler. Il explique aussi que ce n'est pas une règle absolue : lire une valeur pour l'afficher est normal.
 
 ### Enums
@@ -195,6 +197,8 @@ const selected = items.find((item) => item.code === selectedCode)
 
 Les données descendent par les props, les clics remontent par les fonctions. `VillagePage` fait pareil avec la carte et la boîte de dialogue. On ne remonte l'état que jusqu'au premier parent commun : pas besoin de contexte ici.
 
+Dans l'atelier, `WorkshopPage` garde le vêtement en préparation, car deux composants s'en servent : `SewingScene` le dessine en grand, `SewingPanel` le modifie. Il reste aussi en mémoire quand on change d'onglet.
+
 Pour aller plus loin : [Sharing State Between Components](https://react.dev/learn/sharing-state-between-components).
 
 ### Composition : une mise en page à remplir
@@ -234,6 +238,92 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 
 ## Les autres choix
 
+### Commencer un vêtement : tout ou rien
+
+Un vêtement en deux couleurs retire jusqu'à trois lignes de stock : le tissu, la deuxième couleur et le fil.
+
+```php
+$this->takeFromStock($user, $fabric, $color, 1);
+if (null !== $accentColor) {
+    $this->takeFromStock($user, $fabric, $accentColor, 1);
+}
+$this->takeFromStock($user, $this->findThread(), $threadColor, $pattern->getSpoolsWith($fabric));
+```
+
+**Pourquoi trois appels ?** Un coupon n'a qu'une couleur. Chaque appel vise donc une ligne différente de `user_material`. Le deuxième est sauté si le vêtement n'a qu'une couleur.
+
+**Et s'il manque du fil à la fin ?** Le tissu a déjà été retiré en mémoire, mais `NotEnoughMaterialException` annule la transaction : rien n'est enregistré. C'est ce que vérifie `testNothingIsTakenWhenThreadIsMissing`.
+
+**Le verrou est le même que pour les achats** : la ligne de la joueuse. Acheter du fil dans un onglet et coudre dans un autre se font donc l'un après l'autre.
+
+Une ligne de stock arrivée à zéro est supprimée. « Pas de ligne » veut dire « rien en stock » : il n'y a pas deux façons de dire la même chose.
+
+### Les matières partent au départ, pas à la fin
+
+On aurait pu retirer les matières quand le vêtement est fini. Mais on pourrait alors commencer trois manteaux avec le fil d'un seul. En les prenant au départ, un vêtement laissé en suspens a déjà ce qu'il lui faut.
+
+### Le modèle et la création sont deux choses
+
+`Pattern` est la recette, la même pour toutes les joueuses. `Creation` est le vêtement d'une joueuse, avec ses couleurs. C'est la même séparation que `Item` et `UserItem`.
+
+`Creation` ne copie ni le nom ni les étapes : elle pointe vers son modèle.
+
+**Pas de contrainte unique ici.** `UserItem` en a une, car on n'achète un outil qu'une fois. Mais coudre deux écharpes identiques est normal.
+
+**Pas de setter non plus.** `Pattern` et `Creation` reçoivent tout dans leur constructeur. Un vêtement commencé ne peut donc pas être incomplet, ni changer de tissu en route.
+
+`CreationRepository` charge le modèle et le tissu dans la même requête, avec `addSelect('p', 'f')`. Sans ça, chaque vêtement de la liste pourrait demander des requêtes en plus : c'est le problème « N+1 », déjà vu avec les quêtes.
+
+### La bobine de la soie est une donnée, pas un `if`
+
+La soie demande une bobine de plus. On aurait pu écrire `if ('silk' === $fabric->getCode())` dans `CreationStarter`. À la place, chaque matière a un nombre, `extraSpools`, et le calcul est le même pour toutes :
+
+```php
+return $this->spools + $fabric->getExtraSpools();
+```
+
+Un nouveau tissu difficile à coudre s'ajoute donc avec une donnée, sans modifier le service. C'est le « O » de SOLID : ouvert aux ajouts, fermé aux modifications.
+
+### Un refus du jeu ou une erreur de notre part ?
+
+`CreationStarter` peut lancer trois exceptions, qui ne veulent pas dire la même chose :
+
+- `PatternLockedException` et `NotEnoughMaterialException` sont des refus normaux du jeu. Le contrôleur les traduit en 409 ;
+- `LogicException`, si le fil n'existe pas dans la table `material`, veut dire que l'installation est incomplète. Personne ne la rattrape : la réponse est une 500, et l'erreur se voit dans les journaux.
+
+### Vérifier que le tissu est bien un tissu
+
+Le fil et les tissus sont dans la même table. Avec seulement l'`id`, on pourrait envoyer celui du fil et coudre un sac en bobines. `CreationController` cherche donc avec l'`id` **et** le type :
+
+```php
+$fabric = $em->getRepository(Material::class)->findOneBy([
+    'id' => $request->fabricId,
+    'type' => MaterialType::Fabric,
+]);
+```
+
+### Une liste d'enums dans une seule colonne
+
+Un modèle a plusieurs étapes, dans un ordre précis. Une table à part demanderait une jointure et une colonne pour l'ordre. Ici, la liste est courte, ne change pas et n'est jamais cherchée par étape : une colonne JSON suffit.
+
+```php
+#[ORM\Column(type: Types::JSON, enumType: SewingStep::class)]
+private array $steps,
+```
+
+Avec `enumType`, Doctrine transforme chaque texte de la liste en `SewingStep`. En base, on lit `["cutting", "stitching"]` ; en PHP, on manipule des enums.
+
+### Comparer deux champs dans la validation
+
+La deuxième couleur doit être différente de la première. Cette règle concerne deux champs de la même requête :
+
+```php
+#[Assert\NotIdenticalTo(propertyPath: 'color', message: 'Choisis une deuxième couleur différente.')]
+public ?Color $accentColor = null,
+```
+
+`propertyPath` dit à Symfony avec quel autre champ comparer. C'est la règle `different:color` de Laravel.
+
 ### Le gain est calculé, sauf dans l'historique
 
 Le gain d'une quête vaut `minutes × difficulté`. Il est calculé dans `Activity::getReward()`, donc il ne peut pas être en désaccord avec la durée ou la difficulté.
@@ -260,7 +350,7 @@ L'API envoie le résultat dans `capacities`. React l'affiche, mais ne connaît p
 `UserItem` et `UserMaterial` se ressemblent, mais ne disent pas la même chose :
 
 - un **outil** s'achète une fois : on l'a, ou pas ;
-- une **matière** a une couleur et une quantité, qui monte à l'achat et baissera avec la couture.
+- une **matière** a une couleur et une quantité, qui monte à l'achat et baisse avec la couture.
 
 Dans une seule table, un outil aurait une couleur et une quantité vides. La contrainte unique serait différente aussi : joueuse + outil d'un côté, joueuse + matière + couleur de l'autre.
 
@@ -422,7 +512,30 @@ Ces vérifications sont du confort. Le serveur refait les siennes, et c'est lui 
 
 `ColorPicker` montre des couleurs, `QuantityPicker` change un nombre, `MaterialIcon` dessine une matière. Aucun ne connaît l'API ni les sous. `MaterialAisle` les relie.
 
-L'intérêt : chaque fichier se lit en une minute, et on peut les réutiliser. L'atelier de couture aura sûrement besoin de choisir une couleur, lui aussi. C'est le « S » de SOLID, côté React.
+L'intérêt : chaque fichier se lit en une minute, et on peut les réutiliser. L'onglet « Couture » reprend ainsi `ColorPicker` et `Tabs`. C'est le « S » de SOLID, côté React.
+
+La couture avait besoin d'une chose en plus : griser les couleurs qui manquent. `ColorPicker` a donc reçu un paramètre facultatif, `needed`, qui vaut 0 par défaut. La mercerie ne le donne pas, et ses couleurs restent vives : on y vient justement pour les acheter.
+
+### Une même règle pour le bouton et pour la grille
+
+Un modèle est grisé quand on ne peut pas le commencer. Le bouton « Commencer » pose la même question. Écrire la règle deux fois risquerait de montrer un modèle en couleur avec un bouton bloqué.
+
+`getNeeds` et `getObstacle`, dans `needs.ts`, sont des fonctions pures. `SewingPanel` les utilise pour le modèle choisi, et en fait une fonction pour tous les autres :
+
+```tsx
+const findObstacle = (candidate: Pattern) =>
+  getObstacle(garment, candidate, getNeeds(garment, candidate, fabric, thread))
+```
+
+`PatternPicker` reçoit cette fonction en paramètre. Il ne connaît ni le stock ni les bobines : il demande « qu'est-ce qui bloque ce modèle ? », et grise s'il y a une réponse.
+
+Un modèle grisé reste cliquable, pour voir ce qu'il demande. Et comme toujours, c'est le serveur qui décide vraiment.
+
+### Le stock est relu, pas recalculé
+
+Après « Commencer », React pourrait soustraire lui-même le tissu et le fil. Mais il referait alors le travail de `CreationStarter`, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
+
+Si cette deuxième requête échoue, le vêtement est quand même commencé : le message le dit, au lieu d'annoncer un échec.
 
 ### Le rayon se recharge à chaque ouverture
 
@@ -464,6 +577,29 @@ Chaque tissu a sa forme et sa texture : trame et franges pour le lin, mailles po
 
 Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
 
+### Un vêtement en quatre couches
+
+Douze modèles, quatre tissus et quatorze couleurs à choisir jusqu'à trois fois : dessiner chaque combinaison est impossible. `GarmentIcon` reprend l'idée du masque, avec quatre couches superposées :
+
+1. **le tissu principal**, dans sa couleur ;
+2. **la deuxième couleur**, ou la même que le tissu s'il n'y en a qu'une ;
+3. **le fil** : broderies, rayures et franges ;
+4. **les ombres** : les contours, les plis et la texture du tissu.
+
+Les trois premières sont des masques, coloriés par le CSS. La quatrième est une vraie image, posée par-dessus.
+
+**Une planche au lieu de douze fichiers.** Chaque image contient les douze modèles côte à côte. Pour les ombres, il y a aussi une ligne par tissu. On agrandit la planche pour n'en voir qu'une case, puis on la décale jusqu'à la bonne :
+
+```ts
+function toPercent(position: number, count: number): string {
+  return `${(position / (count - 1)) * 100}%`
+}
+```
+
+Pourquoi `count - 1` ? En CSS, 0 % montre la première case et 100 % la dernière. Entre douze cases, il y a onze pas.
+
+L'ordre des modèles et des tissus dans `GarmentIcon.tsx` doit donc rester celui des images.
+
 ### Une fonction pour les trois actions de l'atelier
 
 Dans `useWorkshop`, acheter, déplacer et décorer ont les mêmes étapes : bloquer les boutons, essayer, afficher une erreur si besoin, débloquer. `run` écrit ces étapes une seule fois, et reçoit l'action à faire :
@@ -492,6 +628,8 @@ export type WorkshopItem = Omit<Item, 'code'> & { code: FurnitureCode }
 ```
 
 `Omit` reprend tout `Item` sauf `code`, puis on ajoute le nouveau `code`. Si `Item` reçoit un champ un jour, `WorkshopItem` l'aura aussi.
+
+Le `&` sert aussi pour la couture : `Garment` contient ce qu'il faut pour dessiner un vêtement, et `Creation` y ajoute `id`, `name` et `steps`. Un vêtement commencé peut donc être donné tel quel à `GarmentIcon`.
 
 ### L'ordre des meubles est celui de la liste
 
@@ -529,7 +667,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser` et `MaterialPurchaser` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
@@ -546,7 +684,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools` |
 | **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | Peu illustré : `User` respecte le contrat `UserInterface` de Symfony, mais on n'a pas encore de famille de classes à nous |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | Pas encore dans notre code. Symfony le fait : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
@@ -560,10 +698,12 @@ Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Trois outils seulement agissent déjà** : l'étagère, le panier et le rouet. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **Le stock ne sert pas encore.** On achète du fil et du tissu, mais on ne coud pas encore. Il est prévu qu'un vêtement prenne ses matières au départ, pour pouvoir le laisser en suspens.
+- **Quatre outils seulement agissent déjà** : l'étagère, le panier, le rouet et le métier à tisser. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **On commence un vêtement, mais on ne le finit pas encore.** Les étapes sont seulement affichées. Elles viendront avec les mini-jeux.
+- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand on pourra finir un vêtement, sinon la joueuse serait bloquée au premier.
+- **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
-- **Les outils, les décorations et les matières n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
+- **Les outils, les décorations, les matières et les modèles n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
 - **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.

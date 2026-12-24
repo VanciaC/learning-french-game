@@ -1,0 +1,102 @@
+import { useState } from 'react'
+import { useSewing } from '../../hooks/useSewing'
+import type { Garment, Pattern } from '../../types/Sewing'
+import { countSpools, getNeeds, getObstacle } from '../../workshop/needs'
+import { listSteps } from '../../workshop/steps'
+import ColorPicker from '../ColorPicker/ColorPicker'
+import CreationList from '../CreationList/CreationList'
+import PatternPicker from '../PatternPicker/PatternPicker'
+import Tabs from '../Tabs/Tabs'
+import './SewingPanel.css'
+
+type Part = 'color' | 'accentColor' | 'threadColor'
+
+const PARTS: { id: Part; name: string }[] = [
+  { id: 'color', name: 'Tissu' },
+  { id: 'accentColor', name: '2e couleur' },
+  { id: 'threadColor', name: 'Fil' },
+]
+
+type SewingPanelProps = {
+  garment: Garment
+  onChange: (garment: Garment) => void
+}
+
+function SewingPanel({ garment, onChange }: SewingPanelProps) {
+  const { patterns, materials, creations, error, busy, start } = useSewing()
+  const [part, setPart] = useState<Part>('color')
+
+  const fabrics = materials.filter(({ type }) => type === 'fabric')
+  const pattern = patterns.find(({ code }) => code === garment.pattern)
+  const fabric = fabrics.find(({ code }) => code === garment.fabric)
+  const thread = materials.find(({ type }) => type === 'thread')
+  if (!pattern || !fabric || !thread) return error && <p role="alert">{error}</p>
+
+  const needs = getNeeds(garment, pattern, fabric, thread)
+  const obstacle = getObstacle(garment, pattern, needs)
+  const findObstacle = (candidate: Pattern) =>
+    getObstacle(garment, candidate, getNeeds(garment, candidate, fabric, thread))
+
+  return (
+    <>
+      <PatternPicker
+        patterns={patterns}
+        garment={garment}
+        findObstacle={findObstacle}
+        onSelect={(code) => onChange({ ...garment, pattern: code })}
+      />
+
+      <section className="sewing-details">
+        <h3>{pattern.name}</h3>
+        <p>{listSteps(pattern.steps)}</p>
+
+        <ul className="sewing-needs" aria-label="Matières nécessaires">
+          {needs.map(({ label, owned, needed }) => (
+            <li key={label} className={owned < needed ? 'sewing-missing' : undefined}>
+              <span>{label}</span>
+              <span>{owned} / {needed}</span>
+            </li>
+          ))}
+        </ul>
+
+        <Tabs
+          label="Matière"
+          options={fabrics.map(({ code, name }) => ({ id: code, name }))}
+          selectedId={garment.fabric}
+          onSelect={(code) => onChange({ ...garment, fabric: code })}
+        />
+        <Tabs label="Partie à colorer" options={PARTS} selectedId={part} onSelect={setPart} />
+        <ColorPicker
+          stock={part === 'threadColor' ? thread.stock : fabric.stock}
+          selectedCode={garment[part]}
+          needed={part === 'threadColor' ? countSpools(pattern, fabric) : 1}
+          onSelect={(code) => onChange({ ...garment, [part]: code })}
+        />
+        {part === 'accentColor' && (
+          <button
+            type="button"
+            className="sewing-plain"
+            disabled={garment.accentColor === null}
+            onClick={() => onChange({ ...garment, accentColor: null })}
+          >
+            Une seule couleur
+          </button>
+        )}
+
+        <button
+          type="button"
+          className="main-button"
+          disabled={busy || obstacle !== null}
+          onClick={() => start(pattern.id, fabric.id, garment)}
+        >
+          {obstacle ?? 'Commencer'}
+        </button>
+        {error && <p role="alert">{error}</p>}
+      </section>
+
+      <CreationList creations={creations} />
+    </>
+  )
+}
+
+export default SewingPanel

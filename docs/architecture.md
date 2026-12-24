@@ -43,12 +43,12 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter un outil ou une matière.
+├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter un outil ou une matière, commencer un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
-├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, pas assez de sous).
+├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, pas assez de sous ou de matières).
 └── DataFixtures/   Les données de départ.
 ```
 
@@ -63,11 +63,11 @@ frontend/src/
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
 ├── pages/          Les pages : le village, la mercerie, l'atelier, la connexion et l'inscription.
-├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, l'atelier, les sous.
+├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, l'atelier, la couture, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
-├── workshop/       Les meubles de l'atelier (image et place) et les papiers peints.
-├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier.
+├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les étapes de couture et le calcul des matières nécessaires.
+├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier, la couture.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
@@ -104,6 +104,10 @@ erDiagram
     MATERIAL ||--o{ USER_MATERIAL : "est rangée dans"
     ITEM |o--o{ MATERIAL : "débloque"
     ITEM |o--o{ MATERIAL : "rend moitié moins chère"
+    ITEM |o--o{ PATTERN : "débloque"
+    USER ||--o{ CREATION : "commence"
+    PATTERN ||--o{ CREATION : "est cousu dans"
+    MATERIAL ||--o{ CREATION : "est le tissu de"
 
     USER {
         string email
@@ -154,10 +158,23 @@ erDiagram
         string name
         string description
         int price
+        int extra_spools
     }
     USER_MATERIAL {
         string color
         int quantity
+    }
+    PATTERN {
+        string code
+        string name
+        int spools
+        json steps
+    }
+    CREATION {
+        string color
+        string accent_color
+        string thread_color
+        datetime started_at
     }
 ```
 
@@ -171,7 +188,9 @@ En mots :
 - un **objet** (`Item`) est un outil, vendu à la mercerie, ou une décoration, vendue dans l'atelier ;
 - un **objet acheté** (`UserItem`) relie une joueuse à un objet, avec la date, le prix payé, et `placed`, qui dit s'il est posé dans l'atelier ;
 - une **matière** (`Material`) est du fil ou un tissu. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
-- un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur.
+- un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur ;
+- un **modèle** (`Pattern`) est un vêtement qu'on peut coudre : combien de bobines il demande, et ses étapes. Un outil peut le débloquer (le métier à tisser pour le plaid et le coussin) ;
+- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, et la couleur du fil.
 
 Il y a deux compteurs, à ne pas confondre :
 
@@ -419,3 +438,51 @@ sequenceDiagram
 5. **`useWorkshop`** met à jour l'objet dans sa liste. La pièce et la liste lisent les mêmes données : elles changent donc ensemble.
 
 Changer le papier peint suit le même chemin, avec `PATCH /api/me/workshop`. Acheter une décoration utilise la même route que les outils, `POST /api/items/{id}/buy` : l'objet acheté est posé tout de suite.
+
+## Le trajet d'un vêtement : choisir, puis commencer
+
+Dans l'onglet « Couture » de l'atelier, `useSewing` charge trois choses en même temps : les modèles (`GET /api/patterns`), les matières et le stock (`GET /api/materials`), et les vêtements déjà commencés (`GET /api/me/creations`).
+
+Tant que la joueuse choisit, rien ne passe par l'API : l'aperçu, la liste des matières et les modèles grisés sont calculés par React.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant I as SewingPanel
+    participant H as useSewing
+    participant A as api/sewing.ts
+    participant C as CreationController
+    participant M as CreationStarter
+    participant D as MySQL
+
+    J->>I: choisit un modèle, un tissu et des couleurs
+    I->>I: calcule ce qu'il faut et ce qui manque
+    J->>I: clique sur « Commencer »
+    I->>H: start(modèle, tissu, vêtement)
+    H->>A: startCreation(...)
+    A->>C: POST /api/patterns/id/start + token + JSON
+    C->>D: cherche le tissu
+    C->>M: start(user, pattern, fabric, couleurs)
+    M->>D: ouvre la transaction, verrouille la joueuse
+    M->>D: a-t-elle l'outil nécessaire ?
+    M->>D: retire le tissu, la 2e couleur, puis le fil
+    M->>D: enregistre la création
+    M-->>C: Creation
+    C-->>A: 201, le vêtement commencé
+    A-->>H: ajouté en haut de la liste
+    H->>A: fetchMaterials()
+    A-->>H: le stock à jour
+    H-->>J: le vêtement est « En cours »
+```
+
+Étape par étape :
+
+1. **`WorkshopPage`** retient le vêtement en préparation. Elle le donne à `SewingScene`, qui le dessine en grand, et à `SewingPanel`, qui permet de le changer.
+2. **`SewingPanel`** affiche ce qu'il faut, par exemple « Fil crème 1 / 2 ». S'il manque quelque chose, le bouton est gris et dit pourquoi.
+3. **Symfony** vérifie le token (sinon 401) et charge le modèle (sinon 404). `StartCreationRequest` vérifie que les couleurs existent et que les deux couleurs du tissu sont différentes (sinon 422).
+4. **`CreationController`** cherche la matière demandée, mais seulement parmi les tissus. Une bobine de fil n'est donc pas acceptée comme tissu : 404.
+5. **`CreationStarter`** ouvre une transaction, verrouille la joueuse et vérifie l'outil nécessaire.
+6. Il retire les matières du stock : un coupon par couleur, et les bobines du modèle, plus une si c'est de la soie. S'il en manque une seule, tout est annulé et la réponse est 409.
+7. **`useSewing`** ajoute le vêtement à la liste, puis recharge le stock.
+
+Les étapes (coupe, piqûre, tricot…) sont affichées, mais on ne peut pas encore les faire : elles arriveront avec les mini-jeux.
