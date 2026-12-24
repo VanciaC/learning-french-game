@@ -6,7 +6,6 @@ import { useCreation } from '../hooks/useCreation'
 import { GAMES } from '../minigames/games'
 import { getFlaws } from '../workshop/flaws'
 import { getQualityLevel } from '../workshop/quality'
-import { STEP_NAMES } from '../workshop/steps'
 
 function SewingGamePage() {
   const { id } = useParams()
@@ -15,9 +14,10 @@ function SewingGamePage() {
   if (!creation) return <div className="room-layout">{error && <p role="alert">{error}</p>}</div>
 
   const step = creation.currentStep
-  const info = step && GAMES[step]
 
-  if (step && info) {
+  if (step) {
+    const info = GAMES[step]
+
     return (
       <StepGame
         key={step}
@@ -39,9 +39,6 @@ function SewingGamePage() {
       shortcut={{ path: '/atelier?coin=couture', label: 'Retour à l’atelier' }}
       room={<SewingScene garment={creation} flaws={getFlaws(creation)} quality={creation.quality} />}
     >
-      {step && (
-        <p>Étape suivante : {STEP_NAMES[step]}. Ce mini-jeu arrive bientôt, ton vêtement t’attend à l’atelier.</p>
-      )}
       {level && (
         <section className="step-result">
           <h3>{level.title}</h3>

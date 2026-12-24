@@ -62,7 +62,7 @@ class AppFixtures extends Fixture
             ['shelf', 'Étagère à tissus', 'Range 10 tissus', 'Assez de tissu pour cinq vêtements. Elle débloque aussi la soie, qui se vend le plus cher.', 570],
             ['iron', 'Fer à vapeur', 'Repassage plus facile', 'La vapeur monte doucement : tu brûles beaucoup moins le tissu.', 680],
             ['mannequin', 'Mannequin', 'Ventes à +10 %', 'Tes créations sont mieux présentées : tout se vend 10 % plus cher.', 840],
-            ['wheel', 'Rouet', 'Mérinos à moitié prix', 'Tu files ta laine toi-même : le mérinos coûte moitié moins.', 1220],
+            ['wheel', 'Rouet', 'Tissage plus facile', 'Ton fil est plus régulier, donc le tissage pardonne plus. Et tu files ta laine : le mérinos coûte moitié moins.', 1220],
             ['loom', 'Métier à tisser', 'Débloque le tissage', 'Il débloque un nouveau mini-jeu, le tissage, et deux créations : le plaid et le coussin.', 1500],
             ['machine', 'Machine à coudre', 'Piqûre plus facile', 'Elle avance moins vite et pardonne plus d’écarts dans le mini-jeu de piqûre.', 1710],
         ];

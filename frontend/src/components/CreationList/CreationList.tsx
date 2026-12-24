@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { GAMES } from '../../minigames/games'
 import type { Creation } from '../../types/Sewing'
 import { getFlaws } from '../../workshop/flaws'
 import { getQualityLevel } from '../../workshop/quality'
@@ -18,11 +17,7 @@ function CreationProgress({ id, steps, currentStep, quality }: Creation) {
   return (
     <>
       <p>À faire : {listSteps(steps.slice(steps.indexOf(currentStep)))}</p>
-      {GAMES[currentStep] ? (
-        <Link to={`/atelier/creations/${id}`}>Continuer : {STEP_NAMES[currentStep]}</Link>
-      ) : (
-        <p>Le mini-jeu {STEP_NAMES[currentStep]} arrive bientôt.</p>
-      )}
+      <Link to={`/atelier/creations/${id}`}>Continuer : {STEP_NAMES[currentStep]}</Link>
     </>
   )
 }

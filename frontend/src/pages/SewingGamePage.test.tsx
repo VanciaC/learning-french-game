@@ -46,10 +46,11 @@ it('affiche la qualité d’un vêtement fini', async () => {
   expect(screen.getByRole('heading', { name: 'Superbe' })).toBeInTheDocument()
 })
 
-it('prévient quand l’étape n’a pas encore son mini-jeu', async () => {
+it('lance le mini-jeu de l’étape en cours', async () => {
   openGarment({ ...TOTE, steps: ['weaving'], currentStep: 'weaving' })
 
-  expect(await screen.findByText(/Étape suivante : Tissage.*arrive bientôt/)).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Tissage' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'C’est parti' })).toBeInTheDocument()
 })
 
 it('refuse un vêtement inconnu', async () => {

@@ -7,21 +7,27 @@ import type { GameOptions, MiniGame } from './MiniGame'
 import { StitchingGame } from './stitching/StitchingGame'
 import { IroningGame } from './ironing/IroningGame'
 import { EmbroideryGame } from './embroidery/EmbroideryGame'
+import { WeavingGame } from './weaving/WeavingGame'
 
 export type GameInfo = {
   goal: string
   controls: string
+  /** L'erreur qui bloque la note sous 50. */
+  bigMistake: string
   toolCode: ItemCode
   toolEffect: string
+  /** Ce que chaque tissu change dans ce jeu, quand il ne joue pas seulement sur la vitesse. */
+  fabricNotes?: Record<string, string>
   create: (options: GameOptions) => MiniGame
 }
 
-/** Partial : une étape absente d'ici n'a pas encore son mini-jeu. */
-export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
+/** Un jeu par étape : TypeScript refuse de compiler s'il en manque un. */
+export const GAMES: Record<SewingStep, GameInfo> = {
   cutting: {
     goal: 'Découpe ton tissu en suivant le trait de craie. Plus tu restes dans la bande claire, meilleure est ta note.',
     controls:
       'Pars du rond jaune et suis le trait en gardant le doigt ou la souris appuyés. Tu peux lâcher, puis repartir du rond. Au clavier, utilise les flèches.',
+    bigMistake: 'un grand coup de ciseaux loin du trait fait un trou',
     toolCode: 'scissors',
     toolEffect: 'la bande claire autour du trait est presque deux fois plus large, et tu as plus de temps.',
     create: (options) => new CuttingGame(options),
@@ -30,22 +36,25 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     goal: 'Le tissu avance tout seul. Garde la bande claire sous l’aiguille jusqu’au bout.',
     controls:
       'Si la ligne part à droite, appuie sur la moitié droite de l’image ou sur la flèche droite. Si elle part à gauche, fais pareil à gauche. Relâche pour aller tout droit. Le voyant de la machine est vert quand tu es sur la ligne.',
+    bigMistake: 'une couture qui reste longtemps loin de la bande s’ouvre',
     toolCode: 'machine',
     toolEffect: 'la bande claire est presque deux fois plus large, et le tissu avance moins vite.',
     create: (options) => new StitchingGame(options),
   },
   knitting: {
-    goal: 'Les mailles arrivent une par une. Tricote chacune au moment où elle passe dans le cadre.',
+    goal: 'Tricote maille par maille, comme en vrai : pique, enroule le fil, tire la boucle, et lâche la maille.',
     controls:
-      'Un V est une maille endroit : appuie à gauche de l’image ou sur la flèche gauche. Un tiret est une maille envers : appuie à droite ou sur la flèche droite. Le motif et le rythme changent à chaque partie. Les tissus précieux vont plus vite.',
+      'Garde le doigt ou la souris appuyés et guide l’aiguille droite de rond en rond, en un seul geste. Pour une maille envers (le tiret), le tour se fait dans l’autre sens. Au clavier, suis les flèches dessinées dans les ronds. Si tu lâches au milieu ou si tu tardes trop, la maille tombe et file : appuie vite dessus, ou sur la barre d’espace, pour la rattraper.',
+    bigMistake: 'avec près d’un tiers des mailles perdues, le tricot est troué',
     toolCode: 'needles',
-    toolEffect: 'le cadre est plus large, et les mailles arrivent moins vite.',
+    toolEffect: 'les ronds sont presque deux fois plus grands, et tu as plus de temps par maille.',
     create: (options) => new KnittingGame(options),
   },
   buttons: {
     goal: 'L’aiguille va et vient au-dessus du bouton. Pique quand elle passe sur le trou jaune.',
     controls:
       'Appuie n’importe où sur l’image, ou sur la barre d’espace. Pique les trous l’un après l’autre, puis le tissu glisse vers le bouton suivant. La place et la vitesse changent à chaque bouton.',
+    bigMistake: 'avec près d’un tiers des trous manqués, les boutons ne tiennent plus',
     toolCode: 'gauge',
     toolEffect: 'les trous jaunes sont plus grands, et l’aiguille va moins vite.',
     create: (options) => new ButtonsGame(options),
@@ -53,7 +62,8 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
   ironing: {
     goal: 'Repasse chaque pli : chauffe le fer, puis lâche quand la jauge est dans la zone verte.',
     controls:
-      'Garde le doigt, la souris ou la barre d’espace appuyés pour chauffer, et relâche pour lever le fer. Pas assez chaud, le pli reste. Trop chaud, le tissu brûle. La zone et la vitesse changent à chaque pli.',
+      'Garde le doigt, la souris ou la barre d’espace appuyés pour chauffer, et relâche pour lever le fer. Pas assez chaud, le pli reste et le vêtement est froissé. Un peu trop chaud, le tissu roussit et tu perds des points. Beaucoup trop chaud, il brûle, et c’est bien plus grave. La zone et la vitesse changent à chaque pli.',
+    bigMistake: 'un pli vraiment brûlé, fer beaucoup trop chaud, laisse une trace',
     toolCode: 'iron',
     toolEffect: 'la zone verte est presque deux fois plus grande, et il chauffe moins vite.',
     create: (options) => new IroningGame(options),
@@ -62,8 +72,24 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     goal: 'Mémorise le motif avant qu’il disparaisse, puis brode-le au point de croix.',
     controls:
       'Appuie sur une case pour y poser une croix, et appuie encore pour l’enlever. Au clavier, déplace-toi avec les flèches et brode avec la barre d’espace. La partie finit quand tu as posé toutes les croix : une croix mal placée coûte des points. Astuce : la moitié droite est le reflet de la gauche.',
+    bigMistake: 'avec près d’un tiers du motif raté, on ne le reconnaît plus',
     toolCode: 'hoop',
     toolEffect: 'tu vois le motif presque deux fois plus longtemps, et tu as plus de temps pour le broder.',
     create: (options) => new EmbroideryGame(options),
+  },
+  weaving: {
+    goal: 'Tisse rang par rang, comme sur un vrai métier : une pédale pour écarter les fils, la navette passe, et le peigne tasse.',
+    controls:
+      'Regarde le carton à droite : le carré de la ligne jaune te dit quelle pédale enfoncer. Choisis avant que la ligne se vide : appuie dessus, ou sur la flèche gauche ou droite. La navette part. Quand elle arrive dans la zone verte, tape le peigne au milieu, ou la barre d’espace. La navette va de plus en plus vite, et le motif change à chaque partie.',
+    bigMistake: 'avec près d’un tiers des rangs ratés, le tissu est troué',
+    toolCode: 'wheel',
+    toolEffect: 'ton fil est plus régulier. La zone verte est presque deux fois plus large, et la navette va moins vite.',
+    fabricNotes: {
+      cotton: 'Coton : la navette avance d’un pas régulier. L’idéal pour apprendre.',
+      linen: 'Lin : le fil est raide, la navette avance par à-coups.',
+      merino: 'Mérinos : la laine accroche. La navette ralentit au milieu, puis repart d’un coup.',
+      silk: 'Soie : ça glisse ! La navette accélère jusqu’au bout, et la zone verte est toute petite.',
+    },
+    create: (options) => new WeavingGame(options),
   },
 }
