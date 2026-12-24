@@ -21,6 +21,7 @@ learning-french-game/
 ├── backend/            # API Symfony
 ├── frontend/           # App React (Vite)
 ├── docker/nginx/       # Config Nginx
+├── scripts/            # Commandes utiles en développement
 └── docker-compose.yaml
 ```
 
@@ -60,6 +61,14 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 - Front : http://localhost:5173
 - API : http://localhost:8000/api/hello
 
+## Remplir le stock pour tester la couture
+
+**Efface tous les vêtements commencés**, puis donne à chaque compte 20 bobines et 5 coupons de chaque tissu, dans toutes les couleurs. Les comptes, les sous et les outils restent.
+
+```bash
+./scripts/refill-stock.sh
+```
+
 ## Tests
 
 ```bash
@@ -95,8 +104,14 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Fils et tissus : quatorze couleurs, stock limité, `GET /api/materials` et `POST /api/materials/{id}/buy`
 - [x] Atelier : décorer sa pièce, ranger ses outils et changer le papier peint, `/api/me/workshop` et `PATCH /api/me/items/{id}`
 - [x] Confection : choisir un modèle, ses matières et ses couleurs, puis commencer un vêtement, `GET /api/patterns` et `POST /api/patterns/{id}/start`
-- [ ] Finir un vêtement étape par étape, avec un nombre limité de vêtements en suspens
-- [ ] Effets des outils dans les mini-jeux
-- [ ] Mini-jeux
+- [ ] Mini-jeux de couture : un par étape, `POST /api/me/creations/{id}/steps`
+  - [x] Coupe, avec l'effet des ciseaux de tailleur
+  - [ ] Piqûre
+  - [ ] Tricot
+  - [ ] Broderie
+  - [ ] Boutons
+  - [ ] Repassage
+  - [ ] Tissage
+- [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
 - [ ] Correction des exercices par IA
 - [ ] Déploiement

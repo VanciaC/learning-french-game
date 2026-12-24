@@ -224,6 +224,44 @@ Pour aller plus loin : [Sharing State Between Components](https://react.dev/lear
 
 Pour aller plus loin : [Passing JSX as children](https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children).
 
+### Strategy et fabrique : un mini-jeu par étape
+
+**Le problème.** Il y aura sept mini-jeux. Ils ont tous une image, un temps et une note, mais des règles différentes. Avec un seul composant, on aurait un `if (étape === 'cutting')` à chaque endroit : dans le dessin, la souris, la note… et chaque nouveau jeu risquerait de casser les autres.
+
+**L'intérêt.** Le pattern **Strategy** met chaque façon de faire dans sa propre classe, derrière un même contrat. Le code qui les utilise ne sait pas laquelle il a reçue. C'est comme une prise électrique : elle ne sait pas quel appareil est branché.
+
+**Comment ça marche ici.** Le contrat est l'interface `MiniGame` :
+
+```ts
+export interface MiniGame {
+  readonly progress: number
+  readonly secondsLeft: number
+  readonly score: number | null
+
+  update(seconds: number): void
+  draw(ctx: CanvasRenderingContext2D): void
+  // … press, moveTo, release, keyDown, keyUp
+}
+```
+
+`CuttingGame` remplit ce contrat avec `implements MiniGame`. `MiniGameCanvas` appelle `update` et `draw` sans savoir qu'il s'agit de couper du tissu.
+
+**Et la fabrique ?** Une fabrique est une fonction qui crée le bon objet à notre place. `GAMES` en associe une à chaque étape :
+
+```ts
+cutting: {
+  goal: 'Découpe ton tissu en suivant le trait de craie. …',
+  toolCode: 'scissors',
+  create: (options) => new CuttingGame(options),
+},
+```
+
+`StepGame` appelle `info.create(...)` à chaque nouvelle partie, sans connaître la classe.
+
+**Pour ajouter un jeu** : écrire une classe qui respecte `MiniGame`, puis ajouter une entrée dans `GAMES`. `MiniGameCanvas`, `StepGame` et `CreationList` ne changent pas. C'est le « O » de SOLID.
+
+`GAMES` est de type `Partial<Record<SewingStep, GameInfo>>`. `Record` demanderait un jeu pour les sept étapes. Avec `Partial`, certaines peuvent manquer, et TypeScript oblige à prévoir ce cas : c'est là qu'on affiche « arrive bientôt ».
+
 ### Fonction pure
 
 **Le problème.** Un calcul mélangé à l'affichage est difficile à vérifier : il faut simuler un écran pour le tester.
@@ -301,6 +339,30 @@ $fabric = $em->getRepository(Material::class)->findOneBy([
     'type' => MaterialType::Fabric,
 ]);
 ```
+
+### On enregistre les notes, pas l'étape en cours
+
+`Creation` garde une seule liste : les notes déjà obtenues. L'étape à faire s'en déduit. Avec deux notes, on en est à la troisième étape du modèle :
+
+```php
+return $this->pattern->getSteps()[count($this->scores)] ?? null;
+```
+
+Une colonne `current_step` en plus pourrait contredire les notes. Ici, c'est impossible. La qualité est calculée de la même façon : c'est la moyenne des notes, donnée seulement quand tout est fini.
+
+### La règle est dans l'entité, sans service
+
+`completeStep()` n'a besoin que du vêtement lui-même : ni stock, ni sous, ni autre table. La règle est donc dans `Creation`, comme `spendCoins()` dans `User`. `CreationStarter`, lui, est un service parce qu'il relie la joueuse, ses outils, son stock et le vêtement.
+
+Autre intérêt : `CreationTest` vérifie la règle sans base de données ni requête HTTP. C'est un vrai test unitaire, et il est très rapide.
+
+### Pourquoi React envoie le nom de l'étape
+
+Le serveur connaît déjà l'étape en cours, donc la note seule pourrait suffire. Mais imagine un double envoi de la coupe : la deuxième requête compterait comme note de la piqûre. En envoyant `cutting`, la deuxième est refusée avec une 409.
+
+### 404 plutôt que 403 pour le vêtement d'une autre
+
+Une 403 dirait « ce vêtement existe, mais il n'est pas à toi ». C'est déjà une information. Avec une 404, on ne peut pas deviner quels numéros existent. C'est la même protection contre l'IDOR que pour les objets.
 
 ### Une liste d'enums dans une seule colonne
 
@@ -577,6 +639,54 @@ Chaque tissu a sa forme et sa texture : trame et franges pour le lin, mailles po
 
 Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
 
+### Le jeu vit en dehors de l'état de React
+
+Un mini-jeu change environ 60 fois par seconde. Si la position des ciseaux et chaque point de la coupe étaient dans un `useState`, React recalculerait l'écran à chaque mouvement de souris.
+
+`CuttingGame` est donc une classe normale, qui garde ses propres données et se dessine dans un `<canvas>`. React ne retient que ce qu'il affiche lui-même : le pourcentage et les secondes. Ces deux nombres changent peu, et React ne redessine rien quand on lui redonne la même valeur.
+
+### Une boucle qui suit l'écran, avec `requestAnimationFrame`
+
+`requestAnimationFrame` demande au navigateur d'appeler une fonction juste avant la prochaine image. À la fin, la fonction se redemande elle-même : c'est la boucle du jeu.
+
+Tous les écrans n'ont pas la même vitesse : 60 images par seconde, ou 120. Le jeu ne compte donc pas les images, il reçoit le **temps écoulé** depuis la dernière. Dix secondes durent dix secondes partout.
+
+Ce temps est limité à 0,05 seconde par image. Si la joueuse change d'onglet, le navigateur arrête la boucle. Sans cette limite, tout le temps passé ailleurs serait compté d'un coup au retour.
+
+Quand le composant disparaît, `cancelAnimationFrame` arrête la boucle. Sinon, elle continuerait dans le vide.
+
+Pour aller plus loin : [requestAnimationFrame](https://developer.mozilla.org/fr/docs/Web/API/Window/requestAnimationFrame).
+
+### `useEffectEvent`, pour ne pas relancer la boucle
+
+La boucle est dans un `useEffect`, et elle appelle `onFinish` à la fin. Or `StepGame` recrée cette fonction à chaque affichage. Si elle était dans les dépendances de l'effet, la boucle s'arrêterait et repartirait sans raison.
+
+`useEffectEvent` donne une fonction qui appelle toujours la dernière version de `onFinish`, sans être une dépendance. L'effet ne dépend plus que de ce qui compte : le jeu, et s'il tourne.
+
+Pour aller plus loin : [useEffectEvent](https://react.dev/reference/react/useEffectEvent).
+
+### Repartir de zéro avec `key`
+
+`SewingGamePage` écrit `<StepGame key={step} … />`. Quand l'étape change, la `key` change, et React crée un composant tout neuf : la note et les messages de l'étape d'avant disparaissent. Sans `key`, il faudrait remettre chaque `useState` à zéro à la main.
+
+### Comment la note de la coupe est calculée
+
+Le trait est une suite de points, espacés de deux pixels. À chaque mouvement, les ciseaux avancent jusqu'au point le plus proche, et chaque point rapporte de 0 à 1 selon la distance.
+
+Au début, couper n'importe où donnait quand même 15 % : les petits bouts proches du trait rapportaient, et tout le reste était gratuit. Ce qui est coupé loin du trait est donc maintenant retiré :
+
+```ts
+Math.max(0, this.precision - this.wasted) / this.lastIndex
+```
+
+**L'écart est mesuré en longueur, pas en nombre de mouvements.** Une souris lente envoie beaucoup plus de positions qu'une souris rapide pour le même chemin. Les compter punirait la lenteur.
+
+Le tissu change la difficulté : le coton pardonne plus, la soie moins. Les ciseaux de tailleur donnent plus de temps et pardonnent plus d'écart.
+
+### S'entraîner ne laisse aucune trace
+
+« M'entraîner d'abord » lance exactement le même jeu. La seule différence est une ligne de `StepGame` : la note n'est envoyée que si ce n'est pas un essai. Une vraie note, elle, est définitive : la joueuse peut donc apprendre sans risque.
+
 ### Un vêtement en quatre couches
 
 Douze modèles, quatre tissus et quatorze couleurs à choisir jusqu'à trois fois : dessiner chaque combinaison est impossible. `GarmentIcon` reprend l'idée du masque, avec quatre couches superposées :
@@ -669,6 +779,8 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
+`MiniGame` est l'exception, et elle se justifie : un seul jeu existe, mais six autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
+
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
 ### Le style est vérifié par un outil
@@ -684,23 +796,25 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | Peu illustré : `User` respecte le contrat `UserInterface` de Symfony, mais on n'a pas encore de famille de classes à nous |
-| **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | Pas encore dans notre code. Symfony le fait : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame` est le premier d'une famille de sept |
+| **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
-Deux patterns sont **prévus, mais pas encore codés**. Ils illustreront mieux O, L et I :
+Deux patterns sont **prévus, mais pas encore codés** :
 
-- **Strategy** pour les exercices : chaque type d'exercice aura sa façon de corriger, derrière une même interface ;
+- **Strategy**, déjà utilisé pour les mini-jeux, servira aussi pour les exercices : chaque type d'exercice aura sa façon de corriger, derrière une même interface ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
 ## Limites connues
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Quatre outils seulement agissent déjà** : l'étagère, le panier, le rouet et le métier à tisser. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **On commence un vêtement, mais on ne le finit pas encore.** Les étapes sont seulement affichées. Elles viendront avec les mini-jeux.
-- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand on pourra finir un vêtement, sinon la joueuse serait bloquée au premier.
+- **Cinq outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser et les ciseaux de tailleur. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **Seule la coupe a son mini-jeu.** Tous les modèles ont au moins une autre étape : aucun vêtement ne peut donc encore être fini.
+- **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
+- **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
+- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.
 - **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
 - **Les outils, les décorations, les matières et les modèles n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
