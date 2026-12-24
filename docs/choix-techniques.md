@@ -157,11 +157,12 @@ private function getMaxPerGarment(): int
     return match ($this) {
         self::Fabric => 2,
         self::Thread => 4,
+        self::Button => 1,
     };
 }
 ```
 
-Sans ça, on aurait des `if ($type === 'fabric')` dans plusieurs classes. Ici, tout ce qui dépend du type est au même endroit. Et si on ajoute un type en oubliant une ligne du `match`, PHP lance une erreur au lieu de continuer avec une mauvaise valeur.
+Sans ça, on aurait des `if ($type === 'fabric')` dans plusieurs classes. Ici, tout ce qui dépend du type est au même endroit. Et si on ajoute un type en oubliant une ligne du `match`, PHP lance une erreur au lieu de continuer avec une mauvaise valeur. Les boutons l'ont montré : deux lignes dans cet enum, une donnée dans la table `material`, et l'achat, le stock et la place marchaient déjà. `MaterialPurchaser` n'a pas changé d'une ligne : c'est le « O » de SOLID.
 
 Avec Laravel, c'est le même enum PHP, branché avec `$casts` dans le modèle.
 
@@ -278,23 +279,41 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 
 ### Commencer un vêtement : tout ou rien
 
-Un vêtement en deux couleurs retire jusqu'à trois lignes de stock : le tissu, la deuxième couleur et le fil.
+Un vêtement en deux couleurs retire jusqu'à quatre lignes de stock : le tissu, la deuxième couleur, le fil et les boutons.
 
 ```php
 $this->takeFromStock($user, $fabric, $color, 1);
 if (null !== $accentColor) {
     $this->takeFromStock($user, $fabric, $accentColor, 1);
 }
-$this->takeFromStock($user, $this->findThread(), $threadColor, $pattern->getSpoolsWith($fabric));
+$this->takeFromStock($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
+if (null !== $buttonColor) {
+    $this->takeFromStock($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
+}
 ```
 
-**Pourquoi trois appels ?** Un coupon n'a qu'une couleur. Chaque appel vise donc une ligne différente de `user_material`. Le deuxième est sauté si le vêtement n'a qu'une couleur.
+**Pourquoi quatre appels ?** Un coupon n'a qu'une couleur. Chaque appel vise donc une ligne différente de `user_material`. Le deuxième est sauté si le vêtement n'a qu'une couleur, le dernier s'il n'a pas de boutons.
 
 **Et s'il manque du fil à la fin ?** Le tissu a déjà été retiré en mémoire, mais `NotEnoughMaterialException` annule la transaction : rien n'est enregistré. C'est ce que vérifie `testNothingIsTakenWhenThreadIsMissing`.
 
 **Le verrou est le même que pour les achats** : la ligne de la joueuse. Acheter du fil dans un onglet et coudre dans un autre se font donc l'un après l'autre.
 
 Une ligne de stock arrivée à zéro est supprimée. « Pas de ligne » veut dire « rien en stock » : il n'y a pas deux façons de dire la même chose.
+
+### La couleur des boutons : obligatoire, ou ignorée
+
+Une écharpe n'a pas de boutons, un gilet en a toujours. `StartCreationRequest` ne peut pas le vérifier : elle ne connaît pas le modèle. C'est donc `CreationStarter` qui décide, avec `$pattern->hasButtons()` :
+
+- le modèle a des boutons, mais aucune couleur n'est envoyée : `MissingButtonColorException`, traduite en 422 ;
+- il n'en a pas : la couleur est remplacée par `null`, et aucune planche n'est retirée du stock.
+
+`hasButtons()` regarde si le modèle a l'étape `buttons`. On n'enregistre pas cette information à part : elle ne peut donc pas contredire la liste des étapes.
+
+### Les boutons arrivent par la migration
+
+Les autres matières viennent des fixtures. Mais les recharger vide la base, comptes compris. La migration ajoute donc elle-même la ligne « Boutons », et une base déjà remplie la reçoit sans rien perdre. Les fixtures la contiennent aussi : elles vident la table avant de la remplir, il n'y a donc pas de doublon.
+
+Dans `creation`, `button_color` peut être vide : les vêtements commencés avant n'en ont pas. Leurs boutons sont dessinés en moutarde.
 
 ### Les matières partent au départ, pas à la fin
 
@@ -324,14 +343,15 @@ Un nouveau tissu difficile à coudre s'ajoute donc avec une donnée, sans modifi
 
 ### Un refus du jeu ou une erreur de notre part ?
 
-`CreationStarter` peut lancer trois exceptions, qui ne veulent pas dire la même chose :
+`CreationStarter` peut lancer quatre exceptions, qui ne veulent pas dire la même chose :
 
 - `PatternLockedException` et `NotEnoughMaterialException` sont des refus normaux du jeu. Le contrôleur les traduit en 409 ;
-- `LogicException`, si le fil n'existe pas dans la table `material`, veut dire que l'installation est incomplète. Personne ne la rattrape : la réponse est une 500, et l'erreur se voit dans les journaux.
+- `MissingButtonColorException` est une demande incomplète : 422 ;
+- `LogicException`, si le fil ou les boutons n'existent pas dans la table `material`, veut dire que l'installation est incomplète. Personne ne la rattrape : la réponse est une 500, et l'erreur se voit dans les journaux.
 
 ### Vérifier que le tissu est bien un tissu
 
-Le fil et les tissus sont dans la même table. Avec seulement l'`id`, on pourrait envoyer celui du fil et coudre un sac en bobines. `CreationController` cherche donc avec l'`id` **et** le type :
+Le fil, les tissus et les boutons sont dans la même table. Avec seulement l'`id`, on pourrait envoyer celui du fil et coudre un sac en bobines. `CreationController` cherche donc avec l'`id` **et** le type :
 
 ```php
 $fabric = $em->getRepository(Material::class)->findOneBy([
@@ -400,6 +420,7 @@ Une joueuse doit toujours pouvoir coudre au moins un vêtement. La place se comp
 | --- | --- | --- | --- |
 | Tissu | 2 coupons | 10 coupons | Étagère à tissus |
 | Fil | 4 bobines | 20 bobines | Panier à bobines |
+| Boutons | 1 planche | 5 planches | Panier à bobines |
 
 Pourquoi 2 coupons ? Un coupon n'a qu'une couleur. Avec un seul, un sac bicolore serait impossible sans l'étagère.
 
@@ -586,16 +607,32 @@ Un modèle est grisé quand on ne peut pas le commencer. Le bouton « Commencer 
 
 ```tsx
 const findObstacle = (candidate: Pattern) =>
-  getObstacle(garment, candidate, getNeeds(garment, candidate, fabric, thread))
+  getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
 ```
+
+`supplies` regroupe le tissu, le fil et les boutons : une matière de plus n'ajoute donc pas de paramètre.
 
 `PatternPicker` reçoit cette fonction en paramètre. Il ne connaît ni le stock ni les bobines : il demande « qu'est-ce qui bloque ce modèle ? », et grise s'il y a une réponse.
 
 Un modèle grisé reste cliquable, pour voir ce qu'il demande. Et comme toujours, c'est le serveur qui décide vraiment.
 
+### L'onglet affiché est calculé, sans `useEffect`
+
+L'onglet « Boutons » n'existe que pour les modèles qui en ont. Que faire si la joueuse est sur cet onglet, puis choisit une écharpe ? On pourrait surveiller le modèle avec un `useEffect` et changer d'onglet. Mais React afficherait d'abord un onglet qui n'existe plus, puis corrigerait.
+
+`SewingPanel` calcule plutôt l'onglet pendant l'affichage :
+
+```tsx
+const part = parts.some(({ id }) => id === selectedPart) ? selectedPart : 'color'
+```
+
+Si l'onglet choisi n'existe pas pour ce modèle, c'est « Tissu » qui s'affiche. Et si elle revient au gilet, elle retrouve l'onglet « Boutons ».
+
+Pour aller plus loin : [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect).
+
 ### Le stock est relu, pas recalculé
 
-Après « Commencer », React pourrait soustraire lui-même le tissu et le fil. Mais il referait alors le travail de `CreationStarter`, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
+Après « Commencer », React pourrait soustraire lui-même le tissu, le fil et les boutons. Mais il referait alors le travail de `CreationStarter`, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
 
 Si cette deuxième requête échoue, le vêtement est quand même commencé : le message le dit, au lieu d'annoncer un échec.
 
@@ -626,7 +663,7 @@ Pour aller plus loin : [Literal Types](https://www.typescriptlang.org/docs/handb
 
 ### Une seule image pour toutes les couleurs
 
-Avec quatorze couleurs, une bobine et quatre tissus, il faudrait 70 images. On en a dix : pour chaque matière, un dessin et un **masque**.
+Avec quatorze couleurs, une bobine, quatre tissus et une planche de boutons, il faudrait 84 images. On en a douze : pour chaque matière, un dessin et un **masque**.
 
 Le masque est la silhouette de la partie à colorer. `MaterialIcon` superpose deux couches :
 
@@ -723,11 +760,19 @@ Les mailles défilent vers un cadre. Un V se tricote à gauche, un tiret à droi
 
 **Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient la touche appuyée dans `pressed` et ignore les répétitions, sinon il suffirait de laisser le doigt dessus.
 
-### La vitesse selon le tissu, pour le tricot seulement
+### La vitesse selon le tissu
 
-Au tricot, la soie file plus vite que le coton, avec `getFabricTempo()`. Les aiguilles en bambou, elles, ralentissent le rang et pardonnent plus d'écart.
+Au tricot et aux boutons, la soie va plus vite que le coton, avec `getFabricTempo()`. L'outil du jeu, lui, ralentit la partie et pardonne plus d'écart.
 
 La piqûre n'utilise pas cette vitesse. Sa ligne la plus courte dure 8 secondes, le minimum voulu : en soie, elle passerait en dessous. Le tissu y change seulement l'écart pardonné.
+
+### Les boutons : piquer au bon moment
+
+L'aiguille va et vient au-dessus du bouton. Sa place se calcule à partir du chemin parcouru, avec un reste de division (`%`) : après un aller-retour, le calcul repart de zéro. Il n'y a ni sens à retenir, ni rebond à gérer au bord.
+
+Comme au tricot, une liste suffit : `stitches`, les points déjà faits. Leur nombre donne le bouton et le trou en cours. Entre deux boutons, le tissu glisse pendant une demi-seconde et les appuis sont ignorés.
+
+**La note suit ce qu'on voit.** Au début, piquer à côté pouvait donner 100 % : avec la jauge, l'écart pardonné dépassait le rond jaune, qui fait 6 pixels de rayon. Maintenant, sur du lin et sans la jauge, la note baisse au-delà de 2,5 pixels et tombe à 0 à 7,5. Un test pique exprès à côté, avec la jauge, et doit obtenir 0.
 
 ### Du hasard, mais parmi des choix écrits à l'avance
 
@@ -738,7 +783,7 @@ Refaire toujours le même rang devient vite ennuyeux. Mais avec des mailles et d
 - un motif pour toute la partie, avec un point de départ au hasard, puis répété ;
 - une suite d'écarts, puis une autre dès que la première est finie.
 
-La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter un rythme, on ajoute une liste.
+La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter un rythme, on ajoute une liste. Les boutons font pareil, avec cinq places et trois vitesses.
 
 ### `random` en paramètre, pour des tests fiables
 
@@ -750,7 +795,7 @@ La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter
 export function getRow(pattern: string, random = Math.random): Row
 ```
 
-Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()` fait pareil.
+Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()` et `getButtonRow()` font pareil.
 
 **L'intérêt.** C'est une petite **injection de dépendance** : la fonction reçoit ce dont elle a besoin au lieu d'aller le chercher. Symfony fait la même chose quand il donne ses services à un constructeur.
 
@@ -764,9 +809,15 @@ Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il
 
 Avec un deuxième jeu, deux choses étaient à écrire en double : le dessin du tissu et la façon de noter un écart. Elles sont sorties de la coupe, dans `drawCloth.ts` et `difficulty.ts`. La soie est ainsi plus difficile partout, avec le même réglage.
 
-Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot attend un appui au bon moment. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot et les boutons attendent un appui au bon moment. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
 
-**Une méthode vide, est-ce grave ?** Au tricot, bouger la souris ne sert à rien : `moveTo()` est donc vide. C'est un signe que l'interface est un peu large pour ce jeu. Tant qu'il n'y a qu'une méthode vide, la garder est plus simple que de découper l'interface. Si les prochains jeux en ont plusieurs, on séparera la souris du clavier : c'est le « I » de SOLID.
+**`moveTo` est facultative.** Seule la coupe suit la souris. Au tricot, `moveTo()` était une méthode vide, et les boutons en auraient eu une deuxième : l'interface demandait trop. Un `?` règle le problème, et les jeux qui n'en ont pas besoin ne l'écrivent plus :
+
+```ts
+moveTo?(point: Point): void
+```
+
+`MiniGameCanvas` l'appelle avec `game.moveTo?.(point)` : si la méthode n'existe pas, il ne se passe rien. C'est le « I » de SOLID : ne pas obliger une classe à écrire ce dont elle ne se sert pas.
 
 ### Le compte à rebours est dans `MiniGameCanvas`
 
@@ -778,16 +829,17 @@ Pendant ce temps, `update()` n'est pas appelé et les clics sont ignorés : le j
 
 « M'entraîner d'abord » lance exactement le même jeu. La seule différence est une ligne de `StepGame` : la note n'est envoyée que si ce n'est pas un essai. Une vraie note, elle, est définitive : la joueuse peut donc apprendre sans risque.
 
-### Un vêtement en quatre couches
+### Un vêtement en cinq couches
 
-Douze modèles, quatre tissus et quatorze couleurs à choisir jusqu'à trois fois : dessiner chaque combinaison est impossible. `GarmentIcon` reprend l'idée du masque, avec quatre couches superposées :
+Douze modèles, quatre tissus et quatorze couleurs à choisir jusqu'à quatre fois : dessiner chaque combinaison est impossible. `GarmentIcon` reprend l'idée du masque, avec cinq couches superposées :
 
 1. **le tissu principal**, dans sa couleur ;
 2. **la deuxième couleur**, ou la même que le tissu s'il n'y en a qu'une ;
 3. **le fil** : broderies, rayures et franges ;
-4. **les ombres** : les contours, les plis et la texture du tissu.
+4. **les boutons** ;
+5. **les ombres** : les contours, les plis et la texture du tissu.
 
-Les trois premières sont des masques, coloriés par le CSS. La quatrième est une vraie image, posée par-dessus.
+Les quatre premières sont des masques, coloriés par le CSS. La cinquième est une vraie image, posée par-dessus.
 
 **Une planche au lieu de douze fichiers.** Chaque image contient les douze modèles côte à côte. Pour les ombres, il y a aussi une ligne par tissu. On agrandit la planche pour n'en voir qu'une case, puis on la décale jusqu'à la bonne :
 
@@ -887,9 +939,9 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame` et `KnittingGame` y passent sans qu'il fasse la différence |
-| **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame` et `ButtonsGame` y passent sans qu'il fasse la différence |
+| **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
 Deux patterns sont **prévus, mais pas encore codés** :
@@ -903,8 +955,8 @@ Une idée est aussi notée pour plus tard, après les sept mini-jeux : **une mus
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Sept outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre et les aiguilles en bambou. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **Seuls la coupe, la piqûre et le tricot ont leur mini-jeu.** Le chouchou et le bonnet sont donc les seuls vêtements qu'on peut finir. Les autres attendent à leur première étape sans jeu.
+- **Huit outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou et la jauge à boutonnières. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **La broderie, le repassage et le tissage n'ont pas encore leur mini-jeu.** On peut finir le chouchou, le bonnet, le gilet et la chemise. Les autres attendent à leur première étape sans jeu.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
 - **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.

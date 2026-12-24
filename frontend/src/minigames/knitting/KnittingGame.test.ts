@@ -8,6 +8,7 @@ const BEANIE: Garment = {
   color: 'plum',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: null,
 }
 
 const FRAME = 1 / 60

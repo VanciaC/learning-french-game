@@ -1,6 +1,6 @@
 import type { ColorCode } from '../shop/colors'
 
-export type MaterialType = 'fabric' | 'thread'
+export type MaterialType = 'fabric' | 'thread' | 'button'
 
 export type Material = {
   id: number

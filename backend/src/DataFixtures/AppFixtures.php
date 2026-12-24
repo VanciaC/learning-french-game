@@ -92,6 +92,7 @@ class AppFixtures extends Fixture
             new Material('linen', MaterialType::Fabric, 'Lin', 'Léger et un peu froissé, pour les beaux jours.', 35),
             new Material('merino', MaterialType::Fabric, 'Mérinos', 'Une laine très douce, qui tient bien chaud.', 55, halfPriceItem: $tools['wheel']),
             new Material('silk', MaterialType::Fabric, 'Soie', 'La plus précieuse. Elle demande une bobine de plus.', 80, requiredItem: $tools['shelf'], extraSpools: 1),
+            new Material('button', MaterialType::Button, 'Boutons', 'Une planche suffit pour un vêtement.', 10),
         ];
 
         foreach ($materials as $material) {

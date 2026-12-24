@@ -19,7 +19,8 @@ export interface MiniGame {
   draw(ctx: CanvasRenderingContext2D): void
 
   press(point: Point): void
-  moveTo(point: Point): void
+  /** Seulement pour les jeux où on glisse le doigt ou la souris. */
+  moveTo?(point: Point): void
   release(): void
   keyDown(key: string): void
   keyUp(key: string): void

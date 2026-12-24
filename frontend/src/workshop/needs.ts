@@ -1,6 +1,12 @@
-import { getColor } from '../shop/colors'
+import { getColor, type ColorCode } from '../shop/colors'
 import type { Material } from '../types/Material'
 import type { Garment, Pattern } from '../types/Sewing'
+
+export type Supplies = {
+  fabric: Material
+  thread: Material
+  buttons: Material
+}
 
 export type Need = {
   label: string
@@ -12,21 +18,30 @@ export function countSpools(pattern: Pattern, fabric: Material): number {
   return pattern.spools + fabric.extraSpools
 }
 
-export function getNeeds(garment: Garment, pattern: Pattern, fabric: Material, thread: Material): Need[] {
+export function hasButtons(pattern: Pattern): boolean {
+  return pattern.steps.includes('buttons')
+}
+
+export function getNeeds(garment: Garment, pattern: Pattern, supplies: Supplies): Need[] {
+  const { fabric, thread, buttons } = supplies
   const fabricColors = garment.accentColor ? [garment.color, garment.accentColor] : [garment.color]
 
-  return [
-    ...fabricColors.map((code) => ({
-      label: `${fabric.name} ${getColor(code).name.toLowerCase()}`,
-      owned: fabric.stock[code] ?? 0,
-      needed: 1,
-    })),
-    {
-      label: `${thread.name} ${getColor(garment.threadColor).name.toLowerCase()}`,
-      owned: thread.stock[garment.threadColor] ?? 0,
-      needed: countSpools(pattern, fabric),
-    },
+  const needs = [
+    ...fabricColors.map((code) => createNeed(fabric, code, 1)),
+    createNeed(thread, garment.threadColor, countSpools(pattern, fabric)),
   ]
+
+  return hasButtons(pattern) && garment.buttonColor
+    ? [...needs, createNeed(buttons, garment.buttonColor, 1)]
+    : needs
+}
+
+function createNeed(material: Material, color: ColorCode, needed: number): Need {
+  return {
+    label: `${material.name} ${getColor(color).name.toLowerCase()}`,
+    owned: material.stock[color] ?? 0,
+    needed,
+  }
 }
 
 export function getObstacle(garment: Garment, pattern: Pattern, needs: Need[]): string | null {

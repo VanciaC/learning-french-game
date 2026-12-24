@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Remet la couture à zéro pour retester. Base locale de développement seulement.
-# Efface TOUS les vêtements commencés, puis donne à chaque compte 20 bobines
-# et 5 coupons de chaque tissu, dans toutes les couleurs.
+# Efface TOUS les vêtements commencés, puis donne à chaque compte 20 bobines,
+# 5 coupons de chaque tissu et 5 planches de boutons, dans toutes les couleurs.
 # Les comptes, les sous et les outils ne changent pas.
 # Les couleurs sont celles de backend/src/Enum/Color.php.
 set -euo pipefail
@@ -26,4 +26,4 @@ CROSS JOIN (VALUES
 COMMIT;
 SQL
 
-echo "C'est fait : vêtements effacés, fil et tissus remis en stock."
+echo "C'est fait : vêtements effacés, fil, tissus et boutons remis en stock."

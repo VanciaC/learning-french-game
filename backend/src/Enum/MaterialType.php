@@ -8,6 +8,7 @@ enum MaterialType: string
 
     case Fabric = 'fabric';
     case Thread = 'thread';
+    case Button = 'button';
 
     /**
      * Sans rangement : de quoi coudre un vêtement. Avec : de quoi en coudre cinq.
@@ -26,6 +27,7 @@ enum MaterialType: string
         return match ($this) {
             self::Fabric => 2,
             self::Thread => 4,
+            self::Button => 1,
         };
     }
 
@@ -33,7 +35,7 @@ enum MaterialType: string
     {
         return match ($this) {
             self::Fabric => 'shelf',
-            self::Thread => 'basket',
+            self::Thread, self::Button => 'basket',
         };
     }
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSewing } from '../../hooks/useSewing'
 import type { Garment, Pattern } from '../../types/Sewing'
-import { countSpools, getNeeds, getObstacle } from '../../workshop/needs'
+import { countSpools, getNeeds, getObstacle, hasButtons } from '../../workshop/needs'
 import { listSteps } from '../../workshop/steps'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import CreationList from '../CreationList/CreationList'
@@ -9,12 +9,13 @@ import PatternPicker from '../PatternPicker/PatternPicker'
 import Tabs from '../Tabs/Tabs'
 import './SewingPanel.css'
 
-type Part = 'color' | 'accentColor' | 'threadColor'
+type Part = 'color' | 'accentColor' | 'threadColor' | 'buttonColor'
 
 const PARTS: { id: Part; name: string }[] = [
   { id: 'color', name: 'Tissu' },
   { id: 'accentColor', name: '2e couleur' },
   { id: 'threadColor', name: 'Fil' },
+  { id: 'buttonColor', name: 'Boutons' },
 ]
 
 type SewingPanelProps = {
@@ -24,18 +25,29 @@ type SewingPanelProps = {
 
 function SewingPanel({ garment, onChange }: SewingPanelProps) {
   const { patterns, materials, creations, error, busy, start } = useSewing()
-  const [part, setPart] = useState<Part>('color')
+  const [selectedPart, setPart] = useState<Part>('color')
 
   const fabrics = materials.filter(({ type }) => type === 'fabric')
   const pattern = patterns.find(({ code }) => code === garment.pattern)
   const fabric = fabrics.find(({ code }) => code === garment.fabric)
   const thread = materials.find(({ type }) => type === 'thread')
-  if (!pattern || !fabric || !thread) return error && <p role="alert">{error}</p>
+  const buttons = materials.find(({ type }) => type === 'button')
+  if (!pattern || !fabric || !thread || !buttons) return error && <p role="alert">{error}</p>
 
-  const needs = getNeeds(garment, pattern, fabric, thread)
+  const supplies = { fabric, thread, buttons }
+  const needs = getNeeds(garment, pattern, supplies)
   const obstacle = getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
-    getObstacle(garment, candidate, getNeeds(garment, candidate, fabric, thread))
+    getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
+
+  const parts = PARTS.filter(({ id }) => id !== 'buttonColor' || hasButtons(pattern))
+  const part = parts.some(({ id }) => id === selectedPart) ? selectedPart : 'color'
+  const { stock, needed } = {
+    color: { stock: fabric.stock, needed: 1 },
+    accentColor: { stock: fabric.stock, needed: 1 },
+    threadColor: { stock: thread.stock, needed: countSpools(pattern, fabric) },
+    buttonColor: { stock: buttons.stock, needed: 1 },
+  }[part]
 
   return (
     <>
@@ -65,11 +77,11 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
           selectedId={garment.fabric}
           onSelect={(code) => onChange({ ...garment, fabric: code })}
         />
-        <Tabs label="Partie à colorer" options={PARTS} selectedId={part} onSelect={setPart} />
+        <Tabs label="Partie à colorer" options={parts} selectedId={part} onSelect={setPart} />
         <ColorPicker
-          stock={part === 'threadColor' ? thread.stock : fabric.stock}
+          stock={stock}
           selectedCode={garment[part]}
-          needed={part === 'threadColor' ? countSpools(pattern, fabric) : 1}
+          needed={needed}
           onSelect={(code) => onChange({ ...garment, [part]: code })}
         />
         {part === 'accentColor' && (

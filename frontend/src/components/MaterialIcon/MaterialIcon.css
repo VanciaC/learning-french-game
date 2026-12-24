@@ -38,6 +38,14 @@
   background-image: url('../../assets/materials/spool.png');
 }
 
+.material-icon-button .material-icon-color {
+  mask-image: url('../../assets/materials/button-mask.png');
+}
+
+.material-icon-button::after {
+  background-image: url('../../assets/materials/button.png');
+}
+
 .material-icon-linen .material-icon-color {
   mask-image: url('../../assets/materials/linen-mask.png');
 }

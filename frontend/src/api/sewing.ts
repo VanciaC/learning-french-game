@@ -21,13 +21,14 @@ export async function fetchCreations(): Promise<Creation[]> {
 export async function startCreation(
   patternId: number,
   fabricId: number,
-  { color, accentColor, threadColor }: Garment,
+  { color, accentColor, threadColor, buttonColor }: Garment,
 ): Promise<Creation> {
   const res = await authFetch(`/api/patterns/${patternId}/start`, 'POST', {
     fabricId,
     color,
     accentColor,
     threadColor,
+    buttonColor,
   })
 
   if (!res.ok) throw new Error('Impossible de commencer ce vêtement')
