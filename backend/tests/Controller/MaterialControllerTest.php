@@ -36,7 +36,7 @@ class MaterialControllerTest extends WebTestCase
     {
         $shop = $this->shop();
 
-        self::assertSame(['fabric' => 2, 'thread' => 4, 'button' => 1], $shop['capacities']);
+        self::assertSame(['fabric' => 2, 'thread' => 4, 'button' => 5], $shop['capacities']);
         self::assertCount(6, $shop['materials']);
         self::assertSame([], $this->material('thread')['stock']);
     }
@@ -60,12 +60,13 @@ class MaterialControllerTest extends WebTestCase
         self::assertSame(['sage' => 4], $this->material('thread')['stock']);
     }
 
-    public function testStorageItemsMakeRoomForFiveGarments(): void
+    public function testStorageItemsMakeMoreRoom(): void
     {
         $this->buyItem('basket');
         $this->buyItem('shelf');
+        $this->buyItem('jar');
 
-        self::assertSame(['fabric' => 10, 'thread' => 20, 'button' => 5], $this->shop()['capacities']);
+        self::assertSame(['fabric' => 30, 'thread' => 60, 'button' => 50], $this->shop()['capacities']);
     }
 
     public function testShelfUnlocksSilk(): void
@@ -91,6 +92,71 @@ class MaterialControllerTest extends WebTestCase
         $this->buyMaterial('thread', 'fluo', 1);
 
         self::assertResponseStatusCodeSame(422);
+    }
+
+    public function testShelfCanBeFilledInOnePurchase(): void
+    {
+        $this->buyItem('shelf');
+        $this->buyMaterial('cotton', 'sage', 30);
+
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    public function testSellingGivesHalfThePriceBack(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 2);
+        self::assertSame(10, $this->material('cotton')['resalePrice']);
+
+        $this->removeMaterial('sell', 'cotton', 'sage', 1);
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(['coins' => 2970, 'quantity' => 1], $this->responseData());
+        self::assertSame(['sage' => 1], $this->material('cotton')['stock']);
+    }
+
+    public function testMerinoBoughtAtHalfPriceIsNotSoldForMore(): void
+    {
+        $this->buyItem('wheel');
+
+        self::assertSame(13, $this->material('merino')['resalePrice']);
+    }
+
+    public function testDiscardingGivesNothingBack(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 2);
+
+        $this->removeMaterial('discard', 'cotton', 'sage', 2);
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(['coins' => 2960, 'quantity' => 0], $this->responseData());
+        self::assertSame([], $this->material('cotton')['stock']);
+    }
+
+    public function testSellingMoreThanTheStockIsRefused(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+
+        $this->removeMaterial('sell', 'cotton', 'sage', 2);
+        self::assertResponseStatusCodeSame(409);
+
+        $this->removeMaterial('sell', 'cotton', 'pink', 1);
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(['sage' => 1], $this->material('cotton')['stock']);
+    }
+
+    public function testSellingANegativeQuantityIsRefused(): void
+    {
+        $this->removeMaterial('sell', 'cotton', 'sage', -1);
+
+        self::assertResponseStatusCodeSame(422);
+    }
+
+    private function removeMaterial(string $action, string $code, string $color, int $quantity): void
+    {
+        $this->send('POST', '/api/materials/'.$this->material($code)['id'].'/'.$action, [
+            'color' => $color,
+            'quantity' => $quantity,
+        ]);
     }
 
     private function shop(): array

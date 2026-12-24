@@ -88,4 +88,14 @@ class Material
 
         return $isHalfPrice ? intdiv($this->price, 2) : $this->price;
     }
+
+    /**
+     * La moitié du prix d'achat du moment : revendre ne rapporte jamais plus que ce qu'on a payé.
+     *
+     * @param list<string> $ownedItemCodes
+     */
+    public function getResalePriceWith(array $ownedItemCodes): int
+    {
+        return intdiv($this->getPriceWith($ownedItemCodes), 2);
+    }
 }

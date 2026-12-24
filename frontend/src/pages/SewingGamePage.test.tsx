@@ -27,7 +27,7 @@ afterEach(() => {
 
 function openGarment(creation: Creation, id = creation.id) {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
-    new Response(JSON.stringify(String(url).endsWith('/creations') ? [creation] : [])),
+    new Response(JSON.stringify(String(url).endsWith('/creations') ? { capacity: 1, creations: [creation] } : [])),
   )
 
   render(

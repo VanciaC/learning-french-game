@@ -69,6 +69,28 @@ Sans `addSelect('a')`, Doctrine irait chercher les activités après coup, avec 
 QuestResponse::fromQuest($quest, in_array($quest->getId(), $completedIds, true))
 ```
 
+### Value object : des valeurs qui vont ensemble
+
+**Le problème.** `CreationStarter::start()` recevait sept paramètres : la joueuse, le modèle, le tissu et quatre couleurs. C'est long, et on peut inverser deux couleurs sans que PHP le remarque. L'achat de ce qui manque aurait dû recevoir la même liste.
+
+**L'intérêt.** On donne un nom à l'ensemble : `GarmentPlan`, le vêtement prévu. Il se vérifie lui-même à la création. Un `GarmentPlan` qui existe est donc forcément correct, et personne n'a besoin de le revérifier.
+
+**Comment ça marche ici.** La classe est `readonly` : ses valeurs ne changent plus après le constructeur.
+
+```php
+if ($pattern->hasButtons() && null === $buttonColor) {
+    throw new MissingButtonColorException();
+}
+
+$this->buttonColor = $pattern->hasButtons() ? $buttonColor : null;
+```
+
+`MaterialNeed` est le deuxième : une matière, une couleur, une quantité. C'est une ligne de la liste de courses.
+
+**La différence avec les autres objets.** Une entité a un `id` et est enregistrée en base. Un DTO transporte des données à l'entrée ou à la sortie de l'API. Un value object sert aux règles du jeu : il n'a ni `id`, ni table.
+
+Pour aller plus loin : [Value Object, par Martin Fowler](https://martinfowler.com/bliki/ValueObject.html).
+
 ### Exceptions métier
 
 **Le problème.** Comment un service peut-il dire « non » ? Renvoyer `null` ou `false` ne dit pas pourquoi.
@@ -157,7 +179,7 @@ private function getMaxPerGarment(): int
     return match ($this) {
         self::Fabric => 2,
         self::Thread => 4,
-        self::Button => 1,
+        self::Button => 5,
     };
 }
 ```
@@ -199,6 +221,8 @@ const selected = items.find((item) => item.code === selectedCode)
 Les données descendent par les props, les clics remontent par les fonctions. `VillagePage` fait pareil avec la carte et la boîte de dialogue. On ne remonte l'état que jusqu'au premier parent commun : pas besoin de contexte ici.
 
 Dans l'atelier, `WorkshopPage` garde le vêtement en préparation, car deux composants s'en servent : `SewingScene` le dessine en grand, `SewingPanel` le modifie. Il reste aussi en mémoire quand on change d'onglet.
+
+Le stock y est remonté pour la même raison. `StoragePanel` permet de le vendre, et l'étagère dessinée dans la pièce le montre. Si chacun chargeait le sien, un tissu vendu resterait sur l'étagère. `WorkshopPage` appelle donc `useMaterials` une seule fois, et le donne aux deux. Coudre utilise aussi des matières : elle relit le stock avec `reload()` quand on quitte l'onglet « Couture ».
 
 Pour aller plus loin : [Sharing State Between Components](https://react.dev/learn/sharing-state-between-components).
 
@@ -283,17 +307,12 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 Un vêtement en deux couleurs retire jusqu'à quatre lignes de stock : le tissu, la deuxième couleur, le fil et les boutons.
 
 ```php
-$this->takeFromStock($user, $fabric, $color, 1);
-if (null !== $accentColor) {
-    $this->takeFromStock($user, $fabric, $accentColor, 1);
-}
-$this->takeFromStock($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
-if (null !== $buttonColor) {
-    $this->takeFromStock($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
+foreach ($this->planner->listNeeds($plan) as $need) {
+    $this->stock->take($user, $need->material, $need->color, $need->quantity);
 }
 ```
 
-**Pourquoi quatre appels ?** Un coupon n'a qu'une couleur. Chaque appel vise donc une ligne différente de `user_material`. Le deuxième est sauté si le vêtement n'a qu'une couleur, le dernier s'il n'a pas de boutons.
+**Pourquoi une liste ?** Un coupon n'a qu'une couleur. Chaque ligne de la liste vise donc une ligne différente de `user_material`. La deuxième couleur et les boutons n'y sont que si le vêtement en a.
 
 **Et s'il manque du fil à la fin ?** Le tissu a déjà été retiré en mémoire, mais `NotEnoughMaterialException` annule la transaction : rien n'est enregistré. C'est ce que vérifie `testNothingIsTakenWhenThreadIsMissing`.
 
@@ -301,20 +320,50 @@ if (null !== $buttonColor) {
 
 Une ligne de stock arrivée à zéro est supprimée. « Pas de ligne » veut dire « rien en stock » : il n'y a pas deux façons de dire la même chose.
 
+### Une seule liste de courses, pour commencer et pour acheter
+
+« Commencer » retire les matières d'un vêtement. « Acheter ce qu'il manque » achète celles qu'on n'a pas. Les deux ont besoin de la même liste. Écrite deux fois, elle finirait par être différente : on achèterait quatre boutons, puis le jeu en demanderait cinq.
+
+`GarmentPlanner::listNeeds()` est donc le seul endroit, côté serveur, qui sait ce qu'il faut pour un vêtement. `CreationStarter` et `GarmentSupplier` lui posent la question.
+
+**`GarmentSupplier` ne refait pas l'achat.** Il compte ce qui manque, puis appelle `MaterialPurchaser`, qui connaît déjà les règles : outil, place, prix, sous. Une nouvelle règle d'achat s'appliquera aux deux façons d'acheter.
+
+**Tout ou rien, là aussi.** `MaterialPurchaser` ouvre déjà une transaction à chaque achat. `GarmentSupplier` en ouvre une autour. Si le troisième achat est refusé, les deux premiers sont annulés avec lui. C'est ce que vérifie `testSupplyBuysNothingWhenOneMaterialDoesNotFit`. Avec trois requêtes envoyées par React, on pourrait se retrouver avec le tissu, sans le fil et sans les sous.
+
+React calcule aussi le prix et ce qui bloque, dans `purchase.ts`. C'est seulement pour l'affichage : le serveur refait le calcul, et ne reçoit jamais de prix.
+
+### Un établi avec un nombre de places
+
+Commencer un vêtement sort ses matières des rangements. Sans limite, on pouvait donc empiler les vêtements commencés, et la place des rangements ne servait plus à rien.
+
+`Workbench` répond à deux questions : combien de vêtements en cours sont permis, et l'établi est-il plein ? C'est un, puis cinq avec l'étagère **et** le panier. Le bocal n'est pas demandé.
+
+**Pourquoi une classe à part ?** Deux endroits posent la question : `CreationStarter` pour refuser, et `CreationController` pour afficher « En cours : 1 / 5 ». Avec une seule classe, l'écran et le refus ne peuvent pas être en désaccord.
+
+La vérification se fait **après** le verrou, comme pour la place des matières. Sinon, deux clics au même instant verraient tous les deux une place libre.
+
 ### La couleur des boutons : obligatoire, ou ignorée
 
-Une écharpe n'a pas de boutons, un gilet en a toujours. `StartCreationRequest` ne peut pas le vérifier : elle ne connaît pas le modèle. C'est donc `CreationStarter` qui décide, avec `$pattern->hasButtons()` :
+Une écharpe n'a pas de boutons, un gilet en a toujours. `StartCreationRequest` ne peut pas le vérifier : elle ne connaît pas le modèle. C'est donc `GarmentPlan` qui décide, avec `$pattern->hasButtons()` :
 
 - le modèle a des boutons, mais aucune couleur n'est envoyée : `MissingButtonColorException`, traduite en 422 ;
-- il n'en a pas : la couleur est remplacée par `null`, et aucune planche n'est retirée du stock.
+- il n'en a pas : la couleur est remplacée par `null`, et aucun bouton n'est retiré du stock.
 
-`hasButtons()` regarde si le modèle a l'étape `buttons`. On n'enregistre pas cette information à part : elle ne peut donc pas contredire la liste des étapes.
+### Des boutons comptés un par un
+
+Au début, on achetait une planche de boutons par vêtement. Maintenant, chaque modèle a son nombre, le même que dans le mini-jeu : trois pour un coussin, quatre pour un gilet ou un manteau, cinq pour une chemise. Il est enregistré dans la colonne `buttons` de `pattern`, comme `spools` pour les bobines.
+
+`hasButtons()` veut donc dire « plus de zéro bouton ». Attention en ajoutant un modèle : le nombre de boutons et l'étape `buttons` sont deux données séparées, et il faut remplir les deux.
+
+La migration transforme chaque planche déjà achetée en cinq boutons, et le prix passe de 10 à 2 sous. Personne ne perd rien.
 
 ### Les boutons arrivent par la migration
 
-Les autres matières viennent des fixtures. Mais les recharger vide la base, comptes compris. La migration ajoute donc elle-même la ligne « Boutons », et une base déjà remplie la reçoit sans rien perdre. Les fixtures la contiennent aussi : elles vident la table avant de la remplir, il n'y a donc pas de doublon.
+Les premières matières viennent des fixtures. Mais les recharger vide la base, comptes compris. La migration ajoute donc elle-même la ligne « Boutons », et une base déjà remplie la reçoit sans rien perdre. Les fixtures la contiennent aussi : elles vident la table avant de la remplir, il n'y a donc pas de doublon.
 
 Dans `creation`, `button_color` peut être vide : les vêtements commencés avant n'en ont pas. Leurs boutons sont dessinés en moutarde.
+
+Le bocal, les nouvelles décorations et les papiers peints en vente arrivent de la même façon.
 
 ### Les matières partent au départ, pas à la fin
 
@@ -334,7 +383,7 @@ On aurait pu retirer les matières quand le vêtement est fini. Mais on pourrait
 
 ### La bobine de la soie est une donnée, pas un `if`
 
-La soie demande une bobine de plus. On aurait pu écrire `if ('silk' === $fabric->getCode())` dans `CreationStarter`. À la place, chaque matière a un nombre, `extraSpools`, et le calcul est le même pour toutes :
+La soie demande une bobine de plus. On aurait pu écrire `if ('silk' === $fabric->getCode())` dans un service. À la place, chaque matière a un nombre, `extraSpools`, et le calcul est le même pour toutes :
 
 ```php
 return $this->spools + $fabric->getExtraSpools();
@@ -344,21 +393,22 @@ Un nouveau tissu difficile à coudre s'ajoute donc avec une donnée, sans modifi
 
 ### Un refus du jeu ou une erreur de notre part ?
 
-`CreationStarter` peut lancer quatre exceptions, qui ne veulent pas dire la même chose :
+Commencer un vêtement peut échouer pour plusieurs raisons, qui ne veulent pas dire la même chose :
 
-- `PatternLockedException` et `NotEnoughMaterialException` sont des refus normaux du jeu. Le contrôleur les traduit en 409 ;
+- `PatternLockedException`, `WorkbenchFullException` et `NotEnoughMaterialException` sont des refus normaux du jeu. Le contrôleur les traduit en 409 ;
 - `MissingButtonColorException` est une demande incomplète : 422 ;
+- `UnknownFabricException` veut dire que le tissu demandé n'existe pas : 404 ;
 - `LogicException`, si le fil ou les boutons n'existent pas dans la table `material`, veut dire que l'installation est incomplète. Personne ne la rattrape : la réponse est une 500, et l'erreur se voit dans les journaux.
 
 ### Vérifier que le tissu est bien un tissu
 
-Le fil, les tissus et les boutons sont dans la même table. Avec seulement l'`id`, on pourrait envoyer celui du fil et coudre un sac en bobines. `CreationController` cherche donc avec l'`id` **et** le type :
+Le fil, les tissus et les boutons sont dans la même table. Avec seulement l'`id`, on pourrait envoyer celui du fil et coudre un sac en bobines. `GarmentPlanner` cherche donc avec l'`id` **et** le type :
 
 ```php
-$fabric = $em->getRepository(Material::class)->findOneBy([
+$fabric = $this->em->getRepository(Material::class)->findOneBy([
     'id' => $request->fabricId,
     'type' => MaterialType::Fabric,
-]);
+]) ?? throw new UnknownFabricException();
 ```
 
 ### On enregistre les notes, pas l'étape en cours
@@ -469,19 +519,31 @@ Le gain d'une quête vaut `minutes × difficulté`. Il est calculé dans `Activi
 
 ### La place disponible est calculée, pas stockée
 
-Une joueuse doit toujours pouvoir coudre au moins un vêtement. La place se compte donc en vêtements :
+Une joueuse doit toujours pouvoir coudre au moins un vêtement, même sans rangement. La place de départ est donc ce que demande le vêtement le plus gourmand. Les rangements donnent ensuite de quoi garder plusieurs couleurs :
 
-| | Pour un vêtement | Avec le rangement (× 5) | Rangement |
+| | Sans rangement | Avec le rangement | Rangement |
 | --- | --- | --- | --- |
-| Tissu | 2 coupons | 10 coupons | Étagère à tissus |
-| Fil | 4 bobines | 20 bobines | Panier à bobines |
-| Boutons | 1 planche | 5 planches | Panier à bobines |
+| Tissu | 2 coupons | 30 coupons | Étagère à tissus |
+| Fil | 4 bobines | 60 bobines | Panier à bobines |
+| Boutons | 5 boutons | 50 boutons | Bocal à boutons |
 
 Pourquoi 2 coupons ? Un coupon n'a qu'une couleur. Avec un seul, un sac bicolore serait impossible sans l'étagère.
 
-`MaterialType::getCapacityWith()` calcule la place à partir des outils de la joueuse. On aurait pu l'enregistrer dans `User`, mais il faudrait penser à la changer à chaque achat d'étagère ou de panier. Et pour passer de 5 à 6 vêtements, il faudrait corriger toute la base. Ici, on change un nombre.
+`MaterialType::getCapacityWith()` calcule la place à partir des outils de la joueuse. On aurait pu l'enregistrer dans `User`, mais il faudrait penser à la changer à chaque achat d'étagère, de panier ou de bocal. Et pour agrandir l'étagère, il faudrait corriger toute la base. Ici, on change un nombre : c'est ce qu'on a fait pour passer de 10 à 30 coupons.
 
 L'API envoie le résultat dans `capacities`. React l'affiche, mais ne connaît pas la règle.
+
+**Le stock peut dépasser la place**, par exemple après `refill-stock.sh`. On ne supprime rien : l'achat est seulement bloqué. Vendre, jeter et coudre marchent toujours, et font redescendre le stock.
+
+### Revendre rapporte toujours moins
+
+Une matière se revend à la moitié de son prix, arrondie vers le bas. Sans cette perte, la réserve serait une banque : on achèterait et on revendrait sans jamais rien risquer.
+
+**La moitié de quel prix ?** Celui que la joueuse paierait maintenant, donc avec ses outils. Avec le rouet, le mérinos coûte 27 sous au lieu de 55. Si on calculait sur le prix normal, elle l'achèterait 27 et le revendrait 27 : aucune perte. `getResalePriceWith()` part donc de `getPriceWith()`.
+
+Vendre et jeter sont deux routes, et non une route avec une option : ce sont deux gestes différents, et leur nom dit lequel. Jeter demande une confirmation à l'écran, car on n'y gagne rien.
+
+`MaterialStock::take()` a été sorti de `CreationStarter` à cette occasion. Coudre, vendre et jeter retirent du stock de la même façon, avec le même code.
 
 ### Le stock a sa propre table
 
@@ -492,17 +554,27 @@ L'API envoie le résultat dans `capacities`. React l'affiche, mais ne connaît p
 
 Dans une seule table, un outil aurait une couleur et une quantité vides. La contrainte unique serait différente aussi : joueuse + outil d'un côté, joueuse + matière + couleur de l'autre.
 
-### Une seule table pour les outils et les décorations
+### Une seule table pour les outils, les décorations et les papiers peints
 
-Un outil et une décoration s'achètent de la même façon : une fois, à un prix fixe, puis on les pose ou on les range. Ils partagent donc la table `item`, avec une colonne `category`. `ItemPurchaser` n'a pas changé d'une ligne pour vendre des décorations.
+Un outil et une décoration s'achètent de la même façon : une fois, à un prix fixe, puis on les pose ou on les range. Ils partagent donc la table `item`, avec une colonne `category`. `ItemPurchaser` n'a pas changé d'une ligne pour vendre des décorations, puis des papiers peints.
 
 C'est l'inverse du choix fait pour les matières, qui ont une couleur et une quantité. La question est la même : est-ce que ça se comporte pareil ?
+
+### Un papier peint s'achète avant de se poser
+
+Trois papiers peints sont gratuits, cinq s'achètent. Un papier payant est un `Item` de catégorie `wallpaper`, dont le `code` est aussi la valeur de l'enum `Wallpaper` : `night` dans les deux. C'est ce lien qui permet de vérifier l'achat.
+
+L'atelier ne montre que les papiers qu'on peut poser. Mais cacher un bouton ne protège rien : on peut envoyer la requête à la main. `WallpaperChanger` vérifie donc aussi, et refuse avec une 409.
+
+Celui qui est au mur reste enregistré dans `User`, car il n'y en a qu'un à la fois. `placed` ne sert pas pour eux.
+
+Ils étaient tous gratuits au début. La migration offre donc à chaque joueuse celui qu'elle avait déjà au mur, à zéro sou.
 
 ### Posé ou rangé : `place()` et `store()`
 
 `UserItem` n'a pas de `setPlaced(true)`. Il a deux méthodes qui disent ce qui se passe dans le jeu, comme `spendCoins()` pour `User`. Ranger un objet ne le supprime pas : il reste acheté, et un outil rangé garde son effet.
 
-`UserItemController` et `WorkshopController` n'ont pas de service. Il n'y a ni calcul, ni argent, ni verrou : un service ne ferait que répéter le contrôleur. S'il arrive une vraie règle, elle aura sa classe.
+`UserItemController` n'a pas de service. Il n'y a ni calcul, ni argent, ni verrou : un service ne ferait que répéter le contrôleur. `WorkshopController` non plus n'en avait pas, jusqu'à l'arrivée d'une vraie règle : un papier peint doit être acheté. Elle a maintenant sa classe, `WallpaperChanger`.
 
 Les deux routes sont en `PATCH`, le verbe HTTP pour modifier **une partie** de quelque chose. `PUT` remplacerait l'objet entier : il faudrait tout renvoyer, même la date et le prix payé.
 
@@ -602,7 +674,7 @@ Une migration déjà exécutée ne sera pas rejouée. La modifier créerait des 
 
 ### `onCoinsChange` passé en paramètre
 
-`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop` et `useWorkshop` font pareil avec leur page.
+`useQuests` doit prévenir le menu que le solde a changé. Il pourrait appeler `useAuth()`, mais il dépendrait alors de l'authentification. Avec un paramètre, il dit seulement « voici le nouveau solde », et `VillagePage` décide quoi en faire : elle lui donne `updateCoins`. `useShop`, `useWorkshop`, `useMaterials` et `useSewing` font pareil.
 
 ### `authFetch` est partagé, les hooks restent séparés
 
@@ -650,7 +722,7 @@ Ces vérifications sont du confort. Le serveur refait les siennes, et c'est lui 
 
 `ColorPicker` montre des couleurs, `QuantityPicker` change un nombre, `MaterialIcon` dessine une matière. Aucun ne connaît l'API ni les sous. `MaterialAisle` les relie.
 
-L'intérêt : chaque fichier se lit en une minute, et on peut les réutiliser. L'onglet « Couture » reprend ainsi `ColorPicker` et `Tabs`. C'est le « S » de SOLID, côté React.
+L'intérêt : chaque fichier se lit en une minute, et on peut les réutiliser. L'onglet « Couture » reprend ainsi `ColorPicker` et `Tabs`, et la réserve reprend `QuantityPicker` et `MaterialIcon`. C'est le « S » de SOLID, côté React.
 
 La couture avait besoin d'une chose en plus : griser les couleurs qui manquent. `ColorPicker` a donc reçu un paramètre facultatif, `needed`, qui vaut 0 par défaut. La mercerie ne le donne pas, et ses couleurs restent vives : on y vient justement pour les acheter.
 
@@ -687,9 +759,9 @@ Pour aller plus loin : [You Might Not Need an Effect](https://react.dev/learn/yo
 
 ### Le stock est relu, pas recalculé
 
-Après « Commencer », React pourrait soustraire lui-même le tissu, le fil et les boutons. Mais il referait alors le travail de `CreationStarter`, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
+Après « Commencer » ou « Acheter ce qu'il manque », React pourrait soustraire lui-même le tissu, le fil et les boutons. Mais il referait alors le travail du serveur, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
 
-Si cette deuxième requête échoue, le vêtement est quand même commencé : le message le dit, au lieu d'annoncer un échec.
+Si cette deuxième requête échoue, l'action a quand même réussi : le message le dit, au lieu d'annoncer un échec. `run()` écrit ces étapes une seule fois pour les deux boutons, comme dans `useWorkshop`.
 
 ### Le rayon se recharge à chaque ouverture
 
@@ -718,7 +790,7 @@ Pour aller plus loin : [Literal Types](https://www.typescriptlang.org/docs/handb
 
 ### Une seule image pour toutes les couleurs
 
-Avec quatorze couleurs, une bobine, quatre tissus et une planche de boutons, il faudrait 84 images. On en a douze : pour chaque matière, un dessin et un **masque**.
+Avec quatorze couleurs, une bobine, quatre tissus et un dessin de boutons, il faudrait 84 images. On en a douze : pour chaque matière, un dessin et un **masque**.
 
 Le masque est la silhouette de la partie à colorer. `MaterialIcon` superpose deux couches :
 
@@ -730,6 +802,14 @@ Une nouvelle couleur ne demande donc aucune nouvelle image.
 Chaque tissu a sa forme et sa texture : trame et franges pour le lin, mailles pour le mérinos, reflets pour la soie. `MaterialIcon` pose deux classes CSS, une pour le type et une pour le code de la matière. Le CSS du type donne le dessin par défaut, le tissu plié (c'est celui du coton) ; celui du code le remplace. Un nouveau tissu sans dessin aura donc quand même une image.
 
 Pour aller plus loin : [mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image).
+
+### L'étagère est dessinée en SVG
+
+L'étagère de l'atelier montre les vrais tissus de la joueuse. Une image est donc impossible : il y a trop de combinaisons. `shelf-empty.png` donne le meuble vide, et `ShelfStock` pose les coupons par-dessus.
+
+Pourquoi un SVG, et pas les masques ? Trente petits coupons demanderaient soixante couches CSS. En SVG, un coupon est une liste de rectangles, écrite dans `FABRICS` : plié pour le coton, à carreaux pour le lin, en pelote pour le mérinos, brillant pour la soie. Le SVG a les mêmes dimensions que l'image, donc on y compte en pixels du dessin.
+
+`listCoupons()` et `getPlace()` sont des fonctions pures, dans `shelf.ts` : on teste le rangement sans rien afficher. Quand le stock dépasse trente, l'étagère montre un échantillon régulier, pour que chaque tissu ait une chance d'être vu.
 
 ### Le jeu vit en dehors de l'état de React
 
@@ -1049,13 +1129,21 @@ L'atelier a besoin des objets et du papier peint. L'un ne dépend pas de l'autre
 
 ### Un type construit à partir d'un autre, avec `Omit`
 
-Un objet de l'atelier ressemble à un outil, mais son code peut aussi être `rug` ou `cat` :
+Un meuble de l'atelier ressemble à un outil, mais son code peut aussi être `rug` ou `cat` :
 
 ```ts
-export type WorkshopItem = Omit<Item, 'code'> & { code: FurnitureCode }
+export type Furnishing = Omit<Item, 'code'> & { code: FurnitureCode }
 ```
 
-`Omit` reprend tout `Item` sauf `code`, puis on ajoute le nouveau `code`. Si `Item` reçoit un champ un jour, `WorkshopItem` l'aura aussi.
+`Omit` reprend tout `Item` sauf `code`, puis on ajoute le nouveau `code`. Si `Item` reçoit un champ un jour, `Furnishing` l'aura aussi.
+
+**Une union pour deux sortes d'objets.** L'API renvoie les meubles et les papiers peints dans la même liste, mais un papier n'a pas de place dans la pièce :
+
+```ts
+export type WorkshopItem = Furnishing | WallpaperItem
+```
+
+Le `|` veut dire « l'un ou l'autre ». `category` dit lequel : après un test sur `'wallpaper'`, TypeScript sait que `code` est un code de papier peint. `useWorkshop` fait ce tri une fois, et `FurnitureList` ne peut plus recevoir un papier peint par erreur.
 
 Le `&` sert aussi pour la couture : `Garment` contient ce qu'il faut pour dessiner un vêtement, et `Creation` y ajoute `id`, `name`, `steps` et `scores`. Un vêtement commencé peut donc être donné tel quel à `GarmentIcon`.
 
@@ -1095,7 +1183,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 `MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
@@ -1113,8 +1201,8 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
-| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
 | **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
@@ -1130,17 +1218,18 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Dix outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou, la jauge à boutonnières, le fer à vapeur et le tambour à broder. L'effet des autres est affiché, mais il viendra avec la vente.
+- **Le mannequin n'agit pas encore.** Il promet des ventes à +10 %, mais on ne peut pas encore vendre ses vêtements. Les onze autres outils ont leur effet.
+- **Il y a très peu de sous à gagner.** Trois quêtes, faisables une seule fois, rapportent 290 sous en tout. Une nouvelle joueuse ne peut donc pas s'offrir l'étagère, à 570 sous.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
 - **L'écran de fin n'explique pas la qualité.** Elle peut être bien plus basse que la moyenne des étapes, sans dire laquelle l'a fait baisser.
 - **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
-- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle attendait que tous les mini-jeux existent, sinon la joueuse aurait été bloquée au premier vêtement. C'est fait : elle peut maintenant être codée.
-- **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues.
+- **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues. Sans l'étagère et le panier, il faut donc le finir pour en commencer un autre.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
-- **Les outils, les décorations, les matières et les modèles n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
+- **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
+- **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
 - **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.

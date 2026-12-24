@@ -18,6 +18,25 @@
   width: 45%;
 }
 
+.sewing-back {
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  right: 2.5%;
+  min-height: 36px;
+  padding: 2px 10px 4px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+.sewing-back:hover,
+.sewing-back:focus-visible {
+  background: var(--gold);
+  opacity: 1;
+}
+
 @media (max-width: 860px) {
   .sewing-scene {
     align-self: center;

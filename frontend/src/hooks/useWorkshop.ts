@@ -19,7 +19,7 @@ export function useWorkshop(onCoinsChange: (coins: number) => void) {
       .catch(() => setError('Impossible de charger l’atelier'))
   }, [])
 
-  function updateItem(itemId: number, changes: Partial<WorkshopItem>) {
+  function updateItem(itemId: number, changes: Partial<Pick<WorkshopItem, 'owned' | 'placed'>>) {
     setItems((current) =>
       current.map((item) => (item.id === itemId ? { ...item, ...changes } : item)),
     )
@@ -60,5 +60,14 @@ export function useWorkshop(onCoinsChange: (coins: number) => void) {
     })
   }
 
-  return { items, wallpaper, error, busy, buy, move, decorate }
+  return {
+    items: items.filter((item) => item.category !== 'wallpaper'),
+    wallpapers: items.filter((item) => item.category === 'wallpaper'),
+    wallpaper,
+    error,
+    busy,
+    buy,
+    move,
+    decorate,
+  }
 }

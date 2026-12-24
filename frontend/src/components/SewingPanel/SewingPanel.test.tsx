@@ -7,9 +7,9 @@ import SewingPanel from './SewingPanel'
 import { MemoryRouter } from 'react-router'
 
 const PATTERNS = [
-  { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, steps: ['knitting', 'ironing'], lockedBy: null },
-  { id: 2, code: 'blanket', name: 'Plaid tissé', spools: 3, steps: ['weaving'], lockedBy: 'Métier à tisser' },
-  { id: 3, code: 'cardigan', name: 'Gilet', spools: 2, steps: ['knitting', 'buttons'], lockedBy: null },
+  { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, buttons: 0, steps: ['knitting', 'ironing'], lockedBy: null },
+  { id: 2, code: 'blanket', name: 'Plaid tissé', spools: 3, buttons: 0, steps: ['weaving'], lockedBy: 'Métier à tisser' },
+  { id: 3, code: 'cardigan', name: 'Gilet', spools: 2, buttons: 4, steps: ['knitting', 'buttons'], lockedBy: null },
 ]
 
 const COTTON = {
@@ -26,7 +26,7 @@ const COTTON = {
 
 const SILK = { ...COTTON, id: 6, code: 'silk', name: 'Soie', stock: { sage: 1 }, extraSpools: 1 }
 const THREAD = { ...COTTON, id: 7, code: 'thread', type: 'thread', name: 'Fil', stock: { cream: 2 } }
-const BUTTONS = { ...COTTON, id: 8, code: 'button', type: 'button', name: 'Boutons', stock: { cherry: 1 } }
+const BUTTONS = { ...COTTON, id: 8, code: 'button', type: 'button', name: 'Boutons', price: 2, stock: { cherry: 4 } }
 
 const CREATION = {
   id: 9,
@@ -48,17 +48,18 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function mockApi() {
+function mockApi(creations: object[] = []) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
     const path = String(url)
     if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
+    if (path.endsWith('/supply')) return new Response(JSON.stringify({ coins: 92 }))
     if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
-    if (path.endsWith('/creations')) return new Response('[]')
-    return new Response(JSON.stringify({ capacities: {}, materials: [THREAD, COTTON, SILK, BUTTONS] }))
+    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, creations }))
+    return new Response(JSON.stringify({ capacities: { fabric: 30, thread: 60, button: 50 }, materials: [THREAD, COTTON, SILK, BUTTONS] }))
   })
 }
 
-function Workbench() {
+function Workbench({ coins = 100, onCoinsChange = vi.fn() }) {
   const [garment, setGarment] = useState<Garment>({
     pattern: 'scarf',
     fabric: 'cotton',
@@ -70,7 +71,7 @@ function Workbench() {
 
   return (
     <MemoryRouter>
-      <SewingPanel garment={garment} onChange={setGarment} />
+      <SewingPanel garment={garment} coins={coins} onCoinsChange={onCoinsChange} onChange={setGarment} />
     </MemoryRouter>
   )
 }
@@ -123,10 +124,11 @@ it('demande des boutons de la couleur choisie pour un gilet', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Gilet' }))
   expect(screen.getByText('Boutons moutarde')).toBeInTheDocument()
+  expect(screen.getByText('À coudre : 4 boutons')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Il te manque des matières' })).toBeDisabled()
 
   fireEvent.click(screen.getByRole('button', { name: 'Boutons' }))
-  fireEvent.click(screen.getByRole('button', { name: /, 1 en stock/ }))
+  fireEvent.click(screen.getByRole('button', { name: /, 4 en stock/ }))
   expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled()
 })
 
@@ -178,4 +180,44 @@ it('dit que le vêtement est commencé, même si le stock ne se recharge pas', a
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Le vêtement est commencé')
   expect(screen.getByText('À faire : Tricot, Repassage')).toBeInTheDocument()
+})
+
+it('attend la fin du vêtement en cours avant d’en commencer un autre', async () => {
+  mockApi([CREATION])
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Finis d’abord un vêtement' })).toBeDisabled()
+  expect(screen.getByText('En cours : 1 / 1')).toBeInTheDocument()
+})
+
+it('ne compte pas les vêtements finis', async () => {
+  mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80 }])
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Commencer' })).toBeEnabled()
+  expect(screen.getByText('En cours : 0 / 1')).toBeInTheDocument()
+})
+
+it('achète d’un coup ce qu’il manque', async () => {
+  const fetchMock = mockApi()
+  const onCoinsChange = vi.fn()
+  render(<Workbench onCoinsChange={onCoinsChange} />)
+
+  expect(await screen.findByRole('button', { name: 'Commencer' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /Acheter/ })).not.toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Gilet' }))
+  fireEvent.click(screen.getByRole('button', { name: /Acheter ce qu’il manque.*8 sous/ }))
+
+  await vi.waitFor(() => expect(onCoinsChange).toHaveBeenCalledWith(92))
+  expect(fetchMock).toHaveBeenCalledWith('/api/patterns/3/supply', expect.objectContaining({ method: 'POST' }))
+})
+
+it('dit combien de sous il manque pour tout acheter', async () => {
+  mockApi()
+  render(<Workbench coins={5} />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Gilet' }))
+
+  expect(screen.getByRole('button', { name: /Il te manque 3 sous/ })).toBeDisabled()
 })

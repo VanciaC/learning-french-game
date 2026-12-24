@@ -46,7 +46,7 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
-Charger les données de départ (parcours, activités, quêtes, outils, décorations, matières et modèles de couture), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
+Charger les données de départ (parcours, activités, quêtes, outils, décorations, papiers peints, matières et modèles de couture), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
 
 ```bash
 docker compose exec php php bin/console doctrine:fixtures:load
@@ -63,7 +63,7 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 
 ## Remplir le stock pour tester la couture
 
-**Efface tous les vêtements commencés**, puis donne à chaque compte 20 bobines, 5 coupons de chaque tissu et 5 planches de boutons, dans toutes les couleurs. Les comptes, les sous et les outils restent.
+**Efface tous les vêtements commencés**, puis donne à chaque compte 20 bobines, 5 coupons de chaque tissu et 10 boutons, dans toutes les couleurs. Les comptes, les sous et les outils restent. Le stock dépasse alors la place des rangements : il faut en vendre ou en utiliser avant de pouvoir racheter.
 
 ```bash
 ./scripts/refill-stock.sh
@@ -115,7 +115,12 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Difficulté selon le tissu, le vêtement et l'outil, avec une jauge avant de jouer
 - [x] Défauts visibles sur les vêtements quand une étape est ratée
 - [x] Sept niveaux de qualité, du « Chef-d'œuvre » à la « Catastrophe », avec leur commentaire et leur effet
-- [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
+- [x] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
+- [x] Réserve : voir son stock, vendre à moitié prix ou jeter, `POST /api/materials/{id}/sell` et `/discard`
+- [x] Atelier vivant : étagère remplie selon le stock, étagère, bocal et machine à coudre cliquables
+- [x] Bocal à boutons, boutons comptés un par un, et achat en un clic de ce qui manque, `POST /api/patterns/{id}/supply`
+- [x] Décorations et papiers peints en vente à la mercerie
+- [ ] Vente des vêtements, avec un prix selon la qualité
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des exercices par IA
 - [ ] Déploiement

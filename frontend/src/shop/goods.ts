@@ -1,6 +1,7 @@
 import gauge from '../assets/shop/gauge.png'
 import hoop from '../assets/shop/hoop.png'
 import iron from '../assets/shop/iron.png'
+import jar from '../assets/shop/jar.png'
 import loom from '../assets/shop/loom.png'
 import machine from '../assets/shop/machine.png'
 import mannequin from '../assets/shop/mannequin.png'
@@ -11,7 +12,7 @@ import wheel from '../assets/shop/wheel.png'
 import basket from '../assets/shop/basket.png'
 
 export type ItemCode =
-  | 'basket'
+  | 'basket' | 'jar'
   | 'gauge' | 'needles' | 'hoop' | 'scissors' | 'shelf'
   | 'iron' | 'mannequin' | 'wheel' | 'loom' | 'machine'
 
@@ -34,4 +35,5 @@ export const GOODS: Record<ItemCode, Good> = {
   loom: { image: loom, left: '4.375%', top: '49.63%', width: '14.062%' },
   machine: { image: machine, left: '64.062%', top: '23.704%', width: '20.312%' },
   basket: { image: basket, left: '76.875%', top: '81.481%', width: '14.375%' },
+  jar: { image: jar, left: '53.125%', top: '30.741%', width: '5.625%' },
 }

@@ -48,6 +48,18 @@ class WorkshopControllerTest extends WebTestCase
         self::assertSame(['wallpaper' => 'sage'], $this->responseData());
     }
 
+    public function testWallpaperMustBeBoughtFirst(): void
+    {
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
+        self::assertResponseStatusCodeSame(409);
+
+        $this->send('POST', '/api/items/'.$this->item('night')['id'].'/buy');
+        self::assertResponseIsSuccessful();
+
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
+        self::assertSame(['wallpaper' => 'night'], $this->responseData());
+    }
+
     public function testUnknownWallpaperIsRefused(): void
     {
         $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'fluo']);
@@ -60,7 +72,7 @@ class WorkshopControllerTest extends WebTestCase
         $this->send('GET', '/api/items?category=decor');
 
         self::assertSame(
-            ['plant', 'garland', 'curtains', 'rug', 'armchair', 'cat'],
+            ['flowers', 'books', 'plant', 'radio', 'garland', 'painting', 'curtains', 'tea', 'rug', 'armchair', 'cat'],
             array_column($this->responseData(), 'code'),
         );
     }

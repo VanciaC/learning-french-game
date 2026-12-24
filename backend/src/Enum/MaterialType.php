@@ -4,22 +4,35 @@ namespace App\Enum;
 
 enum MaterialType: string
 {
-    private const GARMENTS_WITH_STORAGE = 5;
-
     case Fabric = 'fabric';
     case Thread = 'thread';
     case Button = 'button';
 
     /**
-     * Sans rangement : de quoi coudre un vêtement. Avec : de quoi en coudre cinq.
+     * Sans rangement : de quoi coudre un seul vêtement.
      *
      * @param list<string> $ownedItemCodes
      */
     public function getCapacityWith(array $ownedItemCodes): int
     {
-        $hasStorage = in_array($this->getStorageCode(), $ownedItemCodes, true);
+        return $this->hasStorageIn($ownedItemCodes) ? $this->getCapacityWithStorage() : $this->getMaxPerGarment();
+    }
 
-        return $this->getMaxPerGarment() * ($hasStorage ? self::GARMENTS_WITH_STORAGE : 1);
+    /**
+     * @param list<string> $ownedItemCodes
+     */
+    public function hasStorageIn(array $ownedItemCodes): bool
+    {
+        return in_array($this->getStorageCode(), $ownedItemCodes, true);
+    }
+
+    private function getCapacityWithStorage(): int
+    {
+        return match ($this) {
+            self::Fabric => 30,
+            self::Thread => 60,
+            self::Button => 50,
+        };
     }
 
     private function getMaxPerGarment(): int
@@ -27,7 +40,7 @@ enum MaterialType: string
         return match ($this) {
             self::Fabric => 2,
             self::Thread => 4,
-            self::Button => 1,
+            self::Button => 5,
         };
     }
 
@@ -35,7 +48,8 @@ enum MaterialType: string
     {
         return match ($this) {
             self::Fabric => 'shelf',
-            self::Thread, self::Button => 'basket',
+            self::Thread => 'basket',
+            self::Button => 'jar',
         };
     }
 }

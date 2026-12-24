@@ -71,3 +71,42 @@ it('propose un raccourci vers l’atelier', async () => {
   expect(screen.getByRole('link', { name: 'Aller à l’atelier' })).toHaveAttribute('href', '/atelier')
   await screen.findByRole('button', { name: 'Acheter' })
 })
+
+it('vend aussi de la déco', async () => {
+  const radio = { ...SCISSORS, id: 9, code: 'radio', category: 'decor', name: 'Petite radio', price: 280, placed: false }
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const path = String(url)
+    if (path.endsWith('/buy')) return new Response(JSON.stringify({ coins: 20 }))
+    if (path.endsWith('/workshop')) return new Response(JSON.stringify({ wallpaper: 'cream' }))
+    return new Response(JSON.stringify(path.endsWith('category=tool') ? [SCISSORS] : [radio]))
+  })
+  const updateCoins = vi.fn()
+  renderShop(300, updateCoins)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Déco' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Acheter : Petite radio, 280 sous' }))
+
+  expect(await screen.findByRole('button', { name: 'Ranger : Petite radio' })).toBeInTheDocument()
+  expect(updateCoins).toHaveBeenCalledWith(20)
+})
+
+it('vend un papier peint, puis le pose au mur', async () => {
+  const night = { ...SCISSORS, id: 30, code: 'night', category: 'wallpaper', name: 'Nuit étoilée', price: 260, placed: false }
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const path = String(url)
+    if (path.endsWith('/buy')) return new Response(JSON.stringify({ coins: 40 }))
+    if (path.endsWith('/workshop')) return new Response(JSON.stringify({ wallpaper: 'cream' }))
+    return new Response(JSON.stringify(path.endsWith('category=tool') ? [SCISSORS] : [night]))
+  })
+  renderShop(300)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Déco' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Acheter : Nuit étoilée, 260 sous' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Poser : Nuit étoilée' }))
+
+  expect(await screen.findByRole('button', { name: 'Au mur : Nuit étoilée' })).toBeDisabled()
+  expect(fetchMock).toHaveBeenLastCalledWith(
+    '/api/me/workshop',
+    expect.objectContaining({ body: JSON.stringify({ wallpaper: 'night' }) }),
+  )
+})

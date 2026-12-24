@@ -1,9 +1,9 @@
-import type { WorkshopItem } from '../../types/WorkshopItem'
+import type { Furnishing } from '../../types/WorkshopItem'
 import { getFurnitureImage } from '../../workshop/furniture'
 import './FurnitureList.css'
 
 type FurnitureListProps = {
-  items: WorkshopItem[]
+  items: Furnishing[]
   coins: number
   busy: boolean
   onBuy: (itemId: number) => void

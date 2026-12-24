@@ -19,7 +19,27 @@
 
 .furniture {
   position: absolute;
+  pointer-events: none;
   animation: furniture-drop 0.35s steps(4);
+}
+
+/* Les meubles qui ouvrent un coin de l'atelier. */
+.furniture-door {
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.furniture-door img {
+  width: 100%;
+}
+
+.furniture-door:hover,
+.furniture-door:focus-visible {
+  outline: none;
+  filter: brightness(1.12) drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 3px var(--gold));
 }
 
 @keyframes furniture-drop {

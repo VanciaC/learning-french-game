@@ -1,4 +1,4 @@
-import type { Creation, Garment, Pattern } from '../types/Sewing'
+import type { Creation, CreationStore, Garment, Pattern } from '../types/Sewing'
 import { authFetch } from './authFetch'
 import type { SewingStep } from '../workshop/steps'
 
@@ -10,7 +10,7 @@ export async function fetchPatterns(): Promise<Pattern[]> {
   return res.json()
 }
 
-export async function fetchCreations(): Promise<Creation[]> {
+export async function fetchCreations(): Promise<CreationStore> {
   const res = await authFetch('/api/me/creations')
 
   if (!res.ok) throw new Error('Impossible de charger tes créations')
@@ -18,18 +18,29 @@ export async function fetchCreations(): Promise<Creation[]> {
   return res.json()
 }
 
+function createOrder(fabricId: number, { color, accentColor, threadColor, buttonColor }: Garment) {
+  return { fabricId, color, accentColor, threadColor, buttonColor }
+}
+
+/** Achète d'un coup les matières qui manquent, et rend le nouveau solde. */
+export async function buySupplies(
+  patternId: number,
+  fabricId: number,
+  garment: Garment,
+): Promise<{ coins: number }> {
+  const res = await authFetch(`/api/patterns/${patternId}/supply`, 'POST', createOrder(fabricId, garment))
+
+  if (!res.ok) throw new Error('Impossible d’acheter ces matières')
+
+  return res.json()
+}
+
 export async function startCreation(
   patternId: number,
   fabricId: number,
-  { color, accentColor, threadColor, buttonColor }: Garment,
+  garment: Garment,
 ): Promise<Creation> {
-  const res = await authFetch(`/api/patterns/${patternId}/start`, 'POST', {
-    fabricId,
-    color,
-    accentColor,
-    threadColor,
-    buttonColor,
-  })
+  const res = await authFetch(`/api/patterns/${patternId}/start`, 'POST', createOrder(fabricId, garment))
 
   if (!res.ok) throw new Error('Impossible de commencer ce vêtement')
 

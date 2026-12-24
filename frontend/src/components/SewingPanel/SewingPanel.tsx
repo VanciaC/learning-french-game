@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSewing } from '../../hooks/useSewing'
 import type { Garment, Pattern } from '../../types/Sewing'
 import { countSpools, getNeeds, getObstacle, hasButtons } from '../../workshop/needs'
+import { getPurchase } from '../../workshop/purchase'
 import { listSteps } from '../../workshop/steps'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import CreationList from '../CreationList/CreationList'
@@ -20,23 +21,30 @@ const PARTS: { id: Part; name: string }[] = [
 
 type SewingPanelProps = {
   garment: Garment
+  coins: number
+  onCoinsChange: (coins: number) => void
   onChange: (garment: Garment) => void
 }
 
-function SewingPanel({ garment, onChange }: SewingPanelProps) {
-  const { patterns, materials, creations, error, busy, start } = useSewing()
+function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelProps) {
+  const { patterns, store, creations, capacity, error, busy, start, buyMissing } = useSewing(onCoinsChange)
   const [selectedPart, setPart] = useState<Part>('color')
 
+  const materials = store?.materials ?? []
   const fabrics = materials.filter(({ type }) => type === 'fabric')
   const pattern = patterns.find(({ code }) => code === garment.pattern)
   const fabric = fabrics.find(({ code }) => code === garment.fabric)
   const thread = materials.find(({ type }) => type === 'thread')
   const buttons = materials.find(({ type }) => type === 'button')
-  if (!pattern || !fabric || !thread || !buttons) return error && <p role="alert">{error}</p>
+  if (!store || !pattern || !fabric || !thread || !buttons) return error && <p role="alert">{error}</p>
 
   const supplies = { fabric, thread, buttons }
   const needs = getNeeds(garment, pattern, supplies)
-  const obstacle = getObstacle(garment, pattern, needs)
+  const sameColors = garment.color === garment.accentColor
+  const purchase = pattern.lockedBy || sameColors ? null : getPurchase(needs, store, coins)
+  const unfinished = creations.filter(({ currentStep }) => currentStep !== null).length
+  const obstacle =
+    unfinished >= capacity ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
     getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
 
@@ -46,7 +54,7 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
     color: { stock: fabric.stock, needed: 1 },
     accentColor: { stock: fabric.stock, needed: 1 },
     threadColor: { stock: thread.stock, needed: countSpools(pattern, fabric) },
-    buttonColor: { stock: buttons.stock, needed: 1 },
+    buttonColor: { stock: buttons.stock, needed: pattern.buttons },
   }[part]
 
   return (
@@ -61,6 +69,7 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
       <section className="sewing-details">
         <h3>{pattern.name}</h3>
         <p>{listSteps(pattern.steps)}</p>
+        {hasButtons(pattern) && <p className="sewing-buttons">À coudre : {pattern.buttons} boutons</p>}
 
         <ul className="sewing-needs" aria-label="Matières nécessaires">
           {needs.map(({ label, owned, needed }) => (
@@ -70,6 +79,18 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
             </li>
           ))}
         </ul>
+
+        {purchase && (
+          <button
+            type="button"
+            className="sewing-supply"
+            disabled={busy || purchase.obstacle !== null}
+            onClick={() => buyMissing(pattern.id, fabric.id, garment)}
+          >
+            <span>{purchase.obstacle ?? 'Acheter ce qu’il manque'}</span>
+            <span>{purchase.cost} sous</span>
+          </button>
+        )}
 
         <Tabs
           label="Matière"
@@ -106,7 +127,7 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
         {error && <p role="alert">{error}</p>}
       </section>
 
-      <CreationList creations={creations} />
+      <CreationList creations={creations} unfinished={unfinished} capacity={capacity} />
     </>
   )
 }

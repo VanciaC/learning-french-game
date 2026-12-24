@@ -9,6 +9,7 @@ export type Supplies = {
 }
 
 export type Need = {
+  material: Material
   label: string
   owned: number
   needed: number
@@ -19,7 +20,7 @@ export function countSpools(pattern: Pattern, fabric: Material): number {
 }
 
 export function hasButtons(pattern: Pattern): boolean {
-  return pattern.steps.includes('buttons')
+  return pattern.buttons > 0
 }
 
 export function getNeeds(garment: Garment, pattern: Pattern, supplies: Supplies): Need[] {
@@ -32,12 +33,13 @@ export function getNeeds(garment: Garment, pattern: Pattern, supplies: Supplies)
   ]
 
   return hasButtons(pattern) && garment.buttonColor
-    ? [...needs, createNeed(buttons, garment.buttonColor, 1)]
+    ? [...needs, createNeed(buttons, garment.buttonColor, pattern.buttons)]
     : needs
 }
 
 function createNeed(material: Material, color: ColorCode, needed: number): Need {
   return {
+    material,
     label: `${material.name} ${getColor(color).name.toLowerCase()}`,
     owned: material.stock[color] ?? 0,
     needed,

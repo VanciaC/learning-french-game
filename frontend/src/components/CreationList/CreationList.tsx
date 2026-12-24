@@ -8,6 +8,8 @@ import './CreationList.css'
 
 type CreationListProps = {
   creations: Creation[]
+  unfinished: number
+  capacity: number
 }
 
 function CreationProgress({ id, steps, currentStep, quality }: Creation) {
@@ -22,10 +24,14 @@ function CreationProgress({ id, steps, currentStep, quality }: Creation) {
   )
 }
 
-function CreationList({ creations }: CreationListProps) {
+function CreationList({ creations, unfinished, capacity }: CreationListProps) {
   return (
     <section className="creations">
       <h3>Mes vêtements</h3>
+      <p>En cours : {unfinished} / {capacity}</p>
+      {capacity === 1 && (
+        <p>Avec l’étagère à tissus et le panier à bobines, tu peux en garder plusieurs en cours.</p>
+      )}
 
       {creations.length === 0 ? (
         <p>Rien sur l’établi pour l’instant.</p>

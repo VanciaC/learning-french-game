@@ -6,6 +6,8 @@ export type Pattern = {
   code: string
   name: string
   spools: number
+  /** 0 pour un modèle sans boutons. */
+  buttons: number
   steps: SewingStep[]
   lockedBy: string | null
 }
@@ -31,4 +33,10 @@ export type Creation = Garment & {
   currentStep: SewingStep | null
   /** La moyenne des étapes, null tant qu'il en reste. */
   quality: number | null
+}
+
+/** Les vêtements de la joueuse, et le nombre qu'elle peut garder en cours. */
+export type CreationStore = {
+  capacity: number
+  creations: Creation[]
 }

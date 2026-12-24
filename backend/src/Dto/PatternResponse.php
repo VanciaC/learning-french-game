@@ -15,6 +15,7 @@ final readonly class PatternResponse
         public string $code,
         public string $name,
         public int $spools,
+        public int $buttons,
         public array $steps,
         public ?string $lockedBy,
     ) {
@@ -30,6 +31,7 @@ final readonly class PatternResponse
             $pattern->getCode(),
             $pattern->getName(),
             $pattern->getSpools(),
+            $pattern->getButtons(),
             $pattern->getSteps(),
             $pattern->isUnlockedWith($ownedItemCodes) ? null : $pattern->getRequiredItem()?->getName(),
         );

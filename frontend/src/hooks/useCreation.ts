@@ -11,8 +11,8 @@ export function useCreation(id: number) {
 
   useEffect(() => {
     Promise.all([fetchCreations(), fetchItems()])
-      .then(([creations, loadedTools]) => {
-        const found = creations.find((candidate) => candidate.id === id)
+      .then(([workbench, loadedTools]) => {
+        const found = workbench.creations.find((candidate) => candidate.id === id)
         if (!found) return setError('Ce vêtement n’existe pas')
 
         setCreation(found)
