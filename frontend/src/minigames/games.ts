@@ -1,5 +1,6 @@
 import type { ItemCode } from '../shop/goods'
 import type { SewingStep } from '../workshop/steps'
+import { ButtonsGame } from './buttons/ButtonsGame'
 import { CuttingGame } from './cutting/CuttingGame'
 import { KnittingGame } from './knitting/KnittingGame'
 import type { GameOptions, MiniGame } from './MiniGame'
@@ -38,5 +39,13 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     toolCode: 'needles',
     toolEffect: 'les mailles arrivent moins vite et tu as plus de marge.',
     create: (options) => new KnittingGame(options),
+  },
+  buttons: {
+    goal: 'L’aiguille va et vient au-dessus du bouton. Pique quand elle passe sur le trou jaune.',
+    controls:
+      'Appuie n’importe où sur l’image, ou sur la barre d’espace. Pique les trous l’un après l’autre, puis le tissu glisse vers le bouton suivant. La place et la vitesse changent à chaque bouton.',
+    toolCode: 'gauge',
+    toolEffect: 'l’aiguille va moins vite et tu as plus de marge.',
+    create: (options) => new ButtonsGame(options),
   },
 }
