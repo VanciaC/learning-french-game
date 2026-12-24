@@ -1,6 +1,6 @@
 import { getColor } from '../../shop/colors'
 import { drawCloth } from '../drawCloth'
-import { createPixelPen, INK, isLight, type PixelPen } from '../pixels'
+import { createPixelPen, getBandColor, INK, type PixelPen } from '../pixels'
 import type { StitchingGame } from './StitchingGame'
 
 const NEEDLE = { x: 160, y: 104 }
@@ -16,7 +16,7 @@ export function drawStitching(ctx: CanvasRenderingContext2D, game: StitchingGame
   const area = { x: center - CLOTH_WIDTH / 2, y: -4, width: CLOTH_WIDTH, height: 208 }
   pen.rect(area.x + 4, 0, CLOTH_WIDTH, 200, '#a87850')
   drawCloth(ctx, garment.fabric, hex, area, sewn)
-  drawSeam(pen, game, center, isLight(hex) ? '#43686a' : '#fffaf0')
+  drawSeam(pen, game, center, getBandColor(hex))
   drawStitches(pen, game, center)
   drawMachine(pen, game)
 }
@@ -29,12 +29,14 @@ function drawTable(pen: PixelPen) {
   }
 }
 
-function drawSeam(pen: PixelPen, { seam, sewn }: StitchingGame, center: number, color: string) {
+function drawSeam(pen: PixelPen, { seam, sewn, tolerance }: StitchingGame, center: number, band: string) {
   for (let y = 0; y < 200; y++) {
     const at = sewn + NEEDLE.y - y
-    if (at < 0 || at > seam.length || Math.floor(at / 6) % 2 === 0) continue
+    if (at < 0 || at > seam.length) continue
 
-    pen.rect(center + seam.getX(at) - 1, y, 2, 1, color)
+    const x = center + seam.getX(at)
+    pen.rect(x - tolerance, y, 2 * tolerance, 1, band)
+    if (Math.floor(at / 6) % 2 === 1) pen.rect(x - 1, y, 2, 1, '#43686a')
   }
 }
 

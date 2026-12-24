@@ -1,11 +1,11 @@
 import type { Garment } from '../../types/Sewing'
-import { getFabricTempo, getFabricTolerance, ratePrecision } from '../difficulty'
+import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame } from '../MiniGame'
 import { drawIroning } from './drawIroning'
 import { getFolds, type Fold } from './folds'
 
-const TOOL_TEMPO = 0.75
-const TOOL_BONUS = 1.4
+/** La moitié de la zone verte, en degrés. */
+const TOLERANCE = 3.1
 /** Trop chaud, la note baisse deux fois plus vite que trop froid. */
 const COLD_FALL_OFF = 12
 const BURN_FALL_OFF = 6
@@ -35,12 +35,15 @@ export class IroningGame implements MiniGame {
   private elapsed = 0
   private isHeld = false
 
-  constructor({ garment, hasTool }: GameOptions) {
+  constructor(options: GameOptions) {
+    const { garment } = options
+    const { tempo, margin } = getDifficulty(options)
+
     this.garment = garment
     this.folds = getFolds(garment.pattern)
-    this.tempo = getFabricTempo(garment.fabric) * (hasTool ? TOOL_TEMPO : 1)
+    this.tempo = tempo
     this.duration = (this.folds.length * SECONDS_PER_FOLD) / this.tempo
-    this.tolerance = this.folds[0].tolerance * getFabricTolerance(garment.fabric) * (hasTool ? TOOL_BONUS : 1)
+    this.tolerance = TOLERANCE * margin
   }
 
   get progress(): number {

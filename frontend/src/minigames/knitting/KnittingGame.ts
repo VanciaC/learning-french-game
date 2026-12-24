@@ -1,11 +1,11 @@
 import type { Garment } from '../../types/Sewing'
-import { getFabricTempo, getFabricTolerance, ratePrecision } from '../difficulty'
+import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
 import { drawKnitting } from './drawKnitting'
 import { getRow, SMALLEST_GAP, type Stitch, type StitchType } from './rows'
 
-const TOOL_TEMPO = 0.8
-const TOOL_BONUS = 1.6
+/** En pixels, de chaque côté du milieu du cadre. */
+const TOLERANCE = 3
 const FALL_OFF = 12
 const REACH = SMALLEST_GAP / 2
 const MIDDLE = 160
@@ -21,15 +21,19 @@ export class KnittingGame implements MiniGame {
   travelled = 0
   pressed: StitchType | null = null
 
-  private readonly tolerance: number
+  /** Le jeu entre la maille et le bord du cadre. */
+  readonly tolerance: number
   private readonly speed: number
 
-  constructor({ garment, hasTool }: GameOptions) {
-    this.garment = garment
+  constructor(options: GameOptions) {
+    const { garment } = options
+    const { tempo, margin } = getDifficulty(options)
     const { stitches, speed } = getRow(garment.pattern)
+
+    this.garment = garment
     this.stitches = stitches
-    this.speed = speed * getFabricTempo(garment.fabric) * (hasTool ? TOOL_TEMPO : 1)
-    this.tolerance = 3 * getFabricTolerance(garment.fabric) * (hasTool ? TOOL_BONUS : 1)
+    this.speed = speed * tempo
+    this.tolerance = TOLERANCE * margin
   }
 
   get progress(): number {

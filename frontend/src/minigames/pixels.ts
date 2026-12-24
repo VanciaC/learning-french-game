@@ -20,6 +20,11 @@ export function isLight(hex: string): boolean {
   return red * 0.299 + green * 0.587 + blue * 0.114 > 165
 }
 
+/** La couleur d'une bande à suivre, pour qu'elle se voie sur tous les tissus. */
+export function getBandColor(cloth: string): string {
+  return isLight(cloth) ? '#8cc4be' : '#f7dc93'
+}
+
 /** De quoi dessiner en gros pixels, sans les bords flous du canvas. */
 export function createPixelPen(ctx: CanvasRenderingContext2D) {
   function rect(x: number, y: number, width: number, height: number, color: string) {

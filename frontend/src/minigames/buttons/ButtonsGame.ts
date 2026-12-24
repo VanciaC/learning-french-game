@@ -1,14 +1,12 @@
 import type { Garment } from '../../types/Sewing'
-import { getFabricTempo, getFabricTolerance, ratePrecision } from '../difficulty'
+import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame } from '../MiniGame'
 import { getButtonRow, type Button } from './buttonRow'
 import { drawButtons } from './drawButtons'
 
-const TOOL_TEMPO = 0.8
-const TOOL_BONUS = 1.4
-/** En pixels : le trou jaune en fait 6 de rayon. */
+/** En pixels, de chaque côté du trou. */
 const TOLERANCE = 2.5
-const FALL_OFF = 5
+const FALL_OFF = 4.5
 const SECONDS_PER_HOLE = 2
 const SLIDE_SECONDS = 0.5
 /** L'aiguille va et vient de -80 à 80 autour du milieu de l'image. */
@@ -26,7 +24,8 @@ export class ButtonsGame implements MiniGame {
   /** De 1 à 0 pendant que le tissu glisse vers le bouton suivant. */
   slide = 0
 
-  private readonly tolerance: number
+  /** Le trou jaune grandit avec elle. */
+  readonly tolerance: number
   private readonly tempo: number
   private readonly duration: number
   private readonly holeCount: number
@@ -34,13 +33,16 @@ export class ButtonsGame implements MiniGame {
   private travelled = 0
   private isHeld = false
 
-  constructor({ garment, hasTool }: GameOptions) {
+  constructor(options: GameOptions) {
+    const { garment } = options
+    const { tempo, margin } = getDifficulty(options)
+
     this.garment = garment
     this.buttons = getButtonRow(garment.pattern)
     this.holeCount = this.buttons.length * this.buttons[0].holes.length
-    this.tempo = getFabricTempo(garment.fabric) * (hasTool ? TOOL_TEMPO : 1)
+    this.tempo = tempo
     this.duration = (this.holeCount * SECONDS_PER_HOLE) / this.tempo
-    this.tolerance = TOLERANCE * getFabricTolerance(garment.fabric) * (hasTool ? TOOL_BONUS : 1)
+    this.tolerance = TOLERANCE * margin
   }
 
   get progress(): number {

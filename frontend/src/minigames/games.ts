@@ -18,19 +18,19 @@ export type GameInfo = {
 /** Partial : une étape absente d'ici n'a pas encore son mini-jeu. */
 export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
   cutting: {
-    goal: 'Découpe ton tissu en suivant le trait de craie. Plus tu restes dessus, meilleure est ta note.',
+    goal: 'Découpe ton tissu en suivant le trait de craie. Plus tu restes dans la bande claire, meilleure est ta note.',
     controls:
       'Pars du rond jaune et suis le trait en gardant le doigt ou la souris appuyés. Tu peux lâcher, puis repartir du rond. Au clavier, utilise les flèches.',
     toolCode: 'scissors',
-    toolEffect: 'plus de temps, et plus d’écarts pardonnés.',
+    toolEffect: 'la bande claire autour du trait est presque deux fois plus large, et tu as plus de temps.',
     create: (options) => new CuttingGame(options),
   },
   stitching: {
-    goal: 'Le tissu avance tout seul. Garde la ligne de couture sous l’aiguille jusqu’au bout.',
+    goal: 'Le tissu avance tout seul. Garde la bande claire sous l’aiguille jusqu’au bout.',
     controls:
       'Si la ligne part à droite, appuie sur la moitié droite de l’image ou sur la flèche droite. Si elle part à gauche, fais pareil à gauche. Relâche pour aller tout droit. Le voyant de la machine est vert quand tu es sur la ligne.',
     toolCode: 'machine',
-    toolEffect: 'elle avance moins vite et pardonne plus d’écarts.',
+    toolEffect: 'la bande claire est presque deux fois plus large, et le tissu avance moins vite.',
     create: (options) => new StitchingGame(options),
   },
   knitting: {
@@ -38,7 +38,7 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     controls:
       'Un V est une maille endroit : appuie à gauche de l’image ou sur la flèche gauche. Un tiret est une maille envers : appuie à droite ou sur la flèche droite. Le motif et le rythme changent à chaque partie. Les tissus précieux vont plus vite.',
     toolCode: 'needles',
-    toolEffect: 'les mailles arrivent moins vite et tu as plus de marge.',
+    toolEffect: 'le cadre est plus large, et les mailles arrivent moins vite.',
     create: (options) => new KnittingGame(options),
   },
   buttons: {
@@ -46,7 +46,7 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     controls:
       'Appuie n’importe où sur l’image, ou sur la barre d’espace. Pique les trous l’un après l’autre, puis le tissu glisse vers le bouton suivant. La place et la vitesse changent à chaque bouton.',
     toolCode: 'gauge',
-    toolEffect: 'l’aiguille va moins vite et tu as plus de marge.',
+    toolEffect: 'les trous jaunes sont plus grands, et l’aiguille va moins vite.',
     create: (options) => new ButtonsGame(options),
   },
   ironing: {
@@ -54,7 +54,7 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     controls:
       'Garde le doigt, la souris ou la barre d’espace appuyés pour chauffer, et relâche pour lever le fer. Pas assez chaud, le pli reste. Trop chaud, le tissu brûle. La zone et la vitesse changent à chaque pli.',
     toolCode: 'iron',
-    toolEffect: 'il chauffe moins vite et la zone verte est plus grande.',
+    toolEffect: 'la zone verte est presque deux fois plus grande, et il chauffe moins vite.',
     create: (options) => new IroningGame(options),
   },
 }
