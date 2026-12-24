@@ -9,6 +9,7 @@ import WallpaperPicker from '../../components/WallpaperPicker/WallpaperPicker'
 import WorkshopRoom from '../../components/WorkshopRoom/WorkshopRoom'
 import { useWorkshop } from '../../hooks/useWorkshop'
 import type { Garment } from '../../types/Sewing'
+import { useSearchParams } from 'react-router'
 
 type Corner = 'decor' | 'tool' | 'sewing'
 
@@ -29,7 +30,8 @@ const FIRST_GARMENT: Garment = {
 function WorkshopPage() {
   const { user, updateCoins } = useAuth()
   const { items, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
-  const [corner, setCorner] = useState<Corner>('decor')
+  const [searchParams] = useSearchParams()
+  const [corner, setCorner] = useState<Corner>(searchParams.get('coin') === 'couture' ? 'sewing' : 'decor')
   const [garment, setGarment] = useState(FIRST_GARMENT)
 
   const isSewing = corner === 'sewing'

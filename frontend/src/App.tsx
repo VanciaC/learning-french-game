@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
 import ShopPage from './pages/ShopPage/ShopPage'
 import WorkshopPage from './pages/WorkshopPage/WorkshopPage'
+import SewingGamePage from './pages/SewingGamePage'
 
 function App() {
   const { user, signOut } = useAuth()
@@ -35,6 +36,7 @@ function App() {
             <Route path="/" element={<VillagePage />} />
             <Route path="/mercerie" element={<ShopPage />} />
             <Route path="/atelier" element={<WorkshopPage />} />
+            <Route path="/atelier/creations/:id" element={<SewingGamePage />} />
           </Route>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />

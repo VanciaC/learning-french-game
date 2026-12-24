@@ -1,0 +1,67 @@
+.mini-game {
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 176px) * 320 / 200));
+  box-shadow: 0 0 0 3px var(--ink);
+  background: var(--paper);
+}
+
+.mini-game canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 200;
+  background: var(--teal);
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+}
+
+.mini-game canvas:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.mini-game.is-running canvas {
+  cursor: crosshair;
+}
+
+.mini-game-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 10px;
+  border-top: 3px solid var(--ink);
+}
+
+.mini-game-status span {
+  min-width: 44px;
+  text-align: right;
+}
+
+.mini-game progress {
+  flex: 1;
+  box-sizing: border-box;
+  height: 18px;
+  border: 3px solid var(--ink);
+  background: #dfd0ac;
+  appearance: none;
+}
+
+.mini-game progress::-webkit-progress-bar {
+  background: #dfd0ac;
+}
+
+.mini-game progress::-webkit-progress-value {
+  background: #d9a441;
+}
+
+.mini-game progress::-moz-progress-bar {
+  background: #d9a441;
+}
+
+@media (max-width: 860px) {
+  .mini-game {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}
