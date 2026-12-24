@@ -215,7 +215,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `goods.ts` | Pour chaque code d'outil : son image et sa place dans la boutique, en pourcentages | `ShopRoom`, `ItemList`, `ItemDetails`, `ShopPage`, `Item.ts`, `furniture.ts` |
-| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
+| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `drawStitching.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
 | `storage.ts` | `countStock()` : le stock d'une matière ; `countStored()` : le total rangé pour un type | `MaterialAisle` |
 
 L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés. C'est pareil pour une couleur : `Color.php` et `colors.ts` doivent rester identiques.
@@ -235,12 +235,17 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame` |
+| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame` |
 | `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame`, `CreationList` |
-| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCutting.ts` |
+| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts` |
+| `difficulty.ts` | `getFabricTolerance()` : l'écart pardonné selon le tissu ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame` |
+| `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts` |
 | `cutting/CuttingGame.ts` | Les règles de la coupe : avancer sur le trait, compter le temps, calculer la note | `games.ts` |
 | `cutting/outlines.ts` | `getOutline()` : le trait à suivre pour chaque modèle, en points espacés de deux pixels | `CuttingGame` |
 | `cutting/drawCutting.ts` | Dessine le tissu, le trait, la coupe et les ciseaux | `CuttingGame` |
+| `stitching/StitchingGame.ts` | Les règles de la piqûre : le tissu avance, on garde la ligne sous l'aiguille | `games.ts` |
+| `stitching/seam.ts` | `getSeam()` : la longueur et la forme de la ligne de chaque vêtement | `StitchingGame` |
+| `stitching/drawStitching.ts` | Dessine la table, le tissu, la ligne, les points et la machine | `StitchingGame` |
 
 ### components
 
@@ -261,7 +266,7 @@ Chaque composant a son dossier, avec son CSS.
 | `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu et ses couleurs | `SewingScene`, `PatternPicker`, `CreationList` |
 | `CreationList/CreationList.tsx` | La liste « Mes vêtements » : les étapes à faire et le lien vers le mini-jeu, ou la qualité si c'est fini | `SewingPanel` |
 | `StepGame/StepGame.tsx` | L'écran d'une étape : règles, essai ou vraie partie, note, puis étape suivante | `SewingGamePage` |
-| `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : images, souris, doigt, clavier, avancement et temps | `StepGame` |
+| `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps | `StepGame` |
 | `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
@@ -318,6 +323,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
 | `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas |
 | `CuttingGame.test.ts` | Note de 100 sur le trait, aide des ciseaux, départ obligatoire du rond jaune, temps écoulé, 0 si on coupe n'importe où, écart mesuré en distance |
+| `StitchingGame.test.ts` | Très bonne note en suivant la ligne, mauvaise sans rien toucher, machine plus lente, flèche droite, durée de 8 à 30 secondes |
+| `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
 | `SewingGamePage.test.tsx` | Vêtement fini, étape sans mini-jeu, vêtement inconnu |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |

@@ -67,7 +67,7 @@ frontend/src/
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les étapes de couture et le calcul des matières nécessaires.
-├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et un dossier par jeu.
+├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et ce qu'ils partagent, et un dossier par jeu.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier, la couture.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
@@ -525,11 +525,11 @@ sequenceDiagram
 Étape par étape :
 
 1. **`StepGame`** montre les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
-2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue.
-3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API.
+2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue. Avant chaque partie, il affiche un compte à rebours de trois secondes.
+3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, et rien d'autre ne change.
 4. **`CreationStepController`** vérifie que le vêtement est bien à la joueuse, sinon 404. `CompleteStepRequest` vérifie que l'étape existe et que la note est entre 0 et 100, sinon 422.
 5. **`Creation::completeStep()`** refuse une étape qui n'est pas celle à faire : 409. Sinon, elle ajoute la note.
 6. La réponse contient `currentStep`, l'étape suivante. Quand il n'y en a plus, `currentStep` vaut `null` et `quality` donne la moyenne des notes.
 7. Si l'envoi échoue, « Réessayer » renvoie la même note : pas besoin de rejouer.
 
-Pour l'instant, seule la coupe a son jeu. Pour les autres étapes, l'écran dit « arrive bientôt » et le vêtement attend.
+Pour l'instant, la coupe et la piqûre ont leur jeu. Le chouchou n'a que ces deux étapes : c'est le premier vêtement qu'on peut finir. Pour les autres étapes, l'écran dit « arrive bientôt » et le vêtement attend.
