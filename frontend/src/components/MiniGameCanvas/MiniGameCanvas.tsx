@@ -85,7 +85,7 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
           event.currentTarget.setPointerCapture(event.pointerId)
           game.press(getPoint(event))
         }}
-        onPointerMove={(event) => isPlaying && game.moveTo(getPoint(event))}
+        onPointerMove={(event) => isPlaying && game.moveTo?.(getPoint(event))}
         onPointerUp={() => game.release()}
         onPointerCancel={() => game.release()}
         onKeyDown={(event) => {

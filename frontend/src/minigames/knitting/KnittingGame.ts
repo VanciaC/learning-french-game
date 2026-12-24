@@ -61,8 +61,6 @@ export class KnittingGame implements MiniGame {
     this.knit(point.x < MIDDLE ? 'knit' : 'purl')
   }
 
-  moveTo(): void {}
-
   release(): void {
     this.pressed = null
   }
