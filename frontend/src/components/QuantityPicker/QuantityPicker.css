@@ -14,6 +14,11 @@
   line-height: 1;
 }
 
+.quantity-picker .quantity-big-step {
+  width: 56px;
+  font-size: 24px;
+}
+
 .quantity-picker output {
   min-width: 28px;
   font-size: 28px;

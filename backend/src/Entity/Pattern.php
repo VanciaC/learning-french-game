@@ -29,6 +29,8 @@ class Pattern
         private array $steps,
         #[ORM\ManyToOne]
         private ?Item $requiredItem = null,
+        #[ORM\Column(options: ['default' => 0])]
+        private int $buttons = 0,
     ) {
     }
 
@@ -62,7 +64,12 @@ class Pattern
 
     public function hasButtons(): bool
     {
-        return in_array(SewingStep::Buttons, $this->steps, true);
+        return $this->buttons > 0;
+    }
+
+    public function getButtons(): int
+    {
+        return $this->buttons;
     }
 
     public function getRequiredItem(): ?Item

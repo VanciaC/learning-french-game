@@ -4,18 +4,17 @@ namespace App\Controller;
 
 use App\Dto\CreationResponse;
 use App\Dto\StartCreationRequest;
-use App\Entity\Material;
 use App\Entity\Pattern;
 use App\Entity\User;
-use App\Enum\MaterialType;
 use App\Exception\MissingButtonColorException;
 use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
+use App\Exception\UnknownFabricException;
 use App\Exception\WorkbenchFullException;
 use App\Repository\CreationRepository;
 use App\Service\CreationStarter;
+use App\Service\GarmentPlanner;
 use App\Service\Workbench;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -42,27 +41,13 @@ final class CreationController extends AbstractController
         Pattern $pattern,
         #[MapRequestPayload] StartCreationRequest $request,
         #[CurrentUser] User $user,
-        EntityManagerInterface $em,
+        GarmentPlanner $planner,
         CreationStarter $starter,
     ): JsonResponse {
-        $fabric = $em->getRepository(Material::class)->findOneBy([
-            'id' => $request->fabricId,
-            'type' => MaterialType::Fabric,
-        ]);
-        if (null === $fabric) {
-            return $this->json(['error' => 'Ce tissu n’existe pas'], Response::HTTP_NOT_FOUND);
-        }
-
         try {
-            $creation = $starter->start(
-                $user,
-                $pattern,
-                $fabric,
-                $request->color,
-                $request->accentColor,
-                $request->threadColor,
-                $request->buttonColor,
-            );
+            $creation = $starter->start($user, $planner->plan($pattern, $request));
+        } catch (UnknownFabricException) {
+            return $this->json(['error' => 'Ce tissu n’existe pas'], Response::HTTP_NOT_FOUND);
         } catch (PatternLockedException) {
             return $this->json(['error' => 'Il te manque un outil pour ce modèle'], Response::HTTP_CONFLICT);
         } catch (WorkbenchFullException) {

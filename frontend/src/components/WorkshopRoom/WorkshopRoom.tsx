@@ -60,6 +60,21 @@ function WorkshopRoom({ items, materials, wallpaper, onOpen }: WorkshopRoomProps
           )
         }
 
+        if (code === 'jar') {
+          return (
+            <button
+              key={code}
+              type="button"
+              className="furniture furniture-door"
+              style={position}
+              title="Voir la réserve"
+              onClick={() => onOpen('storage')}
+            >
+              <img src={image} alt={`${item.name} : ouvrir la réserve`} />
+            </button>
+          )
+        }
+
         return <img key={code} className="furniture" src={image} alt={item.name} style={position} />
       })}
     </div>

@@ -37,6 +37,7 @@ function WorkshopPage() {
     if (corner === 'sewing') storage.reload()
   }
 
+  const coins = user?.coins ?? 0
   const isSewing = corner === 'sewing'
   const isStorage = corner === 'storage'
   const isDecor = corner === 'decor'
@@ -62,7 +63,14 @@ function WorkshopPage() {
     >
       <Tabs label="Coins de l’atelier" options={CORNERS} selectedId={corner} onSelect={openCorner} />
 
-      {isSewing && <SewingPanel garment={garment} onChange={setGarment} />}
+      {isSewing && (
+        <SewingPanel
+          garment={garment}
+          coins={coins}
+          onCoinsChange={updateCoins}
+          onChange={setGarment}
+        />
+      )}
       {isStorage && <StoragePanel storage={storage} />}
       {!isSewing && !isStorage && (
         <>
@@ -70,7 +78,7 @@ function WorkshopPage() {
           {isDecor && <WallpaperPicker selectedCode={wallpaper} disabled={busy} onSelect={decorate} />}
           <FurnitureList
             items={visibleItems}
-            coins={user?.coins ?? 0}
+            coins={coins}
             busy={busy}
             onBuy={buy}
             onMove={move}

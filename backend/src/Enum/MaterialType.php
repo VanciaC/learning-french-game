@@ -30,8 +30,8 @@ enum MaterialType: string
     {
         return match ($this) {
             self::Fabric => 30,
-            self::Thread => 20,
-            self::Button => 5,
+            self::Thread => 60,
+            self::Button => 50,
         };
     }
 
@@ -40,7 +40,7 @@ enum MaterialType: string
         return match ($this) {
             self::Fabric => 2,
             self::Thread => 4,
-            self::Button => 1,
+            self::Button => 5,
         };
     }
 
@@ -48,7 +48,8 @@ enum MaterialType: string
     {
         return match ($this) {
             self::Fabric => 'shelf',
-            self::Thread, self::Button => 'basket',
+            self::Thread => 'basket',
+            self::Button => 'jar',
         };
     }
 }

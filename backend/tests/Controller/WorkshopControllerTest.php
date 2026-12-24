@@ -41,11 +41,11 @@ class WorkshopControllerTest extends WebTestCase
 
     public function testWallpaperIsRemembered(): void
     {
-        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'sage']);
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
         self::assertResponseIsSuccessful();
 
         $this->send('GET', '/api/me/workshop');
-        self::assertSame(['wallpaper' => 'sage'], $this->responseData());
+        self::assertSame(['wallpaper' => 'night'], $this->responseData());
     }
 
     public function testUnknownWallpaperIsRefused(): void
@@ -60,7 +60,7 @@ class WorkshopControllerTest extends WebTestCase
         $this->send('GET', '/api/items?category=decor');
 
         self::assertSame(
-            ['plant', 'garland', 'curtains', 'rug', 'armchair', 'cat'],
+            ['flowers', 'books', 'plant', 'radio', 'garland', 'painting', 'curtains', 'tea', 'rug', 'armchair', 'cat'],
             array_column($this->responseData(), 'code'),
         );
     }

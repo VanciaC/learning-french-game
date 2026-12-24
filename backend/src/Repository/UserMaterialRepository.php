@@ -2,8 +2,10 @@
 
 namespace App\Repository;
 
+use App\Entity\Material;
 use App\Entity\User;
 use App\Entity\UserMaterial;
+use App\Enum\Color;
 use App\Enum\MaterialType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -29,6 +31,13 @@ class UserMaterialRepository extends ServiceEntityRepository
         }
 
         return $stock;
+    }
+
+    public function countOwned(User $user, Material $material, Color $color): int
+    {
+        $stock = $this->findOneBy(['user' => $user, 'material' => $material, 'color' => $color]);
+
+        return $stock?->getQuantity() ?? 0;
     }
 
     public function countStored(User $user, MaterialType $type): int

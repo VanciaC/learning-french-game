@@ -3,15 +3,11 @@
 namespace App\Service;
 
 use App\Entity\Creation;
-use App\Entity\Material;
-use App\Entity\Pattern;
 use App\Entity\User;
-use App\Enum\Color;
-use App\Enum\MaterialType;
-use App\Exception\MissingButtonColorException;
 use App\Exception\PatternLockedException;
 use App\Exception\WorkbenchFullException;
 use App\Repository\UserItemRepository;
+use App\ValueObject\GarmentPlan;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -20,30 +16,18 @@ final readonly class CreationStarter
     public function __construct(
         private UserItemRepository $userItems,
         private MaterialStock $stock,
+        private GarmentPlanner $planner,
         private EntityManagerInterface $em,
         private Workbench $workbench,
     ) {
     }
 
-    public function start(
-        User $user,
-        Pattern $pattern,
-        Material $fabric,
-        Color $color,
-        ?Color $accentColor,
-        Color $threadColor,
-        ?Color $buttonColor,
-    ): Creation {
-        if (!$pattern->hasButtons()) {
-            $buttonColor = null;
-        } elseif (null === $buttonColor) {
-            throw new MissingButtonColorException();
-        }
-
-        return $this->em->wrapInTransaction(function () use ($user, $pattern, $fabric, $color, $accentColor, $threadColor, $buttonColor): Creation {
+    public function start(User $user, GarmentPlan $plan): Creation
+    {
+        return $this->em->wrapInTransaction(function () use ($user, $plan): Creation {
             $this->em->refresh($user, LockMode::PESSIMISTIC_WRITE);
 
-            if (!$pattern->isUnlockedWith($this->userItems->findOwnedItemCodes($user))) {
+            if (!$plan->pattern->isUnlockedWith($this->userItems->findOwnedItemCodes($user))) {
                 throw new PatternLockedException();
             }
 
@@ -51,25 +35,22 @@ final readonly class CreationStarter
                 throw new WorkbenchFullException();
             }
 
-            $this->stock->take($user, $fabric, $color, 1);
-            if (null !== $accentColor) {
-                $this->stock->take($user, $fabric, $accentColor, 1);
-            }
-            $this->stock->take($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
-            if (null !== $buttonColor) {
-                $this->stock->take($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
+            foreach ($this->planner->listNeeds($plan) as $need) {
+                $this->stock->take($user, $need->material, $need->color, $need->quantity);
             }
 
-            $creation = new Creation($user, $pattern, $fabric, $color, $accentColor, $threadColor, $buttonColor);
+            $creation = new Creation(
+                $user,
+                $plan->pattern,
+                $plan->fabric,
+                $plan->color,
+                $plan->accentColor,
+                $plan->threadColor,
+                $plan->buttonColor,
+            );
             $this->em->persist($creation);
 
             return $creation;
         });
-    }
-
-    private function findMaterial(MaterialType $type): Material
-    {
-        return $this->em->getRepository(Material::class)->findOneBy(['type' => $type])
-            ?? throw new \LogicException(sprintf('Il manque « %s » dans la table material.', $type->value));
     }
 }

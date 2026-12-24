@@ -36,7 +36,7 @@ class MaterialControllerTest extends WebTestCase
     {
         $shop = $this->shop();
 
-        self::assertSame(['fabric' => 2, 'thread' => 4, 'button' => 1], $shop['capacities']);
+        self::assertSame(['fabric' => 2, 'thread' => 4, 'button' => 5], $shop['capacities']);
         self::assertCount(6, $shop['materials']);
         self::assertSame([], $this->material('thread')['stock']);
     }
@@ -64,8 +64,9 @@ class MaterialControllerTest extends WebTestCase
     {
         $this->buyItem('basket');
         $this->buyItem('shelf');
+        $this->buyItem('jar');
 
-        self::assertSame(['fabric' => 30, 'thread' => 20, 'button' => 5], $this->shop()['capacities']);
+        self::assertSame(['fabric' => 30, 'thread' => 60, 'button' => 50], $this->shop()['capacities']);
     }
 
     public function testShelfUnlocksSilk(): void

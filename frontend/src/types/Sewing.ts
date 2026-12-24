@@ -6,6 +6,8 @@ export type Pattern = {
   code: string
   name: string
   spools: number
+  /** 0 pour un modèle sans boutons. */
+  buttons: number
   steps: SewingStep[]
   lockedBy: string | null
 }

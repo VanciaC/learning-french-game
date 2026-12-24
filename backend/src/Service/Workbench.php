@@ -13,6 +13,8 @@ use App\Repository\UserItemRepository;
  */
 final readonly class Workbench
 {
+    /** Le bocal à boutons n'est pas demandé : seuls le tissu et le fil prennent de la place. */
+    private const NEEDED_STORAGES = [MaterialType::Fabric, MaterialType::Thread];
     private const GARMENTS_WITHOUT_STORAGE = 1;
     private const GARMENTS_WITH_STORAGE = 5;
 
@@ -23,13 +25,13 @@ final readonly class Workbench
     }
 
     /**
-     * Il faut tous les rangements, l'étagère et le panier, pour garder cinq vêtements en cours.
+     * Il faut les deux rangements, l'étagère et le panier, pour garder cinq vêtements en cours.
      */
     public function getCapacityFor(User $user): int
     {
         $ownedItemCodes = $this->userItems->findOwnedItemCodes($user);
 
-        foreach (MaterialType::cases() as $type) {
+        foreach (self::NEEDED_STORAGES as $type) {
             if (!$type->hasStorageIn($ownedItemCodes)) {
                 return self::GARMENTS_WITHOUT_STORAGE;
             }

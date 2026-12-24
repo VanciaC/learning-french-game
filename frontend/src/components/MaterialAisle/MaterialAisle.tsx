@@ -12,7 +12,7 @@ import './MaterialAisle.css'
 const STORED_LABELS: Record<MaterialType, string> = {
   fabric: 'Coupons rangés',
   thread: 'Bobines rangées',
-  button: 'Planches de boutons rangées',
+  button: 'Boutons rangés',
 }
 
 type MaterialAisleProps = {

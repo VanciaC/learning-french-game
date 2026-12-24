@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
+import DecorAisle from '../../components/DecorAisle/DecorAisle'
 import ItemDetails from '../../components/ItemDetails/ItemDetails'
 import ItemList from '../../components/ItemList/ItemList'
 import MaterialAisle from '../../components/MaterialAisle/MaterialAisle'
@@ -9,11 +10,12 @@ import Tabs from '../../components/Tabs/Tabs'
 import { useShop } from '../../hooks/useShop'
 import type { ItemCode } from '../../shop/goods'
 
-type Aisle = 'tools' | 'materials'
+type Aisle = 'tools' | 'materials' | 'decor'
 
 const AISLES: { id: Aisle; name: string }[] = [
   { id: 'tools', name: 'Outils' },
   { id: 'materials', name: 'Fils et tissus' },
+  { id: 'decor', name: 'Déco' },
 ]
 
 function ShopPage() {
@@ -39,9 +41,9 @@ function ShopPage() {
     >
       <Tabs label="Rayons" options={AISLES} selectedId={aisle} onSelect={setAisle} />
 
-      {aisle === 'materials' ? (
-        <MaterialAisle coins={coins} onCoinsChange={updateCoins} />
-      ) : (
+      {aisle === 'materials' && <MaterialAisle coins={coins} onCoinsChange={updateCoins} />}
+      {aisle === 'decor' && <DecorAisle coins={coins} onCoinsChange={updateCoins} />}
+      {aisle === 'tools' && (
         <>
           {error && <p role="alert">{error}</p>}
           {selected && <ItemDetails item={selected} coins={coins} buying={buying} onBuy={buy} />}

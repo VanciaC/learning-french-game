@@ -52,6 +52,8 @@ class CreationControllerTest extends WebTestCase
 
         self::assertCount(12, $patterns);
         self::assertSame(1, $patterns['scrunchie']['spools']);
+        self::assertSame(0, $patterns['scrunchie']['buttons']);
+        self::assertSame(5, $patterns['shirt']['buttons']);
         self::assertSame(['cutting', 'stitching'], $patterns['scrunchie']['steps']);
         self::assertNull($patterns['scrunchie']['lockedBy']);
         self::assertSame('Métier à tisser', $patterns['blanket']['lockedBy']);
@@ -141,26 +143,26 @@ class CreationControllerTest extends WebTestCase
     {
         $this->buyMaterial('cotton', 'sage', 1);
         $this->buyMaterial('thread', 'cream', 2);
-        $this->buyMaterial('button', 'cherry', 1);
+        $this->buyMaterial('button', 'cherry', 5);
 
         $this->start('cardigan', 'cotton', 'sage', 'cream', buttonColor: 'cherry');
 
         self::assertResponseStatusCodeSame(201);
         self::assertSame('cherry', $this->responseData()['buttonColor']);
-        self::assertSame([], $this->stock('button'));
+        self::assertSame(['cherry' => 1], $this->stock('button'));
     }
 
     public function testNothingIsTakenWhenButtonsAreMissing(): void
     {
         $this->buyMaterial('cotton', 'sage', 1);
         $this->buyMaterial('thread', 'cream', 2);
-        $this->buyMaterial('button', 'cherry', 1);
+        $this->buyMaterial('button', 'cherry', 5);
 
         $this->start('cardigan', 'cotton', 'sage', 'cream', buttonColor: 'pink');
 
         self::assertResponseStatusCodeSame(409);
         self::assertSame(['sage' => 1], $this->stock('cotton'));
-        self::assertSame(['cherry' => 1], $this->stock('button'));
+        self::assertSame(['cherry' => 5], $this->stock('button'));
     }
 
     public function testCardiganNeedsAButtonColor(): void
@@ -174,13 +176,13 @@ class CreationControllerTest extends WebTestCase
     {
         $this->buyMaterial('cotton', 'sage', 1);
         $this->buyMaterial('thread', 'cream', 2);
-        $this->buyMaterial('button', 'cherry', 1);
+        $this->buyMaterial('button', 'cherry', 5);
 
         $this->start('scarf', 'cotton', 'sage', 'cream', buttonColor: 'cherry');
 
         self::assertResponseStatusCodeSame(201);
         self::assertNull($this->responseData()['buttonColor']);
-        self::assertSame(['cherry' => 1], $this->stock('button'));
+        self::assertSame(['cherry' => 5], $this->stock('button'));
     }
 
     public function testCompletingAStepMovesToTheNextOne(): void
@@ -254,6 +256,33 @@ class CreationControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(409);
     }
 
+    public function testSupplyBuysOnlyWhatIsMissing(): void
+    {
+        $this->buyMaterial('thread', 'cream', 1);
+
+        $this->order('supply', 'cardigan', 'cotton', 'sage', 'cream', buttonColor: 'cherry');
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame(['coins' => 2962], $this->responseData());
+        self::assertSame(['sage' => 1], $this->stock('cotton'));
+        self::assertSame(['cream' => 2], $this->stock('thread'));
+        self::assertSame(['cherry' => 4], $this->stock('button'));
+
+        $this->start('cardigan', 'cotton', 'sage', 'cream', buttonColor: 'cherry');
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    public function testSupplyBuysNothingWhenOneMaterialDoesNotFit(): void
+    {
+        $this->buyMaterial('thread', 'pink', 4);
+
+        $this->order('supply', 'scarf', 'cotton', 'sage', 'cream');
+
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame([], $this->stock('cotton'));
+        self::assertSame(['pink' => 4], $this->stock('thread'));
+    }
+
     private function startScrunchie(): ?int
     {
         $this->buyMaterial('cotton', 'sage', 1);
@@ -285,7 +314,19 @@ class CreationControllerTest extends WebTestCase
         ?string $accentColor = null,
         ?string $buttonColor = null,
     ): void {
-        $this->send('POST', '/api/patterns/'.$this->patterns()[$pattern]['id'].'/start', [
+        $this->order('start', $pattern, $fabric, $color, $threadColor, $accentColor, $buttonColor);
+    }
+
+    private function order(
+        string $action,
+        string $pattern,
+        string $fabric,
+        string $color,
+        string $threadColor,
+        ?string $accentColor = null,
+        ?string $buttonColor = null,
+    ): void {
+        $this->send('POST', '/api/patterns/'.$this->patterns()[$pattern]['id'].'/'.$action, [
             'fabricId' => $this->materials()[$fabric]['id'],
             'color' => $color,
             'threadColor' => $threadColor,
