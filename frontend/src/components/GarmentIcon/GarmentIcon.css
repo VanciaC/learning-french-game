@@ -1,0 +1,30 @@
+.garment-icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.garment-layer {
+  position: absolute;
+  inset: 0;
+  mask-size: 1200% 100%;
+  image-rendering: pixelated;
+}
+
+.garment-main {
+  mask-image: url('../../assets/sewing/garment-main.png');
+}
+
+.garment-accent {
+  mask-image: url('../../assets/sewing/garment-accent.png');
+}
+
+.garment-thread {
+  mask-image: url('../../assets/sewing/garment-thread.png');
+}
+
+.garment-shade {
+  background-image: url('../../assets/sewing/garment-shade.png');
+  background-size: 1200% 400%;
+}

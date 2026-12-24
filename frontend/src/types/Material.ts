@@ -11,6 +11,7 @@ export type Material = {
   price: number
   lockedBy: string | null
   stock: Partial<Record<ColorCode, number>>
+  extraSpools: number
 }
 
 export type MaterialStore = {

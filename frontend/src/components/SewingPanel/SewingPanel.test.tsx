@@ -1,0 +1,153 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { useState } from 'react'
+import { afterEach, expect, it, vi } from 'vitest'
+import type { Garment } from '../../types/Sewing'
+import SewingPanel from './SewingPanel'
+
+const PATTERNS = [
+  { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, steps: ['knitting', 'ironing'], lockedBy: null },
+  { id: 2, code: 'blanket', name: 'Plaid tissé', spools: 3, steps: ['weaving'], lockedBy: 'Métier à tisser' },
+]
+
+const COTTON = {
+  id: 5,
+  code: 'cotton',
+  type: 'fabric',
+  name: 'Coton',
+  description: '',
+  price: 20,
+  lockedBy: null,
+  stock: { sage: 1 },
+  extraSpools: 0,
+}
+
+const SILK = { ...COTTON, id: 6, code: 'silk', name: 'Soie', stock: { sage: 1 }, extraSpools: 1 }
+const THREAD = { ...COTTON, id: 7, code: 'thread', type: 'thread', name: 'Fil', stock: { cream: 2 } }
+
+const CREATION = {
+  id: 9,
+  pattern: 'scarf',
+  name: 'Écharpe',
+  fabric: 'cotton',
+  color: 'sage',
+  accentColor: null,
+  threadColor: 'cream',
+  steps: ['knitting', 'ironing'],
+}
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+function mockApi() {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const path = String(url)
+    if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
+    if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
+    if (path.endsWith('/creations')) return new Response('[]')
+    return new Response(JSON.stringify({ capacities: {}, materials: [THREAD, COTTON, SILK] }))
+  })
+}
+
+function Workbench() {
+  const [garment, setGarment] = useState<Garment>({
+    pattern: 'scarf',
+    fabric: 'cotton',
+    color: 'sage',
+    accentColor: null,
+    threadColor: 'cream',
+  })
+
+  return <SewingPanel garment={garment} onChange={setGarment} />
+}
+
+it('commence un vêtement et le pose sur l’établi', async () => {
+  const fetchMock = mockApi()
+  render(<Workbench />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Commencer' }))
+
+  expect(await screen.findByText('À faire : Tricot, Repassage')).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith(
+    '/api/patterns/1/start',
+    expect.objectContaining({
+      body: JSON.stringify({ fabricId: 5, color: 'sage', accentColor: null, threadColor: 'cream' }),
+    }),
+  )
+})
+
+it('demande un coupon de plus pour une deuxième couleur', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  fireEvent.click(await screen.findByRole('button', { name: '2e couleur' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Rose, 0 en stock' }))
+
+  expect(screen.getByText('Coton rose')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Il te manque des matières' })).toBeDisabled()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Une seule couleur' }))
+  expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled()
+})
+
+it('demande une bobine de plus pour la soie', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Soie' }))
+
+  expect(screen.getByText('2 / 3')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Il te manque des matières' })).toBeDisabled()
+})
+
+it('bloque un modèle s’il manque son outil', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Plaid tissé' }))
+
+  expect(screen.getByRole('button', { name: 'Il faut : Métier à tisser' })).toBeDisabled()
+})
+
+it('grise les modèles s’il manque un outil ou des matières', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Écharpe' })).not.toHaveClass('pattern-unavailable')
+  expect(screen.getByRole('button', { name: 'Plaid tissé' })).toHaveClass('pattern-unavailable')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Soie' }))
+  expect(screen.getByRole('button', { name: 'Écharpe' })).toHaveClass('pattern-unavailable')
+})
+
+it('grise les couleurs qui manquent pour la partie choisie', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Rose, 0 en stock' })).toHaveClass('color-missing')
+  expect(screen.getByRole('button', { name: /, 1 en stock/ })).not.toHaveClass('color-missing')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Fil' }))
+  expect(screen.getByRole('button', { name: /, 2 en stock/ })).not.toHaveClass('color-missing')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Soie' }))
+  expect(screen.getByRole('button', { name: /, 2 en stock/ })).toHaveClass('color-missing')
+})
+
+it('dit que le vêtement est commencé, même si le stock ne se recharge pas', async () => {
+  const fetchMock = mockApi()
+  render(<Workbench />)
+  const button = await screen.findByRole('button', { name: 'Commencer' })
+
+  fetchMock.mockImplementation(async (url) =>
+    String(url).endsWith('/start')
+      ? new Response(JSON.stringify(CREATION))
+      : new Response('{}', { status: 500 }),
+  )
+  fireEvent.click(button)
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Le vêtement est commencé')
+  expect(screen.getByText('À faire : Tricot, Repassage')).toBeInTheDocument()
+})

@@ -1,0 +1,24 @@
+.sewing-scene {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  box-shadow: 0 0 0 3px var(--ink);
+  background: url('../../assets/sewing/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.sewing-scene .garment-icon {
+  position: absolute;
+  left: 27.5%;
+  top: 17%;
+  width: 45%;
+}
+
+@media (max-width: 860px) {
+  .sewing-scene {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}
