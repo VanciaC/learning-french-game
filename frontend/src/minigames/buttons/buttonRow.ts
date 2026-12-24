@@ -1,3 +1,4 @@
+import { RANDOM_TEMPOS } from '../difficulty'
 import type { Point } from '../MiniGame'
 
 export type Button = {
@@ -13,7 +14,6 @@ const TWO_HOLES: Point[] = [{ x: -12, y: 0 }, { x: 12, y: 0 }]
 const FOUR_HOLES: Point[] = [{ x: -11, y: -10 }, { x: 11, y: 10 }, { x: 11, y: -10 }, { x: -11, y: 10 }]
 
 const PLACES = [-34, -18, 0, 18, 34]
-const TEMPOS = [0.85, 1, 1.2]
 
 const ROWS: Record<string, { count: number; speed: number; holes: Point[] }> = {
   cushion: { count: 3, speed: 80, holes: TWO_HOLES },
@@ -27,5 +27,5 @@ export function getButtonRow(pattern: string, random = Math.random): Button[] {
   const { count, speed, holes } = ROWS[pattern] ?? ROWS.cardigan
   const pick = (choices: number[]) => choices[Math.floor(random() * choices.length)]
 
-  return Array.from({ length: count }, () => ({ x: pick(PLACES), holes, speed: speed * pick(TEMPOS) }))
+  return Array.from({ length: count }, () => ({ x: pick(PLACES), holes, speed: speed * pick(RANDOM_TEMPOS) }))
 }

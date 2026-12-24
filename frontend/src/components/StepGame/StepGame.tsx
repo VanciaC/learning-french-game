@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { completeStep } from '../../api/sewing'
 import type { GameInfo } from '../../minigames/games'
+import { MAX_WITH_BIG_MISTAKE } from '../../minigames/score'
 import type { Item } from '../../types/Item'
 import type { Creation } from '../../types/Sewing'
 import { STEP_NAMES, type SewingStep } from '../../workshop/steps'
+import DifficultyMeter from '../DifficultyMeter/DifficultyMeter'
 import MiniGameCanvas from '../MiniGameCanvas/MiniGameCanvas'
 import RoomLayout from '../RoomLayout/RoomLayout'
 import './StepGame.css'
@@ -76,11 +78,15 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
       }
     >
       <p className="step-garment">{creation.name}</p>
+      <DifficultyMeter garment={creation} tool={tool} />
 
       {phase === 'finished' && (
         <section className="step-result" aria-live="polite">
           <h3>{score} %</h3>
           <p>{getComment(score)}</p>
+          {game.hasBigMistake && (
+            <p className="step-mistake">Grosse erreur : {info.bigMistake}. La note est bloquée à {MAX_WITH_BIG_MISTAKE} %.</p>
+          )}
           {isPractice && <p>C’était un essai, il ne compte pas.</p>}
           {error && <p role="alert">{error}</p>}
           {error && <button type="button" className="main-button" onClick={() => save(score)}>Réessayer</button>}
@@ -98,7 +104,9 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
       <section className="step-rules">
         <h3>Comment jouer</h3>
         <p>{info.goal}</p>
+        {info.fabricNotes && <p className="step-fabric">{info.fabricNotes[creation.fabric]}</p>}
         <p>{info.controls}</p>
+        <p className="step-mistake">Attention : {info.bigMistake}, et ta note ne dépasse plus {MAX_WITH_BIG_MISTAKE} %.</p>
         {tool && (
           <p className="step-tool">
             {tool.name} {hasTool ? '(à toi)' : '(à la mercerie)'} : {info.toolEffect}

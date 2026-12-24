@@ -104,14 +104,15 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Fils et tissus : quatorze couleurs, stock limité, `GET /api/materials` et `POST /api/materials/{id}/buy`
 - [x] Atelier : décorer sa pièce, ranger ses outils et changer le papier peint, `/api/me/workshop` et `PATCH /api/me/items/{id}`
 - [x] Confection : choisir un modèle, ses matières et ses couleurs, puis commencer un vêtement, `GET /api/patterns` et `POST /api/patterns/{id}/start`
-- [ ] Mini-jeux de couture : un par étape, `POST /api/me/creations/{id}/steps`
+- [x] Mini-jeux de couture : un par étape, `POST /api/me/creations/{id}/steps`
   - [x] Coupe, avec l'effet des ciseaux de tailleur
   - [x] Piqûre, avec l'effet de la machine à coudre
-  - [x] Tricot, avec l'effet des aiguilles en bambou
+  - [x] Tricot, geste par geste, avec l'effet des aiguilles en bambou
   - [x] Broderie, avec l'effet du tambour à broder
   - [x] Boutons, avec l'effet de la jauge, et des boutons de quatorze couleurs à la mercerie
   - [x] Repassage, avec l'effet du fer à vapeur
-  - [ ] Tissage
+  - [x] Tissage sur un métier, avec l'effet du rouet
+- [x] Difficulté selon le tissu, le vêtement et l'outil, avec une jauge avant de jouer
 - [x] Défauts visibles sur les vêtements quand une étape est ratée
 - [x] Sept niveaux de qualité, du « Chef-d'œuvre » à la « Catastrophe », avec leur commentaire et leur effet
 - [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier

@@ -228,7 +228,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce | `WorkshopRoom`, `WallpaperPicker`, `useWorkshop`, `api/workshop.ts` |
 | `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel` |
-| `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `SewingGamePage`, `GarmentIcon`, `flaws.ts`, `Sewing.ts` |
+| `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `GarmentIcon`, `flaws.ts`, `games.ts`, `Sewing.ts` |
 | `flaws.ts` | `getFlaws()` : les étapes ratées d'un vêtement, avec un petit ou un gros défaut | `CreationList`, `SewingGamePage`, `GarmentIcon`, `SewingScene` |
 | `quality.ts` | `getQualityLevel()` : le niveau d'un vêtement fini, avec son titre et son commentaire | `CreationList`, `SewingGamePage`, `SewingScene`, `QualityEffect` |
 
@@ -238,10 +238,11 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame`, `difficulty.ts` |
-| `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame`, `CreationList` |
-| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée, et `getBandColor()`, la couleur d'une bande à suivre | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `drawIroning.ts`, `drawEmbroidery.ts` |
-| `difficulty.ts` | `getDifficulty()` : la vitesse et la marge d'une partie, selon le tissu, le vêtement et l'outil ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` |
+| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame`, `WeavingGame`, `difficulty.ts` |
+| `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, la grosse erreur à éviter, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame` |
+| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée, et `getBandColor()`, la couleur d'une bande à suivre | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `drawIroning.ts`, `drawEmbroidery.ts`, `drawWeaving.ts` |
+| `difficulty.ts` | `getDifficulty()` : la vitesse et la marge d'une partie, selon le tissu, le vêtement et l'outil ; `getLevel()` : la même chose en un niveau de 1 à 10 ; `ratePrecision()` : une note de 0 à 1 selon la distance ; `RANDOM_TEMPOS` : le petit hasard de vitesse | Les sept jeux, `buttonRow.ts`, `folds.ts`, `draft.ts`, `DifficultyMeter` |
+| `score.ts` | `getScore()` : la note sur 100, bloquée à 49 après une grosse erreur et jamais sous 50 sinon ; `countMissed()` et `isBotched()` : compter les gestes ratés, et dire s'il y en a trop | Les sept jeux, `StepGame` |
 | `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts`, `drawButtons.ts`, `drawIroning.ts`, `drawEmbroidery.ts` |
 | `cutting/CuttingGame.ts` | Les règles de la coupe : avancer sur le trait, compter le temps, calculer la note | `games.ts` |
 | `cutting/outlines.ts` | `getOutline()` : le trait à suivre pour chaque modèle, en points espacés de deux pixels | `CuttingGame` |
@@ -249,19 +250,24 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 | `stitching/StitchingGame.ts` | Les règles de la piqûre : le tissu avance, on garde la ligne sous l'aiguille | `games.ts` |
 | `stitching/seam.ts` | `getSeam()` : la longueur et la forme de la ligne de chaque vêtement, retournée une fois sur deux | `StitchingGame` |
 | `stitching/drawStitching.ts` | Dessine la table, le tissu, la ligne, les points et la machine | `StitchingGame` |
-| `knitting/KnittingGame.ts` | Les règles du tricot : les mailles défilent, on tricote chacune quand elle passe dans le cadre | `games.ts` |
-| `knitting/rows.ts` | `getRow()` : le rang à tricoter, avec un motif et un rythme tirés au sort parmi ceux du vêtement, et sa vitesse | `KnittingGame` |
-| `knitting/drawKnitting.ts` | Dessine les mailles qui arrivent, le cadre, l'ouvrage sur son aiguille et les deux boutons | `KnittingGame` |
+| `knitting/KnittingGame.ts` | Les règles du tricot : on guide l'aiguille dans les quatre gestes de chaque maille, et on rattrape celle qui file | `games.ts` |
+| `knitting/chart.ts` | `getChart()` : la grille à suivre, avec un motif tiré au sort parmi ceux du vêtement | `KnittingGame`, `gesture.ts`, `drawKnitting.ts` |
+| `knitting/gesture.ts` | `GESTURES` : les quatre gestes d'une maille endroit et d'une maille envers, avec leur place et leur flèche | `KnittingGame`, `drawKnitting.ts` |
+| `knitting/drawKnitting.ts` | Dessine les deux aiguilles, l'ouvrage, la pelote, les ronds à suivre, la grille et la maille qui file | `KnittingGame` |
 | `buttons/ButtonsGame.ts` | Les règles des boutons : l'aiguille va et vient, on pique quand elle passe sur le trou jaune | `games.ts` |
-| `buttons/buttonRow.ts` | `getButtonRow()` : les boutons de chaque vêtement et leurs trous, avec une place et une vitesse tirées au sort | `ButtonsGame` |
+| `buttons/buttonRow.ts` | `getButtonRow()` : les boutons de chaque vêtement et leurs trous, avec une place et un petit écart de vitesse tirés au sort | `ButtonsGame` |
 | `buttons/drawButtons.ts` | Dessine le tissu, les boutons, le fil, l'aiguille et le nombre de boutons finis | `ButtonsGame` |
 | `ironing/IroningGame.ts` | Les règles du repassage : on garde appuyé pour chauffer, on lâche dans la zone verte | `games.ts` |
-| `ironing/folds.ts` | `getFolds()` : les plis de chaque vêtement, avec une chaleur et une vitesse tirées au sort | `IroningGame` |
-| `ironing/drawIroning.ts` | Dessine le tissu et ses plis, le fer, la vapeur, la jauge de chaleur et les brûlures | `IroningGame` |
+| `ironing/folds.ts` | `getFolds()` : les plis de chaque vêtement, avec une chaleur et un petit écart de vitesse tirés au sort | `IroningGame` |
+| `ironing/drawIroning.ts` | Dessine le tissu et ses plis, le fer, la vapeur, la jauge de chaleur, le tissu roussi et les brûlures | `IroningGame` |
 | `embroidery/EmbroideryGame.ts` | Les règles de la broderie : on mémorise un motif, puis on le refait en points de croix | `games.ts` |
 | `embroidery/motifs.ts` | `getMotif()` : le motif symétrique de chaque vêtement, tiré au sort ligne par ligne | `EmbroideryGame`, `grid.ts`, `drawEmbroidery.ts` |
 | `embroidery/grid.ts` | La place de la grille, et `getCellAt()` : la case sous le doigt | `EmbroideryGame`, `drawEmbroidery.ts` |
 | `embroidery/drawEmbroidery.ts` | Dessine le tambour, la grille, les croix, le temps pour mémoriser et les erreurs | `EmbroideryGame` |
+| `weaving/WeavingGame.ts` | Les règles du tissage : la pédale, la navette qui passe, puis le peigne au bon moment | `games.ts` |
+| `weaving/draft.ts` | `getDraft()` : la pédale et la vitesse de chaque rang, avec un motif tiré au sort | `WeavingGame`, `drawWeaving.ts` |
+| `weaving/fabrics.ts` | `getFeel()` : comment la navette avance dans chaque tissu, et l'épaisseur du fil | `WeavingGame` |
+| `weaving/drawWeaving.ts` | Dessine le métier, les fils, le tissu et sa texture, la navette, le peigne, le carton et les trois commandes | `WeavingGame` |
 
 ### components
 
@@ -282,7 +288,8 @@ Chaque composant a son dossier, avec son CSS.
 | `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu, ses couleurs et ses défauts | `SewingScene`, `PatternPicker`, `CreationList` |
 | `QualityEffect/QualityEffect.tsx` | Les étoiles, les mouches ou les fumées autour d'un vêtement fini, selon sa qualité | `SewingScene` |
 | `CreationList/CreationList.tsx` | La liste « Mes vêtements » : les étapes à faire et le lien vers le mini-jeu, ou la qualité si c'est fini | `SewingPanel` |
-| `StepGame/StepGame.tsx` | L'écran d'une étape : règles, essai ou vraie partie, note, puis étape suivante | `SewingGamePage` |
+| `StepGame/StepGame.tsx` | L'écran d'une étape : difficulté, règles, essai ou vraie partie, note et grosse erreur s'il y en a une, puis étape suivante | `SewingGamePage` |
+| `DifficultyMeter/DifficultyMeter.tsx` | La difficulté de la partie, de 1 à 10, et ce que l'outil enlève | `StepGame` |
 | `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps | `StepGame` |
 | `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
@@ -300,7 +307,7 @@ Chaque composant a son dossier, avec son CSS.
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint et la couture. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
-| `SewingGamePage.tsx` | Un vêtement : son mini-jeu, « arrive bientôt » si l'étape n'en a pas encore, ou sa qualité s'il est fini | `/atelier/creations/:id` |
+| `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité s'il est fini | `/atelier/creations/:id` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
@@ -339,21 +346,23 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
 | `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, boutons demandés pour un gilet, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas |
-| `CuttingGame.test.ts` | Note de 100 sur le trait, aide des ciseaux, départ obligatoire du rond jaune, temps écoulé, 0 si on coupe n'importe où, écart mesuré en distance |
-| `StitchingGame.test.ts` | Très bonne note en suivant la ligne, mauvaise sans rien toucher, machine plus lente, flèche droite, durée de 8 à 30 secondes selon le vêtement et le tissu |
+| `CuttingGame.test.ts` | Note de 100 sur le trait, aide des ciseaux, départ obligatoire du rond jaune, temps écoulé, 0 si on coupe n'importe où, écart mesuré en distance, petit écart pardonné, grand écart bloqué sous 50 |
+| `StitchingGame.test.ts` | Très bonne note en suivant la ligne, moins de 50 sans rien toucher, machine plus lente, flèche droite, durée de 8 à 30 secondes selon le vêtement et le tissu, sortie courte pardonnée, longue bloquée sous 50 |
 | `seam.test.ts` | La ligne est retournée selon le tirage |
-| `KnittingGame.test.ts` | 100 si tout est bon, 0 du mauvais côté ou sans rien toucher, appui trop tôt ignoré, durée selon le vêtement et le tissu |
-| `ButtonsGame.test.ts` | 100 en piquant dans les trous, 0 à côté même avec la jauge, doigt gardé appuyé, attente du bouton suivant, temps écoulé, tirage |
-| `IroningGame.test.ts` | Zone verte, pli brûlé ou pas assez chaud, effet du fer, zone plus petite si le vêtement ou le tissu est plus difficile, temps écoulé, tirage |
+| `KnittingGame.test.ts` | 100 en passant dans les ronds, moins à côté, jeu au clavier et touche gardée appuyée, maille qui tombe, rattrapée ou perdue, 0 sans rien toucher, aide des aiguilles, motif selon le tirage |
+| `ButtonsGame.test.ts` | 100 en piquant dans les trous, 0 à côté même avec la jauge, doigt gardé appuyé, attente du bouton suivant, temps écoulé, tirage, deux trous manqués pardonnés mais pas trois |
+| `IroningGame.test.ts` | Zone verte, pli brûlé, roussi ou pas assez chaud, effet du fer, zone plus petite si le vêtement ou le tissu est plus difficile, 50 si on ne repasse rien, tirage |
 | `EmbroideryGame.test.ts` | Motif refait, grille bloquée pendant qu'on mémorise, croix enlevée ou mal placée, clavier, effet du tambour, temps écoulé, motif symétrique |
-| `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil |
+| `WeavingGame.test.ts` | 100 avec les bons gestes, 0 avec la mauvaise pédale, navette qui tombe, pédale choisie trop tard, touche gardée appuyée, navette différente selon le tissu, vitesse qui monte, motif qui change, effet du rouet |
+| `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil ; ordre des tissus et des vêtements, aide de l'outil, hasard plus petit que l'écart entre deux tissus |
+| `score.test.ts` | Note bloquée à 49 après une grosse erreur, jamais sous 50 sinon, gestes ratés comptés |
+| `DifficultyMeter.test.tsx` | Le niveau affiché, avec et sans l'outil |
 | `quality.test.ts` | Le niveau de chaque côté de chaque seuil |
 | `flaws.test.ts` | Rien si c'est propre, défaut plus gros si la note est très basse, étapes pas encore faites ignorées |
 | `GarmentIcon.test.tsx` | Une trace par étape ratée, aucune sans défaut |
-| `rows.test.ts` | Motif et rythme différents selon le tirage, même rang pour le même tirage, assez de place entre deux mailles |
 | `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
-| `SewingGamePage.test.tsx` | Vêtement fini, étape sans mini-jeu, vêtement inconnu |
+| `SewingGamePage.test.tsx` | Vêtement fini, mini-jeu de l'étape en cours, vêtement inconnu |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |
 | `useWalk.test.ts` | L'héroïne s'arrête à la porte, et finit son bout de rue si elle change d'avis |
 | `Coins.test.tsx` | Singulier et pluriel |

@@ -524,12 +524,12 @@ sequenceDiagram
 
 Étape par étape :
 
-1. **`StepGame`** montre les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
+1. **`StepGame`** montre la difficulté, les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
 2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue. Avant chaque partie, il affiche un compte à rebours de trois secondes.
-3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, pour le tricot `KnittingGame`, pour les boutons `ButtonsGame`, pour le repassage `IroningGame`, pour la broderie `EmbroideryGame`, et rien d'autre ne change.
+3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, pour le tricot `KnittingGame`, pour les boutons `ButtonsGame`, pour le repassage `IroningGame`, pour la broderie `EmbroideryGame`, pour le tissage `WeavingGame`, et rien d'autre ne change.
 4. **`CreationStepController`** vérifie que le vêtement est bien à la joueuse, sinon 404. `CompleteStepRequest` vérifie que l'étape existe et que la note est entre 0 et 100, sinon 422.
 5. **`Creation::completeStep()`** refuse une étape qui n'est pas celle à faire : 409. Sinon, elle ajoute la note.
 6. La réponse contient `currentStep`, l'étape suivante. Quand il n'y en a plus, `currentStep` vaut `null` et `quality` donne la qualité du vêtement, où l'étape la plus ratée pèse autant que la moyenne. `scores` contient la note de chaque étape terminée : React s'en sert pour dessiner les défauts sur le vêtement.
 7. Si l'envoi échoue, « Réessayer » renvoie la même note : pas besoin de rejouer.
 
-Pour l'instant, seul le tissage n'a pas de jeu. On peut donc finir dix vêtements sur douze : il manque le plaid et le coussin tissés. Pour le tissage, l'écran dit « arrive bientôt » et le vêtement attend.
+Les sept étapes ont leur jeu : on peut donc finir les douze vêtements.

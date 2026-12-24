@@ -42,7 +42,7 @@ it('donne 100 quand on pique dans chaque trou', () => {
 it('donne zéro quand on pique à côté des trous, même avec l’outil', () => {
   const game = new ButtonsGame({ garment: SHIRT, hasTool: true })
 
-  sewEverything(game, (gap) => gap > 10 && gap < 14)
+  sewEverything(game, (gap) => gap > 14 && gap < 18)
 
   expect(game.stitches).toHaveLength(10)
   expect(game.score).toBe(0)
@@ -78,4 +78,16 @@ it('donne zéro quand le temps passe sans rien piquer', () => {
 
 it('change la place et la vitesse des boutons selon le tirage', () => {
   expect(getButtonRow('coat', () => 0)).not.toEqual(getButtonRow('coat', () => 0.99))
+})
+
+it('pardonne deux trous manqués, mais pas trois', () => {
+  const getScoreWith = (misses: number) => {
+    const game = new ButtonsGame({ garment: SHIRT, hasTool: false })
+    sewEverything(game, (gap) => (game.stitches.length < misses ? gap > 20 : gap <= 2))
+
+    return game.score
+  }
+
+  expect(getScoreWith(2)).toBe(80)
+  expect(getScoreWith(3)).toBe(49)
 })

@@ -17,13 +17,13 @@ type Shape = {
 
 /** Du plus court au plus long. Deux zéros au début : on commence toujours tout droit. */
 const SHAPES: Record<string, Shape> = {
-  scrunchie: { seconds: 10, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
+  scrunchie: { seconds: 11, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
   tote: { seconds: 12, speed: 36, isAngular: true, stops: [0, 0, 40, 40, 0, -40, -40, 0, 0] },
   cushion: { seconds: 14, speed: 37, isAngular: true, stops: [0, 0, 30, 0, -30, 0, 30, 0, -30, 0, 30, 0] },
   skirt: { seconds: 16, speed: 38, isAngular: false, stops: [0, 0, 45, 55, 40, -10, -50, -55, -30] },
-  shirt: { seconds: 20, speed: 40, isAngular: false, stops: [0, 0, 32, 32, 0, -32, -32, 0, 30, 55, 30, 0, -30, -30] },
-  dress: { seconds: 23, speed: 42, isAngular: false, stops: [0, 0, 30, 0, -30, -55, -30, 0, 30, 55, 30, 5, 30, 0, -30, -5, -30, 0] },
-  coat: { seconds: 26, speed: 44, isAngular: true, stops: [0, 0, 40, 5, 40, 40, 0, -40, -5, -40, -40, 0, 40, 55, 20, -20, -55, -20, 20, -15, 25, 0] },
+  shirt: { seconds: 19, speed: 40, isAngular: false, stops: [0, 0, 32, 32, 0, -32, -32, 0, 30, 55, 30, 0, -30, -30] },
+  dress: { seconds: 21, speed: 42, isAngular: false, stops: [0, 0, 30, 0, -30, -55, -30, 0, 30, 55, 30, 5, 30, 0, -30, -5, -30, 0] },
+  coat: { seconds: 22, speed: 44, isAngular: true, stops: [0, 0, 40, 5, 40, 40, 0, -40, -5, -40, -40, 0, 40, 55, 20, -20, -55, -20, 20, -15, 25, 0] },
 }
 
 /** Une fois sur deux, la ligne est retournée comme dans un miroir. */

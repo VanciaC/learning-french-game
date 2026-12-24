@@ -33,7 +33,7 @@ const onNext = vi.fn()
 beforeEach(() => {
   render(
     <MemoryRouter>
-      <StepGame creation={TOTE} step="cutting" info={GAMES.cutting!} tool={undefined} onNext={onNext} />
+      <StepGame creation={TOTE} step="cutting" info={GAMES.cutting} tool={undefined} onNext={onNext} />
     </MemoryRouter>,
   )
 })

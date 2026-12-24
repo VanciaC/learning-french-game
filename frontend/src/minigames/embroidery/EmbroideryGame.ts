@@ -1,6 +1,7 @@
 import type { Garment } from '../../types/Sewing'
 import { getDifficulty } from '../difficulty'
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
+import { getScore, isBotched } from '../score'
 import { drawEmbroidery } from './drawEmbroidery'
 import { getCellAt } from './grid'
 import { COLUMNS, getMotif, type Motif } from './motifs'
@@ -53,10 +54,17 @@ export class EmbroideryGame implements MiniGame {
     const { cells } = this.motif
     if (this.crosses.size < cells.size && this.secondsLeft > 0) return null
 
-    const right = [...this.crosses].filter((cell) => cells.has(cell)).length
-    const wrong = this.crosses.size - right
+    const right = this.crosses.size - this.wrongCount
 
-    return Math.round((Math.max(0, right - wrong) / cells.size) * 100)
+    return getScore(Math.max(0, right - this.wrongCount) / cells.size, this.hasBigMistake)
+  }
+
+  /** Quelques croix à côté coûtent des points. Trop, et on ne reconnaît plus le motif. */
+  get hasBigMistake(): boolean {
+    const { size } = this.motif.cells
+    const right = this.crosses.size - this.wrongCount
+
+    return isBotched(size - right, size)
   }
 
   /** Ce qu'il reste du temps pour mémoriser, de 1 à 0. */
@@ -89,6 +97,10 @@ export class EmbroideryGame implements MiniGame {
 
   keyUp(key: string): void {
     if (KEYS.includes(key)) this.isHeld = false
+  }
+
+  private get wrongCount(): number {
+    return [...this.crosses].filter((cell) => !this.motif.cells.has(cell)).length
   }
 
   /** Pose une croix, ou l'enlève si elle y est déjà. */

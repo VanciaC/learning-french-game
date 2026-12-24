@@ -1,0 +1,28 @@
+.difficulty-meter {
+  display: grid;
+  gap: 4px;
+}
+
+.difficulty-cells {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.difficulty-cells span {
+  height: 14px;
+  background: #fdf4dc;
+  border: 2px solid #3a2a2e;
+}
+
+.difficulty-cells .is-full {
+  background: #c8566a;
+}
+
+.difficulty-cells .is-saved {
+  background: #9ccc62;
+}
+
+.difficulty-tool {
+  color: var(--teal-dark);
+}

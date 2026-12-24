@@ -1,14 +1,15 @@
 import type { Garment } from '../../types/Sewing'
 import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame } from '../MiniGame'
+import { getScore } from '../score'
 import { drawIroning } from './drawIroning'
 import { getFolds, type Fold } from './folds'
 
 /** La moitié de la zone verte, en degrés. */
-const TOLERANCE = 3.1
-/** Trop chaud, la note baisse deux fois plus vite que trop froid. */
+const TOLERANCE = 3.6
+/** Trop chaud, la note baisse plus vite que trop froid. */
 const COLD_FALL_OFF = 12
-const BURN_FALL_OFF = 6
+const BURN_FALL_OFF = 10
 const MAX_HEAT = 100
 /** En dessous, c'est un appui par erreur : il ne compte pas. */
 const MIN_HEAT = 8
@@ -18,6 +19,11 @@ const GLIDE_SECONDS = 0.6
 const KEYS = [' ', 'Enter']
 
 type Result = { quality: number; isBurnt: boolean }
+
+/** Un peu trop chaud, le tissu roussit et perd des points. Bien trop chaud, il brûle pour de bon. */
+export function hasBurnMark({ quality, isBurnt }: Result): boolean {
+  return isBurnt && quality === 0
+}
 
 export class IroningGame implements MiniGame {
   readonly garment: Garment
@@ -59,7 +65,11 @@ export class IroningGame implements MiniGame {
 
     const total = this.results.reduce((sum, { quality }) => sum + quality, 0)
 
-    return Math.round((total / this.folds.length) * 100)
+    return getScore(total / this.folds.length, this.hasBigMistake)
+  }
+
+  get hasBigMistake(): boolean {
+    return this.results.some(hasBurnMark)
   }
 
   get foldIndex(): number {
@@ -116,7 +126,9 @@ export class IroningGame implements MiniGame {
     if (heat < MIN_HEAT) return
 
     const isBurnt = heat > this.zone.to
-    const quality = ratePrecision(Math.abs(heat - target), this.tolerance, isBurnt ? BURN_FALL_OFF : COLD_FALL_OFF)
+    const fallOff = isBurnt ? BURN_FALL_OFF : COLD_FALL_OFF
+    /** Le fer au maximum brûle toujours, même avec une très grande zone verte. */
+    const quality = heat === MAX_HEAT ? 0 : ratePrecision(Math.abs(heat - target), this.tolerance, fallOff)
     this.results.push({ quality, isBurnt })
     this.glide = 1
   }

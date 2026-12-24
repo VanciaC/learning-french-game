@@ -2,7 +2,7 @@ import { getColor } from '../../shop/colors'
 import { drawCloth } from '../drawCloth'
 import type { Point } from '../MiniGame'
 import { createPixelPen, INK, shade, type PixelPen } from '../pixels'
-import type { IroningGame } from './IroningGame'
+import { hasBurnMark, type IroningGame } from './IroningGame'
 
 const FOLD_X = 124
 const FOLD_GAP = 74
@@ -33,10 +33,11 @@ export function drawIroning(ctx: CanvasRenderingContext2D, game: IroningGame) {
     if (x < -40 || x > 360) return
 
     const result = results[index]
-    if (!result || result.quality < 0.5) drawWrinkle(pen, hex, x, index)
+    if (!result || (result.quality < 0.5 && !result.isBurnt)) drawWrinkle(pen, hex, x, index)
     if (!result) return
 
-    if (result.isBurnt && result.quality < 0.5) drawBurn(pen, x)
+    if (hasBurnMark(result)) drawBurn(pen, x)
+    else if (result.isBurnt && result.quality < 0.5) drawScorch(pen, hex, x)
     else if (result.quality >= 0.5) drawShine(pen, x, result.quality === 1)
   })
 
@@ -59,6 +60,12 @@ function drawBurn(pen: PixelPen, x: number) {
   pen.disc({ x, y: 104 }, 19, '#7a5238')
   pen.disc({ x, y: 102 }, 14, '#4d3329')
   pen.disc({ x: x - 3, y: 99 }, 6, INK)
+}
+
+/** Le tissu a seulement roussi : une marque claire, sans trou. */
+function drawScorch(pen: PixelPen, hex: string, x: number) {
+  pen.disc({ x, y: 104 }, 15, shade(hex, -0.12))
+  pen.disc({ x, y: 102 }, 9, shade(hex, -0.2))
 }
 
 function drawShine(pen: PixelPen, x: number, isPerfect: boolean) {

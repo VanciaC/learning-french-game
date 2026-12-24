@@ -14,6 +14,8 @@ export interface MiniGame {
   readonly secondsLeft: number
   /** La note sur 100, ou null tant que la partie n'est pas finie. */
   readonly score: number | null
+  /** Brûlure, trou, point raté… Une seule suffit pour bloquer la note sous 50. */
+  readonly hasBigMistake: boolean
 
   update(seconds: number): void
   draw(ctx: CanvasRenderingContext2D): void
