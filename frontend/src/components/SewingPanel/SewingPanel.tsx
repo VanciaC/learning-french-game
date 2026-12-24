@@ -27,7 +27,7 @@ type SewingPanelProps = {
 }
 
 function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelProps) {
-  const { patterns, store, creations, capacity, error, busy, start, buyMissing } = useSewing(onCoinsChange)
+  const { patterns, store, workbench, lastSale, error, busy, start, buyMissing, sell } = useSewing(onCoinsChange)
   const [selectedPart, setPart] = useState<Part>('color')
 
   const materials = store?.materials ?? []
@@ -42,9 +42,9 @@ function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelPro
   const needs = getNeeds(garment, pattern, supplies)
   const sameColors = garment.color === garment.accentColor
   const purchase = pattern.lockedBy || sameColors ? null : getPurchase(needs, store, coins)
-  const unfinished = creations.filter(({ currentStep }) => currentStep !== null).length
+  const unfinished = workbench.creations.filter(({ currentStep }) => currentStep !== null).length
   const obstacle =
-    unfinished >= capacity ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
+    unfinished >= workbench.capacity ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
     getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
 
@@ -127,7 +127,7 @@ function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelPro
         {error && <p role="alert">{error}</p>}
       </section>
 
-      <CreationList creations={creations} unfinished={unfinished} capacity={capacity} />
+      <CreationList workbench={workbench} unfinished={unfinished} lastSale={lastSale} busy={busy} onSell={sell} />
     </>
   )
 }

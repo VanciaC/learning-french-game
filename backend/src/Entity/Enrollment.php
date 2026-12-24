@@ -2,9 +2,10 @@
 
 namespace App\Entity;
 
+use App\Repository\EnrollmentRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: EnrollmentRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_ENROLLMENT_USER_COURSE', fields: ['user', 'course'])]
 class Enrollment
 {

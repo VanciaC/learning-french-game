@@ -35,8 +35,10 @@ final readonly class CreationStarter
                 throw new WorkbenchFullException();
             }
 
+            $materialsValue = 0;
             foreach ($this->planner->listNeeds($plan) as $need) {
                 $this->stock->take($user, $need->material, $need->color, $need->quantity);
+                $materialsValue += $need->getValue();
             }
 
             $creation = new Creation(
@@ -47,6 +49,7 @@ final readonly class CreationStarter
                 $plan->accentColor,
                 $plan->threadColor,
                 $plan->buttonColor,
+                $materialsValue,
             );
             $this->em->persist($creation);
 

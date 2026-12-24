@@ -43,13 +43,13 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter ou vendre une matière, préparer et commencer un vêtement.
+├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, mauvaise étape, établi plein, pas assez de sous ou de matières).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
 └── DataFixtures/   Les données de départ.
 ```
 
@@ -179,6 +179,9 @@ erDiagram
         string thread_color
         datetime started_at
         json scores
+        int materials_value
+        datetime sold_at
+        int sold_price
     }
 ```
 
@@ -194,14 +197,14 @@ En mots :
 - une **matière** (`Material`) est du fil, un tissu ou des boutons. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
 - un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur ;
 - un **modèle** (`Pattern`) est un vêtement qu'on peut coudre : combien de bobines et de boutons il demande, et ses étapes. Un outil peut le débloquer (le métier à tisser pour le plaid et le coussin) ;
-- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, la couleur du fil, celle des boutons s'il en a, et une note par étape terminée.
+- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, la couleur du fil, celle des boutons s'il en a, et une note par étape terminée. Elle garde aussi la valeur de ses matières et, une fois vendue, la date et le prix de vente.
 
 Il y a deux compteurs, à ne pas confondre :
 
 - `User.coins` est le **porte-monnaie** : ce que la joueuse possède ;
 - `Enrollment.totalEarned` est le **total gagné** dans un parcours.
 
-Terminer une quête augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais.
+Terminer une quête augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais. Vendre un vêtement augmente seulement le porte-monnaie : le total ne compte que le français, et c'est lui qui fait venir les clientes.
 
 ## Le trajet d'un clic : choisir un lieu
 
@@ -562,3 +565,46 @@ sequenceDiagram
 7. Si l'envoi échoue, « Réessayer » renvoie la même note : pas besoin de rejouer.
 
 Les sept étapes ont leur jeu : on peut donc finir les douze vêtements.
+
+## Le trajet d'une vente : un vêtement fini, une cliente
+
+`GET /api/me/creations` renvoie `capacity` et les vêtements pas encore vendus, mais aussi `clients`, le nombre de clientes qui attendent, et `coinsBeforeNextClient`, les sous à gagner en français avant la prochaine. Chaque vêtement a `materialsValue`, la valeur de ses matières, et `price`, son prix de vente, qui vaut `null` tant qu'il n'est pas fini.
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant O as SaleOffer
+    participant H as useSewing
+    participant C as CreationSaleController
+    participant M as CreationSeller
+    participant E as Creation
+    participant D as MySQL
+
+    J->>O: clique sur « Vendre », puis « Oui, vendre »
+    O->>H: sell(vêtement)
+    H->>C: POST /api/me/creations/id/sell + token
+    C->>C: est-ce bien son vêtement ?
+    C->>M: sell(user, creation)
+    M->>D: ouvre la transaction, verrouille et relit la joueuse
+    M->>D: relit le vêtement
+    M->>M: calcule le prix avec GarmentPricer
+    M->>D: reste-t-il une cliente ?
+    M->>E: sell(prix)
+    E->>E: est-il fini, et pas encore vendu ?
+    M->>D: enregistre la vente et le nouveau solde
+    C-->>H: 200, price, coins et clients
+    H-->>J: le vêtement part, la cliente dit un mot, le solde monte
+```
+
+Étape par étape :
+
+1. **`SaleOffer`** montre la valeur des matières, le gain ou la perte, et le prix. Une vente est définitive, donc il demande une confirmation. Sans cliente, le bouton est désactivé.
+2. **`useSewing`** appelle `sellCreation`. La requête ne contient aucun prix : c'est le serveur qui le calcule.
+3. **`CreationSaleController`** vérifie que le vêtement est bien à la joueuse, sinon 404.
+4. **`CreationSeller`** ouvre une transaction, verrouille la joueuse, puis relit le vêtement.
+5. **`GarmentPricer`** donne le prix, et **`Clientele`** dit s'il reste une cliente.
+6. **`Creation::sell()`** note la date et le prix, et `User::earnCoins()` ajoute les sous. Les deux sont enregistrés ensemble.
+7. Le contrôleur répond 409 si le vêtement n'est pas fini, s'il est déjà vendu, ou s'il n'y a pas de cliente.
+8. **`useSewing`** retire le vêtement de la liste, met à jour le nombre de clientes et transmet le solde avec `onCoinsChange`.
+
+Les règles du prix et des clientes sont expliquées dans [choix-techniques.md](choix-techniques.md#le-prix-dun-vêtement-suit-sa-qualité).

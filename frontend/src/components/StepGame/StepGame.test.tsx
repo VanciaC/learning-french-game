@@ -25,6 +25,8 @@ const TOTE: Creation = {
   scores: [],
   currentStep: 'cutting',
   quality: null,
+  materialsValue: 30,
+  price: null,
 }
 const NEXT: Creation = { ...TOTE, currentStep: 'stitching' }
 

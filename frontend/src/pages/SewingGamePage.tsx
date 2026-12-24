@@ -44,6 +44,7 @@ function SewingGamePage() {
           <h3>{level.title}</h3>
           <p>C’est fini ! Qualité : {creation.quality} %</p>
           <p>{level.comment}</p>
+          <p>Tu peux le vendre {creation.price} sous depuis l’onglet Couture.</p>
         </section>
       )}
     </RoomLayout>

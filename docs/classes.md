@@ -22,8 +22,9 @@
 | `GET /api/patterns` | Connectée | 200 : liste des modèles de couture | 401 |
 | `POST /api/patterns/{id}/start` | Connectée | 201 : le vêtement commencé | 401, 404 modèle ou tissu inconnu, 409 outil manquant, trop de vêtements en cours ou pas assez de matières, 422 couleur inconnue, deux fois la même, ou couleur des boutons oubliée |
 | `POST /api/patterns/{id}/supply` | Connectée | 201 : `coins`, le nouveau solde, une fois achetées les matières qui manquent | 401, 404 modèle ou tissu inconnu, 409 outil manquant, plus de place ou pas assez de sous, 422 comme pour `start` |
-| `GET /api/me/creations` | Connectée | 200 : `capacity`, le nombre de vêtements qu'elle peut avoir en cours, et `creations`, ses vêtements, du plus récent au plus ancien | 401 |
+| `GET /api/me/creations` | Connectée | 200 : `capacity`, le nombre de vêtements qu'elle peut avoir en cours, `clients`, les clientes qui attendent, `coinsBeforeNextClient`, les sous à gagner en français avant la prochaine, et `creations`, ses vêtements pas encore vendus, du plus récent au plus ancien | 401 |
 | `POST /api/me/creations/{id}/steps` | Connectée | 200 : le vêtement, avec son étape suivante | 401, 404 vêtement inconnu ou d'un autre compte, 409 ce n'est pas l'étape à faire, 422 étape inconnue ou note hors de 0 à 100 |
+| `POST /api/me/creations/{id}/sell` | Connectée | 200 : `price`, le prix de vente, `coins`, le nouveau solde, et `clients`, les clientes qui restent | 401, 404 vêtement inconnu ou d'un autre compte, 409 vêtement pas fini, déjà vendu, ou pas de cliente |
 
 Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins` et `completed`. `place` est le code du lieu, par exemple `gazette`.
 
@@ -35,9 +36,9 @@ Pour acheter une matière, on envoie `color` et `quantity` (de 1 à 60). Pour la
 
 Un modèle est renvoyé avec `id`, `code`, `name`, `spools`, `buttons`, `steps` et `lockedBy`. `spools` est le nombre de bobines, sans compter celle de la soie. `buttons` est le nombre de boutons, ou 0. `steps` est la liste des étapes, par exemple `["cutting", "stitching"]`.
 
-Pour commencer un vêtement, ou acheter ce qu'il lui manque, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. `buttonColor` est obligatoire si le modèle a des boutons, et ignorée sinon. La réponse de `start` contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les quatre couleurs (`accentColor` et `buttonColor` peuvent être `null`), `steps`, `scores`, `currentStep` et `quality`. `scores` est la liste des notes déjà obtenues, dans l'ordre des étapes. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la qualité du vêtement, de 0 à 100, ou `null` s'il reste une étape.
+Pour commencer un vêtement, ou acheter ce qu'il lui manque, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. `buttonColor` est obligatoire si le modèle a des boutons, et ignorée sinon. La réponse de `start` contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les quatre couleurs (`accentColor` et `buttonColor` peuvent être `null`), `steps`, `scores`, `currentStep`, `quality`, `materialsValue` et `price`. `scores` est la liste des notes déjà obtenues, dans l'ordre des étapes. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la qualité du vêtement, de 0 à 100, ou `null` s'il reste une étape. `materialsValue` est la valeur des matières, au prix normal. `price` est le prix de vente, ou `null` si le vêtement n'est pas fini.
 
-Pour terminer une étape, on envoie `step`, par exemple `cutting`, et `score`, de 0 à 100.
+Pour terminer une étape, on envoie `step`, par exemple `cutting`, et `score`, de 0 à 100. Pour vendre un vêtement, on n'envoie rien : le serveur calcule le prix.
 
 ## Back : `backend/src`
 
@@ -60,9 +61,10 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `MaterialPurchaseController` | Reçoit « j'achète cette matière » et répond 201 ou 409 | `changeStock()` dans `api/materials.ts` |
 | `MaterialRemovalController` | `sell()` vend une matière, `discard()` la jette ; répond 200 ou 409 | `changeStock()` dans `api/materials.ts` |
 | `PatternController` | Renvoie les modèles, avec l'outil qui manque s'il y en a un | `fetchPatterns()` dans `api/sewing.ts` |
-| `CreationController` | `index()` renvoie les vêtements commencés et le nombre permis ; `start()` en commence un et répond 201, 404, 409 ou 422 | `fetchCreations()` et `startCreation()` dans `api/sewing.ts` |
+| `CreationController` | `index()` renvoie les vêtements pas encore vendus, avec leur prix, le nombre permis en cours et les clientes ; `start()` en commence un et répond 201, 404, 409 ou 422 | `fetchCreations()` et `startCreation()` dans `api/sewing.ts` |
 | `GarmentSupplyController` | Reçoit « achète ce qu'il manque pour ce vêtement » et répond 201, 404, 409 ou 422 | `buySupplies()` dans `api/sewing.ts` |
 | `CreationStepController` | Reçoit la note d'une étape et répond 200, 404 ou 409 | `completeStep()` dans `api/sewing.ts` |
+| `CreationSaleController` | Reçoit « je vends ce vêtement » et répond 200, 404 ou 409 | `sellCreation()` dans `api/sewing.ts` |
 
 Il n'y a pas de contrôleur pour `/api/login` : c'est la sécurité de Symfony qui répond.
 
@@ -82,7 +84,10 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `GarmentSupplier` | Achète d'un coup tout ce qui manque pour un vêtement, ou rien | `GarmentSupplyController` |
 | `Workbench` | L'établi : combien de vêtements on peut avoir en cours, et s'il est plein | `CreationController`, `CreationStarter` |
 | `WallpaperChanger` | Vérifie que le papier peint est gratuit ou acheté, puis le pose | `WorkshopController` |
-| `CreationStarter` | Vérifie l'outil nécessaire et la place sur l'établi, retire les matières du stock, et crée le vêtement | `CreationController` |
+| `CreationStarter` | Vérifie l'outil nécessaire et la place sur l'établi, retire les matières du stock, additionne leur valeur, et crée le vêtement | `CreationController` |
+| `GarmentPricer` | Le prix d'un vêtement fini : la valeur de ses matières, un taux selon la qualité, et 10 % de plus avec le mannequin | `CreationController`, `CreationStepController`, `CreationSeller` |
+| `Clientele` | Combien de clientes attendent, et les sous à gagner en français avant la prochaine | `CreationController`, `CreationSaleController`, `CreationSeller` |
+| `CreationSeller` | Vérifie que le vêtement est fini, pas encore vendu, et qu'une cliente attend, puis le vend et verse les sous | `CreationSaleController` |
 
 ### ValueObject
 
@@ -91,7 +96,7 @@ Un value object transporte des valeurs qui vont ensemble. Il n'est pas enregistr
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `GarmentPlan` | Un vêtement prévu : modèle, tissu et couleurs. Refuse un modèle à boutons sans couleur de boutons, et oublie cette couleur si le modèle n'en a pas | `GarmentPlanner`, `CreationStarter`, `GarmentSupplier` |
-| `MaterialNeed` | Une ligne de la liste de courses : une matière, une couleur, une quantité | `GarmentPlanner` |
+| `MaterialNeed` | Une ligne de la liste de courses : une matière, une couleur, une quantité. `getValue()` donne sa valeur au prix normal | `GarmentPlanner`, `CreationStarter` |
 
 ### Entity
 
@@ -103,14 +108,14 @@ Une entité correspond à une table de la base.
 | `Course` | Un parcours : langue, niveau, examen | `DEFAULT_CODE` vaut `fr-c1` |
 | `Activity` | Une activité d'un parcours, dans un lieu | `getReward()` calcule le gain ; un lieu ne sert qu'une fois par parcours |
 | `Quest` | Une quête à faire | Sa compétence et son gain viennent de son activité |
-| `Enrollment` | L'inscription d'une joueuse à un parcours | `totalEarned` cumule les gains ; une seule inscription par parcours |
+| `Enrollment` | L'inscription d'une joueuse à un parcours | `totalEarned` cumule les gains en français, et fait venir les clientes ; une seule inscription par parcours |
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
 | `Item` | Un outil, une décoration ou un papier peint : catégorie, nom, effet, description, prix | `code` est unique, et relie l'objet à son image côté React |
 | `UserItem` | Un objet acheté par une joueuse, avec la date et le prix payé | Un seul par joueuse et par objet ; `place()` et `store()` le posent ou le rangent ; supprimé avec le compte |
-| `Material` | Un fil, un tissu ou des boutons : type, nom, description, prix, bobines en plus | `getPriceWith()`, `getResalePriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
+| `Material` | Un fil, un tissu ou des boutons : type, nom, description, prix, bobines en plus | `getPrice()` donne le prix normal ; `getPriceWith()`, `getResalePriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
 | `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` et `take()` refusent moins d'une unité, et `take()` refuse de prendre plus que le stock |
 | `Pattern` | Un modèle : nom, bobines, boutons, étapes, outil nécessaire | `getSpoolsWith()` ajoute la bobine de la soie ; `hasButtons()` dit s'il faut des boutons ; `isUnlockedWith()` répond selon les outils de la joueuse |
-| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date et notes | `getCurrentStep()` donne l'étape à faire ; `isFinished()` dit s'il n'en reste plus ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getScores()` donne les notes déjà obtenues ; `getQuality()` donne la qualité à la fin, plafonnée s'il y a un défaut ; `accentColor` est vide si le vêtement n'a qu'une couleur, `buttonColor` s'il n'a pas de boutons ; supprimé avec le compte |
+| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date, notes, valeur des matières, date et prix de vente | `getCurrentStep()` donne l'étape à faire ; `isFinished()` dit s'il n'en reste plus ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getScores()` donne les notes déjà obtenues ; `getQuality()` donne la qualité à la fin, plafonnée s'il y a un défaut ; `sell()` note la vente, ou refuse si le vêtement n'est pas fini ou déjà vendu ; `accentColor` est vide si le vêtement n'a qu'une couleur, `buttonColor` s'il n'a pas de boutons ; supprimé avec le compte |
 
 ### Repository
 
@@ -121,11 +126,12 @@ Un repository regroupe les requêtes d'une entité.
 | `UserRepository` | Cherche une joueuse, et met à jour le hachage du mot de passe si besoin | `UserRegistration`, sécurité Symfony |
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité | `QuestController` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter` |
-| `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser`, `MaterialRemover`, `PatternController`, `CreationStarter`, `Workbench`, `WallpaperChanger` |
+| `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser`, `MaterialRemover`, `PatternController`, `CreationController`, `CreationStepController`, `CreationStarter`, `CreationSeller`, `Workbench`, `WallpaperChanger` |
 | `UserMaterialRepository` | `findStock()` : le stock par matière et par couleur ; `countStored()` : le total rangé pour un type ; `countOwned()` : ce qu'on a d'une matière dans une couleur | `MaterialController`, `MaterialPurchaser`, `MaterialStock`, `GarmentSupplier` |
-| `CreationRepository` | `findByUser()` : les vêtements d'une joueuse, avec leur modèle et leur tissu | `CreationController`, `Workbench` |
+| `CreationRepository` | `findUnsoldByUser()` : les vêtements d'une joueuse pas encore vendus, avec leur modèle et leur tissu ; `countSoldBy()` : combien elle en a vendu | `CreationController`, `Workbench`, `Clientele` |
+| `EnrollmentRepository` | `sumEarnedBy()` : tout ce qu'une joueuse a gagné en français, même déjà dépensé | `Clientele` |
 
-`Course`, `Activity`, `Enrollment`, `Item`, `Material` et `Pattern` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
+`Course`, `Activity`, `Item`, `Material` et `Pattern` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
 
 ### Dto
 
@@ -143,7 +149,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `MaterialResponse` | Ce qu'on renvoie pour une matière, avec son prix réel, son prix de revente, `lockedBy`, le stock et les bobines en plus | `MaterialController` |
 | `PatternResponse` | Ce qu'on renvoie pour un modèle, avec ses boutons et `lockedBy` | `PatternController` |
 | `StartCreationRequest` | Ce qu'on accepte pour commencer un vêtement, ou acheter ce qu'il lui manque : un tissu, des couleurs connues, une deuxième couleur différente | `CreationController`, `GarmentSupplyController`, `GarmentPlanner` |
-| `CreationResponse` | Ce qu'on renvoie pour un vêtement, avec les notes, l'étape à faire et la qualité | `CreationController`, `CreationStepController` |
+| `CreationResponse` | Ce qu'on renvoie pour un vêtement, avec les notes, l'étape à faire, la qualité, la valeur des matières et le prix de vente | `CreationController`, `CreationStepController` |
 | `CompleteStepRequest` | Ce qu'on accepte pour terminer une étape : une étape connue, une note de 0 à 100 | `CreationStepController` |
 
 ### Enum
@@ -176,6 +182,9 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `UnknownFabricException` | Cette matière n'existe pas, ou n'est pas un tissu | 404 |
 | `WallpaperNotOwnedException` | Le papier peint n'est pas encore acheté | 409 |
 | `UnexpectedStepException` | Ce n'est pas l'étape à faire maintenant | 409 |
+| `CreationNotFinishedException` | Le vêtement n'est pas fini, on ne peut pas le vendre | 409 |
+| `CreationAlreadySoldException` | Le vêtement est déjà vendu | 409 |
+| `NoClientException` | Aucune cliente n'attend | 409 |
 
 ### DataFixtures
 
@@ -204,7 +213,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `items.ts` | `fetchItems()`, `buyItem()` | `useShop`, `useWorkshop`, `useCreation` |
 | `workshop.ts` | `fetchWorkshopItems()`, `fetchWorkshop()`, `moveItem()`, `changeWallpaper()` | `useWorkshop` |
 | `materials.ts` | `fetchMaterials()`, et `changeStock()` pour acheter, vendre ou jeter | `useMaterials`, `useSewing` |
-| `sewing.ts` | `fetchPatterns()`, `fetchCreations()`, `startCreation()`, `buySupplies()`, `completeStep()` | `useSewing`, `useCreation`, `StepGame` |
+| `sewing.ts` | `fetchPatterns()`, `fetchCreations()`, `startCreation()`, `buySupplies()`, `completeStep()`, `sellCreation()` | `useSewing`, `useCreation`, `StepGame` |
 
 ### auth
 
@@ -222,7 +231,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
 | `useMaterials.ts` | Charge les matières et la place ; en achète, en vend ou en jette ; met le stock à jour. `reload()` le relit | `MaterialAisle`, `WorkshopPage` |
 | `useWorkshop.ts` | Charge l'atelier ; achète, pose ou range un objet ; change le papier peint. Donne les papiers peints à part des meubles | `WorkshopPage`, `DecorAisle` |
-| `useSewing.ts` | Charge les modèles, les matières et les vêtements commencés ; en commence un, ou achète ce qui manque, et recharge le stock | `SewingPanel` |
+| `useSewing.ts` | Charge les modèles, les matières et les vêtements commencés ; en commence un, ou achète ce qui manque, puis recharge le stock ; en vend un, et retient la dernière vente. Donne `Sale`, un vêtement vendu et son prix | `SewingPanel`, `CreationList` |
 | `useCreation.ts` | Charge un vêtement à partir de son `id`, et les outils de la joueuse | `SewingGamePage` |
 
 ### village
@@ -257,7 +266,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | `purchase.ts` | `getPurchase()` : le prix des matières qui manquent, et ce qui empêche de les acheter | `SewingPanel` |
 | `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `GarmentIcon`, `flaws.ts`, `games.ts`, `Sewing.ts` |
 | `flaws.ts` | `getFlaws()` : les étapes ratées d'un vêtement, avec un petit ou un gros défaut | `CreationList`, `SewingGamePage`, `GarmentIcon`, `SewingScene` |
-| `quality.ts` | `getQualityLevel()` : le niveau d'un vêtement fini, avec son titre et son commentaire | `CreationList`, `SewingGamePage`, `SewingScene`, `QualityEffect` |
+| `quality.ts` | `getQualityLevel()` : le niveau d'un vêtement fini, avec son titre, son commentaire et ce que dit la cliente | `CreationList`, `SewingGamePage`, `SewingScene`, `QualityEffect` |
 
 Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`, avec une ligne dans la table `item` s'il est payant. Une étape de couture aussi : `SewingStep.php` et `steps.ts`.
 
@@ -318,7 +327,9 @@ Chaque composant a son dossier, avec son CSS.
 | `PatternPicker/PatternPicker.tsx` | La grille des douze modèles. Ceux qu'on ne peut pas commencer sont grisés, et la raison s'affiche au survol | `SewingPanel` |
 | `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu, ses couleurs et ses défauts | `SewingScene`, `PatternPicker`, `CreationList` |
 | `QualityEffect/QualityEffect.tsx` | Les étoiles, les mouches ou les fumées autour d'un vêtement fini, selon sa qualité | `SewingScene` |
-| `CreationList/CreationList.tsx` | La liste « Mes vêtements » : les étapes à faire et le lien vers le mini-jeu, ou la qualité si c'est fini. Et combien sont en cours, sur combien | `SewingPanel` |
+| `CreationList/CreationList.tsx` | La liste « Mes vêtements » : les étapes à faire et le lien vers le mini-jeu, ou la qualité si c'est fini. Combien sont en cours, sur combien, les clientes qui attendent et la dernière vente | `SewingPanel` |
+| `ClientQueue/ClientQueue.tsx` | Les clientes qui attendent, six dessinées au plus, et les sous à gagner en français avant la prochaine | `CreationList` |
+| `SaleOffer/SaleOffer.tsx` | Le prix d'un vêtement fini, le gain ou la perte, le bouton « Vendre » et sa confirmation | `CreationList` |
 | `StepGame/StepGame.tsx` | L'écran d'une étape : difficulté, règles, essai ou vraie partie, note et grosse erreur s'il y en a une, puis étape suivante | `SewingGamePage` |
 | `DifficultyMeter/DifficultyMeter.tsx` | La difficulté de la partie, de 1 à 10, et ce que l'outil enlève | `StepGame` |
 | `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps | `StepGame` |
@@ -338,7 +349,7 @@ Chaque composant a son dossier, avec son CSS.
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
-| `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité s'il est fini | `/atelier/creations/:id` |
+| `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
@@ -353,7 +364,7 @@ Les pages `/`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réserv�
 | `Item.ts` | Un outil renvoyé par l'API |
 | `WorkshopItem.ts` | `Furnishing`, un outil ou une décoration ; `WallpaperItem`, un papier peint ; `WorkshopItem`, l'un ou l'autre |
 | `Material.ts` | Une matière, la réponse complète de `/api/materials`, et celle d'un achat ou d'une vente |
-| `Sewing.ts` | `Pattern`, un modèle ; `Garment`, ce qu'il faut pour dessiner un vêtement ; `Creation`, un vêtement commencé, avec son étape et sa qualité ; `CreationStore`, la réponse de `/api/me/creations` |
+| `Sewing.ts` | `Pattern`, un modèle ; `Garment`, ce qu'il faut pour dessiner un vêtement ; `Creation`, un vêtement commencé, avec son étape, sa qualité et son prix ; `CreationStore`, la réponse de `/api/me/creations` ; `SaleReceipt`, la réponse après une vente |
 
 Ces types sont écrits à la main : si un DTO de réponse change côté PHP, comme `ItemResponse`, il faut penser à changer le type correspondant, ici `Item.ts`.
 
@@ -371,6 +382,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère, panier et bocal, soie débloquée, mérinos moitié prix, couleur inconnue ; vente à moitié prix, matière jetée, plus que le stock, quantité négative |
 | `CreationControllerTest` | Les douze modèles, matières retirées du stock, deux couleurs, rien de retiré s'il manque du fil, bobine de plus pour la soie, boutons retirés du stock, manquants, oubliés ou ignorés, modèle bloqué, deux fois la même couleur, fil refusé comme tissu, vêtements d'un autre compte invisibles ; étape suivante, étape déjà faite, note trop haute, étape d'un autre compte ; un seul vêtement en cours, cinq avec l'étagère et le panier ; achat de ce qui manque, ou de rien si ça ne rentre pas |
 | `CreationTest` | Sans base de données : ordre des étapes, qualité et ses plafonds, étape refusée deux fois |
+| `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
+| `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé |
@@ -379,7 +392,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `StoragePanel.test.tsx` | Seulement ce qu'on a, vente et solde transmis, confirmation avant de jeter |
 | `shelf.test.ts` | Un coupon par tissu, tous les tissus visibles quand il y en a trop, une place différente pour chacun |
 | `purchase.test.ts` | Le prix de ce qui manque, les sous qui manquent, la réserve pleine, l'outil qui débloque |
-| `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, boutons demandés pour un gilet, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas, établi plein, achat de ce qui manque et sous qui manquent |
+| `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, boutons demandés pour un gilet, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas, établi plein, achat de ce qui manque et sous qui manquent, vêtement vendu et solde transmis |
+| `SaleOffer.test.tsx` | Confirmation avant de vendre, vêtement gardé, vente à perte annoncée, bouton désactivé sans cliente |
 | `CuttingGame.test.ts` | Note de 100 sur le trait, aide des ciseaux, départ obligatoire du rond jaune, temps écoulé, 0 si on coupe n'importe où, écart mesuré en distance, petit écart pardonné, grand écart bloqué sous 50 |
 | `StitchingGame.test.ts` | Très bonne note en suivant la ligne, moins de 50 sans rien toucher, machine plus lente, flèche droite, durée de 8 à 30 secondes selon le vêtement et le tissu, sortie courte pardonnée, longue bloquée sous 50 |
 | `seam.test.ts` | La ligne est retournée selon le tirage |
@@ -396,7 +410,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `GarmentIcon.test.tsx` | Une trace par étape ratée, aucune sans défaut |
 | `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
-| `SewingGamePage.test.tsx` | Vêtement fini, mini-jeu de l'étape en cours, vêtement inconnu |
+| `SewingGamePage.test.tsx` | Vêtement fini et son prix, mini-jeu de l'étape en cours, vêtement inconnu |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |
 | `useWalk.test.ts` | L'héroïne s'arrête à la porte, et finit son bout de rue si elle change d'avis |
 | `Coins.test.tsx` | Singulier et pluriel |

@@ -59,6 +59,11 @@ class Material
         return $this->description;
     }
 
+    public function getPrice(): int
+    {
+        return $this->price;
+    }
+
     public function getExtraSpools(): int
     {
         return $this->extraSpools;

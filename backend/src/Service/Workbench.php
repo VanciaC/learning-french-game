@@ -43,7 +43,7 @@ final readonly class Workbench
     public function isFullFor(User $user): bool
     {
         $unfinished = array_filter(
-            $this->creations->findByUser($user),
+            $this->creations->findUnsoldByUser($user),
             fn (Creation $creation) => !$creation->isFinished(),
         );
 

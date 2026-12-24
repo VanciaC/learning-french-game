@@ -58,7 +58,7 @@ function mockApi(items: object[] = [RUG, SCISSORS]) {
     if (path.endsWith('/materials')) {
       return new Response(JSON.stringify({ capacities: { fabric: 30, thread: 4, button: 1 }, materials: [COTTON] }))
     }
-    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, creations: [] }))
+    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, clients: 0, coinsBeforeNextClient: 100, creations: [] }))
     if (path.endsWith('/patterns')) return new Response('[]')
     return new Response(JSON.stringify(items))
   })

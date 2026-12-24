@@ -1,0 +1,30 @@
+.client-queue {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.client-faces {
+  display: flex;
+  gap: 4px;
+  border-bottom: 4px solid #a87850;
+}
+
+.client-face {
+  width: 44px;
+  height: 52px;
+  background: url('../../assets/sewing/clients.png') 0 0 / 176px 52px;
+  image-rendering: pixelated;
+}
+
+.client-face-1 {
+  background-position-x: -44px;
+}
+
+.client-face-2 {
+  background-position-x: -88px;
+}
+
+.client-face-3 {
+  background-position-x: -132px;
+}

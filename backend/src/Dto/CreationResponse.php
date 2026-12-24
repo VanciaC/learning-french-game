@@ -25,10 +25,12 @@ final readonly class CreationResponse
         public array $scores,
         public ?SewingStep $currentStep,
         public ?int $quality,
+        public int $materialsValue,
+        public ?int $price,
     ) {
     }
 
-    public static function fromCreation(Creation $creation): self
+    public static function fromCreation(Creation $creation, ?int $price): self
     {
         $pattern = $creation->getPattern();
 
@@ -45,6 +47,8 @@ final readonly class CreationResponse
             $creation->getScores(),
             $creation->getCurrentStep(),
             $creation->getQuality(),
+            $creation->getMaterialsValue(),
+            $price,
         );
     }
 }

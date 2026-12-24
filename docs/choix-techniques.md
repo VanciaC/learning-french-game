@@ -437,17 +437,17 @@ Avec une moyenne, une bonne étape effaçait une catastrophe : une coupe à 40 e
 
 Le titre et le dessin ne peuvent donc plus se contredire : à partir de « Joli travail », le vêtement n'a aucun défaut.
 
-La règle est côté PHP, car la qualité servira au prix de vente. Comme elle est calculée, les vêtements déjà finis suivent la nouvelle règle, sans migration.
+La règle est côté PHP, car la qualité décide du prix de vente. Comme elle est calculée, les vêtements déjà finis suivent la nouvelle règle, sans migration.
 
 ### Les niveaux de qualité sont une liste
 
-`quality.ts` contient sept niveaux, du meilleur au moins bon : une note minimale, un titre et un commentaire. `getQualityLevel()` prend le premier dont la note est atteinte :
+`quality.ts` contient sept niveaux, du meilleur au moins bon : une note minimale, un titre, un commentaire et ce que dit la cliente en l'achetant. `getQualityLevel()` prend le premier dont la note est atteinte :
 
 ```ts
 LEVELS.find(({ min }) => quality >= min)
 ```
 
-Changer un texte ou un seuil ne touche donc qu'une ligne. Dans `QualityEffect`, un `Record` donne le nombre d'étoiles ou de mouches de chaque niveau : si on ajoute un niveau en l'oubliant ici, TypeScript refuse de compiler.
+Changer un texte ne touche donc qu'une ligne. Pour un seuil, il faut aussi changer celui de `GarmentPricer`, côté PHP. Dans `QualityEffect`, un `Record` donne le nombre d'étoiles ou de mouches de chaque niveau : si on ajoute un niveau en l'oubliant ici, TypeScript refuse de compiler.
 
 **`QualityEffect` est écrit avant `GarmentIcon`.** En CSS, le sélecteur `+` vise seulement l'élément qui suit. C'est ce qui permet de faire pencher le vêtement selon le niveau, sans rien changer dans `GarmentIcon` :
 
@@ -480,6 +480,52 @@ Ce sont les seuils des commentaires de fin de partie, dans `StepGame`. « Très 
 `completeStep()` n'a besoin que du vêtement lui-même : ni stock, ni sous, ni autre table. La règle est donc dans `Creation`, comme `spendCoins()` dans `User`. `CreationStarter`, lui, est un service parce qu'il relie la joueuse, ses outils, son stock et le vêtement.
 
 Autre intérêt : `CreationTest` vérifie la règle sans base de données ni requête HTTP. C'est un vrai test unitaire, et il est très rapide.
+
+### Le prix d'un vêtement suit sa qualité
+
+`GarmentPricer` part de la valeur des matières, puis applique un taux selon la qualité :
+
+| Qualité | Taux | Un gilet en coton, 38 sous de matières |
+| --- | --- | --- |
+| 90 et plus | 160 % | 61 sous |
+| De 80 à 89 | 140 % | 53 sous |
+| De 65 à 79 | 120 % | 46 sous |
+| De 50 à 64 | 100 % | 38 sous |
+| De 35 à 49 | 70 % | 27 sous |
+| De 20 à 34 | 50 % | 19 sous |
+| Moins de 20 | 30 % | 11 sous |
+
+Sous 50, on vend donc **à perte**, et une seule grosse erreur suffit pour y tomber. Les paliers sont les mêmes que dans `quality.ts` : un « Joli travail » rapporte toujours, un « Bancal » jamais.
+
+**Une table plutôt que des `if`.** Les taux sont dans une constante, du meilleur au moins bon. Le code prend le premier palier atteint : changer un prix ne touche qu'une ligne.
+
+**Le mannequin ajoute 10 %** au prix, à la fin. Il suffit de le posséder, même rangé, comme les autres outils.
+
+**Le prix est calculé par le serveur seul.** React l'affiche, mais ne l'envoie jamais : sinon, on pourrait demander mille sous pour un chouchou.
+
+`GarmentPricer` n'utilise pas la base : il reçoit le vêtement et les outils possédés. `GarmentPricerTest` vérifie donc tous les paliers sans base de données.
+
+### La valeur des matières est notée au début
+
+`CreationStarter` additionne le prix des matières au moment où il les retire du stock, et l'enregistre dans `materialsValue`. C'est de l'histoire, comme le prix payé pour un outil : si le coton augmente demain, un vêtement déjà cousu garde sa valeur.
+
+**C'est le prix normal, même avec le rouet.** `MaterialNeed::getValue()` dit ce que vaut la matière, pas ce qu'on l'a payée. Avec le rouet, le mérinos coûte moitié prix mais garde sa valeur : le gain est plus grand. C'est voulu, c'est l'avantage de cet outil. Pour la revente d'une matière seule, c'est l'inverse, car là on gagnerait sans rien coudre.
+
+Les vêtements commencés avant cette règle ont reçu leur valeur dans la migration, avec les prix du jour.
+
+### Les clientes viennent grâce au français
+
+Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perdrait son but. Il faut donc une cliente pour vendre, et il en vient une **tous les 100 sous gagnés en français**. Chacune achète un seul vêtement.
+
+**Pourquoi pas une limite par jour ?** Il suffirait d'attendre le lendemain, sans rien réviser. Ici, c'est le travail en français qui ouvre la vente.
+
+**Le nombre est calculé, jamais stocké.** `Clientele` fait une soustraction : `totalEarned` divisé par 100, moins les vêtements vendus. Une colonne `clients` en plus pourrait se tromper si on oubliait de la changer après une quête ou une vente. Ici, c'est impossible. `totalEarned` convient bien, car il ne diminue jamais et les ventes ne l'augmentent pas : vendre ne fait pas venir de cliente.
+
+### Un vêtement vendu n'est pas supprimé
+
+`Creation::sell()` remplit `soldAt` et `soldPrice`. La ligne reste en base, et `findUnsoldByUser()` ne la montre plus. On en a besoin pour compter les clientes déjà servies, et on pourra afficher un jour l'histoire des ventes.
+
+**Contre la double vente**, `CreationSeller` verrouille la joueuse, **puis** relit le vêtement avec `refresh()`. Sans cette relecture, la deuxième requête garderait en mémoire un vêtement pas encore vendu, chargé avant le verrou, et le paierait une deuxième fois. `Creation::sell()` refuse ensuite un vêtement déjà vendu ou pas fini : l'entité protège sa propre règle.
 
 ### Pourquoi React envoie le nom de l'étape
 
@@ -515,7 +561,7 @@ public ?Color $accentColor = null,
 
 Le gain d'une quête vaut `minutes × difficulté`. Il est calculé dans `Activity::getReward()`, donc il ne peut pas être en désaccord avec la durée ou la difficulté.
 
-`QuestCompletion`, lui, **enregistre** le gain, et `UserItem` enregistre le prix payé. C'est de l'histoire : si une activité rapporte plus demain, ce qui a été gagné hier ne doit pas changer.
+`QuestCompletion`, lui, **enregistre** le gain, `UserItem` le prix payé, et `Creation` le prix de vente. C'est de l'histoire : si une activité rapporte plus demain, ce qui a été gagné hier ne doit pas changer.
 
 ### La place disponible est calculée, pas stockée
 
@@ -761,7 +807,15 @@ Pour aller plus loin : [You Might Not Need an Effect](https://react.dev/learn/yo
 
 Après « Commencer » ou « Acheter ce qu'il manque », React pourrait soustraire lui-même le tissu, le fil et les boutons. Mais il referait alors le travail du serveur, avec le risque de se tromper. `useSewing` redemande donc le stock au serveur. Cela coûte une requête de plus, et l'écran montre ce qui est vraiment en base.
 
-Si cette deuxième requête échoue, l'action a quand même réussi : le message le dit, au lieu d'annoncer un échec. `run()` écrit ces étapes une seule fois pour les deux boutons, comme dans `useWorkshop`.
+Si cette deuxième requête échoue, l'action a quand même réussi : le message le dit, au lieu d'annoncer un échec.
+
+**Deux fonctions, deux rôles.** `run()` bloque les boutons, essaie l'action et affiche l'erreur, comme dans `useWorkshop`. `refreshStock()` relit le stock, avec son propre message. Avant, `run()` faisait les deux. Mais vendre un vêtement ne change pas le stock de matières : `sell()` utilise donc `run()` seul, sans requête inutile.
+
+**L'établi est un seul état.** `workbench` regroupe la place, les clientes et les vêtements, comme dans la réponse de l'API. Une vente change deux de ces valeurs : elles changent ensemble, en une fois.
+
+### Une vente définitive demande une confirmation
+
+`SaleOffer` remplace « Vendre » par « Oui, vendre » et « Garder », et ne prévient son parent qu'après le « oui ». Il retient lui-même s'il attend une réponse : personne d'autre n'en a besoin. Le gain ou la perte est écrit avant le clic, pour qu'une vente à perte ne soit jamais une surprise.
 
 ### Le rayon se recharge à chaque ouverture
 
@@ -1183,7 +1237,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer` et `CreationSeller` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 `MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
@@ -1201,7 +1255,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
-| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock |
+| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock, `GarmentPricer` que les prix, `Clientele` que les clientes |
 | **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
 | **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
@@ -1218,14 +1272,13 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Le mannequin n'agit pas encore.** Il promet des ventes à +10 %, mais on ne peut pas encore vendre ses vêtements. Les onze autres outils ont leur effet.
-- **Il y a très peu de sous à gagner.** Trois quêtes, faisables une seule fois, rapportent 290 sous en tout. Une nouvelle joueuse ne peut donc pas s'offrir l'étagère, à 570 sous.
+- **Il y a très peu de sous à gagner.** Trois quêtes, faisables une seule fois, rapportent 290 sous en tout. Il ne vient donc que deux clientes, et une nouvelle joueuse ne peut pas encore s'offrir l'étagère, à 570 sous. Il faudra d'autres quêtes.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
-- **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
+- **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
 - **L'écran de fin n'explique pas la qualité.** Elle peut être bien plus basse que la moyenne des étapes, sans dire laquelle l'a fait baisser.
 - **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
-- **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
+- **Pas de verrou quand on enregistre une note.** `CreationStepController` ne verrouille rien : deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Le vêtement n'avance que d'une étape, mais la note compte maintenant pour le prix. Il faudra ajouter le même verrou que pour la vente.
 - **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues. Sans l'étagère et le panier, il faut donc le finir pour en commencer un autre.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
