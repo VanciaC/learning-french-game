@@ -18,7 +18,7 @@
 | `GET /api/materials` | Connectée | 200 : `capacities` et `materials` | 401 |
 | `POST /api/materials/{id}/buy` | Connectée | 201 : `coins` et `quantity`, le stock de cette couleur | 401, 404 matière inconnue, 409 outil manquant, plus de place ou pas assez de sous, 422 couleur ou quantité invalide |
 | `GET /api/patterns` | Connectée | 200 : liste des modèles de couture | 401 |
-| `POST /api/patterns/{id}/start` | Connectée | 201 : le vêtement commencé | 401, 404 modèle ou tissu inconnu, 409 outil manquant ou pas assez de matières, 422 couleur inconnue ou deux fois la même |
+| `POST /api/patterns/{id}/start` | Connectée | 201 : le vêtement commencé | 401, 404 modèle ou tissu inconnu, 409 outil manquant ou pas assez de matières, 422 couleur inconnue, deux fois la même, ou couleur des boutons oubliée |
 | `GET /api/me/creations` | Connectée | 200 : ses vêtements commencés, du plus récent au plus ancien | 401 |
 | `POST /api/me/creations/{id}/steps` | Connectée | 200 : le vêtement, avec son étape suivante | 401, 404 vêtement inconnu ou d'un autre compte, 409 ce n'est pas l'étape à faire, 422 étape inconnue ou note hors de 0 à 100 |
 
@@ -26,13 +26,13 @@ Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `r
 
 Un objet est renvoyé avec `id`, `code`, `category` (`tool` ou `decor`), `name`, `effect`, `description`, `price`, `owned` et `placed`. `owned` vaut vrai si la joueuse l'a déjà acheté, `placed` s'il est posé dans son atelier.
 
-Une matière est renvoyée avec `id`, `code`, `type` (`fabric` ou `thread`), `name`, `description`, `price`, `lockedBy`, `stock` et `extraSpools`. `price` tient déjà compte du rouet. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `extraSpools` est le nombre de bobines en plus que ce tissu demande : 1 pour la soie, 0 sinon. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4}`.
+Une matière est renvoyée avec `id`, `code`, `type` (`fabric`, `thread` ou `button`), `name`, `description`, `price`, `lockedBy`, `stock` et `extraSpools`. `price` tient déjà compte du rouet. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `extraSpools` est le nombre de bobines en plus que ce tissu demande : 1 pour la soie, 0 sinon. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4, "button": 1}`.
 
 Pour acheter une matière, on envoie `color` et `quantity` (de 1 à 20).
 
 Un modèle est renvoyé avec `id`, `code`, `name`, `spools`, `steps` et `lockedBy`. `spools` est le nombre de bobines, sans compter celle de la soie. `steps` est la liste des étapes, par exemple `["cutting", "stitching"]`.
 
-Pour commencer un vêtement, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. La réponse contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les trois couleurs, `steps`, `currentStep` et `quality`. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la moyenne des notes, ou `null` s'il reste une étape.
+Pour commencer un vêtement, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. `buttonColor` est obligatoire si le modèle a l'étape `buttons`, et ignorée sinon. La réponse contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les quatre couleurs (`accentColor` et `buttonColor` peuvent être `null`), `steps`, `currentStep` et `quality`. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la moyenne des notes, ou `null` s'il reste une étape.
 
 Pour terminer une étape, on envoie `step`, par exemple `cutting`, et `score`, de 0 à 100.
 
@@ -53,10 +53,10 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `UserItemController` | Pose ou range un objet déjà acheté | `moveItem()` dans `api/workshop.ts` |
 | `WorkshopController` | Donne et change le papier peint de l'atelier | `fetchWorkshop()` et `changeWallpaper()` dans `api/workshop.ts` |
 | `ItemPurchaseController` | Reçoit « j'achète cet outil » et répond 201 ou 409 | `buyItem()` dans `api/items.ts` |
-| `MaterialController` | Renvoie les fils et tissus, le stock de la joueuse et la place dont elle dispose | `fetchMaterials()` dans `api/materials.ts` |
+| `MaterialController` | Renvoie les fils, les tissus et les boutons, le stock de la joueuse et la place dont elle dispose | `fetchMaterials()` dans `api/materials.ts` |
 | `MaterialPurchaseController` | Reçoit « j'achète cette matière » et répond 201 ou 409 | `buyMaterial()` dans `api/materials.ts` |
 | `PatternController` | Renvoie les modèles, avec l'outil qui manque s'il y en a un | `fetchPatterns()` dans `api/sewing.ts` |
-| `CreationController` | `index()` renvoie les vêtements commencés ; `start()` en commence un et répond 201, 404 ou 409 | `fetchCreations()` et `startCreation()` dans `api/sewing.ts` |
+| `CreationController` | `index()` renvoie les vêtements commencés ; `start()` en commence un et répond 201, 404, 409 ou 422 | `fetchCreations()` et `startCreation()` dans `api/sewing.ts` |
 | `CreationStepController` | Reçoit la note d'une étape et répond 200, 404 ou 409 | `completeStep()` dans `api/sewing.ts` |
 
 Il n'y a pas de contrôleur pour `/api/login` : c'est la sécurité de Symfony qui répond.
@@ -71,7 +71,7 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `QuestCompleter` | Vérifie les règles, verse les sous et garde une trace de la quête terminée | `QuestCompletionController` |
 | `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
 | `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController` |
-| `CreationStarter` | Vérifie l'outil nécessaire, retire le tissu et le fil du stock, et crée le vêtement | `CreationController` |
+| `CreationStarter` | Vérifie l'outil nécessaire, retire le tissu, le fil et les boutons du stock, et crée le vêtement | `CreationController` |
 
 ### Entity
 
@@ -87,10 +87,10 @@ Une entité correspond à une table de la base.
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
 | `Item` | Un outil ou une décoration : catégorie, nom, effet, description, prix | `code` est unique, et relie l'objet à son image côté React |
 | `UserItem` | Un objet acheté par une joueuse, avec la date et le prix payé | Un seul par joueuse et par objet ; `place()` et `store()` le posent ou le rangent ; supprimé avec le compte |
-| `Material` | Un fil ou un tissu : type, nom, description, prix, bobines en plus | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
+| `Material` | Un fil, un tissu ou des boutons : type, nom, description, prix, bobines en plus | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
 | `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` et `take()` refusent moins d'une unité, et `take()` refuse de prendre plus que le stock |
-| `Pattern` | Un modèle : nom, bobines, étapes, outil nécessaire | `getSpoolsWith()` ajoute la bobine de la soie ; `isUnlockedWith()` répond selon les outils de la joueuse |
-| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date et notes | `getCurrentStep()` donne l'étape à faire ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getQuality()` donne la moyenne à la fin ; `accentColor` est vide si le vêtement n'a qu'une couleur ; supprimé avec le compte |
+| `Pattern` | Un modèle : nom, bobines, étapes, outil nécessaire | `getSpoolsWith()` ajoute la bobine de la soie ; `hasButtons()` dit s'il faut des boutons ; `isUnlockedWith()` répond selon les outils de la joueuse |
+| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date et notes | `getCurrentStep()` donne l'étape à faire ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getQuality()` donne la moyenne à la fin ; `accentColor` est vide si le vêtement n'a qu'une couleur, `buttonColor` s'il n'a pas de boutons ; supprimé avec le compte |
 
 ### Repository
 
@@ -131,10 +131,10 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…) | `Activity`, `AppFixtures` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
-| `Color` | Les quatorze couleurs de fil et de tissu | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `CreationStarter` |
+| `Color` | Les quatorze couleurs de fil, de tissu et de boutons | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `CreationStarter` |
 | `ItemCategory` | Outil ou décoration | `Item`, `ItemController`, `AppFixtures` |
 | `Wallpaper` | Les trois papiers peints : crème, sauge, rose | `User`, `WorkshopRequest` |
-| `MaterialType` | Tissu ou fil. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `CreationController`, `CreationStarter`, `UserMaterialRepository`, `AppFixtures` |
+| `MaterialType` | Tissu, fil ou boutons. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `CreationController`, `CreationStarter`, `UserMaterialRepository`, `AppFixtures` |
 | `SewingStep` | Les sept étapes : coupe, piqûre, tricot, broderie, boutons, repassage, tissage | `Pattern`, `Creation`, `PatternResponse`, `CreationResponse`, `CompleteStepRequest`, `AppFixtures` |
 
 ### Exception
@@ -148,7 +148,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `NotEnoughCoinsException` | Le solde est plus petit que le prix | 409 |
 | `MaterialLockedException` | Il manque l'outil qui débloque cette matière | 409 |
 | `StorageFullException` | Il n'y a pas assez de place pour cette quantité | 409 |
-| `NotEnoughMaterialException` | Il manque du tissu ou du fil dans cette couleur | 409 |
+| `NotEnoughMaterialException` | Il manque du tissu, du fil ou des boutons dans cette couleur | 409 |
+| `MissingButtonColorException` | Le modèle a des boutons, mais aucune couleur n'est choisie pour eux | 422 |
 | `PatternLockedException` | Il manque l'outil qui débloque ce modèle | 409 |
 | `UnexpectedStepException` | Ce n'est pas l'étape à faire maintenant | 409 |
 
@@ -215,7 +216,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `goods.ts` | Pour chaque code d'outil : son image et sa place dans la boutique, en pourcentages | `ShopRoom`, `ItemList`, `ItemDetails`, `ShopPage`, `Item.ts`, `furniture.ts` |
-| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
+| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
 | `storage.ts` | `countStock()` : le stock d'une matière ; `countStored()` : le total rangé pour un type | `MaterialAisle` |
 
 L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés. C'est pareil pour une couleur : `Color.php` et `colors.ts` doivent rester identiques.
@@ -226,7 +227,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | --- | --- | --- |
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce | `WorkshopRoom`, `WallpaperPicker`, `useWorkshop`, `api/workshop.ts` |
-| `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel` |
+| `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel` |
 | `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `SewingGamePage`, `Sewing.ts` |
 
 Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`. Une étape de couture aussi : `SewingStep.php` et `steps.ts`.
@@ -235,11 +236,11 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame` |
+| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame` |
 | `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame`, `CreationList` |
-| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts` |
-| `difficulty.ts` | `getFabricTolerance()` : l'écart pardonné selon le tissu ; `getFabricTempo()` : la vitesse selon le tissu, pour le tricot ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame`, `KnittingGame` |
-| `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts` |
+| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts` |
+| `difficulty.ts` | `getFabricTolerance()` : l'écart pardonné selon le tissu ; `getFabricTempo()` : la vitesse selon le tissu, pour le tricot et les boutons ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame` |
+| `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts`, `drawButtons.ts` |
 | `cutting/CuttingGame.ts` | Les règles de la coupe : avancer sur le trait, compter le temps, calculer la note | `games.ts` |
 | `cutting/outlines.ts` | `getOutline()` : le trait à suivre pour chaque modèle, en points espacés de deux pixels | `CuttingGame` |
 | `cutting/drawCutting.ts` | Dessine le tissu, le trait, la coupe et les ciseaux | `CuttingGame` |
@@ -249,6 +250,9 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 | `knitting/KnittingGame.ts` | Les règles du tricot : les mailles défilent, on tricote chacune quand elle passe dans le cadre | `games.ts` |
 | `knitting/rows.ts` | `getRow()` : le rang à tricoter, avec un motif et un rythme tirés au sort parmi ceux du vêtement, et sa vitesse | `KnittingGame` |
 | `knitting/drawKnitting.ts` | Dessine les mailles qui arrivent, le cadre, l'ouvrage sur son aiguille et les deux boutons | `KnittingGame` |
+| `buttons/ButtonsGame.ts` | Les règles des boutons : l'aiguille va et vient, on pique quand elle passe sur le trou jaune | `games.ts` |
+| `buttons/buttonRow.ts` | `getButtonRow()` : les boutons de chaque vêtement et leurs trous, avec une place et une vitesse tirées au sort | `ButtonsGame` |
+| `buttons/drawButtons.ts` | Dessine le tissu, les boutons, le fil, l'aiguille et le nombre de boutons finis | `ButtonsGame` |
 
 ### components
 
@@ -317,18 +321,19 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
 | `WorkshopControllerTest` | Papier peint de départ, retenu, inconnu ; décorations ; objet posé puis rangé ; objet pas encore acheté |
 | `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère et panier, soie débloquée, mérinos moitié prix, couleur inconnue |
-| `CreationControllerTest` | Les douze modèles, matières retirées du stock, deux couleurs, rien de retiré s'il manque du fil, bobine de plus pour la soie, modèle bloqué, deux fois la même couleur, fil refusé comme tissu, vêtements d'un autre compte invisibles ; étape suivante, étape déjà faite, note trop haute, étape d'un autre compte |
+| `CreationControllerTest` | Les douze modèles, matières retirées du stock, deux couleurs, rien de retiré s'il manque du fil, bobine de plus pour la soie, boutons retirés du stock, manquants, oubliés ou ignorés, modèle bloqué, deux fois la même couleur, fil refusé comme tissu, vêtements d'un autre compte invisibles ; étape suivante, étape déjà faite, note trop haute, étape d'un autre compte |
 | `CreationTest` | Sans base de données : ordre des étapes, moyenne des notes, étape refusée deux fois |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
-| `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas |
+| `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, boutons demandés pour un gilet, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas |
 | `CuttingGame.test.ts` | Note de 100 sur le trait, aide des ciseaux, départ obligatoire du rond jaune, temps écoulé, 0 si on coupe n'importe où, écart mesuré en distance |
 | `StitchingGame.test.ts` | Très bonne note en suivant la ligne, mauvaise sans rien toucher, machine plus lente, flèche droite, durée de 8 à 30 secondes |
 | `seam.test.ts` | La ligne est retournée selon le tirage |
 | `KnittingGame.test.ts` | 100 si tout est bon, 0 du mauvais côté ou sans rien toucher, appui trop tôt ignoré, durée selon le vêtement et le tissu |
+| `ButtonsGame.test.ts` | 100 en piquant dans les trous, 0 à côté même avec la jauge, doigt gardé appuyé, attente du bouton suivant, temps écoulé, tirage |
 | `rows.test.ts` | Motif et rythme différents selon le tirage, même rang pour le même tirage, assez de place entre deux mailles |
 | `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
@@ -341,4 +346,4 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 
 | Fichier | Rôle |
 | --- | --- |
-| `scripts/refill-stock.sh` | Pour tester la couture en local : **efface tous les vêtements**, puis remet du fil et des tissus à chaque compte |
+| `scripts/refill-stock.sh` | Pour tester la couture en local : **efface tous les vêtements**, puis remet du fil, des tissus et des boutons à chaque compte |

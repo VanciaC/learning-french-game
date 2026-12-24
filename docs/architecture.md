@@ -189,10 +189,10 @@ En mots :
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
 - un **objet** (`Item`) est un outil, vendu à la mercerie, ou une décoration, vendue dans l'atelier ;
 - un **objet acheté** (`UserItem`) relie une joueuse à un objet, avec la date, le prix payé, et `placed`, qui dit s'il est posé dans l'atelier ;
-- une **matière** (`Material`) est du fil ou un tissu. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
+- une **matière** (`Material`) est du fil, un tissu ou des boutons. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
 - un **stock** (`UserMaterial`) dit combien une joueuse a d'une matière, dans une couleur ;
 - un **modèle** (`Pattern`) est un vêtement qu'on peut coudre : combien de bobines il demande, et ses étapes. Un outil peut le débloquer (le métier à tisser pour le plaid et le coussin) ;
-- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, la couleur du fil, et une note par étape terminée.
+- une **création** (`Creation`) est un vêtement commencé par une joueuse : un modèle, un tissu, une ou deux couleurs, la couleur du fil, celle des boutons s'il en a, et une note par étape terminée.
 
 Il y a deux compteurs, à ne pas confondre :
 
@@ -484,7 +484,7 @@ sequenceDiagram
 3. **Symfony** vérifie le token (sinon 401) et charge le modèle (sinon 404). `StartCreationRequest` vérifie que les couleurs existent et que les deux couleurs du tissu sont différentes (sinon 422).
 4. **`CreationController`** cherche la matière demandée, mais seulement parmi les tissus. Une bobine de fil n'est donc pas acceptée comme tissu : 404.
 5. **`CreationStarter`** ouvre une transaction, verrouille la joueuse et vérifie l'outil nécessaire.
-6. Il retire les matières du stock : un coupon par couleur, et les bobines du modèle, plus une si c'est de la soie. S'il en manque une seule, tout est annulé et la réponse est 409.
+6. Il retire les matières du stock : un coupon par couleur, les bobines du modèle, plus une si c'est de la soie, et une planche de boutons si le modèle en a. Un modèle à boutons sans couleur choisie est refusé avant : 422. S'il en manque une seule, tout est annulé et la réponse est 409.
 7. **`useSewing`** ajoute le vêtement à la liste, puis recharge le stock.
 
 La suite du trajet, les étapes, est juste après.
@@ -526,10 +526,10 @@ sequenceDiagram
 
 1. **`StepGame`** montre les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
 2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue. Avant chaque partie, il affiche un compte à rebours de trois secondes.
-3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, pour le tricot `KnittingGame`, et rien d'autre ne change.
+3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, pour le tricot `KnittingGame`, pour les boutons `ButtonsGame`, et rien d'autre ne change.
 4. **`CreationStepController`** vérifie que le vêtement est bien à la joueuse, sinon 404. `CompleteStepRequest` vérifie que l'étape existe et que la note est entre 0 et 100, sinon 422.
 5. **`Creation::completeStep()`** refuse une étape qui n'est pas celle à faire : 409. Sinon, elle ajoute la note.
 6. La réponse contient `currentStep`, l'étape suivante. Quand il n'y en a plus, `currentStep` vaut `null` et `quality` donne la moyenne des notes.
 7. Si l'envoi échoue, « Réessayer » renvoie la même note : pas besoin de rejouer.
 
-Pour l'instant, la coupe, la piqûre et le tricot ont leur jeu. On peut donc finir deux vêtements : le chouchou (coupe, piqûre) et le bonnet (tricot, coupe). Pour les autres étapes, l'écran dit « arrive bientôt » et le vêtement attend.
+Pour l'instant, la coupe, la piqûre, le tricot et les boutons ont leur jeu. On peut donc finir quatre vêtements : le chouchou (coupe, piqûre), le bonnet (tricot, coupe), le gilet (tricot, boutons) et la chemise (coupe, piqûre, boutons). Pour les autres étapes, l'écran dit « arrive bientôt » et le vêtement attend.

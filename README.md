@@ -63,7 +63,7 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 
 ## Remplir le stock pour tester la couture
 
-**Efface tous les vêtements commencés**, puis donne à chaque compte 20 bobines et 5 coupons de chaque tissu, dans toutes les couleurs. Les comptes, les sous et les outils restent.
+**Efface tous les vêtements commencés**, puis donne à chaque compte 20 bobines, 5 coupons de chaque tissu et 5 planches de boutons, dans toutes les couleurs. Les comptes, les sous et les outils restent.
 
 ```bash
 ./scripts/refill-stock.sh
@@ -109,7 +109,7 @@ docker compose exec front npm run lint      # vérifie React
   - [x] Piqûre, avec l'effet de la machine à coudre
   - [x] Tricot, avec l'effet des aiguilles en bambou
   - [ ] Broderie
-  - [ ] Boutons
+  - [x] Boutons, avec l'effet de la jauge, et des boutons de quatorze couleurs à la mercerie
   - [ ] Repassage
   - [ ] Tissage
 - [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
