@@ -227,7 +227,7 @@ Pour aller plus loin : [Passing JSX as children](https://react.dev/learn/passing
 
 ### Strategy et fabrique : un mini-jeu par étape
 
-**Le problème.** Il y aura sept mini-jeux. Ils ont tous une image, un temps et une note, mais des règles différentes. Avec un seul composant, on aurait un `if (étape === 'cutting')` à chaque endroit : dans le dessin, la souris, la note… et chaque nouveau jeu risquerait de casser les autres.
+**Le problème.** Il y a sept mini-jeux. Ils ont tous une image, un temps et une note, mais des règles différentes. Avec un seul composant, on aurait un `if (étape === 'cutting')` à chaque endroit : dans le dessin, la souris, la note… et chaque nouveau jeu risquerait de casser les autres.
 
 **L'intérêt.** Le pattern **Strategy** met chaque façon de faire dans sa propre classe, derrière un même contrat. Le code qui les utilise ne sait pas laquelle il a reçue. C'est comme une prise électrique : elle ne sait pas quel appareil est branché.
 
@@ -238,6 +238,7 @@ export interface MiniGame {
   readonly progress: number
   readonly secondsLeft: number
   readonly score: number | null
+  readonly hasBigMistake: boolean
 
   update(seconds: number): void
   draw(ctx: CanvasRenderingContext2D): void
@@ -259,9 +260,9 @@ cutting: {
 
 `StepGame` appelle `info.create(...)` à chaque nouvelle partie, sans connaître la classe.
 
-**Pour ajouter un jeu** : écrire une classe qui respecte `MiniGame`, puis ajouter une entrée dans `GAMES`. `MiniGameCanvas`, `StepGame` et `CreationList` ne changent pas. C'est le « O » de SOLID.
+**Pour ajouter un jeu** : écrire une classe qui respecte `MiniGame`, puis ajouter une entrée dans `GAMES`. `MiniGameCanvas` et `StepGame` ne changent pas. C'est le « O » de SOLID.
 
-`GAMES` est de type `Partial<Record<SewingStep, GameInfo>>`. `Record` demanderait un jeu pour les sept étapes. Avec `Partial`, certaines peuvent manquer, et TypeScript oblige à prévoir ce cas : c'est là qu'on affiche « arrive bientôt ».
+`GAMES` est de type `Record<SewingStep, GameInfo>` : il faut un jeu pour chaque étape. Tant qu'il en manquait, c'était un `Partial<Record<…>>`, et l'écran devait prévoir un message « arrive bientôt ». Les sept jeux existent, donc le `Partial` et le message ont disparu. Si on ajoute une étape sans écrire son jeu, TypeScript refuse de compiler.
 
 ### Fonction pure
 
@@ -420,7 +421,9 @@ Ce sont les seuils des commentaires de fin de partie, dans `StepGame`. « Très 
 
 **L'intérêt.** Les notes restent la seule source : un défaut ne peut pas les contredire. Il n'y a pas de migration, les vêtements déjà cousus ont leurs défauts eux aussi, et un seuil se change sans toucher à la base. L'API renvoie seulement une liste de plus, `scores`.
 
-**La limite.** Une note ne dit pas pourquoi c'est raté. Un repassage très bas montre une brûlure, même si le fer était trop froid. Pour faire la différence, il faudrait enregistrer la cause.
+**Une note sous 50 veut toujours dire « grosse erreur ».** C'est `getScore()` qui le garantit, plus bas dans cette page. Un repassage sous 50 montre donc une brûlure parce qu'un pli a vraiment brûlé.
+
+**La limite.** Les notes enregistrées avant cette règle ne changent pas : un ancien repassage très bas montre une brûlure, même si le fer était trop froid.
 
 ### La règle est dans l'entité, sans service
 
@@ -765,7 +768,7 @@ Le trait est une suite de points, espacés de deux pixels. À chaque mouvement, 
 Au début, couper n'importe où donnait quand même 15 % : les petits bouts proches du trait rapportaient, et tout le reste était gratuit. Ce qui est coupé loin du trait est donc maintenant retiré :
 
 ```ts
-Math.max(0, this.precision - this.wasted) / this.lastIndex
+getScore(Math.max(0, this.precision - this.wasted) / this.lastIndex, this.hasBigMistake)
 ```
 
 **L'écart est mesuré en longueur, pas en nombre de mouvements.** Une souris lente envoie beaucoup plus de positions qu'une souris rapide pour le même chemin. Les compter punirait la lenteur.
@@ -788,29 +791,92 @@ La distance entre l'aiguille et la ligne se calcule à partir des deux. À chaqu
 Chaque vêtement a sa ligne : sa durée, sa vitesse, des courbes ou des angles, et une liste d'écarts par lesquels passer.
 
 ```ts
-scrunchie: { seconds: 10, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
+scrunchie: { seconds: 11, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
 ```
 
 Pour changer une ligne ou en ajouter une, on modifie cette liste, pas le calcul. Les deux zéros du début donnent un départ tout droit.
 
 Entre deux points, `getSeam()` trace un segment si la ligne a des angles, ou une **courbe de Catmull-Rom** sinon. C'est une formule qui passe par chaque point sans faire de coin. Elle regarde aussi le point d'avant et celui d'après, pour savoir dans quelle direction arriver et repartir.
 
-La durée est écrite en secondes, et la longueur s'en déduit. La vitesse change ensuite avec le tissu et la machine à coudre. En soie, la ligne la plus courte dure encore un peu plus de 8 secondes, le minimum voulu.
+La durée est écrite en secondes, et la longueur s'en déduit. La vitesse change ensuite avec le tissu et la machine à coudre. En soie, la ligne la plus courte dure encore près de 9 secondes, le minimum voulu.
 
 Une fois sur deux, la ligne est retournée comme dans un miroir. La joueuse ne peut pas l'apprendre par cœur, et la difficulté reste la même.
 
-### Le tricot : une liste de notes suffit
+### Le tricot : quatre gestes par maille
 
-Les mailles défilent vers un cadre. Un V se tricote à gauche, un tiret à droite. `KnittingGame` garde surtout deux choses :
+La première version était un jeu de rythme : des mailles défilaient, et il fallait appuyer à gauche ou à droite. Ça marchait, mais ça ne faisait pas penser à du tricot. Le jeu suit maintenant le vrai geste, avec deux aiguilles :
 
-- `travelled`, le chemin parcouru par le rang ;
-- `results`, la note de chaque maille déjà passée, de 0 à 1.
+1. **piquer** dans la maille ;
+2. **enrouler** le fil ;
+3. **tirer** la boucle ;
+4. **lâcher** la maille, qui passe sur l'aiguille droite.
 
-**Pas besoin de retenir la maille en cours.** S'il y a trois notes, la prochaine maille est la numéro 3, puisqu'on compte à partir de 0. Un compteur à part pourrait se décaler de la liste ; ici, c'est impossible. L'avancement et la note finale se calculent aussi à partir de `results`.
+**Les gestes sont des données.** `gesture.ts` donne, pour chaque sorte de maille, quatre ronds à traverser et la flèche qui fait la même chose au clavier. Une maille endroit enroule le fil par-dessus, une maille envers par-dessous : les ronds changent de place, mais `KnittingGame` ne fait aucune différence entre les deux. `chart.ts` donne la grille, c'est-à-dire l'ordre des mailles.
 
-**Un appui ne vise qu'une maille.** On peut la tricoter jusqu'à `REACH` pixels avant ou après le cadre. `REACH` est la moitié du plus petit écart entre deux mailles : leurs zones ne se chevauchent donc jamais. Un appui trop tôt est ignoré, et une maille qu'on laisse passer vaut 0.
+**On vérifie le chemin, pas seulement l'arrivée.** Une souris rapide envoie des positions très écartées, et pourrait sauter par-dessus un rond. `moveTo()` découpe donc le chemin en pas de 3 pixels. À côté du rond, on garde le meilleur passage : le geste compte, mais il vaut moins.
 
-**Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient la touche appuyée dans `pressed` et ignore les répétitions, sinon il suffirait de laisser le doigt dessus.
+**Une maille lâchée n'est pas perdue tout de suite.** Si on lâche au milieu, ou si on tarde trop, elle file vers le bas, comme en vrai. On a un peu plus d'une seconde et demie pour l'attraper, un peu plus ou un peu moins selon le tissu et l'outil. Rattrapée, elle vaut la moitié des points. Perdue, elle vaut 0.
+
+**Pas besoin de retenir la maille en cours.** `results` contient la note de chaque maille déjà passée. S'il y a trois notes, la prochaine maille est la numéro 3, puisqu'on compte à partir de 0. Un compteur à part pourrait se décaler de la liste ; ici, c'est impossible.
+
+**Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient les touches appuyées dans `heldKeys` et ignore les répétitions, sinon chacune compterait comme un geste raté.
+
+### Le tissage : pédale, navette, peigne
+
+Un tissu, c'est un fil qui passe entre d'autres fils. Le jeu reprend les trois temps d'un vrai métier, à chaque rang :
+
+1. **la pédale** lève un fil sur deux, et ouvre un passage ;
+2. **la navette** traverse toute seule, avec le fil ;
+3. **le peigne** tasse le rang : il faut le taper quand la navette arrive dans la zone verte.
+
+`WeavingGame` contient ces règles. `getDraft()`, dans `draft.ts`, donne pour chaque rang la pédale à enfoncer et la vitesse de la navette. Celle-ci accélère du premier au dernier rang, et le plaid change de motif à la moitié.
+
+**Une seule valeur dit où on en est.** `pedal` vaut `null` tant qu'aucune pédale n'est enfoncée. Taper le peigne ne fait alors rien, et on ne peut pas changer de pédale pendant que la navette passe. L'ordre des gestes est donc toujours respecté, sans autre variable à surveiller.
+
+**Tarder coûte un rang.** On a environ une seconde pour choisir la pédale. Après, le rang est raté, et on passe au suivant.
+
+### Strategy, encore : un comportement par tissu
+
+**Le problème.** Dans le premier essai, les tissus changeaient seulement la vitesse de la navette. En jouant, on ne sentait pas la différence. Il fallait que la navette avance vraiment autrement, sans remplir `WeavingGame` de `if (tissu === 'silk')`.
+
+**L'intérêt.** C'est le pattern **Strategy**, comme pour les mini-jeux : chaque façon de faire est rangée à part, derrière la même forme. Le jeu en utilise une sans savoir laquelle.
+
+**Comment ça marche ici.** Pas besoin de classes : une stratégie peut être une simple fonction. Dans `fabrics.ts`, chaque tissu a la sienne. Elle reçoit le chemin déjà fait par la navette, de 0 à 1, et répond par un nombre qui multiplie sa vitesse :
+
+| Tissu | Ce que fait `getPace` |
+| --- | --- |
+| Coton | Toujours 1 : la navette est régulière |
+| Lin | Monte et descend : elle avance par à-coups |
+| Mérinos | Très bas au milieu, puis plus haut : la laine accroche, puis repart |
+| Soie | Monte jusqu'au bout : ça glisse |
+
+`WeavingGame` appelle `this.feel.getPace(…)`, et c'est tout. Pour un nouveau tissu, on ajoute une ligne dans `fabrics.ts`. Un tissu inconnu se comporte comme le coton.
+
+### La note : une seule règle pour les sept jeux
+
+**Le problème.** Avec une moyenne, deux plis brûlés sur huit donnaient encore 70, sans aucune trace sur le vêtement. On a d'abord bloqué la note dès la première erreur, mais c'était trop dur : une seule maille perdue gâchait toute la partie.
+
+**La règle.** Elle est dans `score.ts` :
+
+- **les petites erreurs enlèvent des points**, mais la note ne descend pas sous 50 ;
+- **une grosse erreur bloque la note à 49**.
+
+Chaque jeu dit seulement s'il y a eu une grosse erreur, avec `hasBigMistake`, et `getScore()` fait le reste.
+
+| Jeu | Grosse erreur |
+| --- | --- |
+| Tricot, tissage, boutons, broderie | Au moins 30 % du travail raté ou pas fait |
+| Coupe | Un long écart d'une traite (32 pixels), ou 30 % de tissu gâché ou jamais coupé |
+| Piqûre | Un long écart d'une traite (60 pixels), ou 30 % de la ligne cousue à côté |
+| Repassage | Un seul pli vraiment brûlé |
+
+`countMissed()` compte les gestes notés 0 et ceux qu'on n'a pas eu le temps de faire. `isBotched()` dit si on dépasse les 30 %.
+
+**Un écart « d'une traite ».** Au début, tous les petits écarts s'additionnaient pendant la partie, et finissaient par compter comme un trou. `stray` mesure maintenant l'écart en cours, et repart de zéro dès qu'on revient près du trait.
+
+**Pourquoi un seul endroit ?** Le seuil de 50 est aussi celui des gros défauts dessinés sur le vêtement et de la qualité. Si un seul jeu calculait sa note autrement, le dessin et la note se contrediraient. Et pour changer la sévérité, on modifie un nombre, pas sept jeux.
+
+`StepGame` prévient avant la partie, puis explique la note à la fin : `GAMES` contient une phrase `bigMistake` pour chaque jeu.
 
 ### La difficulté : tissu × vêtement × outil
 
@@ -823,20 +889,30 @@ Chacun est un produit :
 
 ```ts
 tempo: fabric.tempo * tool.tempo,
-margin: fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
+margin: BASE_MARGIN * fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
 ```
 
-**Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté. Une chemise en lin sans outil vaut 1 :
+`BASE_MARGIN` vaut 1,25 : c'est la marge offerte à tout le monde. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
+
+**Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté :
 
 | Marge | Sans outil | Avec outil |
 | --- | --- | --- |
-| Bonnet en coton | 1,44 | 2,59 |
-| Chemise en lin | 1 | 1,8 |
-| Manteau en soie | 0,64 | 1,15 |
+| Bonnet en coton | 2,11 | 3,80 |
+| Chemise en lin | 1,31 | 2,35 |
+| Manteau en soie | 0,66 | 1,18 |
 
 L'outil aide partout autant, mais un manteau en soie reste plus exigeant qu'un bonnet en coton.
 
-**La zone gagnante est dessinée à sa vraie taille.** Chaque jeu lit la même `tolerance` pour noter et pour dessiner : une bande claire à la coupe et à la piqûre, le cadre au tricot, le trou jaune aux boutons, la zone verte au repassage. La différence avec un outil se voit donc avant même de jouer.
+**Le hasard ne doit pas cacher le tissu.** Au début, la vitesse de chaque pli pouvait changer de plus de 50 % au hasard. Un pli en lin pouvait donc être plus dur qu'un pli en soie. `RANDOM_TEMPOS` limite maintenant ce hasard à 5 %, et les tissus sont plus écartés. Le hasard change surtout la place et le motif.
+
+**La difficulté s'affiche avant de jouer.** `getLevel()` transforme la vitesse et la marge en un niveau de 1 à 10. Il se sert du logarithme, car les réglages se multiplient : ainsi, l'outil enlève à peu près le même nombre de niveaux partout. `DifficultyMeter` montre ce niveau en dix cases, et en vert ce que l'outil enlève.
+
+**L'ordre est protégé par des tests.** `difficulty.test.ts` essaie les douze vêtements dans les quatre tissus. Du coton à la soie, et du chouchou au manteau, le niveau ne doit jamais baisser. L'outil doit enlever au moins deux niveaux. Si on change un réglage et que l'ordre se casse, le test échoue.
+
+**Le rouet aide au tissage.** Le métier à tisser débloque le plaid et le coussin : toute personne qui tisse l'a déjà, donc son aide serait permanente et invisible. C'est le rouet qui joue le rôle de l'outil. La migration `Version20261224160500` change son texte à la mercerie, sans recharger les fixtures, qui effaceraient les comptes.
+
+**La zone gagnante est dessinée à sa vraie taille.** Chaque jeu lit la même `tolerance` pour noter et pour dessiner : une bande claire à la coupe et à la piqûre, les ronds au tricot, le trou jaune aux boutons, la zone verte au repassage et au tissage. La différence avec un outil se voit donc avant même de jouer.
 
 Chaque jeu garde ses propres nombres de départ, par exemple `TOLERANCE`, car trois pixels ne veulent pas dire la même chose partout.
 
@@ -852,7 +928,7 @@ Comme au tricot, une liste suffit : `stitches`, les points déjà faits. Leur no
 
 Tant qu'on garde appuyé, le fer chauffe. En lâchant, on le lève, et le pli est noté selon la distance entre sa chaleur et le milieu de la zone verte.
 
-- **Trop froid ou trop chaud, ce n'est pas pareil.** Au-dessus de la zone, la note baisse deux fois plus vite : un pli se refait, une brûlure reste.
+- **Trop froid ou trop chaud, ce n'est pas pareil.** Trop froid, le pli reste et le vêtement est froissé. Un peu trop chaud, le tissu roussit, et la note baisse plus vite. Beaucoup trop chaud, il brûle : c'est une grosse erreur. `hasBurnMark()` décide pour la note et pour le dessin, donc les deux sont toujours d'accord.
 - **À 100, le fer se lève tout seul.** Oublier de lâcher ne bloque donc pas la partie, mais le pli est brûlé.
 - **Un appui très court ne compte pas.** En dessous de 8 degrés, c'est sans doute une erreur de doigt.
 
@@ -876,14 +952,11 @@ Le motif s'affiche quelques secondes, puis disparaît. Il faut le refaire sur la
 
 ### Du hasard, mais parmi des choix écrits à l'avance
 
-Refaire toujours le même rang devient vite ennuyeux. Mais avec des mailles et des écarts totalement au hasard, on aurait parfois un rang injouable, ou sans rythme.
+Refaire toujours le même rang devient vite ennuyeux. Mais avec des mailles totalement au hasard, on aurait parfois un rang trop facile, ou qui ne ressemble à aucun point de tricot.
 
-`rows.ts` contient donc, pour chaque vêtement, plusieurs **motifs** et plusieurs **suites d'écarts**. `getRow()` tire dedans :
+`chart.ts` contient donc, pour chaque tricot, plusieurs **motifs** écrits à l'avance. `getChart()` en tire un pour toute la partie, avec un point de départ au hasard, puis le répète.
 
-- un motif pour toute la partie, avec un point de départ au hasard, puis répété ;
-- une suite d'écarts, puis une autre dès que la première est finie.
-
-La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter un rythme, on ajoute une liste. Les boutons et le repassage font pareil, avec une liste de places ou de chaleurs, et trois vitesses.
+La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter un motif, on ajoute une liste. Le tissage, les boutons et le repassage font pareil, avec une liste de motifs, de places ou de chaleurs.
 
 ### `random` en paramètre, pour des tests fiables
 
@@ -892,10 +965,10 @@ La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter
 **Comment ça marche.** Le hasard arrive de l'extérieur, avec une valeur par défaut :
 
 ```ts
-export function getRow(pattern: string, random = Math.random): Row
+export function getChart(pattern: string, random = Math.random): StitchType[]
 ```
 
-Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()`, `getButtonRow()`, `getFolds()` et `getMotif()` font pareil.
+Le jeu appelle `getChart('beanie')` et reçoit un vrai tirage. Un test appelle `getChart('cardigan', () => 0.5)` et obtient toujours la même grille. `getSeam()`, `getButtonRow()`, `getFolds()`, `getMotif()` et `getDraft()` font pareil.
 
 **L'intérêt.** C'est une petite **injection de dépendance** : la fonction reçoit ce dont elle a besoin au lieu d'aller le chercher. Symfony fait la même chose quand il donne ses services à un constructeur.
 
@@ -903,15 +976,15 @@ Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `ge
 
 Comment tester un jeu d'adresse ? `StitchingGame` ne dépend ni de React ni d'un écran : le test peut donc appeler `update()` en boucle, image par image, et jouer une partie entière en quelques millisecondes.
 
-Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il doit avoir plus de 95. Un autre ne touche à rien, et doit avoir moins de 35. On vérifie ainsi que le jeu est faisable, et qu'il ne donne pas de points gratuits.
+Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il doit avoir plus de 95. Un autre ne touche à rien, et doit rester sous 50. On vérifie ainsi que le jeu est faisable, et qu'il ne donne pas de points gratuits.
 
 ### Ce que les jeux partagent, et ce qu'ils ne partagent pas
 
 Avec un deuxième jeu, deux choses étaient à écrire en double : le dessin du tissu et la façon de noter un écart. Elles sont sorties de la coupe, dans `drawCloth.ts` et `difficulty.ts`. La soie est ainsi plus difficile partout, avec le même réglage.
 
-Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot et les boutons attendent un appui au bon moment, le repassage attend qu'on lâche, la broderie fait travailler la mémoire. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot suit un geste, les boutons et le tissage attendent un appui au bon moment, le repassage attend qu'on lâche, la broderie fait travailler la mémoire. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
 
-**`moveTo` est facultative.** Seule la coupe suit la souris. Au tricot, `moveTo()` était une méthode vide, et les boutons en auraient eu une deuxième : l'interface demandait trop. Un `?` règle le problème, et les jeux qui n'en ont pas besoin ne l'écrivent plus :
+**`moveTo` est facultative.** Seuls la coupe et le tricot suivent la souris. Dans les autres jeux, `moveTo()` serait une méthode vide : l'interface demanderait trop. Un `?` règle le problème, et les jeux qui n'en ont pas besoin ne l'écrivent plus :
 
 ```ts
 moveTo?(point: Point): void
@@ -953,7 +1026,7 @@ Pourquoi `count - 1` ? En CSS, 0 % montre la première case et 100 % la dernièr
 
 L'ordre des modèles et des tissus dans `GarmentIcon.tsx` doit donc rester celui des images.
 
-**Les défauts s'ajoutent par-dessus.** `garment-flaws.png` a une colonne par modèle et deux lignes par étape : petit défaut, puis gros défaut. Celles du tissage sont encore vides : elles seront dessinées avec son jeu. `GarmentIcon` pose une couche par étape ratée. Le paramètre `flaws` est facultatif et vaut une liste vide : là où l'on choisit un modèle, le vêtement reste donc toujours propre.
+**Les défauts s'ajoutent par-dessus.** `garment-flaws.png` a une colonne par modèle et deux lignes par étape : petit défaut, puis gros défaut. Au tissage, seuls le plaid et le coussin en ont, car eux seuls sont tissés. `GarmentIcon` pose une couche par étape ratée. Le paramètre `flaws` est facultatif et vaut une liste vide : là où l'on choisit un modèle, le vêtement reste donc toujours propre.
 
 ### Une fonction pour les trois actions de l'atelier
 
@@ -1042,7 +1115,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
 | **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame` et `EmbroideryGame` y passent sans qu'il fasse la différence |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
@@ -1051,19 +1124,20 @@ Deux patterns sont **prévus, mais pas encore codés** :
 - **Strategy**, déjà utilisé pour les mini-jeux, servira aussi pour les exercices : chaque type d'exercice aura sa façon de corriger, derrière une même interface ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
-Une idée est aussi notée pour plus tard, après les sept mini-jeux : **une musique en rythme avec le tricot**. Le rang donne déjà la place et le type de chaque maille. Le navigateur pourrait jouer une note pour chacune avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
+Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le navigateur pourrait jouer une note pour chaque geste du tricot, ou chaque coup de peigne, avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
 
 ## Limites connues
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Dix outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou, la jauge à boutonnières, le fer à vapeur et le tambour à broder. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **Le tissage n'a pas encore son mini-jeu.** On peut finir dix vêtements sur douze. Les autres attendent à leur première étape sans jeu.
+- **Dix outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou, la jauge à boutonnières, le fer à vapeur et le tambour à broder. L'effet des autres est affiché, mais il viendra avec la vente.
+- **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
+- **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
 - **L'écran de fin n'explique pas la qualité.** Elle peut être bien plus basse que la moyenne des étapes, sans dire laquelle l'a fait baisser.
-- **Les défauts ne connaissent que la note.** Un repassage très raté montre une brûlure, même si le fer était trop froid. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
+- **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
-- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.
+- **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle attendait que tous les mini-jeux existent, sinon la joueuse aurait été bloquée au premier vêtement. C'est fait : elle peut maintenant être codée.
 - **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
 - **Les outils, les décorations, les matières et les modèles n'existent que dans les fixtures**, comme le parcours. Sans elles, la mercerie et l'atelier sont vides.
