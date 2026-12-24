@@ -32,7 +32,7 @@ Pour acheter une matière, on envoie `color` et `quantity` (de 1 à 20).
 
 Un modèle est renvoyé avec `id`, `code`, `name`, `spools`, `steps` et `lockedBy`. `spools` est le nombre de bobines, sans compter celle de la soie. `steps` est la liste des étapes, par exemple `["cutting", "stitching"]`.
 
-Pour commencer un vêtement, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. `buttonColor` est obligatoire si le modèle a l'étape `buttons`, et ignorée sinon. La réponse contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les quatre couleurs (`accentColor` et `buttonColor` peuvent être `null`), `steps`, `currentStep` et `quality`. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la moyenne des notes, ou `null` s'il reste une étape.
+Pour commencer un vêtement, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. `buttonColor` est obligatoire si le modèle a l'étape `buttons`, et ignorée sinon. La réponse contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les quatre couleurs (`accentColor` et `buttonColor` peuvent être `null`), `steps`, `scores`, `currentStep` et `quality`. `scores` est la liste des notes déjà obtenues, dans l'ordre des étapes. `currentStep` est l'étape à faire, ou `null` si le vêtement est fini. `quality` est la moyenne des notes, ou `null` s'il reste une étape.
 
 Pour terminer une étape, on envoie `step`, par exemple `cutting`, et `score`, de 0 à 100.
 
@@ -90,7 +90,7 @@ Une entité correspond à une table de la base.
 | `Material` | Un fil, un tissu ou des boutons : type, nom, description, prix, bobines en plus | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
 | `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` et `take()` refusent moins d'une unité, et `take()` refuse de prendre plus que le stock |
 | `Pattern` | Un modèle : nom, bobines, étapes, outil nécessaire | `getSpoolsWith()` ajoute la bobine de la soie ; `hasButtons()` dit s'il faut des boutons ; `isUnlockedWith()` répond selon les outils de la joueuse |
-| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date et notes | `getCurrentStep()` donne l'étape à faire ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getQuality()` donne la moyenne à la fin ; `accentColor` est vide si le vêtement n'a qu'une couleur, `buttonColor` s'il n'a pas de boutons ; supprimé avec le compte |
+| `Creation` | Un vêtement commencé : modèle, tissu, couleurs, date et notes | `getCurrentStep()` donne l'étape à faire ; `completeStep()` ajoute une note, ou refuse si ce n'est pas la bonne étape ; `getScores()` donne les notes déjà obtenues ; `getQuality()` donne la moyenne à la fin ; `accentColor` est vide si le vêtement n'a qu'une couleur, `buttonColor` s'il n'a pas de boutons ; supprimé avec le compte |
 
 ### Repository
 
@@ -122,7 +122,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `MaterialResponse` | Ce qu'on renvoie pour une matière, avec son prix réel, `lockedBy`, le stock et les bobines en plus | `MaterialController` |
 | `PatternResponse` | Ce qu'on renvoie pour un modèle, avec `lockedBy` | `PatternController` |
 | `StartCreationRequest` | Ce qu'on accepte pour commencer un vêtement : un tissu, des couleurs connues, une deuxième couleur différente | `CreationController` |
-| `CreationResponse` | Ce qu'on renvoie pour un vêtement, avec l'étape à faire et la qualité | `CreationController`, `CreationStepController` |
+| `CreationResponse` | Ce qu'on renvoie pour un vêtement, avec les notes, l'étape à faire et la qualité | `CreationController`, `CreationStepController` |
 | `CompleteStepRequest` | Ce qu'on accepte pour terminer une étape : une étape connue, une note de 0 à 100 | `CreationStepController` |
 
 ### Enum
@@ -216,7 +216,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `goods.ts` | Pour chaque code d'outil : son image et sa place dans la boutique, en pourcentages | `ShopRoom`, `ItemList`, `ItemDetails`, `ShopPage`, `Item.ts`, `furniture.ts` |
-| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
+| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `drawIroning.ts`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
 | `storage.ts` | `countStock()` : le stock d'une matière ; `countStored()` : le total rangé pour un type | `MaterialAisle` |
 
 L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés. C'est pareil pour une couleur : `Color.php` et `colors.ts` doivent rester identiques.
@@ -228,7 +228,8 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce | `WorkshopRoom`, `WallpaperPicker`, `useWorkshop`, `api/workshop.ts` |
 | `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel` |
-| `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `SewingGamePage`, `Sewing.ts` |
+| `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `StepGame`, `SewingGamePage`, `GarmentIcon`, `flaws.ts`, `Sewing.ts` |
+| `flaws.ts` | `getFlaws()` : les étapes ratées d'un vêtement, avec un petit ou un gros défaut | `CreationList`, `SewingGamePage`, `GarmentIcon`, `SewingScene` |
 
 Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`. Une étape de couture aussi : `SewingStep.php` et `steps.ts`.
 
@@ -236,11 +237,11 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame` |
+| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame` |
 | `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame`, `CreationList` |
-| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts` |
-| `difficulty.ts` | `getFabricTolerance()` : l'écart pardonné selon le tissu ; `getFabricTempo()` : la vitesse selon le tissu, pour le tricot et les boutons ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame` |
-| `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts`, `drawButtons.ts` |
+| `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `drawIroning.ts` |
+| `difficulty.ts` | `getFabricTolerance()` : l'écart pardonné selon le tissu ; `getFabricTempo()` : la vitesse selon le tissu, pour le tricot, les boutons et le repassage ; `ratePrecision()` : une note de 0 à 1 selon la distance | `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame` |
+| `drawCloth.ts` | Dessine un coupon et le motif de son tissu, qui peut défiler | `drawCutting.ts`, `drawStitching.ts`, `drawButtons.ts`, `drawIroning.ts` |
 | `cutting/CuttingGame.ts` | Les règles de la coupe : avancer sur le trait, compter le temps, calculer la note | `games.ts` |
 | `cutting/outlines.ts` | `getOutline()` : le trait à suivre pour chaque modèle, en points espacés de deux pixels | `CuttingGame` |
 | `cutting/drawCutting.ts` | Dessine le tissu, le trait, la coupe et les ciseaux | `CuttingGame` |
@@ -253,6 +254,9 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 | `buttons/ButtonsGame.ts` | Les règles des boutons : l'aiguille va et vient, on pique quand elle passe sur le trou jaune | `games.ts` |
 | `buttons/buttonRow.ts` | `getButtonRow()` : les boutons de chaque vêtement et leurs trous, avec une place et une vitesse tirées au sort | `ButtonsGame` |
 | `buttons/drawButtons.ts` | Dessine le tissu, les boutons, le fil, l'aiguille et le nombre de boutons finis | `ButtonsGame` |
+| `ironing/IroningGame.ts` | Les règles du repassage : on garde appuyé pour chauffer, on lâche dans la zone verte | `games.ts` |
+| `ironing/folds.ts` | `getFolds()` : les plis de chaque vêtement et la taille de leur zone verte, avec une chaleur et une vitesse tirées au sort | `IroningGame` |
+| `ironing/drawIroning.ts` | Dessine le tissu et ses plis, le fer, la vapeur, la jauge de chaleur et les brûlures | `IroningGame` |
 
 ### components
 
@@ -270,7 +274,7 @@ Chaque composant a son dossier, avec son CSS.
 | `SewingPanel/SewingPanel.tsx` | L'onglet « Couture » : relie le modèle, le tissu, les couleurs et le bouton « Commencer » | `WorkshopPage` |
 | `SewingScene/SewingScene.tsx` | L'établi, avec le vêtement dessiné en grand | `WorkshopPage`, `SewingGamePage` |
 | `PatternPicker/PatternPicker.tsx` | La grille des douze modèles. Ceux qu'on ne peut pas commencer sont grisés, et la raison s'affiche au survol | `SewingPanel` |
-| `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu et ses couleurs | `SewingScene`, `PatternPicker`, `CreationList` |
+| `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu, ses couleurs et ses défauts | `SewingScene`, `PatternPicker`, `CreationList` |
 | `CreationList/CreationList.tsx` | La liste « Mes vêtements » : les étapes à faire et le lien vers le mini-jeu, ou la qualité si c'est fini | `SewingPanel` |
 | `StepGame/StepGame.tsx` | L'écran d'une étape : règles, essai ou vraie partie, note, puis étape suivante | `SewingGamePage` |
 | `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps | `StepGame` |
@@ -334,6 +338,9 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `seam.test.ts` | La ligne est retournée selon le tirage |
 | `KnittingGame.test.ts` | 100 si tout est bon, 0 du mauvais côté ou sans rien toucher, appui trop tôt ignoré, durée selon le vêtement et le tissu |
 | `ButtonsGame.test.ts` | 100 en piquant dans les trous, 0 à côté même avec la jauge, doigt gardé appuyé, attente du bouton suivant, temps écoulé, tirage |
+| `IroningGame.test.ts` | Zone verte, pli brûlé ou pas assez chaud, effet du fer, zone plus petite si le vêtement ou le tissu est plus difficile, temps écoulé, tirage |
+| `flaws.test.ts` | Rien si c'est propre, défaut plus gros si la note est très basse, étapes pas encore faites ignorées |
+| `GarmentIcon.test.tsx` | Une trace par étape ratée, aucune sans défaut |
 | `rows.test.ts` | Motif et rythme différents selon le tirage, même rang pour le même tirage, assez de place entre deux mailles |
 | `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |

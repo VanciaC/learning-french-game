@@ -110,8 +110,9 @@ docker compose exec front npm run lint      # vérifie React
   - [x] Tricot, avec l'effet des aiguilles en bambou
   - [ ] Broderie
   - [x] Boutons, avec l'effet de la jauge, et des boutons de quatorze couleurs à la mercerie
-  - [ ] Repassage
+  - [x] Repassage, avec l'effet du fer à vapeur
   - [ ] Tissage
+- [x] Défauts visibles sur les vêtements quand une étape est ratée
 - [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des exercices par IA
