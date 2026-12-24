@@ -29,6 +29,8 @@ class Material
         private ?Item $requiredItem = null,
         #[ORM\ManyToOne]
         private ?Item $halfPriceItem = null,
+        #[ORM\Column(options: ['default' => 0])]
+        private int $extraSpools = 0,
     ) {
     }
 
@@ -55,6 +57,11 @@ class Material
     public function getDescription(): string
     {
         return $this->description;
+    }
+
+    public function getExtraSpools(): int
+    {
+        return $this->extraSpools;
     }
 
     public function getRequiredItem(): ?Item

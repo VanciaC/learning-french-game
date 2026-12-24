@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Controller;
+
+use App\Dto\CreationResponse;
+use App\Dto\StartCreationRequest;
+use App\Entity\Material;
+use App\Entity\Pattern;
+use App\Entity\User;
+use App\Enum\MaterialType;
+use App\Exception\NotEnoughMaterialException;
+use App\Exception\PatternLockedException;
+use App\Repository\CreationRepository;
+use App\Service\CreationStarter;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
+
+final class CreationController extends AbstractController
+{
+    #[Route('/api/me/creations', name: 'api_me_creations', methods: ['GET'])]
+    public function index(#[CurrentUser] User $user, CreationRepository $creations): JsonResponse
+    {
+        return $this->json(array_map(
+            CreationResponse::fromCreation(...),
+            $creations->findByUser($user),
+        ));
+    }
+
+    #[Route('/api/patterns/{id:pattern}/start', name: 'api_pattern_start', methods: ['POST'])]
+    public function start(
+        Pattern $pattern,
+        #[MapRequestPayload] StartCreationRequest $request,
+        #[CurrentUser] User $user,
+        EntityManagerInterface $em,
+        CreationStarter $starter,
+    ): JsonResponse {
+        $fabric = $em->getRepository(Material::class)->findOneBy([
+            'id' => $request->fabricId,
+            'type' => MaterialType::Fabric,
+        ]);
+        if (null === $fabric) {
+            return $this->json(['error' => 'Ce tissu n’existe pas'], Response::HTTP_NOT_FOUND);
+        }
+
+        try {
+            $creation = $starter->start(
+                $user,
+                $pattern,
+                $fabric,
+                $request->color,
+                $request->accentColor,
+                $request->threadColor,
+            );
+        } catch (PatternLockedException) {
+            return $this->json(['error' => 'Il te manque un outil pour ce modèle'], Response::HTTP_CONFLICT);
+        } catch (NotEnoughMaterialException) {
+            return $this->json(['error' => 'Il te manque du tissu ou du fil'], Response::HTTP_CONFLICT);
+        }
+
+        return $this->json(CreationResponse::fromCreation($creation), Response::HTTP_CREATED);
+    }
+}

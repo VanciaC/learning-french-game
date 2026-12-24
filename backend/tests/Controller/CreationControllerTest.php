@@ -1,0 +1,215 @@
+<?php
+
+namespace App\Tests\Controller;
+
+use App\Entity\User;
+use Doctrine\ORM\EntityManagerInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class CreationControllerTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    private string $token;
+
+    protected function setUp(): void
+    {
+        $this->client = static::createClient();
+        $container = static::getContainer();
+        $em = $container->get(EntityManagerInterface::class);
+
+        $em->createQuery('DELETE FROM '.User::class.' u')->execute();
+
+        $user = new User();
+        $user->setEmail('joueuse@example.com');
+        $user->setPassword('inutile-ici');
+        $user->earnCoins(3000);
+
+        $em->persist($user);
+        $em->flush();
+
+        $this->token = $container->get(JWTTokenManagerInterface::class)->create($user);
+    }
+
+    public function testCreationsOfAnotherAccountAreHidden(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 2);
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+        self::assertResponseStatusCodeSame(201);
+
+        $container = static::getContainer();
+        $other = new User();
+        $other->setEmail('autre@example.com');
+        $other->setPassword('inutile-ici');
+        $em = $container->get(EntityManagerInterface::class);
+        $em->persist($other);
+        $em->flush();
+        $this->token = $container->get(JWTTokenManagerInterface::class)->create($other);
+
+        $this->send('GET', '/api/me/creations');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame([], $this->responseData());
+    }
+
+    public function testPatternsShowWhatTheyNeed(): void
+    {
+        $patterns = $this->patterns();
+
+        self::assertCount(12, $patterns);
+        self::assertSame(1, $patterns['scrunchie']['spools']);
+        self::assertSame(['cutting', 'stitching'], $patterns['scrunchie']['steps']);
+        self::assertNull($patterns['scrunchie']['lockedBy']);
+        self::assertSame('Métier à tisser', $patterns['blanket']['lockedBy']);
+    }
+
+    public function testStartTakesMaterialsOutOfStock(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 3);
+
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame([], $this->stock('cotton'));
+        self::assertSame(['cream' => 1], $this->stock('thread'));
+
+        $this->send('GET', '/api/me/creations');
+        $creations = $this->responseData();
+        self::assertCount(1, $creations);
+        self::assertSame('scarf', $creations[0]['pattern']);
+        self::assertSame('sage', $creations[0]['color']);
+        self::assertNull($creations[0]['accentColor']);
+    }
+
+    public function testTwoColorsTakeTwoFabrics(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('cotton', 'pink', 1);
+        $this->buyMaterial('thread', 'cream', 2);
+
+        $this->start('tote', 'cotton', 'sage', 'cream', 'pink');
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame([], $this->stock('cotton'));
+    }
+
+    public function testNothingIsTakenWhenThreadIsMissing(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 1);
+
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(['sage' => 1], $this->stock('cotton'));
+        self::assertSame(['cream' => 1], $this->stock('thread'));
+    }
+
+    public function testSilkTakesOneMoreSpool(): void
+    {
+        $this->buyItem('shelf');
+        $this->buyMaterial('silk', 'plum', 1);
+        $this->buyMaterial('thread', 'cream', 3);
+
+        $this->start('scrunchie', 'silk', 'plum', 'cream');
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame(['cream' => 1], $this->stock('thread'));
+    }
+
+    public function testLockedPatternIsRefused(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 3);
+
+        $this->start('blanket', 'cotton', 'sage', 'cream');
+
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(['sage' => 1], $this->stock('cotton'));
+    }
+
+    public function testSameColorTwiceIsRefused(): void
+    {
+        $this->start('tote', 'cotton', 'sage', 'cream', 'sage');
+
+        self::assertResponseStatusCodeSame(422);
+    }
+
+    public function testThreadIsNotAFabric(): void
+    {
+        $this->start('tote', 'thread', 'sage', 'cream');
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    private function start(
+        string $pattern,
+        string $fabric,
+        string $color,
+        string $threadColor,
+        ?string $accentColor = null,
+    ): void {
+        $this->send('POST', '/api/patterns/'.$this->patterns()[$pattern]['id'].'/start', [
+            'fabricId' => $this->materials()[$fabric]['id'],
+            'color' => $color,
+            'threadColor' => $threadColor,
+            'accentColor' => $accentColor,
+        ]);
+    }
+
+    private function patterns(): array
+    {
+        $this->send('GET', '/api/patterns');
+
+        return array_column($this->responseData(), null, 'code');
+    }
+
+    private function materials(): array
+    {
+        $this->send('GET', '/api/materials');
+
+        return array_column($this->responseData()['materials'], null, 'code');
+    }
+
+    private function stock(string $material): array
+    {
+        return $this->materials()[$material]['stock'];
+    }
+
+    private function buyMaterial(string $code, string $color, int $quantity): void
+    {
+        $this->send('POST', '/api/materials/'.$this->materials()[$code]['id'].'/buy', [
+            'color' => $color,
+            'quantity' => $quantity,
+        ]);
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    private function buyItem(string $code): void
+    {
+        $this->send('GET', '/api/items');
+        $item = array_column($this->responseData(), null, 'code')[$code];
+
+        $this->send('POST', '/api/items/'.$item['id'].'/buy');
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    private function send(string $method, string $uri, array $body = []): void
+    {
+        $this->client->jsonRequest($method, $uri, $body, [
+            'HTTP_AUTHORIZATION' => 'Bearer '.$this->token,
+        ]);
+    }
+
+    private function responseData(): array
+    {
+        return json_decode(
+            $this->client->getResponse()->getContent(),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+    }
+}
