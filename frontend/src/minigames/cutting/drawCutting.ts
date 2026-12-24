@@ -1,6 +1,7 @@
 import { getColor } from '../../shop/colors'
+import { drawCloth } from '../drawCloth'
 import type { Point } from '../MiniGame'
-import { createPixelPen, INK, isLight, shade, type PixelPen } from '../pixels'
+import { createPixelPen, INK, isLight, type PixelPen } from '../pixels'
 import type { CuttingGame } from './CuttingGame'
 
 const CLOTH = { x: 26, y: 16, width: 268, height: 168 }
@@ -10,7 +11,8 @@ export function drawCutting(ctx: CanvasRenderingContext2D, game: CuttingGame) {
   const { hex } = getColor(game.garment.color)
 
   drawMat(pen)
-  drawCloth(pen, game.garment.fabric, hex)
+  pen.rect(CLOTH.x + 3, CLOTH.y + 4, CLOTH.width, CLOTH.height, '#4b7976')
+  drawCloth(ctx, game.garment.fabric, hex, CLOTH)
   drawChalk(pen, game.outline, isLight(hex) ? '#43686a' : '#fffaf0')
   game.trail.forEach(({ x, y }) => pen.rect(x - 1, y - 1, 3, 3, INK))
   if (!game.isCutting) drawTarget(pen, game.outline[game.reached])
@@ -21,44 +23,6 @@ function drawMat(pen: PixelPen) {
   pen.rect(0, 0, 320, 200, '#5f938f')
   for (let x = 8; x < 320; x += 16) pen.rect(x, 0, 1, 200, '#74a5a0')
   for (let y = 4; y < 200; y += 16) pen.rect(0, y, 320, 1, '#74a5a0')
-}
-
-function drawCloth(pen: PixelPen, fabric: string, hex: string) {
-  const { x, y, width, height } = CLOTH
-  const right = x + width - 1
-  const bottom = y + height - 1
-  const light = shade(hex, 0.22)
-  const dark = shade(hex, -0.14)
-
-  pen.rect(x + 3, y + 4, width, height, '#4b7976')
-  pen.box(x, y, width, height, hex)
-
-  if (fabric === 'cotton') {
-    for (let row = y + 8; row < bottom - 2; row += 12) {
-      for (let column = x + (row % 24 < 12 ? 8 : 16); column < right - 2; column += 16) pen.rect(column, row, 2, 2, light)
-    }
-  }
-  if (fabric === 'linen') {
-    for (let row = y + 3; row < bottom; row += 4) pen.rect(x + 1, row, width - 2, 1, dark)
-    for (let column = x + 5; column < right; column += 6) pen.rect(column, y + 1, 1, height - 2, light)
-  }
-  if (fabric === 'merino') {
-    for (let row = y + 3; row < bottom - 4; row += 6) {
-      for (let column = x + 4; column < right - 6; column += 8) {
-        pen.line({ x: column, y: row }, { x: column + 3, y: row + 3 }, 1, dark)
-        pen.line({ x: column + 6, y: row }, { x: column + 3, y: row + 3 }, 1, light)
-      }
-    }
-  }
-  if (fabric === 'silk') {
-    for (let start = x + 14; start < right - 40; start += 62) {
-      for (let row = 1; row < height - 1; row++) {
-        const wave = start + row * 0.16 + 5 * Math.sin(row / 17)
-        pen.rect(wave, y + row, 9, 1, light)
-        pen.rect(wave + 16, y + row, 4, 1, dark)
-      }
-    }
-  }
 }
 
 function drawChalk(pen: PixelPen, outline: Point[], color: string) {
