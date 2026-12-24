@@ -1,7 +1,7 @@
 import { getColor } from '../../shop/colors'
 import { drawCloth } from '../drawCloth'
 import type { Point } from '../MiniGame'
-import { createPixelPen, INK, isLight, type PixelPen } from '../pixels'
+import { createPixelPen, getBandColor, INK, type PixelPen } from '../pixels'
 import type { CuttingGame } from './CuttingGame'
 
 const CLOTH = { x: 26, y: 16, width: 268, height: 168 }
@@ -13,7 +13,8 @@ export function drawCutting(ctx: CanvasRenderingContext2D, game: CuttingGame) {
   drawMat(pen)
   pen.rect(CLOTH.x + 3, CLOTH.y + 4, CLOTH.width, CLOTH.height, '#4b7976')
   drawCloth(ctx, game.garment.fabric, hex, CLOTH)
-  drawChalk(pen, game.outline, isLight(hex) ? '#43686a' : '#fffaf0')
+  drawBand(pen, game, getBandColor(hex))
+  drawChalk(pen, game.outline, '#43686a')
   game.trail.forEach(({ x, y }) => pen.rect(x - 1, y - 1, 3, 3, INK))
   if (!game.isCutting) drawTarget(pen, game.outline[game.reached])
   drawScissors(pen, game)
@@ -23,6 +24,12 @@ function drawMat(pen: PixelPen) {
   pen.rect(0, 0, 320, 200, '#5f938f')
   for (let x = 8; x < 320; x += 16) pen.rect(x, 0, 1, 200, '#74a5a0')
   for (let y = 4; y < 200; y += 16) pen.rect(0, y, 320, 1, '#74a5a0')
+}
+
+/** La bande où tous les points sont gagnés : plus large avec les ciseaux de tailleur. */
+function drawBand(pen: PixelPen, { outline, tolerance }: CuttingGame, color: string) {
+  const width = Math.round(2 * tolerance) + 1
+  outline.forEach(({ x, y }) => pen.rect(x - width / 2, y - width / 2, width, width, color))
 }
 
 function drawChalk(pen: PixelPen, outline: Point[], color: string) {

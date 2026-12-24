@@ -61,10 +61,11 @@ it('va à droite avec la flèche droite et s’arrête quand on relâche', () =>
   expect(game.offset).toBe(offset)
 })
 
-it('dure de 8 à 30 secondes selon le vêtement', () => {
-  const getSeconds = (pattern: string) =>
-    new StitchingGame({ garment: { ...SCRUNCHIE, pattern }, hasTool: false }).secondsLeft
+it('dure de 8 à 30 secondes selon le vêtement et le tissu', () => {
+  const getSeconds = (pattern: string, fabric: string) =>
+    new StitchingGame({ garment: { ...SCRUNCHIE, pattern, fabric }, hasTool: false }).secondsLeft
 
-  expect(getSeconds('scrunchie')).toBe(8)
-  expect(getSeconds('coat')).toBe(30)
+  expect(getSeconds('scrunchie', 'silk')).toBeGreaterThan(8)
+  expect(getSeconds('coat', 'cotton')).toBeLessThan(30)
+  expect(getSeconds('coat', 'silk')).toBeLessThan(getSeconds('coat', 'cotton'))
 })

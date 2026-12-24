@@ -1,15 +1,15 @@
-/** Vitesse du tissu sans la machine à coudre, en pixels par seconde. */
-export const FABRIC_SPEED = 38
-
 export type Seam = {
   length: number
+  /** Vitesse du tissu, en pixels par seconde, avant l'effet du tissu et de la machine. */
+  speed: number
   /** L'écart de la ligne par rapport au milieu du tissu, après « at » pixels de couture. */
   getX: (at: number) => number
 }
 
 type Shape = {
-  /** La durée de la couture, sans la machine. */
+  /** La durée de la couture en lin, sans la machine. */
   seconds: number
+  speed: number
   isAngular: boolean
   /** Les écarts par lesquels passe la ligne, à intervalles réguliers. */
   stops: number[]
@@ -17,22 +17,22 @@ type Shape = {
 
 /** Du plus court au plus long. Deux zéros au début : on commence toujours tout droit. */
 const SHAPES: Record<string, Shape> = {
-  scrunchie: { seconds: 8, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
-  tote: { seconds: 12, isAngular: true, stops: [0, 0, 40, 40, 0, -40, -40, 0, 0] },
-  cushion: { seconds: 14, isAngular: true, stops: [0, 0, 30, 0, -30, 0, 30, 0, -30, 0, 30, 0] },
-  skirt: { seconds: 16, isAngular: false, stops: [0, 0, 45, 55, 40, -10, -50, -55, -30] },
-  shirt: { seconds: 20, isAngular: false, stops: [0, 0, 32, 32, 0, -32, -32, 0, 30, 55, 30, 0, -30, -30] },
-  dress: { seconds: 25, isAngular: false, stops: [0, 0, 30, 0, -30, -55, -30, 0, 30, 55, 30, 5, 30, 0, -30, -5, -30, 0] },
-  coat: { seconds: 30, isAngular: true, stops: [0, 0, 40, 5, 40, 40, 0, -40, -5, -40, -40, 0, 40, 55, 20, -20, -55, -20, 20, -15, 25, 0] },
+  scrunchie: { seconds: 10, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
+  tote: { seconds: 12, speed: 36, isAngular: true, stops: [0, 0, 40, 40, 0, -40, -40, 0, 0] },
+  cushion: { seconds: 14, speed: 37, isAngular: true, stops: [0, 0, 30, 0, -30, 0, 30, 0, -30, 0, 30, 0] },
+  skirt: { seconds: 16, speed: 38, isAngular: false, stops: [0, 0, 45, 55, 40, -10, -50, -55, -30] },
+  shirt: { seconds: 20, speed: 40, isAngular: false, stops: [0, 0, 32, 32, 0, -32, -32, 0, 30, 55, 30, 0, -30, -30] },
+  dress: { seconds: 23, speed: 42, isAngular: false, stops: [0, 0, 30, 0, -30, -55, -30, 0, 30, 55, 30, 5, 30, 0, -30, -5, -30, 0] },
+  coat: { seconds: 26, speed: 44, isAngular: true, stops: [0, 0, 40, 5, 40, 40, 0, -40, -5, -40, -40, 0, 40, 55, 20, -20, -55, -20, 20, -15, 25, 0] },
 }
 
 /** Une fois sur deux, la ligne est retournée comme dans un miroir. */
 export function getSeam(pattern: string, random = Math.random): Seam {
   const shape = SHAPES[pattern] ?? SHAPES.scrunchie
-  const { seconds, isAngular } = shape
+  const { seconds, speed, isAngular } = shape
   const side = random() < 0.5 ? -1 : 1
   const stops = shape.stops.map((stop) => stop * side)
-  const length = seconds * FABRIC_SPEED
+  const length = seconds * speed
   const gap = length / (stops.length - 1)
 
   function getX(at: number): number {
@@ -45,7 +45,7 @@ export function getSeam(pattern: string, random = Math.random): Seam {
     return curve([stops[index - 1] ?? from, from, to, stops[index + 2] ?? to], ratio)
   }
 
-  return { length, getX }
+  return { length, speed, getX }
 }
 
 /** Une courbe de Catmull-Rom : elle passe par chaque point, sans angle. */

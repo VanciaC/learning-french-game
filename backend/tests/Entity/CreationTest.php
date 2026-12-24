@@ -10,6 +10,7 @@ use App\Enum\Color;
 use App\Enum\MaterialType;
 use App\Enum\SewingStep;
 use App\Exception\UnexpectedStepException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class CreationTest extends TestCase
@@ -38,13 +39,24 @@ class CreationTest extends TestCase
         self::assertNull($this->creation->getQuality());
     }
 
-    public function testQualityIsTheAverageOfTheSteps(): void
+    #[DataProvider('provideQualities')]
+    public function testQualityDependsMostlyOnTheWorstStep(int $cutting, int $stitching, int $quality): void
     {
-        $this->creation->completeStep(SewingStep::Cutting, 80);
-        $this->creation->completeStep(SewingStep::Stitching, 95);
+        $this->creation->completeStep(SewingStep::Cutting, $cutting);
+        $this->creation->completeStep(SewingStep::Stitching, $stitching);
 
         self::assertNull($this->creation->getCurrentStep());
-        self::assertSame(88, $this->creation->getQuality());
+        self::assertSame($quality, $this->creation->getQuality());
+    }
+
+    public static function provideQualities(): iterable
+    {
+        yield 'tout est parfait' => [100, 100, 100];
+        yield 'l’étape la plus basse pèse plus' => [100, 80, 85];
+        yield 'un petit défaut empêche « Joli travail »' => [100, 69, 64];
+        yield 'un gros défaut empêche « Portable »' => [100, 49, 49];
+        yield 'une étape complètement ratée' => [100, 0, 25];
+        yield 'tout est raté' => [10, 10, 10];
     }
 
     public function testStepCannotBeDoneTwice(): void

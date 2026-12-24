@@ -52,8 +52,9 @@ function drawButton(pen: PixelPen, game: ButtonsGame, index: number, center: Poi
   const isCurrent = index === buttonIndex && slide === 0 && game.score === null
   holes.forEach((hole, holePosition) => {
     if (isCurrent && holePosition === holeIndex) {
-      pen.disc(place(hole), 7, INK)
-      pen.disc(place(hole), 6, '#f0cf6a')
+      const radius = Math.round(game.tolerance) + 3
+      pen.disc(place(hole), radius + 1, INK)
+      pen.disc(place(hole), radius, '#f0cf6a')
     }
     pen.disc(place(hole), 3, INK)
   })

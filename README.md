@@ -108,11 +108,12 @@ docker compose exec front npm run lint      # vérifie React
   - [x] Coupe, avec l'effet des ciseaux de tailleur
   - [x] Piqûre, avec l'effet de la machine à coudre
   - [x] Tricot, avec l'effet des aiguilles en bambou
-  - [ ] Broderie
+  - [x] Broderie, avec l'effet du tambour à broder
   - [x] Boutons, avec l'effet de la jauge, et des boutons de quatorze couleurs à la mercerie
   - [x] Repassage, avec l'effet du fer à vapeur
   - [ ] Tissage
 - [x] Défauts visibles sur les vêtements quand une étape est ratée
+- [x] Sept niveaux de qualité, du « Chef-d'œuvre » à la « Catastrophe », avec leur commentaire et leur effet
 - [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des exercices par IA

@@ -1,9 +1,13 @@
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
 import { drawCutting } from './drawCutting'
 import { getOutline, POINT_GAP } from './outlines'
-import { getFabricTolerance, ratePrecision } from '../difficulty'
+import { getDifficulty, ratePrecision } from '../difficulty'
 
-const TOOL_BONUS = 1.6
+/** En pixels, de chaque côté du trait. */
+const TOLERANCE = 1.6
+/** Le chemin à couper par seconde, compté en points du contour. */
+const PACE = 20
+const EXTRA_SECONDS = 5
 
 const GRAB_DISTANCE = 24
 const MAX_DISTANCE = 26
@@ -29,7 +33,8 @@ export class CuttingGame implements MiniGame {
   isCutting = false
   reached = 0
 
-  private readonly tolerance: number
+  /** La demi-largeur de la bande claire autour du trait. */
+  readonly tolerance: number
   private readonly duration: number
   private readonly pressedKeys = new Set<string>()
   private elapsed = 0
@@ -37,12 +42,15 @@ export class CuttingGame implements MiniGame {
   /** Ce qui a été coupé loin du trait, compté en points du contour. */
   private wasted = 0
 
-  constructor({ garment, hasTool }: GameOptions) {
+  constructor(options: GameOptions) {
+    const { garment } = options
+    const { tempo, margin } = getDifficulty(options)
+
     this.garment = garment
     this.outline = getOutline(garment.pattern)
     this.scissors = this.outline[0]
-    this.tolerance = 1.6 * getFabricTolerance(garment.fabric) * (hasTool ? TOOL_BONUS : 1)
-    this.duration = this.outline.length / (hasTool ? 15 : 20) + 5
+    this.tolerance = TOLERANCE * margin
+    this.duration = this.outline.length / (PACE * tempo) + EXTRA_SECONDS
   }
 
   get progress(): number {

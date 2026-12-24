@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { GAMES } from '../../minigames/games'
 import type { Creation } from '../../types/Sewing'
 import { getFlaws } from '../../workshop/flaws'
+import { getQualityLevel } from '../../workshop/quality'
 import { listSteps, STEP_NAMES } from '../../workshop/steps'
 import GarmentIcon from '../GarmentIcon/GarmentIcon'
 import './CreationList.css'
@@ -11,7 +12,8 @@ type CreationListProps = {
 }
 
 function CreationProgress({ id, steps, currentStep, quality }: Creation) {
-  if (!currentStep) return <p>Terminé, qualité {quality} %</p>
+  if (quality !== null) return <p>{getQualityLevel(quality).title}, qualité {quality} %</p>
+  if (!currentStep) return null
 
   return (
     <>

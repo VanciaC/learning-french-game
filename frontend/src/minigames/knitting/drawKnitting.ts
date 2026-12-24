@@ -4,6 +4,8 @@ import type { KnittingGame } from './KnittingGame'
 import type { StitchType } from './rows'
 
 const FRAME_X = 70
+/** Une maille entièrement dans le cadre donne tous les points. */
+const SYMBOL_HALF = 12
 const COLUMNS = 9
 const CAST_ON_ROWS = 2
 const STITCH = { width: 18, height: 14 }
@@ -24,9 +26,10 @@ export function drawKnitting(ctx: CanvasRenderingContext2D, game: KnittingGame) 
 
 function drawBelt(pen: PixelPen, game: KnittingGame) {
   pen.box(-2, 8, 324, 52, '#f6e7c4')
-  pen.box(FRAME_X - 22, 5, 44, 58, INK)
-  pen.box(FRAME_X - 21, 6, 42, 56, '#f0cf6a')
-  pen.box(FRAME_X - 18, 9, 36, 50, '#fdf4dc')
+  const half = Math.round(SYMBOL_HALF + game.tolerance)
+  pen.box(FRAME_X - half - 4, 5, 2 * half + 8, 58, INK)
+  pen.box(FRAME_X - half - 3, 6, 2 * half + 6, 56, '#f0cf6a')
+  pen.box(FRAME_X - half, 9, 2 * half, 50, '#fdf4dc')
 
   game.stitches.forEach(({ type }, index) => {
     const x = FRAME_X + game.getDistance(index)
@@ -37,7 +40,7 @@ function drawBelt(pen: PixelPen, game: KnittingGame) {
 
   const last = game.results.at(-1)
   if (last === undefined || game.getDistance(game.results.length - 1) < -30) return
-  pen.box(FRAME_X - 18, 62, 36, 6, last > 0.6 ? '#9ccc62' : last > 0 ? '#f0cf6a' : '#c8566a')
+  pen.box(FRAME_X - half, 62, 2 * half, 6, last > 0.6 ? '#9ccc62' : last > 0 ? '#f0cf6a' : '#c8566a')
 }
 
 function drawSymbol(pen: PixelPen, type: StitchType, x: number, y: number) {

@@ -43,12 +43,13 @@ it('affiche la qualité d’un vêtement fini', async () => {
   openGarment({ ...TOTE, currentStep: null, quality: 88 })
 
   expect(await screen.findByText('C’est fini ! Qualité : 88 %')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Superbe' })).toBeInTheDocument()
 })
 
 it('prévient quand l’étape n’a pas encore son mini-jeu', async () => {
-  openGarment(TOTE)
+  openGarment({ ...TOTE, steps: ['weaving'], currentStep: 'weaving' })
 
-  expect(await screen.findByText(/Étape suivante : Broderie.*arrive bientôt/)).toBeInTheDocument()
+  expect(await screen.findByText(/Étape suivante : Tissage.*arrive bientôt/)).toBeInTheDocument()
 })
 
 it('refuse un vêtement inconnu', async () => {

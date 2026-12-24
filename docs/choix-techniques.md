@@ -368,7 +368,43 @@ $fabric = $em->getRepository(Material::class)->findOneBy([
 return $this->pattern->getSteps()[count($this->scores)] ?? null;
 ```
 
-Une colonne `current_step` en plus pourrait contredire les notes. Ici, c'est impossible. La qualité est calculée de la même façon : c'est la moyenne des notes, donnée seulement quand tout est fini.
+Une colonne `current_step` en plus pourrait contredire les notes. Ici, c'est impossible. La qualité est calculée à partir des mêmes notes, seulement quand tout est fini.
+
+### La qualité n'est pas une simple moyenne
+
+Avec une moyenne, une bonne étape effaçait une catastrophe : une coupe à 40 et une piqûre à 98 donnaient 69, donc « Joli travail », avec un trou dans le tissu. `Creation::getQuality()` applique maintenant deux règles :
+
+1. **L'étape la plus ratée pèse autant que la moyenne** de toutes les étapes ;
+2. **un défaut visible plafonne la qualité** : 64 au plus avec un petit défaut, 49 au plus avec un gros.
+
+| Notes | Moyenne | Qualité |
+| --- | --- | --- |
+| 100 et 80 | 90 | 85 |
+| 100 et 69 | 85 | 64 |
+| 98 et 40 | 69 | 49 |
+| 100 et 0 | 50 | 25 |
+
+Le titre et le dessin ne peuvent donc plus se contredire : à partir de « Joli travail », le vêtement n'a aucun défaut.
+
+La règle est côté PHP, car la qualité servira au prix de vente. Comme elle est calculée, les vêtements déjà finis suivent la nouvelle règle, sans migration.
+
+### Les niveaux de qualité sont une liste
+
+`quality.ts` contient sept niveaux, du meilleur au moins bon : une note minimale, un titre et un commentaire. `getQualityLevel()` prend le premier dont la note est atteinte :
+
+```ts
+LEVELS.find(({ min }) => quality >= min)
+```
+
+Changer un texte ou un seuil ne touche donc qu'une ligne. Dans `QualityEffect`, un `Record` donne le nombre d'étoiles ou de mouches de chaque niveau : si on ajoute un niveau en l'oubliant ici, TypeScript refuse de compiler.
+
+**`QualityEffect` est écrit avant `GarmentIcon`.** En CSS, le sélecteur `+` vise seulement l'élément qui suit. C'est ce qui permet de faire pencher le vêtement selon le niveau, sans rien changer dans `GarmentIcon` :
+
+```css
+.quality-disaster + .garment-icon { transform: rotate(9deg); }
+```
+
+Les animations sont en CSS, et coupées avec `prefers-reduced-motion` pour les personnes qui n'en veulent pas.
 
 ### Les défauts se déduisent des notes
 
@@ -377,10 +413,10 @@ Une étape ratée laisse une trace sur le vêtement : un bord effiloché, une co
 | Note de l'étape | Trace |
 | --- | --- |
 | 70 ou plus | Aucune |
-| De 45 à 69 | Petit défaut |
-| Moins de 45 | Gros défaut |
+| De 50 à 69 | Petit défaut |
+| Moins de 50 | Gros défaut |
 
-Ce sont les seuils des commentaires de fin de partie, dans `StepGame`. « Très propre, bravo » veut donc toujours dire : aucune trace. Si on change un seuil, il faut le changer aux deux endroits.
+Ce sont les seuils des commentaires de fin de partie, dans `StepGame`. « Très propre, bravo » veut donc toujours dire : aucune trace. Ils sont aussi dans `Creation`, pour calculer la qualité. Si on change un seuil, il faut le changer aux trois endroits.
 
 **L'intérêt.** Les notes restent la seule source : un défaut ne peut pas les contredire. Il n'y a pas de migration, les vêtements déjà cousus ont leurs défauts eux aussi, et un seuil se change sans toucher à la base. L'API renvoie seulement une liste de plus, `scores`.
 
@@ -734,7 +770,7 @@ Math.max(0, this.precision - this.wasted) / this.lastIndex
 
 **L'écart est mesuré en longueur, pas en nombre de mouvements.** Une souris lente envoie beaucoup plus de positions qu'une souris rapide pour le même chemin. Les compter punirait la lenteur.
 
-Le tissu change la difficulté : le coton pardonne plus, la soie moins. Les ciseaux de tailleur donnent plus de temps et pardonnent plus d'écart.
+Le vêtement, le tissu et les ciseaux de tailleur changent la difficulté, comme dans tous les jeux.
 
 ### La piqûre : c'est le tissu qui bouge
 
@@ -749,17 +785,17 @@ La distance entre l'aiguille et la ligne se calcule à partir des deux. À chaqu
 
 ### La forme d'une ligne est une donnée
 
-Chaque vêtement a sa ligne : sa durée, des courbes ou des angles, et une liste d'écarts par lesquels passer.
+Chaque vêtement a sa ligne : sa durée, sa vitesse, des courbes ou des angles, et une liste d'écarts par lesquels passer.
 
 ```ts
-scrunchie: { seconds: 8, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
+scrunchie: { seconds: 10, speed: 34, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
 ```
 
 Pour changer une ligne ou en ajouter une, on modifie cette liste, pas le calcul. Les deux zéros du début donnent un départ tout droit.
 
 Entre deux points, `getSeam()` trace un segment si la ligne a des angles, ou une **courbe de Catmull-Rom** sinon. C'est une formule qui passe par chaque point sans faire de coin. Elle regarde aussi le point d'avant et celui d'après, pour savoir dans quelle direction arriver et repartir.
 
-La durée est écrite en secondes, et la longueur s'en déduit. Avec la machine à coudre, le tissu va à 80 % de la vitesse : la même ligne dure donc un peu plus longtemps.
+La durée est écrite en secondes, et la longueur s'en déduit. La vitesse change ensuite avec le tissu et la machine à coudre. En soie, la ligne la plus courte dure encore un peu plus de 8 secondes, le minimum voulu.
 
 Une fois sur deux, la ligne est retournée comme dans un miroir. La joueuse ne peut pas l'apprendre par cœur, et la difficulté reste la même.
 
@@ -776,11 +812,33 @@ Les mailles défilent vers un cadre. Un V se tricote à gauche, un tiret à droi
 
 **Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient la touche appuyée dans `pressed` et ignore les répétitions, sinon il suffirait de laisser le doigt dessus.
 
-### La vitesse selon le tissu
+### La difficulté : tissu × vêtement × outil
 
-Au tricot, aux boutons et au repassage, la soie va plus vite que le coton, avec `getFabricTempo()`. L'outil du jeu, lui, ralentit la partie et pardonne plus d'écart.
+Au début, chaque jeu avait ses réglages pour l'outil. L'aide changeait d'un jeu à l'autre, et elle se sentait à peine. Tout est maintenant dans `getDifficulty()`, qui donne deux nombres :
 
-La piqûre n'utilise pas cette vitesse. Sa ligne la plus courte dure 8 secondes, le minimum voulu : en soie, elle passerait en dessous. Le tissu y change seulement l'écart pardonné.
+- `tempo` multiplie la vitesse du jeu ;
+- `margin` multiplie la zone où tous les points sont gagnés.
+
+Chacun est un produit :
+
+```ts
+tempo: fabric.tempo * tool.tempo,
+margin: fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
+```
+
+**Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté. Une chemise en lin sans outil vaut 1 :
+
+| Marge | Sans outil | Avec outil |
+| --- | --- | --- |
+| Bonnet en coton | 1,44 | 2,59 |
+| Chemise en lin | 1 | 1,8 |
+| Manteau en soie | 0,64 | 1,15 |
+
+L'outil aide partout autant, mais un manteau en soie reste plus exigeant qu'un bonnet en coton.
+
+**La zone gagnante est dessinée à sa vraie taille.** Chaque jeu lit la même `tolerance` pour noter et pour dessiner : une bande claire à la coupe et à la piqûre, le cadre au tricot, le trou jaune aux boutons, la zone verte au repassage. La différence avec un outil se voit donc avant même de jouer.
+
+Chaque jeu garde ses propres nombres de départ, par exemple `TOLERANCE`, car trois pixels ne veulent pas dire la même chose partout.
 
 ### Les boutons : piquer au bon moment
 
@@ -788,7 +846,7 @@ L'aiguille va et vient au-dessus du bouton. Sa place se calcule à partir du che
 
 Comme au tricot, une liste suffit : `stitches`, les points déjà faits. Leur nombre donne le bouton et le trou en cours. Entre deux boutons, le tissu glisse pendant une demi-seconde et les appuis sont ignorés.
 
-**La note suit ce qu'on voit.** Au début, piquer à côté pouvait donner 100 % : avec la jauge, l'écart pardonné dépassait le rond jaune, qui fait 6 pixels de rayon. Maintenant, sur du lin et sans la jauge, la note baisse au-delà de 2,5 pixels et tombe à 0 à 7,5. Un test pique exprès à côté, avec la jauge, et doit obtenir 0.
+**La note suit ce qu'on voit.** Au début, piquer à côté pouvait donner 100 % : avec la jauge, l'écart pardonné dépassait le rond jaune. Maintenant, le rond grandit avec l'écart pardonné, et la note tombe à 0 juste après son bord. Un test pique exprès à côté, avec la jauge, et doit obtenir 0.
 
 ### Le repassage : lâcher au bon moment
 
@@ -802,7 +860,19 @@ Tant qu'on garde appuyé, le fer chauffe. En lâchant, on le lève, et le pli es
 
 **Lever le fer est écrit une seule fois**, dans `lift()`. Que la joueuse lâche ou que le fer arrive à 100, le pli est noté de la même façon.
 
-**La zone verte suit la difficulté.** Sa taille dépend du vêtement, du tissu et du fer à vapeur. Le dessin et la note lisent la même valeur, `zone` et `tolerance` : lâcher dans le vert donne donc toujours tous les points.
+**La zone verte suit la difficulté.** Le dessin et la note lisent la même valeur, `zone` et `tolerance` : lâcher dans le vert donne donc toujours tous les points.
+
+### La broderie : se souvenir du motif
+
+Le motif s'affiche quelques secondes, puis disparaît. Il faut le refaire sur la grille.
+
+**Une case est un numéro.** On compte de gauche à droite, puis de haut en bas. Le motif et les croix de la joueuse sont deux `Set` de numéros. Savoir si une croix est bonne revient à demander si le motif contient ce numéro : pas besoin de parcourir un tableau à deux dimensions.
+
+**Une croix mal placée retire un point.** Sinon, il suffirait de remplir la grille au hasard. La partie finit quand il y a autant de croix que dans le motif, ou quand le temps est écoulé. À la fin, les erreurs sont montrées sur la grille.
+
+**Le motif est toujours symétrique**, car chaque ligne l'est. Il est tiré au sort, mais on n'a que la moitié à retenir.
+
+**Ici, l'outil n'élargit pas de zone** : viser une case est facile. Le tambour à broder laisse donc plus de temps, surtout pour mémoriser.
 
 ### Du hasard, mais parmi des choix écrits à l'avance
 
@@ -825,7 +895,7 @@ La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter
 export function getRow(pattern: string, random = Math.random): Row
 ```
 
-Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()`, `getButtonRow()` et `getFolds()` font pareil.
+Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()`, `getButtonRow()`, `getFolds()` et `getMotif()` font pareil.
 
 **L'intérêt.** C'est une petite **injection de dépendance** : la fonction reçoit ce dont elle a besoin au lieu d'aller le chercher. Symfony fait la même chose quand il donne ses services à un constructeur.
 
@@ -839,7 +909,7 @@ Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il
 
 Avec un deuxième jeu, deux choses étaient à écrire en double : le dessin du tissu et la façon de noter un écart. Elles sont sorties de la coupe, dans `drawCloth.ts` et `difficulty.ts`. La soie est ainsi plus difficile partout, avec le même réglage.
 
-Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot et les boutons attendent un appui au bon moment, le repassage attend qu'on lâche. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot et les boutons attendent un appui au bon moment, le repassage attend qu'on lâche, la broderie fait travailler la mémoire. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
 
 **`moveTo` est facultative.** Seule la coupe suit la souris. Au tricot, `moveTo()` était une méthode vide, et les boutons en auraient eu une deuxième : l'interface demandait trop. Un `?` règle le problème, et les jeux qui n'en ont pas besoin ne l'écrivent plus :
 
@@ -883,7 +953,7 @@ Pourquoi `count - 1` ? En CSS, 0 % montre la première case et 100 % la dernièr
 
 L'ordre des modèles et des tissus dans `GarmentIcon.tsx` doit donc rester celui des images.
 
-**Les défauts s'ajoutent par-dessus.** `garment-flaws.png` a une colonne par modèle et deux lignes par étape : petit défaut, puis gros défaut. Les lignes de la broderie et du tissage sont encore vides : elles seront dessinées avec leurs jeux. `GarmentIcon` pose une couche par étape ratée. Le paramètre `flaws` est facultatif et vaut une liste vide : là où l'on choisit un modèle, le vêtement reste donc toujours propre.
+**Les défauts s'ajoutent par-dessus.** `garment-flaws.png` a une colonne par modèle et deux lignes par étape : petit défaut, puis gros défaut. Celles du tissage sont encore vides : elles seront dessinées avec son jeu. `GarmentIcon` pose une couche par étape ratée. Le paramètre `flaws` est facultatif et vaut une liste vide : là où l'on choisit un modèle, le vêtement reste donc toujours propre.
 
 ### Une fonction pour les trois actions de l'atelier
 
@@ -972,7 +1042,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
 | **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame` et `IroningGame` y passent sans qu'il fasse la différence |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame` et `EmbroideryGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
@@ -987,9 +1057,10 @@ Une idée est aussi notée pour plus tard, après les sept mini-jeux : **une mus
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Neuf outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou, la jauge à boutonnières et le fer à vapeur. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **La broderie et le tissage n'ont pas encore leur mini-jeu.** On peut finir sept vêtements sur douze. Les autres attendent à leur première étape sans jeu.
+- **Dix outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre, les aiguilles en bambou, la jauge à boutonnières, le fer à vapeur et le tambour à broder. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **Le tissage n'a pas encore son mini-jeu.** On peut finir dix vêtements sur douze. Les autres attendent à leur première étape sans jeu.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
+- **L'écran de fin n'explique pas la qualité.** Elle peut être bien plus basse que la moyenne des étapes, sans dire laquelle l'a fait baisser.
 - **Les défauts ne connaissent que la note.** Un repassage très raté montre une brûlure, même si le fer était trop froid. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
 - **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.
