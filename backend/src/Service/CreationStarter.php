@@ -9,11 +9,9 @@ use App\Entity\User;
 use App\Enum\Color;
 use App\Enum\MaterialType;
 use App\Exception\MissingButtonColorException;
-use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
 use App\Exception\WorkbenchFullException;
 use App\Repository\UserItemRepository;
-use App\Repository\UserMaterialRepository;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -21,7 +19,7 @@ final readonly class CreationStarter
 {
     public function __construct(
         private UserItemRepository $userItems,
-        private UserMaterialRepository $userMaterials,
+        private MaterialStock $stock,
         private EntityManagerInterface $em,
         private Workbench $workbench,
     ) {
@@ -53,13 +51,13 @@ final readonly class CreationStarter
                 throw new WorkbenchFullException();
             }
 
-            $this->takeFromStock($user, $fabric, $color, 1);
+            $this->stock->take($user, $fabric, $color, 1);
             if (null !== $accentColor) {
-                $this->takeFromStock($user, $fabric, $accentColor, 1);
+                $this->stock->take($user, $fabric, $accentColor, 1);
             }
-            $this->takeFromStock($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
+            $this->stock->take($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
             if (null !== $buttonColor) {
-                $this->takeFromStock($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
+                $this->stock->take($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
             }
 
             $creation = new Creation($user, $pattern, $fabric, $color, $accentColor, $threadColor, $buttonColor);
@@ -67,21 +65,6 @@ final readonly class CreationStarter
 
             return $creation;
         });
-    }
-
-    private function takeFromStock(User $user, Material $material, Color $color, int $quantity): void
-    {
-        $stock = $this->userMaterials->findOneBy([
-            'user' => $user,
-            'material' => $material,
-            'color' => $color,
-        ]) ?? throw new NotEnoughMaterialException();
-
-        $stock->take($quantity);
-
-        if (0 === $stock->getQuantity()) {
-            $this->em->remove($stock);
-        }
     }
 
     private function findMaterial(MaterialType $type): Material

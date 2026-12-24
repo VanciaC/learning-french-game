@@ -9,7 +9,7 @@ final readonly class BuyMaterialRequest
 {
     public function __construct(
         public Color $color,
-        #[Assert\Range(min: 1, max: 20)]
+        #[Assert\Range(min: 1, max: 30)]
         public int $quantity,
     ) {
     }

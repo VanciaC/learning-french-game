@@ -1,5 +1,5 @@
 import type { ColorCode } from '../shop/colors'
-import type { MaterialStore } from '../types/Material'
+import type { MaterialStore, StockChange } from '../types/Material'
 import { authFetch } from './authFetch'
 
 export async function fetchMaterials(): Promise<MaterialStore> {
@@ -10,14 +10,17 @@ export async function fetchMaterials(): Promise<MaterialStore> {
   return res.json()
 }
 
-export async function buyMaterial(
+export type StockAction = 'buy' | 'sell' | 'discard'
+
+export async function changeStock(
+  action: StockAction,
   materialId: number,
   color: ColorCode,
   quantity: number,
-): Promise<{ coins: number; quantity: number }> {
-  const res = await authFetch(`/api/materials/${materialId}/buy`, 'POST', { color, quantity })
+): Promise<StockChange> {
+  const res = await authFetch(`/api/materials/${materialId}/${action}`, 'POST', { color, quantity })
 
-  if (!res.ok) throw new Error('Impossible d’acheter cette matière')
+  if (!res.ok) throw new Error('Impossible de changer le stock')
 
   return res.json()
 }

@@ -14,6 +14,7 @@ use App\Repository\UserItemRepository;
 final readonly class Workbench
 {
     private const GARMENTS_WITHOUT_STORAGE = 1;
+    private const GARMENTS_WITH_STORAGE = 5;
 
     public function __construct(
         private UserItemRepository $userItems,
@@ -34,7 +35,7 @@ final readonly class Workbench
             }
         }
 
-        return MaterialType::GARMENTS_WITH_STORAGE;
+        return self::GARMENTS_WITH_STORAGE;
     }
 
     public function isFullFor(User $user): bool

@@ -4,6 +4,7 @@ import FurnitureList from '../../components/FurnitureList/FurnitureList'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import SewingPanel from '../../components/SewingPanel/SewingPanel'
 import SewingScene from '../../components/SewingScene/SewingScene'
+import StoragePanel from '../../components/StoragePanel/StoragePanel'
 import Tabs from '../../components/Tabs/Tabs'
 import WallpaperPicker from '../../components/WallpaperPicker/WallpaperPicker'
 import WorkshopRoom from '../../components/WorkshopRoom/WorkshopRoom'
@@ -11,12 +12,13 @@ import { useWorkshop } from '../../hooks/useWorkshop'
 import type { Garment } from '../../types/Sewing'
 import { useSearchParams } from 'react-router'
 
-type Corner = 'decor' | 'tool' | 'sewing'
+type Corner = 'decor' | 'tool' | 'sewing' | 'storage'
 
 const CORNERS: { id: Corner; name: string }[] = [
   { id: 'decor', name: 'Déco' },
   { id: 'tool', name: 'Matériel' },
   { id: 'sewing', name: 'Couture' },
+  { id: 'storage', name: 'Réserve' },
 ]
 
 const FIRST_GARMENT: Garment = {
@@ -36,6 +38,7 @@ function WorkshopPage() {
   const [garment, setGarment] = useState(FIRST_GARMENT)
 
   const isSewing = corner === 'sewing'
+  const isStorage = corner === 'storage'
   const isDecor = corner === 'decor'
   const visibleItems = items.filter((item) => item.category === corner && (isDecor || item.owned))
 
@@ -48,9 +51,9 @@ function WorkshopPage() {
     >
       <Tabs label="Coins de l’atelier" options={CORNERS} selectedId={corner} onSelect={setCorner} />
 
-      {isSewing ? (
-        <SewingPanel garment={garment} onChange={setGarment} />
-      ) : (
+      {isSewing && <SewingPanel garment={garment} onChange={setGarment} />}
+      {isStorage && <StoragePanel onCoinsChange={updateCoins} />}
+      {!isSewing && !isStorage && (
         <>
           {error && <p role="alert">{error}</p>}
           {isDecor && <WallpaperPicker selectedCode={wallpaper} disabled={busy} onSelect={decorate} />}

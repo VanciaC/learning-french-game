@@ -29,7 +29,7 @@ function getObstacle(material: Material, room: number, missing: number): string 
 }
 
 function MaterialAisle({ coins, onCoinsChange }: MaterialAisleProps) {
-  const { store, error, buying, buy } = useMaterials(onCoinsChange)
+  const { store, error, busy, change } = useMaterials(onCoinsChange)
   const [selectedCode, setSelectedCode] = useState('thread')
   const [colorCode, setColorCode] = useState<ColorCode>('sage')
   const [wanted, setWanted] = useState(1)
@@ -51,7 +51,7 @@ function MaterialAisle({ coins, onCoinsChange }: MaterialAisleProps) {
   }
 
   async function handleBuy(materialId: number) {
-    await buy(materialId, colorCode, quantity)
+    await change('buy', materialId, colorCode, quantity)
     setWanted(1)
   }
 
@@ -88,7 +88,7 @@ function MaterialAisle({ coins, onCoinsChange }: MaterialAisleProps) {
         <button
           type="button"
           className="main-button"
-          disabled={buying || obstacle !== null}
+          disabled={busy || obstacle !== null}
           onClick={() => handleBuy(material.id)}
         >
           {obstacle ?? 'Acheter'}
