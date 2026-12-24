@@ -25,6 +25,8 @@ export type Creation = Garment & {
   id: number
   name: string
   steps: SewingStep[]
+  /** Une note par étape terminée, dans l'ordre de steps. */
+  scores: number[]
   /** null quand le vêtement est fini. */
   currentStep: SewingStep | null
   /** La moyenne des étapes, null tant qu'il en reste. */

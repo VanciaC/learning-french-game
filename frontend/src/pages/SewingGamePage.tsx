@@ -4,6 +4,7 @@ import SewingScene from '../components/SewingScene/SewingScene'
 import StepGame from '../components/StepGame/StepGame'
 import { useCreation } from '../hooks/useCreation'
 import { GAMES } from '../minigames/games'
+import { getFlaws } from '../workshop/flaws'
 import { STEP_NAMES } from '../workshop/steps'
 
 function SewingGamePage() {
@@ -33,7 +34,7 @@ function SewingGamePage() {
       title={creation.name}
       placeId="workshop"
       shortcut={{ path: '/atelier?coin=couture', label: 'Retour à l’atelier' }}
-      room={<SewingScene garment={creation} />}
+      room={<SewingScene garment={creation} flaws={getFlaws(creation)} />}
     >
       {step ? (
         <p>Étape suivante : {STEP_NAMES[step]}. Ce mini-jeu arrive bientôt, ton vêtement t’attend à l’atelier.</p>

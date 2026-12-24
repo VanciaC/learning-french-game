@@ -38,6 +38,7 @@ const CREATION = {
   threadColor: 'cream',
   buttonColor: null,
   steps: ['knitting', 'ironing'],
+  scores: [],
   currentStep: 'knitting',
   quality: null,
 }

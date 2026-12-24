@@ -10,6 +10,7 @@ final readonly class CreationResponse
 {
     /**
      * @param list<SewingStep> $steps
+     * @param list<int>        $scores
      */
     public function __construct(
         public int $id,
@@ -21,6 +22,7 @@ final readonly class CreationResponse
         public Color $threadColor,
         public ?Color $buttonColor,
         public array $steps,
+        public array $scores,
         public ?SewingStep $currentStep,
         public ?int $quality,
     ) {
@@ -40,6 +42,7 @@ final readonly class CreationResponse
             $creation->getThreadColor(),
             $creation->getButtonColor(),
             $pattern->getSteps(),
+            $creation->getScores(),
             $creation->getCurrentStep(),
             $creation->getQuality(),
         );

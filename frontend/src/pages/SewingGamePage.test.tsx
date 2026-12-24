@@ -15,6 +15,7 @@ const TOTE: Creation = {
   threadColor: 'cream',
   buttonColor: null,
   steps: ['cutting', 'embroidery'],
+  scores: [],
   currentStep: 'embroidery',
   quality: null,
 }

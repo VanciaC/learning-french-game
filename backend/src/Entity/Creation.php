@@ -110,6 +110,14 @@ class Creation
     }
 
     /**
+     * @return list<int>
+     */
+    public function getScores(): array
+    {
+        return $this->scores;
+    }
+
+    /**
      * La moyenne des étapes, connue seulement quand le vêtement est fini.
      */
     public function getQuality(): ?int
