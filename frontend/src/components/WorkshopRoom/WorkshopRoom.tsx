@@ -1,7 +1,7 @@
 import basicMachine from '../../assets/workshop/machine-basic.png'
 import emptyShelf from '../../assets/workshop/shelf-empty.png'
 import type { Material } from '../../types/Material'
-import type { WorkshopItem } from '../../types/WorkshopItem'
+import type { Furnishing } from '../../types/WorkshopItem'
 import type { Corner } from '../../workshop/corners'
 import { FURNITURE } from '../../workshop/furniture'
 import { WALLPAPERS, type WallpaperCode } from '../../workshop/wallpapers'
@@ -9,7 +9,7 @@ import ShelfStock from '../ShelfStock/ShelfStock'
 import './WorkshopRoom.css'
 
 type WorkshopRoomProps = {
-  items: WorkshopItem[]
+  items: Furnishing[]
   materials: Material[]
   wallpaper: WallpaperCode
   onOpen: (corner: Corner) => void

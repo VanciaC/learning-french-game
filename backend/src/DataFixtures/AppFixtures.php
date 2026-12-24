@@ -92,6 +92,18 @@ class AppFixtures extends Fixture
             $manager->persist(new Item($code, ItemCategory::Decor, $name, $effect, $description, $price));
         }
 
+        $wallpapers = [
+            ['sky', 'Ciel', 'De petits nuages partout', 'Un ciel tout doux, même quand il pleut sur le village.', 160],
+            ['lavender', 'Lavande', 'À petits pois', 'Un mauve léger, semé de petits pois clairs.', 160],
+            ['mustard', 'Rayures moutarde', 'Chaud et lumineux', 'De larges rayures dorées, comme dans les vieilles maisons.', 190],
+            ['peach', 'Fleurs pêche', 'Un air de campagne', 'De petites fleurs rouges sur un fond couleur pêche.', 220],
+            ['night', 'Nuit étoilée', 'Pour coudre très tard', 'Un bleu profond et des étoiles qui ne s’éteignent jamais.', 260],
+        ];
+
+        foreach ($wallpapers as [$code, $name, $effect, $description, $price]) {
+            $manager->persist(new Item($code, ItemCategory::Wallpaper, $name, $effect, $description, $price));
+        }
+
         $materials = [
             new Material('thread', MaterialType::Thread, 'Fil', 'Compte une à quatre bobines par vêtement.', 5),
             new Material('cotton', MaterialType::Fabric, 'Coton', 'Simple et solide, parfait pour débuter.', 20),

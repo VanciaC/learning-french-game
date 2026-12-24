@@ -41,10 +41,22 @@ class WorkshopControllerTest extends WebTestCase
 
     public function testWallpaperIsRemembered(): void
     {
-        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'sage']);
         self::assertResponseIsSuccessful();
 
         $this->send('GET', '/api/me/workshop');
+        self::assertSame(['wallpaper' => 'sage'], $this->responseData());
+    }
+
+    public function testWallpaperMustBeBoughtFirst(): void
+    {
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
+        self::assertResponseStatusCodeSame(409);
+
+        $this->send('POST', '/api/items/'.$this->item('night')['id'].'/buy');
+        self::assertResponseIsSuccessful();
+
+        $this->send('PATCH', '/api/me/workshop', ['wallpaper' => 'night']);
         self::assertSame(['wallpaper' => 'night'], $this->responseData());
     }
 

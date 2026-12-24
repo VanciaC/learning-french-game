@@ -4,9 +4,11 @@ namespace App\Controller;
 
 use App\Dto\WorkshopRequest;
 use App\Entity\User;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Exception\WallpaperNotOwnedException;
+use App\Service\WallpaperChanger;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
@@ -24,10 +26,13 @@ final class WorkshopController extends AbstractController
     public function update(
         #[MapRequestPayload] WorkshopRequest $request,
         #[CurrentUser] User $user,
-        EntityManagerInterface $em,
+        WallpaperChanger $changer,
     ): JsonResponse {
-        $user->changeWallpaper($request->wallpaper);
-        $em->flush();
+        try {
+            $changer->change($user, $request->wallpaper);
+        } catch (WallpaperNotOwnedException) {
+            return $this->json(['error' => 'Achète d’abord ce papier peint à la mercerie'], Response::HTTP_CONFLICT);
+        }
 
         return $this->json(['wallpaper' => $user->getWallpaper()]);
     }

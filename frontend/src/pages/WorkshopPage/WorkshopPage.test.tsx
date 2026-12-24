@@ -164,3 +164,13 @@ it('quitte la couture par un onglet ou par le bouton de retour, et relit le stoc
   fireEvent.click(screen.getByRole('button', { name: '← Atelier' }))
   expect(await screen.findByRole('button', { name: /Vieille machine/ })).toBeInTheDocument()
 })
+
+it('ne propose que les papiers peints gratuits ou achetés', async () => {
+  const sky = { ...RUG, id: 31, code: 'sky', category: 'wallpaper', name: 'Ciel', owned: true }
+  mockApi([sky, { ...sky, id: 32, code: 'night', name: 'Nuit étoilée', owned: false }])
+  renderWorkshop(0)
+
+  expect(await screen.findByRole('button', { name: 'Ciel' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Crème' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Nuit étoilée' })).not.toBeInTheDocument()
+})

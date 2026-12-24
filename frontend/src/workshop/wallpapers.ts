@@ -28,4 +28,5 @@ export const WALLPAPERS: Record<WallpaperCode, Wallpaper> = {
   night: { name: 'Nuit étoilée', color: '#3f5078', image: night },
 }
 
-export const WALLPAPER_CODES = Object.keys(WALLPAPERS) as WallpaperCode[]
+/** Les autres s'achètent à la mercerie. */
+export const FREE_WALLPAPERS: WallpaperCode[] = ['cream', 'sage', 'pink']

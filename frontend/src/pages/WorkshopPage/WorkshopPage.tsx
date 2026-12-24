@@ -12,6 +12,7 @@ import { useMaterials } from '../../hooks/useMaterials'
 import { useWorkshop } from '../../hooks/useWorkshop'
 import type { Garment } from '../../types/Sewing'
 import { CORNERS, type Corner } from '../../workshop/corners'
+import { FREE_WALLPAPERS } from '../../workshop/wallpapers'
 import { useSearchParams } from 'react-router'
 
 const FIRST_GARMENT: Garment = {
@@ -25,7 +26,7 @@ const FIRST_GARMENT: Garment = {
 
 function WorkshopPage() {
   const { user, updateCoins } = useAuth()
-  const { items, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
+  const { items, wallpapers, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
   const storage = useMaterials(updateCoins)
   const [searchParams] = useSearchParams()
   const [corner, setCorner] = useState<Corner>(searchParams.get('coin') === 'couture' ? 'sewing' : 'decor')
@@ -41,6 +42,10 @@ function WorkshopPage() {
   const isSewing = corner === 'sewing'
   const isStorage = corner === 'storage'
   const isDecor = corner === 'decor'
+  const ownedWallpapers = [
+    ...FREE_WALLPAPERS,
+    ...wallpapers.filter(({ owned }) => owned).map(({ code }) => code),
+  ]
   const visibleItems = items.filter((item) => item.category === corner && (isDecor || item.owned))
 
   return (
@@ -75,7 +80,14 @@ function WorkshopPage() {
       {!isSewing && !isStorage && (
         <>
           {error && <p role="alert">{error}</p>}
-          {isDecor && <WallpaperPicker selectedCode={wallpaper} disabled={busy} onSelect={decorate} />}
+          {isDecor && (
+            <WallpaperPicker
+              codes={ownedWallpapers}
+              selectedCode={wallpaper}
+              disabled={busy}
+              onSelect={decorate}
+            />
+          )}
           <FurnitureList
             items={visibleItems}
             coins={coins}
