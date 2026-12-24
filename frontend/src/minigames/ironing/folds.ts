@@ -1,3 +1,5 @@
+import { RANDOM_TEMPOS } from '../difficulty'
+
 export type Fold = {
   /** La chaleur idéale pour ce pli, de 0 à 100 : le milieu de la zone verte. */
   target: number
@@ -5,8 +7,7 @@ export type Fold = {
   speed: number
 }
 
-const TARGETS = [48, 58, 68, 78, 86]
-const TEMPOS = [0.8, 1, 1.25]
+const TARGETS = [48, 57, 66, 74, 82]
 
 const PILES: Record<string, { count: number; speed: number }> = {
   scarf: { count: 6, speed: 75 },
@@ -21,5 +22,5 @@ export function getFolds(pattern: string, random = Math.random): Fold[] {
   const { count, speed } = PILES[pattern] ?? PILES.scarf
   const pick = (choices: number[]) => choices[Math.floor(random() * choices.length)]
 
-  return Array.from({ length: count }, () => ({ target: pick(TARGETS), speed: speed * pick(TEMPOS) }))
+  return Array.from({ length: count }, () => ({ target: pick(TARGETS), speed: speed * pick(RANDOM_TEMPOS) }))
 }

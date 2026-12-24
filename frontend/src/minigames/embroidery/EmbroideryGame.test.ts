@@ -65,6 +65,7 @@ it('retire des points pour chaque croix mal placée', () => {
   pressCell(game, wrong)
 
   const count = game.motif.cells.size
+  expect(game.hasBigMistake).toBe(false)
   expect(game.score).toBe(Math.round(((count - 2) / count) * 100))
 })
 
@@ -105,4 +106,18 @@ it('tire un motif symétrique, plus haut pour la robe', () => {
     expect(cells.has(mirror)).toBe(true)
   })
   expect(getMotif('dress', () => 0)).not.toEqual(getMotif('dress', () => 0.99))
+})
+
+it('reste sous 50 quand près d’un tiers du motif est raté', () => {
+  const game = startSewing()
+  const cells = [...game.motif.cells]
+  const wrong = [...Array(game.motif.rows * COLUMNS).keys()].filter((cell) => !game.motif.cells.has(cell))
+
+  const misses = Math.ceil(cells.length * 0.3)
+
+  wrong.slice(0, misses).forEach((cell) => pressCell(game, cell))
+  cells.slice(misses).forEach((cell) => pressCell(game, cell))
+
+  expect(game.hasBigMistake).toBe(true)
+  expect(game.score).toBeLessThan(50)
 })

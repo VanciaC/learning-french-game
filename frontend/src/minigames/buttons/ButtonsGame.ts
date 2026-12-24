@@ -1,11 +1,12 @@
 import type { Garment } from '../../types/Sewing'
 import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame } from '../MiniGame'
+import { countMissed, getScore, isBotched } from '../score'
 import { getButtonRow, type Button } from './buttonRow'
 import { drawButtons } from './drawButtons'
 
 /** En pixels, de chaque côté du trou. */
-const TOLERANCE = 2.5
+const TOLERANCE = 3
 const FALL_OFF = 4.5
 const SECONDS_PER_HOLE = 2
 const SLIDE_SECONDS = 0.5
@@ -58,7 +59,14 @@ export class ButtonsGame implements MiniGame {
 
     const total = this.stitches.reduce((sum, { quality }) => sum + quality, 0)
 
-    return Math.round((total / this.holeCount) * 100)
+    return getScore(total / this.holeCount, this.hasBigMistake)
+  }
+
+  /** Un trou manqué coûte des points. Trop de trous manqués, et les boutons ne tiennent plus. */
+  get hasBigMistake(): boolean {
+    const qualities = this.stitches.map(({ quality }) => quality)
+
+    return isBotched(countMissed(qualities, this.holeCount), this.holeCount)
   }
 
   get buttonIndex(): number {

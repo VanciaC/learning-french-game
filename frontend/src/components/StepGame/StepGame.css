@@ -45,6 +45,16 @@
   filter: brightness(1.04);
 }
 
+.step-fabric {
+  padding: 6px 8px;
+  background: #f6e7c4;
+  border-left: 4px solid #d9a441;
+}
+
+.step-mistake {
+  color: #a2452f;
+}
+
 .step-tool {
   color: var(--teal-dark);
 }

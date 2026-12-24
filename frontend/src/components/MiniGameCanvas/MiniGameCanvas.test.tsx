@@ -41,6 +41,7 @@ function createGame() {
     progress: 0,
     secondsLeft: 10,
     score: null as number | null,
+    hasBigMistake: false,
     update: vi.fn(),
     draw: vi.fn(),
     press: vi.fn(),

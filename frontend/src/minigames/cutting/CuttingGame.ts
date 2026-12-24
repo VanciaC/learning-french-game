@@ -1,13 +1,16 @@
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
+import { getScore, isBotched } from '../score'
 import { drawCutting } from './drawCutting'
 import { getOutline, POINT_GAP } from './outlines'
 import { getDifficulty, ratePrecision } from '../difficulty'
 
 /** En pixels, de chaque côté du trait. */
-const TOLERANCE = 1.6
+const TOLERANCE = 2
 /** Le chemin à couper par seconde, compté en points du contour. */
 const PACE = 20
 const EXTRA_SECONDS = 5
+/** Ce qu'on peut couper d'une traite loin du trait, en pixels, avant de faire un trou. */
+const MAX_STRAY = 32
 
 const GRAB_DISTANCE = 24
 const MAX_DISTANCE = 26
@@ -41,6 +44,9 @@ export class CuttingGame implements MiniGame {
   private precision = 0
   /** Ce qui a été coupé loin du trait, compté en points du contour. */
   private wasted = 0
+  /** L'écart en cours, en pixels : il repart de zéro dès qu'on revient près du trait. */
+  private stray = 0
+  private hasHole = false
 
   constructor(options: GameOptions) {
     const { garment } = options
@@ -64,7 +70,12 @@ export class CuttingGame implements MiniGame {
   get score(): number | null {
     if (this.reached < this.lastIndex && this.secondsLeft > 0) return null
 
-    return Math.round((Math.max(0, this.precision - this.wasted) / this.lastIndex) * 100)
+    return getScore(Math.max(0, this.precision - this.wasted) / this.lastIndex, this.hasBigMistake)
+  }
+
+  /** Un grand trou, ou trop de tissu gâché ou jamais coupé. */
+  get hasBigMistake(): boolean {
+    return this.hasHole || isBotched(this.wasted + this.lastIndex - this.reached, this.lastIndex)
   }
 
   update(seconds: number): void {
@@ -146,6 +157,8 @@ export class CuttingGame implements MiniGame {
     const distance = getDistance(point, this.outline[closest])
     const quality = ratePrecision(distance, this.tolerance)
     if (quality === 0) this.wasted += length / POINT_GAP
+    this.stray = quality === 0 ? this.stray + length : 0
+    if (this.stray > MAX_STRAY) this.hasHole = true
     if (distance > MAX_DISTANCE) return
 
     this.precision += (closest - this.reached) * quality

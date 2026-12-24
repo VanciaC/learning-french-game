@@ -38,10 +38,19 @@ it('punit plus un pli trop chaud qu’un pli trop froid', () => {
   const burnt = new IroningGame({ garment: SCARF, hasTool: false })
 
   ironEverything(cold, -8)
-  ironEverything(burnt, 6)
+  ironEverything(burnt, 8)
 
   expect(burnt.score).toBeLessThan(cold.score!)
   expect(burnt.results.every(({ isBurnt }) => isBurnt)).toBe(true)
+})
+
+it('roussit sans brûler quand on lâche juste un peu trop tard', () => {
+  const game = new IroningGame({ garment: SCARF, hasTool: false })
+
+  ironEverything(game, 8)
+
+  expect(game.hasBigMistake).toBe(false)
+  expect(game.score).toBeGreaterThanOrEqual(50)
 })
 
 it('brûle le pli et s’arrête quand on ne lâche jamais', () => {
@@ -85,14 +94,27 @@ it('rétrécit la zone verte pour un vêtement ou un tissu plus difficile', () =
   expect(getZoneHeight({ ...SCARF, fabric: 'silk' })).toBeLessThan(getZoneHeight(SCARF))
 })
 
-it('donne zéro quand le temps passe sans rien repasser', () => {
+it('laisse le vêtement froissé, mais pas brûlé, quand on ne repasse rien', () => {
   const game = new IroningGame({ garment: SCARF, hasTool: false })
 
   game.update(120)
 
-  expect(game.score).toBe(0)
+  expect(game.hasBigMistake).toBe(false)
+  expect(game.score).toBe(50)
 })
 
 it('change la zone verte et la vitesse selon le tirage', () => {
   expect(getFolds('coat', () => 0)).not.toEqual(getFolds('coat', () => 0.99))
+})
+
+it('reste sous 50 dès qu’un pli est vraiment brûlé', () => {
+  const game = new IroningGame({ garment: SCARF, hasTool: false })
+
+  game.press()
+  while (game.results.length === 0) game.update(FRAME)
+  game.release()
+  ironEverything(game, 0)
+
+  expect(game.hasBigMistake).toBe(true)
+  expect(game.score).toBe(49)
 })

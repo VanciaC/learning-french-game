@@ -86,3 +86,28 @@ it('compte l’écart en distance, pas en nombre de mouvements', () => {
 
   expect(Math.abs(fast.score! - slow.score!)).toBeLessThanOrEqual(1)
 })
+
+it('ne perd que des points après un petit écart', () => {
+  const game = new CuttingGame({ garment: TOTE, hasTool: false })
+
+  cutHalf(game)
+  const { x, y } = game.scissors
+  game.moveTo({ x: x - 16, y })
+  game.moveTo({ x, y })
+  game.outline.slice(game.outline.length / 2).forEach((point) => game.moveTo(point))
+
+  expect(game.hasBigMistake).toBe(false)
+  expect(game.score).toBeLessThan(100)
+})
+
+it('reste sous 50 après un grand coup de ciseaux loin du trait', () => {
+  const game = new CuttingGame({ garment: TOTE, hasTool: false })
+
+  cutHalf(game)
+  const { x, y } = game.scissors
+  game.moveTo({ x: x - 50, y })
+  game.moveTo({ x, y })
+  game.outline.slice(game.outline.length / 2).forEach((point) => game.moveTo(point))
+
+  expect(game.score).toBe(49)
+})

@@ -38,7 +38,7 @@ it('donne une mauvaise note quand on ne touche à rien', () => {
 
   sew(game, false)
 
-  expect(game.score).toBeLessThan(35)
+  expect(game.score).toBeLessThan(50)
 })
 
 it('avance moins vite avec la machine à coudre', () => {
@@ -68,4 +68,28 @@ it('dure de 8 à 30 secondes selon le vêtement et le tissu', () => {
   expect(getSeconds('scrunchie', 'silk')).toBeGreaterThan(8)
   expect(getSeconds('coat', 'cotton')).toBeLessThan(30)
   expect(getSeconds('coat', 'silk')).toBeLessThan(getSeconds('coat', 'cotton'))
+})
+
+it('ne perd que des points quand la couture sort un court instant', () => {
+  const game = new StitchingGame({ garment: SCRUNCHIE, hasTool: false })
+
+  game.keyDown('ArrowRight')
+  for (let frame = 0; frame < 30; frame++) game.update(FRAME)
+  game.keyUp('ArrowRight')
+  sew(game, true)
+
+  expect(game.hasBigMistake).toBe(false)
+  expect(game.score).toBeLessThan(100)
+})
+
+it('reste sous 50 quand la couture sort longtemps de la bande', () => {
+  const game = new StitchingGame({ garment: { ...SCRUNCHIE, pattern: 'coat' }, hasTool: true })
+
+  game.keyDown('ArrowRight')
+  for (let frame = 0; frame < 150; frame++) game.update(FRAME)
+  game.keyUp('ArrowRight')
+  sew(game, true)
+
+  expect(game.hasBigMistake).toBe(true)
+  expect(game.score).toBe(49)
 })

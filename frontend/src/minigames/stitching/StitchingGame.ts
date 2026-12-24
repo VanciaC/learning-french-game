@@ -1,12 +1,15 @@
 import type { Garment } from '../../types/Sewing'
 import { getDifficulty, ratePrecision } from '../difficulty'
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
+import { getScore, isBotched } from '../score'
 import { drawStitching } from './drawStitching'
 import { getSeam, type Seam } from './seam'
 
 /** En pixels, de chaque côté de la ligne. */
 const TOLERANCE = 3
 const PUSH_SPEED = 60
+/** Ce qu'on peut coudre d'une traite loin de la ligne, en pixels (plus d'une seconde), avant que ça s'ouvre. */
+const MAX_STRAY = 60
 const STITCH_GAP = 7
 const MIDDLE = 160
 
@@ -28,6 +31,10 @@ export class StitchingGame implements MiniGame {
   private readonly speed: number
   private direction = 0
   private precision = 0
+  /** Tout ce qui est cousu loin de la ligne, et l'écart en cours, en pixels. */
+  private wasted = 0
+  private stray = 0
+  private hasHole = false
 
   constructor(options: GameOptions) {
     const { garment } = options
@@ -50,7 +57,12 @@ export class StitchingGame implements MiniGame {
   get score(): number | null {
     if (this.sewn < this.seam.length) return null
 
-    return Math.round((this.precision / this.seam.length) * 100)
+    return getScore(this.precision / this.seam.length, this.hasBigMistake)
+  }
+
+  /** Une couture ouverte d'un coup, ou trop souvent à côté. */
+  get hasBigMistake(): boolean {
+    return this.hasHole || isBotched(this.wasted, this.seam.length)
   }
 
   get isOnLine(): boolean {
@@ -62,7 +74,11 @@ export class StitchingGame implements MiniGame {
 
     this.offset += this.direction * PUSH_SPEED * seconds
     this.sewn += step
-    this.precision += step * ratePrecision(this.distance, this.tolerance)
+    const quality = ratePrecision(this.distance, this.tolerance)
+    this.precision += step * quality
+    if (quality === 0) this.wasted += step
+    this.stray = quality === 0 ? this.stray + step : 0
+    if (this.stray > MAX_STRAY) this.hasHole = true
     this.addStitch()
   }
 
