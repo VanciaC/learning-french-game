@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Garment } from '../../types/Sewing'
 import SewingPanel from './SewingPanel'
+import { MemoryRouter } from 'react-router'
 
 const PATTERNS = [
   { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, steps: ['knitting', 'ironing'], lockedBy: null },
@@ -62,7 +63,11 @@ function Workbench() {
     threadColor: 'cream',
   })
 
-  return <SewingPanel garment={garment} onChange={setGarment} />
+  return (
+    <MemoryRouter>
+      <SewingPanel garment={garment} onChange={setGarment} />
+    </MemoryRouter>
+  )
 }
 
 it('commence un vêtement et le pose sur l’établi', async () => {
