@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { GAMES } from '../../minigames/games'
 import type { Creation } from '../../types/Sewing'
+import { getFlaws } from '../../workshop/flaws'
 import { listSteps, STEP_NAMES } from '../../workshop/steps'
 import GarmentIcon from '../GarmentIcon/GarmentIcon'
 import './CreationList.css'
@@ -35,7 +36,7 @@ function CreationList({ creations }: CreationListProps) {
         <ul>
           {creations.map((creation) => (
             <li key={creation.id}>
-              <GarmentIcon garment={creation} />
+              <GarmentIcon garment={creation} flaws={getFlaws(creation)} />
               <div>
                 <h4>{creation.name}</h4>
                 <CreationProgress {...creation} />

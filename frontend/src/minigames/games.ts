@@ -5,6 +5,7 @@ import { CuttingGame } from './cutting/CuttingGame'
 import { KnittingGame } from './knitting/KnittingGame'
 import type { GameOptions, MiniGame } from './MiniGame'
 import { StitchingGame } from './stitching/StitchingGame'
+import { IroningGame } from './ironing/IroningGame'
 
 export type GameInfo = {
   goal: string
@@ -47,5 +48,13 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     toolCode: 'gauge',
     toolEffect: 'l’aiguille va moins vite et tu as plus de marge.',
     create: (options) => new ButtonsGame(options),
+  },
+  ironing: {
+    goal: 'Repasse chaque pli : chauffe le fer, puis lâche quand la jauge est dans la zone verte.',
+    controls:
+      'Garde le doigt, la souris ou la barre d’espace appuyés pour chauffer, et relâche pour lever le fer. Pas assez chaud, le pli reste. Trop chaud, le tissu brûle. La zone et la vitesse changent à chaque pli.',
+    toolCode: 'iron',
+    toolEffect: 'il chauffe moins vite et la zone verte est plus grande.',
+    create: (options) => new IroningGame(options),
   },
 }

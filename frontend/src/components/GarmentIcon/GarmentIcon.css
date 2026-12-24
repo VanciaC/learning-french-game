@@ -32,3 +32,8 @@
   background-image: url('../../assets/sewing/garment-shade.png');
   background-size: 1200% 400%;
 }
+
+.garment-flaw {
+  background-image: url('../../assets/sewing/garment-flaws.png');
+  background-size: 1200% 1400%;
+}

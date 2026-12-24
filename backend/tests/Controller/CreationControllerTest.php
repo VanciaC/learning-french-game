@@ -193,6 +193,7 @@ class CreationControllerTest extends WebTestCase
         $this->send('POST', $uri, ['step' => 'cutting', 'score' => 80]);
         self::assertResponseIsSuccessful();
         self::assertSame('stitching', $this->responseData()['currentStep']);
+        self::assertSame([80], $this->responseData()['scores']);
 
         $this->send('POST', $uri, ['step' => 'cutting', 'score' => 100]);
         self::assertResponseStatusCodeSame(409);
