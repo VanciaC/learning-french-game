@@ -25,6 +25,7 @@ function GarmentIcon({ garment }: GarmentIconProps) {
     { part: 'main', color: garment.color },
     { part: 'accent', color: garment.accentColor ?? garment.color },
     { part: 'thread', color: garment.threadColor },
+    { part: 'button', color: garment.buttonColor ?? 'mustard' },
   ]
 
   return (

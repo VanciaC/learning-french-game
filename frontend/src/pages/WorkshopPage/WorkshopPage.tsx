@@ -25,6 +25,7 @@ const FIRST_GARMENT: Garment = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: 'mustard',
 }
 
 function WorkshopPage() {

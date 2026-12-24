@@ -8,6 +8,7 @@ use App\Entity\Pattern;
 use App\Entity\User;
 use App\Enum\Color;
 use App\Enum\MaterialType;
+use App\Exception\MissingButtonColorException;
 use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
 use App\Repository\UserItemRepository;
@@ -31,8 +32,15 @@ final readonly class CreationStarter
         Color $color,
         ?Color $accentColor,
         Color $threadColor,
+        ?Color $buttonColor,
     ): Creation {
-        return $this->em->wrapInTransaction(function () use ($user, $pattern, $fabric, $color, $accentColor, $threadColor): Creation {
+        if (!$pattern->hasButtons()) {
+            $buttonColor = null;
+        } elseif (null === $buttonColor) {
+            throw new MissingButtonColorException();
+        }
+
+        return $this->em->wrapInTransaction(function () use ($user, $pattern, $fabric, $color, $accentColor, $threadColor, $buttonColor): Creation {
             $this->em->refresh($user, LockMode::PESSIMISTIC_WRITE);
 
             if (!$pattern->isUnlockedWith($this->userItems->findOwnedItemCodes($user))) {
@@ -43,9 +51,12 @@ final readonly class CreationStarter
             if (null !== $accentColor) {
                 $this->takeFromStock($user, $fabric, $accentColor, 1);
             }
-            $this->takeFromStock($user, $this->findThread(), $threadColor, $pattern->getSpoolsWith($fabric));
+            $this->takeFromStock($user, $this->findMaterial(MaterialType::Thread), $threadColor, $pattern->getSpoolsWith($fabric));
+            if (null !== $buttonColor) {
+                $this->takeFromStock($user, $this->findMaterial(MaterialType::Button), $buttonColor, 1);
+            }
 
-            $creation = new Creation($user, $pattern, $fabric, $color, $accentColor, $threadColor);
+            $creation = new Creation($user, $pattern, $fabric, $color, $accentColor, $threadColor, $buttonColor);
             $this->em->persist($creation);
 
             return $creation;
@@ -67,9 +78,9 @@ final readonly class CreationStarter
         }
     }
 
-    private function findThread(): Material
+    private function findMaterial(MaterialType $type): Material
     {
-        return $this->em->getRepository(Material::class)->findOneBy(['type' => MaterialType::Thread])
-            ?? throw new \LogicException('Le fil manque dans la table material.');
+        return $this->em->getRepository(Material::class)->findOneBy(['type' => $type])
+            ?? throw new \LogicException(sprintf('Il manque « %s » dans la table material.', $type->value));
     }
 }

@@ -24,6 +24,10 @@
   mask-image: url('../../assets/sewing/garment-thread.png');
 }
 
+.garment-button {
+  mask-image: url('../../assets/sewing/garment-button.png');
+}
+
 .garment-shade {
   background-image: url('../../assets/sewing/garment-shade.png');
   background-size: 1200% 400%;

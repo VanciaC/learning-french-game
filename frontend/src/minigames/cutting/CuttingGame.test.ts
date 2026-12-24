@@ -8,6 +8,7 @@ const TOTE: Garment = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: null,
 }
 
 /** Suit tout le trait, avec un décalage en pixels. */

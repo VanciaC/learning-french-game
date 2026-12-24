@@ -8,6 +8,7 @@ const SCRUNCHIE: Garment = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: null,
 }
 
 const FRAME = 1 / 60

@@ -60,6 +60,11 @@ class Pattern
         return $this->steps;
     }
 
+    public function hasButtons(): bool
+    {
+        return in_array(SewingStep::Buttons, $this->steps, true);
+    }
+
     public function getRequiredItem(): ?Item
     {
         return $this->requiredItem;

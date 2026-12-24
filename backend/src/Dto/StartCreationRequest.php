@@ -13,6 +13,7 @@ final readonly class StartCreationRequest
         public Color $threadColor,
         #[Assert\NotIdenticalTo(propertyPath: 'color', message: 'Choisis une deuxième couleur différente.')]
         public ?Color $accentColor = null,
+        public ?Color $buttonColor = null,
     ) {
     }
 }

@@ -41,6 +41,8 @@ class Creation
         private ?Color $accentColor,
         #[ORM\Column(length: 20, enumType: Color::class)]
         private Color $threadColor,
+        #[ORM\Column(length: 20, nullable: true, enumType: Color::class)]
+        private ?Color $buttonColor = null,
     ) {
         $this->startedAt = new \DateTimeImmutable();
     }
@@ -78,6 +80,11 @@ class Creation
     public function getThreadColor(): Color
     {
         return $this->threadColor;
+    }
+
+    public function getButtonColor(): ?Color
+    {
+        return $this->buttonColor;
     }
 
     public function getStartedAt(): \DateTimeImmutable

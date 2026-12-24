@@ -8,6 +8,7 @@ use App\Entity\Material;
 use App\Entity\Pattern;
 use App\Entity\User;
 use App\Enum\MaterialType;
+use App\Exception\MissingButtonColorException;
 use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
 use App\Repository\CreationRepository;
@@ -55,11 +56,14 @@ final class CreationController extends AbstractController
                 $request->color,
                 $request->accentColor,
                 $request->threadColor,
+                $request->buttonColor,
             );
         } catch (PatternLockedException) {
             return $this->json(['error' => 'Il te manque un outil pour ce modèle'], Response::HTTP_CONFLICT);
         } catch (NotEnoughMaterialException) {
-            return $this->json(['error' => 'Il te manque du tissu ou du fil'], Response::HTTP_CONFLICT);
+            return $this->json(['error' => 'Il te manque du tissu, du fil ou des boutons'], Response::HTTP_CONFLICT);
+        } catch (MissingButtonColorException) {
+            return $this->json(['error' => 'Choisis la couleur des boutons'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return $this->json(CreationResponse::fromCreation($creation), Response::HTTP_CREATED);

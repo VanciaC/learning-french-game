@@ -13,6 +13,7 @@ const TOTE: Creation = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: null,
   steps: ['cutting', 'embroidery'],
   currentStep: 'embroidery',
   quality: null,

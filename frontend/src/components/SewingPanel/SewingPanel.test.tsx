@@ -9,6 +9,7 @@ import { MemoryRouter } from 'react-router'
 const PATTERNS = [
   { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, steps: ['knitting', 'ironing'], lockedBy: null },
   { id: 2, code: 'blanket', name: 'Plaid tissé', spools: 3, steps: ['weaving'], lockedBy: 'Métier à tisser' },
+  { id: 3, code: 'cardigan', name: 'Gilet', spools: 2, steps: ['knitting', 'buttons'], lockedBy: null },
 ]
 
 const COTTON = {
@@ -25,6 +26,7 @@ const COTTON = {
 
 const SILK = { ...COTTON, id: 6, code: 'silk', name: 'Soie', stock: { sage: 1 }, extraSpools: 1 }
 const THREAD = { ...COTTON, id: 7, code: 'thread', type: 'thread', name: 'Fil', stock: { cream: 2 } }
+const BUTTONS = { ...COTTON, id: 8, code: 'button', type: 'button', name: 'Boutons', stock: { cherry: 1 } }
 
 const CREATION = {
   id: 9,
@@ -34,6 +36,7 @@ const CREATION = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
+  buttonColor: null,
   steps: ['knitting', 'ironing'],
   currentStep: 'knitting',
   quality: null,
@@ -50,7 +53,7 @@ function mockApi() {
     if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
     if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
     if (path.endsWith('/creations')) return new Response('[]')
-    return new Response(JSON.stringify({ capacities: {}, materials: [THREAD, COTTON, SILK] }))
+    return new Response(JSON.stringify({ capacities: {}, materials: [THREAD, COTTON, SILK, BUTTONS] }))
   })
 }
 
@@ -61,6 +64,7 @@ function Workbench() {
     color: 'sage',
     accentColor: null,
     threadColor: 'cream',
+    buttonColor: 'mustard',
   })
 
   return (
@@ -80,7 +84,7 @@ it('commence un vêtement et le pose sur l’établi', async () => {
   expect(fetchMock).toHaveBeenCalledWith(
     '/api/patterns/1/start',
     expect.objectContaining({
-      body: JSON.stringify({ fabricId: 5, color: 'sage', accentColor: null, threadColor: 'cream' }),
+      body: JSON.stringify({ fabricId: 5, color: 'sage', accentColor: null, threadColor: 'cream', buttonColor: 'mustard' }),
     }),
   )
 })
@@ -107,6 +111,22 @@ it('demande une bobine de plus pour la soie', async () => {
 
   expect(screen.getByText('2 / 3')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Il te manque des matières' })).toBeDisabled()
+})
+
+it('demande des boutons de la couleur choisie pour un gilet', async () => {
+  mockApi()
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Écharpe' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Boutons' })).not.toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Gilet' }))
+  expect(screen.getByText('Boutons moutarde')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Il te manque des matières' })).toBeDisabled()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Boutons' }))
+  fireEvent.click(screen.getByRole('button', { name: /, 1 en stock/ }))
+  expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled()
 })
 
 it('bloque un modèle s’il manque son outil', async () => {

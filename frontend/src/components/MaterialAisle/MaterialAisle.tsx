@@ -2,12 +2,18 @@ import { useState } from 'react'
 import { useMaterials } from '../../hooks/useMaterials'
 import { COLORS, type ColorCode } from '../../shop/colors'
 import { countStock, countStored } from '../../shop/storage'
-import type { Material } from '../../types/Material'
+import type { Material, MaterialType } from '../../types/Material'
 import Coins from '../Coins/Coins'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import MaterialIcon from '../MaterialIcon/MaterialIcon'
 import QuantityPicker from '../QuantityPicker/QuantityPicker'
 import './MaterialAisle.css'
+
+const STORED_LABELS: Record<MaterialType, string> = {
+  fabric: 'Coupons rangés',
+  thread: 'Bobines rangées',
+  button: 'Planches de boutons rangées',
+}
 
 type MaterialAisleProps = {
   coins: number
@@ -75,7 +81,7 @@ function MaterialAisle({ coins, onCoinsChange }: MaterialAisleProps) {
         <p>{material.description}</p>
         <ColorPicker stock={material.stock} selectedCode={colorCode} onSelect={setColorCode} />
         <p className="material-storage">
-          {material.type === 'thread' ? 'Bobines rangées' : 'Coupons rangés'} : {stored} / {capacity}
+          {STORED_LABELS[material.type]} : {stored} / {capacity}
         </p>
         <QuantityPicker quantity={quantity} max={room} onChange={setWanted} />
         <Coins amount={price} />

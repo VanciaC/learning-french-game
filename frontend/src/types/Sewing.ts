@@ -17,6 +17,8 @@ export type Garment = {
   color: ColorCode
   accentColor: ColorCode | null
   threadColor: ColorCode
+  /** null quand le vêtement n'a pas de boutons. */
+  buttonColor: ColorCode | null
 }
 
 export type Creation = Garment & {
