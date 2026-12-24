@@ -1,6 +1,7 @@
 import type { ItemCode } from '../shop/goods'
 import type { SewingStep } from '../workshop/steps'
 import { CuttingGame } from './cutting/CuttingGame'
+import { KnittingGame } from './knitting/KnittingGame'
 import type { GameOptions, MiniGame } from './MiniGame'
 import { StitchingGame } from './stitching/StitchingGame'
 
@@ -29,5 +30,13 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     toolCode: 'machine',
     toolEffect: 'elle avance moins vite et pardonne plus d’écarts.',
     create: (options) => new StitchingGame(options),
+  },
+  knitting: {
+    goal: 'Les mailles arrivent une par une. Tricote chacune au moment où elle passe dans le cadre.',
+    controls:
+      'Un V est une maille endroit : appuie à gauche de l’image ou sur la flèche gauche. Un tiret est une maille envers : appuie à droite ou sur la flèche droite. Le motif et le rythme changent à chaque partie. Les tissus précieux vont plus vite.',
+    toolCode: 'needles',
+    toolEffect: 'les mailles arrivent moins vite et tu as plus de marge.',
+    create: (options) => new KnittingGame(options),
   },
 }

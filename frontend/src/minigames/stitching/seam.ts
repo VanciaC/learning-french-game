@@ -26,8 +26,12 @@ const SHAPES: Record<string, Shape> = {
   coat: { seconds: 30, isAngular: true, stops: [0, 0, 40, 5, 40, 40, 0, -40, -5, -40, -40, 0, 40, 55, 20, -20, -55, -20, 20, -15, 25, 0] },
 }
 
-export function getSeam(pattern: string): Seam {
-  const { seconds, isAngular, stops } = SHAPES[pattern] ?? SHAPES.scrunchie
+/** Une fois sur deux, la ligne est retournée comme dans un miroir. */
+export function getSeam(pattern: string, random = Math.random): Seam {
+  const shape = SHAPES[pattern] ?? SHAPES.scrunchie
+  const { seconds, isAngular } = shape
+  const side = random() < 0.5 ? -1 : 1
+  const stops = shape.stops.map((stop) => stop * side)
   const length = seconds * FABRIC_SPEED
   const gap = length / (stops.length - 1)
 
