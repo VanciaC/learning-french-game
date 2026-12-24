@@ -11,6 +11,7 @@ use App\Enum\MaterialType;
 use App\Exception\MissingButtonColorException;
 use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
+use App\Exception\WorkbenchFullException;
 use App\Repository\UserItemRepository;
 use App\Repository\UserMaterialRepository;
 use Doctrine\DBAL\LockMode;
@@ -22,6 +23,7 @@ final readonly class CreationStarter
         private UserItemRepository $userItems,
         private UserMaterialRepository $userMaterials,
         private EntityManagerInterface $em,
+        private Workbench $workbench,
     ) {
     }
 
@@ -45,6 +47,10 @@ final readonly class CreationStarter
 
             if (!$pattern->isUnlockedWith($this->userItems->findOwnedItemCodes($user))) {
                 throw new PatternLockedException();
+            }
+
+            if ($this->workbench->isFullFor($user)) {
+                throw new WorkbenchFullException();
             }
 
             $this->takeFromStock($user, $fabric, $color, 1);

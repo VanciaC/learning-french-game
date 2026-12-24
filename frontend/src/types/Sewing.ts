@@ -32,3 +32,9 @@ export type Creation = Garment & {
   /** La moyenne des étapes, null tant qu'il en reste. */
   quality: number | null
 }
+
+/** Les vêtements de la joueuse, et le nombre qu'elle peut garder en cours. */
+export type CreationStore = {
+  capacity: number
+  creations: Creation[]
+}

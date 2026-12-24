@@ -48,12 +48,12 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function mockApi() {
+function mockApi(creations: object[] = []) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
     const path = String(url)
     if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
     if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
-    if (path.endsWith('/creations')) return new Response('[]')
+    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, creations }))
     return new Response(JSON.stringify({ capacities: {}, materials: [THREAD, COTTON, SILK, BUTTONS] }))
   })
 }
@@ -178,4 +178,20 @@ it('dit que le vêtement est commencé, même si le stock ne se recharge pas', a
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Le vêtement est commencé')
   expect(screen.getByText('À faire : Tricot, Repassage')).toBeInTheDocument()
+})
+
+it('attend la fin du vêtement en cours avant d’en commencer un autre', async () => {
+  mockApi([CREATION])
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Finis d’abord un vêtement' })).toBeDisabled()
+  expect(screen.getByText('En cours : 1 / 1')).toBeInTheDocument()
+})
+
+it('ne compte pas les vêtements finis', async () => {
+  mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80 }])
+  render(<Workbench />)
+
+  expect(await screen.findByRole('button', { name: 'Commencer' })).toBeEnabled()
+  expect(screen.getByText('En cours : 0 / 1')).toBeInTheDocument()
 })

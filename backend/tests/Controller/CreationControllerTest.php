@@ -43,7 +43,7 @@ class CreationControllerTest extends WebTestCase
         $this->send('GET', '/api/me/creations');
 
         self::assertResponseIsSuccessful();
-        self::assertSame([], $this->responseData());
+        self::assertSame(['capacity' => 1, 'creations' => []], $this->responseData());
     }
 
     public function testPatternsShowWhatTheyNeed(): void
@@ -69,7 +69,7 @@ class CreationControllerTest extends WebTestCase
         self::assertSame(['cream' => 1], $this->stock('thread'));
 
         $this->send('GET', '/api/me/creations');
-        $creations = $this->responseData();
+        $creations = $this->responseData()['creations'];
         self::assertCount(1, $creations);
         self::assertSame('scarf', $creations[0]['pattern']);
         self::assertSame('sage', $creations[0]['color']);
@@ -213,6 +213,54 @@ class CreationControllerTest extends WebTestCase
         $this->send('POST', $uri, ['step' => 'cutting', 'score' => 80]);
 
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testSecondGarmentWaitsForTheFirstOne(): void
+    {
+        $id = $this->startScrunchie();
+        self::assertResponseStatusCodeSame(201);
+
+        $this->startScrunchie();
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(['sage' => 1], $this->stock('cotton'));
+        self::assertSame(['cream' => 1], $this->stock('thread'));
+
+        $this->send('POST', "/api/me/creations/$id/steps", ['step' => 'cutting', 'score' => 80]);
+        $this->send('POST', "/api/me/creations/$id/steps", ['step' => 'stitching', 'score' => 80]);
+        $this->start('scrunchie', 'cotton', 'sage', 'cream');
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    public function testShelfAloneIsNotEnoughForMoreGarments(): void
+    {
+        $this->buyItem('shelf');
+
+        $this->send('GET', '/api/me/creations');
+
+        self::assertSame(1, $this->responseData()['capacity']);
+    }
+
+    public function testBothStoragesMakeRoomForFiveGarments(): void
+    {
+        $this->buyItem('shelf');
+        $this->buyItem('basket');
+
+        for ($garment = 0; $garment < 5; ++$garment) {
+            $this->startScrunchie();
+            self::assertResponseStatusCodeSame(201);
+        }
+
+        $this->startScrunchie();
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    private function startScrunchie(): ?int
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 1);
+        $this->start('scrunchie', 'cotton', 'sage', 'cream');
+
+        return $this->responseData()['id'] ?? null;
     }
 
     private function switchToAnotherAccount(): void

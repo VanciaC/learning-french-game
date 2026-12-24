@@ -4,7 +4,7 @@ namespace App\Enum;
 
 enum MaterialType: string
 {
-    private const GARMENTS_WITH_STORAGE = 5;
+    public const GARMENTS_WITH_STORAGE = 5;
 
     case Fabric = 'fabric';
     case Thread = 'thread';
@@ -17,9 +17,15 @@ enum MaterialType: string
      */
     public function getCapacityWith(array $ownedItemCodes): int
     {
-        $hasStorage = in_array($this->getStorageCode(), $ownedItemCodes, true);
+        return $this->getMaxPerGarment() * ($this->hasStorageIn($ownedItemCodes) ? self::GARMENTS_WITH_STORAGE : 1);
+    }
 
-        return $this->getMaxPerGarment() * ($hasStorage ? self::GARMENTS_WITH_STORAGE : 1);
+    /**
+     * @param list<string> $ownedItemCodes
+     */
+    public function hasStorageIn(array $ownedItemCodes): bool
+    {
+        return in_array($this->getStorageCode(), $ownedItemCodes, true);
     }
 
     private function getMaxPerGarment(): int

@@ -145,4 +145,9 @@ class Creation
             default => $quality,
         };
     }
+
+    public function isFinished(): bool
+    {
+        return null === $this->getCurrentStep();
+    }
 }

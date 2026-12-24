@@ -24,7 +24,7 @@ type SewingPanelProps = {
 }
 
 function SewingPanel({ garment, onChange }: SewingPanelProps) {
-  const { patterns, materials, creations, error, busy, start } = useSewing()
+  const { patterns, materials, creations, capacity, error, busy, start } = useSewing()
   const [selectedPart, setPart] = useState<Part>('color')
 
   const fabrics = materials.filter(({ type }) => type === 'fabric')
@@ -36,7 +36,9 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
 
   const supplies = { fabric, thread, buttons }
   const needs = getNeeds(garment, pattern, supplies)
-  const obstacle = getObstacle(garment, pattern, needs)
+  const unfinished = creations.filter(({ currentStep }) => currentStep !== null).length
+  const obstacle =
+    unfinished >= capacity ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
     getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
 
@@ -106,7 +108,7 @@ function SewingPanel({ garment, onChange }: SewingPanelProps) {
         {error && <p role="alert">{error}</p>}
       </section>
 
-      <CreationList creations={creations} />
+      <CreationList creations={creations} unfinished={unfinished} capacity={capacity} />
     </>
   )
 }

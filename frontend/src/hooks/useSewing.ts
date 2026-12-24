@@ -10,13 +10,15 @@ export function useSewing() {
   const [creations, setCreations] = useState<Creation[]>([])
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [capacity, setCapacity] = useState(0)
 
   useEffect(() => {
     Promise.all([fetchPatterns(), fetchMaterials(), fetchCreations()])
-      .then(([loadedPatterns, store, loadedCreations]) => {
+      .then(([loadedPatterns, store, workbench]) => {
         setPatterns(loadedPatterns)
         setMaterials(store.materials)
-        setCreations(loadedCreations)
+        setCreations(workbench.creations)
+        setCapacity(workbench.capacity)
       })
       .catch(() => setError('Impossible de charger la couture'))
   }, [])
@@ -44,5 +46,5 @@ export function useSewing() {
     }
   }
 
-  return { patterns, materials, creations, error, busy, start }
+  return { patterns, materials, creations, capacity, error, busy, start }
 }

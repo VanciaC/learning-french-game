@@ -1,4 +1,4 @@
-import type { Creation, Garment, Pattern } from '../types/Sewing'
+import type { Creation, CreationStore, Garment, Pattern } from '../types/Sewing'
 import { authFetch } from './authFetch'
 import type { SewingStep } from '../workshop/steps'
 
@@ -10,7 +10,7 @@ export async function fetchPatterns(): Promise<Pattern[]> {
   return res.json()
 }
 
-export async function fetchCreations(): Promise<Creation[]> {
+export async function fetchCreations(): Promise<CreationStore> {
   const res = await authFetch('/api/me/creations')
 
   if (!res.ok) throw new Error('Impossible de charger tes créations')
