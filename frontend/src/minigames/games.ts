@@ -6,6 +6,7 @@ import { KnittingGame } from './knitting/KnittingGame'
 import type { GameOptions, MiniGame } from './MiniGame'
 import { StitchingGame } from './stitching/StitchingGame'
 import { IroningGame } from './ironing/IroningGame'
+import { EmbroideryGame } from './embroidery/EmbroideryGame'
 
 export type GameInfo = {
   goal: string
@@ -56,5 +57,13 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     toolCode: 'iron',
     toolEffect: 'la zone verte est presque deux fois plus grande, et il chauffe moins vite.',
     create: (options) => new IroningGame(options),
+  },
+  embroidery: {
+    goal: 'Mémorise le motif avant qu’il disparaisse, puis brode-le au point de croix.',
+    controls:
+      'Appuie sur une case pour y poser une croix, et appuie encore pour l’enlever. Au clavier, déplace-toi avec les flèches et brode avec la barre d’espace. La partie finit quand tu as posé toutes les croix : une croix mal placée coûte des points. Astuce : la moitié droite est le reflet de la gauche.',
+    toolCode: 'hoop',
+    toolEffect: 'tu vois le motif presque deux fois plus longtemps, et tu as plus de temps pour le broder.',
+    create: (options) => new EmbroideryGame(options),
   },
 }
