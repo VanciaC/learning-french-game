@@ -1,5 +1,6 @@
 .sewing-scene {
   position: relative;
+  isolation: isolate;
   flex: none;
   align-self: flex-start;
   width: min(62vw, calc((100svh - 118px) * 320 / 270));
@@ -11,6 +12,7 @@
 
 .sewing-scene .garment-icon {
   position: absolute;
+  z-index: 1;
   left: 27.5%;
   top: 17%;
   width: 45%;

@@ -5,6 +5,7 @@ import StepGame from '../components/StepGame/StepGame'
 import { useCreation } from '../hooks/useCreation'
 import { GAMES } from '../minigames/games'
 import { getFlaws } from '../workshop/flaws'
+import { getQualityLevel } from '../workshop/quality'
 import { STEP_NAMES } from '../workshop/steps'
 
 function SewingGamePage() {
@@ -29,17 +30,24 @@ function SewingGamePage() {
     )
   }
 
+  const level = creation.quality === null ? null : getQualityLevel(creation.quality)
+
   return (
     <RoomLayout
       title={creation.name}
       placeId="workshop"
       shortcut={{ path: '/atelier?coin=couture', label: 'Retour à l’atelier' }}
-      room={<SewingScene garment={creation} flaws={getFlaws(creation)} />}
+      room={<SewingScene garment={creation} flaws={getFlaws(creation)} quality={creation.quality} />}
     >
-      {step ? (
+      {step && (
         <p>Étape suivante : {STEP_NAMES[step]}. Ce mini-jeu arrive bientôt, ton vêtement t’attend à l’atelier.</p>
-      ) : (
-        <p>C’est fini ! Qualité : {creation.quality} %</p>
+      )}
+      {level && (
+        <section className="step-result">
+          <h3>{level.title}</h3>
+          <p>C’est fini ! Qualité : {creation.quality} %</p>
+          <p>{level.comment}</p>
+        </section>
       )}
     </RoomLayout>
   )
