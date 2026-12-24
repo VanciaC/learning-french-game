@@ -17,14 +17,21 @@
 | `POST /api/items/{id}/buy` | Connectée | 201 : `coins`, le nouveau solde | 401, 404 outil inconnu, 409 déjà acheté ou pas assez de sous |
 | `GET /api/materials` | Connectée | 200 : `capacities` et `materials` | 401 |
 | `POST /api/materials/{id}/buy` | Connectée | 201 : `coins` et `quantity`, le stock de cette couleur | 401, 404 matière inconnue, 409 outil manquant, plus de place ou pas assez de sous, 422 couleur ou quantité invalide |
+| `GET /api/patterns` | Connectée | 200 : liste des modèles de couture | 401 |
+| `POST /api/patterns/{id}/start` | Connectée | 201 : le vêtement commencé | 401, 404 modèle ou tissu inconnu, 409 outil manquant ou pas assez de matières, 422 couleur inconnue ou deux fois la même |
+| `GET /api/me/creations` | Connectée | 200 : ses vêtements commencés, du plus récent au plus ancien | 401 |
 
 Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins` et `completed`. `place` est le code du lieu, par exemple `gazette`.
 
 Un objet est renvoyé avec `id`, `code`, `category` (`tool` ou `decor`), `name`, `effect`, `description`, `price`, `owned` et `placed`. `owned` vaut vrai si la joueuse l'a déjà acheté, `placed` s'il est posé dans son atelier.
 
-Une matière est renvoyée avec `id`, `code`, `type` (`fabric` ou `thread`), `name`, `description`, `price`, `lockedBy` et `stock`. `price` tient déjà compte du rouet. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4}`.
+Une matière est renvoyée avec `id`, `code`, `type` (`fabric` ou `thread`), `name`, `description`, `price`, `lockedBy`, `stock` et `extraSpools`. `price` tient déjà compte du rouet. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `extraSpools` est le nombre de bobines en plus que ce tissu demande : 1 pour la soie, 0 sinon. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4}`.
 
 Pour acheter une matière, on envoie `color` et `quantity` (de 1 à 20).
+
+Un modèle est renvoyé avec `id`, `code`, `name`, `spools`, `steps` et `lockedBy`. `spools` est le nombre de bobines, sans compter celle de la soie. `steps` est la liste des étapes, par exemple `["cutting", "stitching"]`.
+
+Pour commencer un vêtement, on envoie `fabricId`, `color`, `threadColor` et, si on veut une deuxième couleur, `accentColor`. La réponse contient `id`, `pattern` (le code du modèle), `name`, `fabric` (le code du tissu), les trois couleurs et `steps`.
 
 ## Back : `backend/src`
 
@@ -45,6 +52,8 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `ItemPurchaseController` | Reçoit « j'achète cet outil » et répond 201 ou 409 | `buyItem()` dans `api/items.ts` |
 | `MaterialController` | Renvoie les fils et tissus, le stock de la joueuse et la place dont elle dispose | `fetchMaterials()` dans `api/materials.ts` |
 | `MaterialPurchaseController` | Reçoit « j'achète cette matière » et répond 201 ou 409 | `buyMaterial()` dans `api/materials.ts` |
+| `PatternController` | Renvoie les modèles, avec l'outil qui manque s'il y en a un | `fetchPatterns()` dans `api/sewing.ts` |
+| `CreationController` | `index()` renvoie les vêtements commencés ; `start()` en commence un et répond 201, 404 ou 409 | `fetchCreations()` et `startCreation()` dans `api/sewing.ts` |
 
 Il n'y a pas de contrôleur pour `/api/login` : c'est la sécurité de Symfony qui répond.
 
@@ -58,6 +67,7 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `QuestCompleter` | Vérifie les règles, verse les sous et garde une trace de la quête terminée | `QuestCompletionController` |
 | `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
 | `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController` |
+| `CreationStarter` | Vérifie l'outil nécessaire, retire le tissu et le fil du stock, et crée le vêtement | `CreationController` |
 
 ### Entity
 
@@ -73,8 +83,10 @@ Une entité correspond à une table de la base.
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
 | `Item` | Un outil ou une décoration : catégorie, nom, effet, description, prix | `code` est unique, et relie l'objet à son image côté React |
 | `UserItem` | Un objet acheté par une joueuse, avec la date et le prix payé | Un seul par joueuse et par objet ; `place()` et `store()` le posent ou le rangent ; supprimé avec le compte |
-| `Material` | Un fil ou un tissu : type, nom, description, prix | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
-| `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` refuse moins d'une unité |
+| `Material` | Un fil ou un tissu : type, nom, description, prix, bobines en plus | `getPriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
+| `UserMaterial` | Le stock d'une joueuse pour une matière et une couleur | Une seule ligne par joueuse, matière et couleur ; `add()` et `take()` refusent moins d'une unité, et `take()` refuse de prendre plus que le stock |
+| `Pattern` | Un modèle : nom, bobines, étapes, outil nécessaire | `getSpoolsWith()` ajoute la bobine de la soie ; `isUnlockedWith()` répond selon les outils de la joueuse |
+| `Creation` | Un vêtement commencé : modèle, tissu, couleurs et date | `accentColor` est vide si le vêtement n'a qu'une couleur ; supprimé avec le compte |
 
 ### Repository
 
@@ -85,10 +97,11 @@ Un repository regroupe les requêtes d'une entité.
 | `UserRepository` | Cherche une joueuse, et met à jour le hachage du mot de passe si besoin | `UserRegistration`, sécurité Symfony |
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité | `QuestController` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter` |
-| `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser` |
-| `UserMaterialRepository` | `findStock()` : le stock par matière et par couleur ; `countStored()` : le total rangé pour un type | `MaterialController`, `MaterialPurchaser` |
+| `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser`, `PatternController`, `CreationStarter` |
+| `UserMaterialRepository` | `findStock()` : le stock par matière et par couleur ; `countStored()` : le total rangé pour un type | `MaterialController`, `MaterialPurchaser`, `CreationStarter` |
+| `CreationRepository` | `findByUser()` : les vêtements d'une joueuse, avec leur modèle et leur tissu | `CreationController` |
 
-`Course`, `Activity`, `Enrollment`, `Item` et `Material` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
+`Course`, `Activity`, `Enrollment`, `Item`, `Material` et `Pattern` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
 
 ### Dto
 
@@ -102,7 +115,10 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `MoveItemRequest` | Ce qu'on accepte pour poser ou ranger un objet : `placed` | `UserItemController` |
 | `WorkshopRequest` | Ce qu'on accepte pour changer l'atelier : un papier peint connu | `WorkshopController` |
 | `BuyMaterialRequest` | Ce qu'on accepte pour acheter une matière : une couleur connue, une quantité de 1 à 20 | `MaterialPurchaseController` |
-| `MaterialResponse` | Ce qu'on renvoie pour une matière, avec son prix réel, `lockedBy` et le stock | `MaterialController` |
+| `MaterialResponse` | Ce qu'on renvoie pour une matière, avec son prix réel, `lockedBy`, le stock et les bobines en plus | `MaterialController` |
+| `PatternResponse` | Ce qu'on renvoie pour un modèle, avec `lockedBy` | `PatternController` |
+| `StartCreationRequest` | Ce qu'on accepte pour commencer un vêtement : un tissu, des couleurs connues, une deuxième couleur différente | `CreationController` |
+| `CreationResponse` | Ce qu'on renvoie pour un vêtement commencé | `CreationController` |
 
 ### Enum
 
@@ -110,10 +126,11 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…) | `Activity`, `AppFixtures` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
-| `Color` | Les quatorze couleurs de fil et de tissu | `UserMaterial`, `BuyMaterialRequest`, `MaterialPurchaser` |
+| `Color` | Les quatorze couleurs de fil et de tissu | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `CreationStarter` |
 | `ItemCategory` | Outil ou décoration | `Item`, `ItemController`, `AppFixtures` |
 | `Wallpaper` | Les trois papiers peints : crème, sauge, rose | `User`, `WorkshopRequest` |
-| `MaterialType` | Tissu ou fil. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `UserMaterialRepository`, `AppFixtures` |
+| `MaterialType` | Tissu ou fil. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `CreationController`, `CreationStarter`, `UserMaterialRepository`, `AppFixtures` |
+| `SewingStep` | Les sept étapes : coupe, piqûre, tricot, broderie, boutons, repassage, tissage | `Pattern`, `PatternResponse`, `CreationResponse`, `AppFixtures` |
 
 ### Exception
 
@@ -126,12 +143,14 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `NotEnoughCoinsException` | Le solde est plus petit que le prix | 409 |
 | `MaterialLockedException` | Il manque l'outil qui débloque cette matière | 409 |
 | `StorageFullException` | Il n'y a pas assez de place pour cette quantité | 409 |
+| `NotEnoughMaterialException` | Il manque du tissu ou du fil dans cette couleur | 409 |
+| `PatternLockedException` | Il manque l'outil qui débloque ce modèle | 409 |
 
 ### DataFixtures
 
 | Classe | Rôle |
 | --- | --- |
-| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes, les onze outils et les cinq matières de la mercerie, et les six décorations de l'atelier. **La charger vide toute la base**, comptes compris |
+| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes, les onze outils et les cinq matières de la mercerie, les six décorations de l'atelier et les douze modèles de couture. **La charger vide toute la base**, comptes compris |
 
 ## Front : `frontend/src`
 
@@ -149,11 +168,12 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
-| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `items.ts`, `materials.ts`, `workshop.ts` |
+| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts` |
 | `quests.ts` | `fetchQuests()`, `completeQuest()` | `useQuests` |
 | `items.ts` | `fetchItems()`, `buyItem()` | `useShop`, `useWorkshop` |
 | `workshop.ts` | `fetchWorkshopItems()`, `fetchWorkshop()`, `moveItem()`, `changeWallpaper()` | `useWorkshop` |
-| `materials.ts` | `fetchMaterials()`, `buyMaterial()` | `useMaterials` |
+| `materials.ts` | `fetchMaterials()`, `buyMaterial()` | `useMaterials`, `useSewing` |
+| `sewing.ts` | `fetchPatterns()`, `fetchCreations()`, `startCreation()` | `useSewing` |
 
 ### auth
 
@@ -171,6 +191,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
 | `useMaterials.ts` | Charge les matières et la place, en achète et met le stock à jour | `MaterialAisle` |
 | `useWorkshop.ts` | Charge l'atelier ; achète, pose ou range un objet ; change le papier peint | `WorkshopPage` |
+| `useSewing.ts` | Charge les modèles, les matières et les vêtements commencés ; en commence un et recharge le stock | `SewingPanel` |
 
 ### village
 
@@ -187,7 +208,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `goods.ts` | Pour chaque code d'outil : son image et sa place dans la boutique, en pourcentages | `ShopRoom`, `ItemList`, `ItemDetails`, `ShopPage`, `Item.ts`, `furniture.ts` |
-| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `useMaterials`, `materials.ts`, `Material.ts` |
+| `colors.ts` | Les quatorze couleurs : code, nom affiché et teinte ; `getColor()` en retrouve une par son code | `MaterialAisle`, `ColorPicker`, `MaterialIcon`, `GarmentIcon`, `useMaterials`, `needs.ts`, `materials.ts`, `Material.ts`, `Sewing.ts` |
 | `storage.ts` | `countStock()` : le stock d'une matière ; `countStored()` : le total rangé pour un type | `MaterialAisle` |
 
 L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `code` fait le lien. Un nouvel outil doit donc être ajouté des deux côtés. C'est pareil pour une couleur : `Color.php` et `colors.ts` doivent rester identiques.
@@ -198,8 +219,10 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | --- | --- | --- |
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce | `WorkshopRoom`, `WallpaperPicker`, `useWorkshop`, `api/workshop.ts` |
+| `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel` |
+| `steps.ts` | Le nom français de chaque étape, et `listSteps()` pour les écrire à la suite | `SewingPanel`, `CreationList`, `Sewing.ts` |
 
-Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`.
+Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`. Une étape de couture aussi : `SewingStep.php` et `steps.ts`.
 
 ### components
 
@@ -210,16 +233,21 @@ Chaque composant a son dossier, avec son CSS.
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les marqueurs de quête et l'héroïne | `VillagePage` |
 | `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête ». Pour la mercerie et l'atelier : « En chemin… », puis « Entrer » à l'arrivée | `VillagePage` |
 | `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche, le panneau à droite, le retour au village et un raccourci facultatif | `ShopPage`, `WorkshopPage` |
-| `Tabs/Tabs.tsx` | Des onglets, quels que soient leurs noms | `ShopPage`, `WorkshopPage` |
+| `Tabs/Tabs.tsx` | Des onglets, quels que soient leurs noms | `ShopPage`, `WorkshopPage`, `SewingPanel` |
 | `WorkshopRoom/WorkshopRoom.tsx` | Affiche le papier peint et les meubles posés | `WorkshopPage` |
 | `FurnitureList/FurnitureList.tsx` | La liste des objets, avec « Poser », « Ranger » ou le prix | `WorkshopPage` |
 | `WallpaperPicker/WallpaperPicker.tsx` | Les boutons de papier peint | `WorkshopPage` |
+| `SewingPanel/SewingPanel.tsx` | L'onglet « Couture » : relie le modèle, le tissu, les couleurs et le bouton « Commencer » | `WorkshopPage` |
+| `SewingScene/SewingScene.tsx` | L'établi, avec le vêtement en préparation dessiné en grand | `WorkshopPage` |
+| `PatternPicker/PatternPicker.tsx` | La grille des douze modèles. Ceux qu'on ne peut pas commencer sont grisés, et la raison s'affiche au survol | `SewingPanel` |
+| `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu et ses couleurs | `SewingScene`, `PatternPicker`, `CreationList` |
+| `CreationList/CreationList.tsx` | La liste « En cours », avec les étapes à faire | `SewingPanel` |
 | `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
 | `MaterialAisle/MaterialAisle.tsx` | Le rayon « Fils et tissus » : retient la matière, la couleur et la quantité, et dit ce qui empêche d'acheter | `ShopPage` |
 | `MaterialIcon/MaterialIcon.tsx` | Affiche le dessin de la matière dans la couleur choisie | `MaterialAisle` |
-| `ColorPicker/ColorPicker.tsx` | Affiche les couleurs, avec la quantité en stock | `MaterialAisle` |
+| `ColorPicker/ColorPicker.tsx` | Affiche les couleurs, avec la quantité en stock. Avec `needed`, grise celles qu'on n'a pas en quantité suffisante | `MaterialAisle`, `SewingPanel` |
 | `QuantityPicker/QuantityPicker.tsx` | Les boutons − et +, entre 1 et la place restante | `MaterialAisle` |
 | `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `ItemDetails`, `MaterialAisle` |
 
@@ -229,7 +257,7 @@ Chaque composant a son dossier, avec son CSS.
 | --- | --- | --- |
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
-| `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et relie la pièce, la liste et le papier peint | `/atelier` |
+| `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint et la couture | `/atelier` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
@@ -244,6 +272,7 @@ Les pages `/`, `/mercerie` et `/atelier` sont réservées aux joueuses connecté
 | `Item.ts` | Un outil renvoyé par l'API |
 | `WorkshopItem.ts` | Un objet de l'atelier : comme `Item`, mais son code peut aussi être celui d'une décoration |
 | `Material.ts` | Une matière, et la réponse complète de `/api/materials` |
+| `Sewing.ts` | `Pattern`, un modèle ; `Garment`, ce qu'il faut pour dessiner un vêtement ; `Creation`, un vêtement commencé |
 
 Ces types sont écrits à la main : si un DTO de réponse change côté PHP, comme `ItemResponse`, il faut penser à changer le type correspondant, ici `Item.ts`.
 
@@ -259,11 +288,13 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
 | `WorkshopControllerTest` | Papier peint de départ, retenu, inconnu ; décorations ; objet posé puis rangé ; objet pas encore acheté |
 | `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère et panier, soie débloquée, mérinos moitié prix, couleur inconnue |
+| `CreationControllerTest` | Les douze modèles, matières retirées du stock, deux couleurs, rien de retiré s'il manque du fil, bobine de plus pour la soie, modèle bloqué, deux fois la même couleur, fil refusé comme tissu, vêtements d'un autre compte invisibles |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
+| `SewingPanel.test.tsx` | Vêtement commencé et affiché, deuxième couleur, bobine de plus pour la soie, modèle bloqué par un outil, modèles et couleurs grisés, stock qui ne se recharge pas |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |
 | `useWalk.test.ts` | L'héroïne s'arrête à la porte, et finit son bout de rue si elle change d'avis |
 | `Coins.test.tsx` | Singulier et pluriel |
