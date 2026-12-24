@@ -13,8 +13,8 @@ const TOTE: Creation = {
   color: 'sage',
   accentColor: null,
   threadColor: 'cream',
-  steps: ['cutting', 'stitching'],
-  currentStep: 'stitching',
+  steps: ['cutting', 'embroidery'],
+  currentStep: 'embroidery',
   quality: null,
 }
 
@@ -46,7 +46,7 @@ it('affiche la qualité d’un vêtement fini', async () => {
 it('prévient quand l’étape n’a pas encore son mini-jeu', async () => {
   openGarment(TOTE)
 
-  expect(await screen.findByText(/Étape suivante : Piqûre.*arrive bientôt/)).toBeInTheDocument()
+  expect(await screen.findByText(/Étape suivante : Broderie.*arrive bientôt/)).toBeInTheDocument()
 })
 
 it('refuse un vêtement inconnu', async () => {

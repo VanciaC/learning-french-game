@@ -2,6 +2,7 @@ import type { ItemCode } from '../shop/goods'
 import type { SewingStep } from '../workshop/steps'
 import { CuttingGame } from './cutting/CuttingGame'
 import type { GameOptions, MiniGame } from './MiniGame'
+import { StitchingGame } from './stitching/StitchingGame'
 
 export type GameInfo = {
   goal: string
@@ -20,5 +21,13 @@ export const GAMES: Partial<Record<SewingStep, GameInfo>> = {
     toolCode: 'scissors',
     toolEffect: 'plus de temps, et plus d’écarts pardonnés.',
     create: (options) => new CuttingGame(options),
+  },
+  stitching: {
+    goal: 'Le tissu avance tout seul. Garde la ligne de couture sous l’aiguille jusqu’au bout.',
+    controls:
+      'Si la ligne part à droite, appuie sur la moitié droite de l’image ou sur la flèche droite. Si elle part à gauche, fais pareil à gauche. Relâche pour aller tout droit. Le voyant de la machine est vert quand tu es sur la ligne.',
+    toolCode: 'machine',
+    toolEffect: 'elle avance moins vite et pardonne plus d’écarts.',
+    create: (options) => new StitchingGame(options),
   },
 }

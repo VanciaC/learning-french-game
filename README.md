@@ -106,7 +106,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Confection : choisir un modèle, ses matières et ses couleurs, puis commencer un vêtement, `GET /api/patterns` et `POST /api/patterns/{id}/start`
 - [ ] Mini-jeux de couture : un par étape, `POST /api/me/creations/{id}/steps`
   - [x] Coupe, avec l'effet des ciseaux de tailleur
-  - [ ] Piqûre
+  - [x] Piqûre, avec l'effet de la machine à coudre
   - [ ] Tricot
   - [ ] Broderie
   - [ ] Boutons

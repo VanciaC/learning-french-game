@@ -1,8 +1,8 @@
 import type { GameOptions, MiniGame, Point } from '../MiniGame'
 import { drawCutting } from './drawCutting'
 import { getOutline, POINT_GAP } from './outlines'
+import { getFabricTolerance, ratePrecision } from '../difficulty'
 
-const FABRIC_TOLERANCE: Record<string, number> = { cotton: 1.2, linen: 1, merino: 1, silk: 0.75 }
 const TOOL_BONUS = 1.6
 
 const GRAB_DISTANCE = 24
@@ -41,7 +41,7 @@ export class CuttingGame implements MiniGame {
     this.garment = garment
     this.outline = getOutline(garment.pattern)
     this.scissors = this.outline[0]
-    this.tolerance = 1.6 * (FABRIC_TOLERANCE[garment.fabric] ?? 1) * (hasTool ? TOOL_BONUS : 1)
+    this.tolerance = 1.6 * getFabricTolerance(garment.fabric) * (hasTool ? TOOL_BONUS : 1)
     this.duration = this.outline.length / (hasTool ? 15 : 20) + 5
   }
 
@@ -136,7 +136,7 @@ export class CuttingGame implements MiniGame {
     }
 
     const distance = getDistance(point, this.outline[closest])
-    const quality = Math.min(1, Math.max(0, 1 - (distance - this.tolerance) / 8))
+    const quality = ratePrecision(distance, this.tolerance)
     if (quality === 0) this.wasted += length / POINT_GAP
     if (distance > MAX_DISTANCE) return
 

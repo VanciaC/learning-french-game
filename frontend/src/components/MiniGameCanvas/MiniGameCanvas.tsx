@@ -6,6 +6,7 @@ import './MiniGameCanvas.css'
 const WIDTH = 320
 const HEIGHT = 200
 const LONGEST_FRAME = 0.05
+const COUNTDOWN = 3
 
 type MiniGameCanvasProps = {
   game: MiniGame
@@ -27,7 +28,10 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [percent, setPercent] = useState(0)
   const [seconds, setSeconds] = useState(() => Math.ceil(game.secondsLeft))
+  const [countdown, setCountdown] = useState(COUNTDOWN)
   const finish = useEffectEvent(onFinish)
+
+  const isPlaying = isRunning && countdown === 0
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -39,14 +43,28 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
 
     canvas.focus()
     let previous = performance.now()
+    let wait = COUNTDOWN
     let frame = requestAnimationFrame(function tick(now) {
-      game.update(Math.min(LONGEST_FRAME, Math.max(0, now - previous) / 1000))
+      const elapsed = Math.min(LONGEST_FRAME, Math.max(0, now - previous) / 1000)
       previous = now
+
+      if (wait > 0) {
+        wait = Math.max(0, wait - elapsed)
+        setCountdown(Math.ceil(wait))
+        frame = requestAnimationFrame(tick)
+        return
+      }
+
+      game.update(elapsed)
       game.draw(ctx)
       setPercent(Math.round(game.progress * 100))
       setSeconds(Math.ceil(game.secondsLeft))
 
-      if (game.score !== null) return finish(game.score)
+      if (game.score !== null) {
+        setCountdown(COUNTDOWN)
+        finish(game.score)
+        return
+      }
       frame = requestAnimationFrame(tick)
     })
 
@@ -63,20 +81,21 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
         role="img"
         aria-label={label}
         onPointerDown={(event) => {
-          if (!isRunning) return
+          if (!isPlaying) return
           event.currentTarget.setPointerCapture(event.pointerId)
           game.press(getPoint(event))
         }}
-        onPointerMove={(event) => isRunning && game.moveTo(getPoint(event))}
+        onPointerMove={(event) => isPlaying && game.moveTo(getPoint(event))}
         onPointerUp={() => game.release()}
         onPointerCancel={() => game.release()}
         onKeyDown={(event) => {
           if (!isRunning) return
           if (event.key.startsWith('Arrow') || event.key === ' ') event.preventDefault()
-          game.keyDown(event.key)
+          if (isPlaying) game.keyDown(event.key)
         }}
         onKeyUp={(event) => game.keyUp(event.key)}
       />
+      {isRunning && countdown > 0 && <span className="mini-game-countdown">{countdown}</span>}
       <div className="mini-game-status">
         <progress value={percent} max={100} aria-label="Avancement" />
         <span>{seconds} s</span>

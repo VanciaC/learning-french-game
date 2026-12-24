@@ -683,6 +683,49 @@ Math.max(0, this.precision - this.wasted) / this.lastIndex
 
 Le tissu change la difficulté : le coton pardonne plus, la soie moins. Les ciseaux de tailleur donnent plus de temps et pardonnent plus d'écart.
 
+### La piqûre : c'est le tissu qui bouge
+
+Sur une vraie machine, l'aiguille reste en place et le tissu avance. Le jeu fait pareil. `StitchingGame` ne retient que deux nombres :
+
+- `sewn`, la longueur déjà cousue ;
+- `offset`, le décalage du tissu vers la gauche ou la droite.
+
+La distance entre l'aiguille et la ligne se calcule à partir des deux. À chaque image, le chemin parcouru rapporte plus ou moins de points selon cette distance.
+
+**Les flèches dirigent l'aiguille, pas le tissu.** Au début, la flèche droite poussait le tissu à droite, et la couture partait donc à gauche : c'était juste, mais perturbant. Maintenant, la flèche droite fait partir la couture à droite. Dans le code, le tissu glisse de l'autre côté, d'où les signes inversés dans `DIRECTIONS`.
+
+### La forme d'une ligne est une donnée
+
+Chaque vêtement a sa ligne : sa durée, des courbes ou des angles, et une liste d'écarts par lesquels passer.
+
+```ts
+scrunchie: { seconds: 8, isAngular: false, stops: [0, 0, 32, 10, -28, -30, 0] },
+```
+
+Pour changer une ligne ou en ajouter une, on modifie cette liste, pas le calcul. Les deux zéros du début donnent un départ tout droit.
+
+Entre deux points, `getSeam()` trace un segment si la ligne a des angles, ou une **courbe de Catmull-Rom** sinon. C'est une formule qui passe par chaque point sans faire de coin. Elle regarde aussi le point d'avant et celui d'après, pour savoir dans quelle direction arriver et repartir.
+
+La durée est écrite en secondes, et la longueur s'en déduit. Avec la machine à coudre, le tissu va à 80 % de la vitesse : la même ligne dure donc un peu plus longtemps.
+
+### Un robot joue dans les tests
+
+Comment tester un jeu d'adresse ? `StitchingGame` ne dépend ni de React ni d'un écran : le test peut donc appeler `update()` en boucle, image par image, et jouer une partie entière en quelques millisecondes.
+
+Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il doit avoir plus de 95. Un autre ne touche à rien, et doit avoir moins de 35. On vérifie ainsi que le jeu est faisable, et qu'il ne donne pas de points gratuits.
+
+### Ce que les jeux partagent, et ce qu'ils ne partagent pas
+
+Avec un deuxième jeu, deux choses étaient à écrire en double : le dessin du tissu et la façon de noter un écart. Elles sont sorties de la coupe, dans `drawCloth.ts` et `difficulty.ts`. La soie est ainsi plus difficile partout, avec le même réglage.
+
+Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+
+### Le compte à rebours est dans `MiniGameCanvas`
+
+La partie commençait trop vite. Le compte à rebours de trois secondes n'est pas dans `StitchingGame`, mais dans le composant qui fait tourner tous les jeux. La coupe l'a donc aussi, et les prochains l'auront sans rien écrire.
+
+Pendant ce temps, `update()` n'est pas appelé et les clics sont ignorés : le jeu ne sait même pas qu'il attend.
+
 ### S'entraîner ne laisse aucune trace
 
 « M'entraîner d'abord » lance exactement le même jeu. La seule différence est une ligne de `StepGame` : la note n'est envoyée que si ce n'est pas un essai. Une vraie note, elle, est définitive : la joueuse peut donc apprendre sans risque.
@@ -779,7 +822,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser` et `CreationStarter` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
-`MiniGame` est l'exception, et elle se justifie : un seul jeu existe, mais six autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
+`MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
@@ -797,7 +840,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
 | **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame` est le premier d'une famille de sept |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame` et `StitchingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
@@ -810,8 +853,8 @@ Deux patterns sont **prévus, mais pas encore codés** :
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Cinq outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser et les ciseaux de tailleur. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **Seule la coupe a son mini-jeu.** Tous les modèles ont au moins une autre étape : aucun vêtement ne peut donc encore être fini.
+- **Six outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur et la machine à coudre. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **Seules la coupe et la piqûre ont leur mini-jeu.** Le chouchou est donc le seul vêtement qu'on peut finir. Les autres attendent à leur première étape sans jeu.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
 - **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.
