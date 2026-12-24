@@ -1,4 +1,4 @@
-import type { Creation, CreationStore, Garment, Pattern } from '../types/Sewing'
+import type { Creation, CreationStore, Garment, Pattern, SaleReceipt } from '../types/Sewing'
 import { authFetch } from './authFetch'
 import type { SewingStep } from '../workshop/steps'
 
@@ -51,6 +51,14 @@ export async function completeStep(creationId: number, step: SewingStep, score: 
   const res = await authFetch(`/api/me/creations/${creationId}/steps`, 'POST', { step, score })
 
   if (!res.ok) throw new Error('Impossible d’enregistrer cette étape')
+
+  return res.json()
+}
+
+export async function sellCreation(creationId: number): Promise<SaleReceipt> {
+  const res = await authFetch(`/api/me/creations/${creationId}/sell`, 'POST')
+
+  if (!res.ok) throw new Error('Impossible de vendre ce vêtement')
 
   return res.json()
 }

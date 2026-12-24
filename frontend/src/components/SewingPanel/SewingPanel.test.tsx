@@ -41,6 +41,8 @@ const CREATION = {
   scores: [],
   currentStep: 'knitting',
   quality: null,
+  materialsValue: 30,
+  price: null,
 }
 
 afterEach(() => {
@@ -52,9 +54,10 @@ function mockApi(creations: object[] = []) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
     const path = String(url)
     if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
+    if (path.endsWith('/sell')) return new Response(JSON.stringify({ price: 42, coins: 142, clients: 1 }))
     if (path.endsWith('/supply')) return new Response(JSON.stringify({ coins: 92 }))
     if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
-    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, creations }))
+    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, clients: 2, coinsBeforeNextClient: 40, creations }))
     return new Response(JSON.stringify({ capacities: { fabric: 30, thread: 60, button: 50 }, materials: [THREAD, COTTON, SILK, BUTTONS] }))
   })
 }
@@ -191,7 +194,7 @@ it('attend la fin du vêtement en cours avant d’en commencer un autre', async 
 })
 
 it('ne compte pas les vêtements finis', async () => {
-  mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80 }])
+  mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80, price: 42 }])
   render(<Workbench />)
 
   expect(await screen.findByRole('button', { name: 'Commencer' })).toBeEnabled()
@@ -220,4 +223,20 @@ it('dit combien de sous il manque pour tout acheter', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Gilet' }))
 
   expect(screen.getByRole('button', { name: /Il te manque 3 sous/ })).toBeDisabled()
+})
+
+it('vend un vêtement fini à une cliente', async () => {
+  const fetchMock = mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80, price: 42 }])
+  const onCoinsChange = vi.fn()
+  render(<Workbench onCoinsChange={onCoinsChange} />)
+
+  expect(await screen.findByText(/2 clientes attendent/)).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Vendre : 42 sous' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Oui, vendre' }))
+
+  expect(await screen.findByRole('status')).toHaveTextContent('Écharpe : vendu 42 sous !')
+  expect(screen.getByText(/Une cliente attend/)).toBeInTheDocument()
+  expect(screen.getByText('Rien sur l’établi pour l’instant.')).toBeInTheDocument()
+  expect(onCoinsChange).toHaveBeenCalledWith(142)
+  expect(fetchMock).toHaveBeenCalledWith('/api/me/creations/9/sell', expect.objectContaining({ method: 'POST' }))
 })

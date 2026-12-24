@@ -18,6 +18,8 @@ const TOTE: Creation = {
   scores: [],
   currentStep: 'embroidery',
   quality: null,
+  materialsValue: 30,
+  price: null,
 }
 
 afterEach(() => {
@@ -40,10 +42,11 @@ function openGarment(creation: Creation, id = creation.id) {
 }
 
 it('affiche la qualité d’un vêtement fini', async () => {
-  openGarment({ ...TOTE, currentStep: null, quality: 88 })
+  openGarment({ ...TOTE, currentStep: null, quality: 88, price: 42 })
 
   expect(await screen.findByText('C’est fini ! Qualité : 88 %')).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Superbe' })).toBeInTheDocument()
+  expect(screen.getByText(/Tu peux le vendre 42 sous/)).toBeInTheDocument()
 })
 
 it('lance le mini-jeu de l’étape en cours', async () => {
