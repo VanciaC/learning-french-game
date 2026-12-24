@@ -708,6 +708,52 @@ Entre deux points, `getSeam()` trace un segment si la ligne a des angles, ou une
 
 La durée est écrite en secondes, et la longueur s'en déduit. Avec la machine à coudre, le tissu va à 80 % de la vitesse : la même ligne dure donc un peu plus longtemps.
 
+Une fois sur deux, la ligne est retournée comme dans un miroir. La joueuse ne peut pas l'apprendre par cœur, et la difficulté reste la même.
+
+### Le tricot : une liste de notes suffit
+
+Les mailles défilent vers un cadre. Un V se tricote à gauche, un tiret à droite. `KnittingGame` garde surtout deux choses :
+
+- `travelled`, le chemin parcouru par le rang ;
+- `results`, la note de chaque maille déjà passée, de 0 à 1.
+
+**Pas besoin de retenir la maille en cours.** S'il y a trois notes, la prochaine maille est la numéro 3, puisqu'on compte à partir de 0. Un compteur à part pourrait se décaler de la liste ; ici, c'est impossible. L'avancement et la note finale se calculent aussi à partir de `results`.
+
+**Un appui ne vise qu'une maille.** On peut la tricoter jusqu'à `REACH` pixels avant ou après le cadre. `REACH` est la moitié du plus petit écart entre deux mailles : leurs zones ne se chevauchent donc jamais. Un appui trop tôt est ignoré, et une maille qu'on laisse passer vaut 0.
+
+**Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient la touche appuyée dans `pressed` et ignore les répétitions, sinon il suffirait de laisser le doigt dessus.
+
+### La vitesse selon le tissu, pour le tricot seulement
+
+Au tricot, la soie file plus vite que le coton, avec `getFabricTempo()`. Les aiguilles en bambou, elles, ralentissent le rang et pardonnent plus d'écart.
+
+La piqûre n'utilise pas cette vitesse. Sa ligne la plus courte dure 8 secondes, le minimum voulu : en soie, elle passerait en dessous. Le tissu y change seulement l'écart pardonné.
+
+### Du hasard, mais parmi des choix écrits à l'avance
+
+Refaire toujours le même rang devient vite ennuyeux. Mais avec des mailles et des écarts totalement au hasard, on aurait parfois un rang injouable, ou sans rythme.
+
+`rows.ts` contient donc, pour chaque vêtement, plusieurs **motifs** et plusieurs **suites d'écarts**. `getRow()` tire dedans :
+
+- un motif pour toute la partie, avec un point de départ au hasard, puis répété ;
+- une suite d'écarts, puis une autre dès que la première est finie.
+
+La partie change à chaque fois, mais la difficulté reste choisie. Pour ajouter un rythme, on ajoute une liste.
+
+### `random` en paramètre, pour des tests fiables
+
+**Le problème.** Un test qui dépend du hasard peut réussir un jour et échouer le lendemain, sans que le code ait changé.
+
+**Comment ça marche.** Le hasard arrive de l'extérieur, avec une valeur par défaut :
+
+```ts
+export function getRow(pattern: string, random = Math.random): Row
+```
+
+Le jeu appelle `getRow('beanie')` et reçoit un vrai tirage. Un test appelle `getRow('cardigan', () => 0.5)` et obtient toujours le même rang. `getSeam()` fait pareil.
+
+**L'intérêt.** C'est une petite **injection de dépendance** : la fonction reçoit ce dont elle a besoin au lieu d'aller le chercher. Symfony fait la même chose quand il donne ses services à un constructeur.
+
 ### Un robot joue dans les tests
 
 Comment tester un jeu d'adresse ? `StitchingGame` ne dépend ni de React ni d'un écran : le test peut donc appeler `update()` en boucle, image par image, et jouer une partie entière en quelques millisecondes.
@@ -718,7 +764,9 @@ Un petit robot, la fonction `sew()`, appuie du côté où se trouve la ligne. Il
 
 Avec un deuxième jeu, deux choses étaient à écrire en double : le dessin du tissu et la façon de noter un écart. Elles sont sorties de la coupe, dans `drawCloth.ts` et `difficulty.ts`. La soie est ainsi plus difficile partout, avec le même réglage.
 
-Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+Les règles, elles, restent séparées. Il n'y a pas de classe parente commune : la coupe suit une souris, la piqûre avance toute seule, le tricot attend un appui au bon moment. Une classe parente aurait surtout des exceptions. L'interface `MiniGame` suffit.
+
+**Une méthode vide, est-ce grave ?** Au tricot, bouger la souris ne sert à rien : `moveTo()` est donc vide. C'est un signe que l'interface est un peu large pour ce jeu. Tant qu'il n'y a qu'une méthode vide, la garder est plus simple que de découper l'interface. Si les prochains jeux en ont plusieurs, on séparera la souris du clavier : c'est le « I » de SOLID.
 
 ### Le compte à rebours est dans `MiniGameCanvas`
 
@@ -840,7 +888,7 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle |
 | **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame` et `StitchingGame` y passent sans qu'il fasse la différence |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame` et `KnittingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
@@ -849,12 +897,14 @@ Deux patterns sont **prévus, mais pas encore codés** :
 - **Strategy**, déjà utilisé pour les mini-jeux, servira aussi pour les exercices : chaque type d'exercice aura sa façon de corriger, derrière une même interface ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
+Une idée est aussi notée pour plus tard, après les sept mini-jeux : **une musique en rythme avec le tricot**. Le rang donne déjà la place et le type de chaque maille. Le navigateur pourrait jouer une note pour chacune avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
+
 ## Limites connues
 
 - **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Six outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur et la machine à coudre. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
-- **Seules la coupe et la piqûre ont leur mini-jeu.** Le chouchou est donc le seul vêtement qu'on peut finir. Les autres attendent à leur première étape sans jeu.
+- **Sept outils seulement agissent déjà** : l'étagère, le panier, le rouet, le métier à tisser, les ciseaux de tailleur, la machine à coudre et les aiguilles en bambou. L'effet des autres est affiché, mais il viendra avec les mini-jeux et la vente.
+- **Seuls la coupe, la piqûre et le tricot ont leur mini-jeu.** Le chouchou et le bonnet sont donc les seuls vêtements qu'on peut finir. Les autres attendent à leur première étape sans jeu.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Il faudra y penser quand la qualité changera le prix de vente.
 - **Pas de verrou quand on enregistre une note.** Deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Ce n'est pas grave tant qu'elle ne rapporte pas de sous.
 - **Le nombre de vêtements en suspens n'est pas encore limité.** Commencer un vêtement libère la place de ses matières, donc on peut en empiler. La règle est décidée : un seul, puis cinq avec l'étagère et le panier. Elle arrivera quand tous les mini-jeux existeront, sinon la joueuse serait bloquée au premier vêtement.

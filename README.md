@@ -107,11 +107,12 @@ docker compose exec front npm run lint      # vérifie React
 - [ ] Mini-jeux de couture : un par étape, `POST /api/me/creations/{id}/steps`
   - [x] Coupe, avec l'effet des ciseaux de tailleur
   - [x] Piqûre, avec l'effet de la machine à coudre
-  - [ ] Tricot
+  - [x] Tricot, avec l'effet des aiguilles en bambou
   - [ ] Broderie
   - [ ] Boutons
   - [ ] Repassage
   - [ ] Tissage
 - [ ] Nombre limité de vêtements en suspens : un, puis cinq avec l'étagère et le panier
+- [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des exercices par IA
 - [ ] Déploiement
