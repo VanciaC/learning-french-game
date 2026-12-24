@@ -23,6 +23,19 @@
   }
 }
 
+/* Avec une image, l'onglet devient une petite carte. */
+.tabs img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 2px;
+  image-rendering: pixelated;
+}
+
+.tabs button:has(img):hover img {
+  transform: translateY(-2px);
+}
+
 /* À partir de quatre onglets, on serre un peu pour que chaque mot tienne. */
 .tabs:where(:has(button:nth-child(4))) button {
   padding-inline: 2px;

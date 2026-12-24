@@ -8,18 +8,11 @@ import StoragePanel from '../../components/StoragePanel/StoragePanel'
 import Tabs from '../../components/Tabs/Tabs'
 import WallpaperPicker from '../../components/WallpaperPicker/WallpaperPicker'
 import WorkshopRoom from '../../components/WorkshopRoom/WorkshopRoom'
+import { useMaterials } from '../../hooks/useMaterials'
 import { useWorkshop } from '../../hooks/useWorkshop'
 import type { Garment } from '../../types/Sewing'
+import { CORNERS, type Corner } from '../../workshop/corners'
 import { useSearchParams } from 'react-router'
-
-type Corner = 'decor' | 'tool' | 'sewing' | 'storage'
-
-const CORNERS: { id: Corner; name: string }[] = [
-  { id: 'decor', name: 'Déco' },
-  { id: 'tool', name: 'Matériel' },
-  { id: 'sewing', name: 'Couture' },
-  { id: 'storage', name: 'Réserve' },
-]
 
 const FIRST_GARMENT: Garment = {
   pattern: 'scrunchie',
@@ -33,9 +26,16 @@ const FIRST_GARMENT: Garment = {
 function WorkshopPage() {
   const { user, updateCoins } = useAuth()
   const { items, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
+  const storage = useMaterials(updateCoins)
   const [searchParams] = useSearchParams()
   const [corner, setCorner] = useState<Corner>(searchParams.get('coin') === 'couture' ? 'sewing' : 'decor')
   const [garment, setGarment] = useState(FIRST_GARMENT)
+
+  /** Coudre utilise des matières : on relit le stock en quittant la couture. */
+  function openCorner(next: Corner) {
+    setCorner(next)
+    if (corner === 'sewing') storage.reload()
+  }
 
   const isSewing = corner === 'sewing'
   const isStorage = corner === 'storage'
@@ -47,12 +47,23 @@ function WorkshopPage() {
       title="Mon atelier"
       placeId="workshop"
       shortcut={{ path: '/mercerie', label: 'Aller à la mercerie' }}
-      room={isSewing ? <SewingScene garment={garment} /> : <WorkshopRoom items={items} wallpaper={wallpaper} />}
+      room={
+        isSewing ? (
+          <SewingScene garment={garment} onBack={() => openCorner('decor')} />
+        ) : (
+          <WorkshopRoom
+            items={items}
+            materials={storage.store?.materials ?? []}
+            wallpaper={wallpaper}
+            onOpen={openCorner}
+          />
+        )
+      }
     >
-      <Tabs label="Coins de l’atelier" options={CORNERS} selectedId={corner} onSelect={setCorner} />
+      <Tabs label="Coins de l’atelier" options={CORNERS} selectedId={corner} onSelect={openCorner} />
 
       {isSewing && <SewingPanel garment={garment} onChange={setGarment} />}
-      {isStorage && <StoragePanel onCoinsChange={updateCoins} />}
+      {isStorage && <StoragePanel storage={storage} />}
       {!isSewing && !isStorage && (
         <>
           {error && <p role="alert">{error}</p>}

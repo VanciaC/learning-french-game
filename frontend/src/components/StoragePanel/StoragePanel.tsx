@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMaterials } from '../../hooks/useMaterials'
+import type { useMaterials } from '../../hooks/useMaterials'
 import { COLORS } from '../../shop/colors'
 import { countStored } from '../../shop/storage'
 import type { MaterialType } from '../../types/Material'
@@ -15,11 +15,11 @@ const TYPES: { id: MaterialType; name: string }[] = [
 ]
 
 type StoragePanelProps = {
-  onCoinsChange: (coins: number) => void
+  storage: ReturnType<typeof useMaterials>
 }
 
-function StoragePanel({ onCoinsChange }: StoragePanelProps) {
-  const { store, error, busy, change } = useMaterials(onCoinsChange)
+function StoragePanel({ storage }: StoragePanelProps) {
+  const { store, error, busy, change } = storage
   const [type, setType] = useState<MaterialType>('fabric')
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [wanted, setWanted] = useState(1)

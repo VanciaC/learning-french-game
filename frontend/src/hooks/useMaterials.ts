@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { changeStock, fetchMaterials, type StockAction } from '../api/materials'
 import type { ColorCode } from '../shop/colors'
 import type { MaterialStore } from '../types/Material'
@@ -14,11 +14,13 @@ export function useMaterials(onCoinsChange: (coins: number) => void) {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     fetchMaterials()
       .then((data) => setStore(data))
       .catch(() => setError('Impossible de charger les fils et les tissus'))
   }, [])
+
+  useEffect(reload, [reload])
 
   async function change(action: StockAction, materialId: number, color: ColorCode, quantity: number) {
     setBusy(true)
@@ -42,5 +44,5 @@ export function useMaterials(onCoinsChange: (coins: number) => void) {
     }
   }
 
-  return { store, error, busy, change }
+  return { store, error, busy, change, reload }
 }

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { afterEach, expect, it, vi } from 'vitest'
+import { useMaterials } from '../../hooks/useMaterials'
 import type { Material } from '../../types/Material'
 import StoragePanel from './StoragePanel'
 
@@ -35,9 +36,13 @@ function mockApi() {
   })
 }
 
+function Storage({ onCoinsChange }: { onCoinsChange: (coins: number) => void }) {
+  return <StoragePanel storage={useMaterials(onCoinsChange)} />
+}
+
 it('montre les tissus rangés, et seulement ceux qu’on a', async () => {
   mockApi()
-  render(<StoragePanel onCoinsChange={vi.fn()} />)
+  render(<Storage onCoinsChange={vi.fn()} />)
 
   expect(await screen.findByText('Place prise : 4 / 30')).toBeInTheDocument()
   expect(screen.getAllByRole('button', { name: /en stock/ })).toHaveLength(2)
@@ -49,7 +54,7 @@ it('montre les tissus rangés, et seulement ceux qu’on a', async () => {
 it('vend deux coupons et met à jour les sous', async () => {
   const fetchMock = mockApi()
   const onCoinsChange = vi.fn()
-  render(<StoragePanel onCoinsChange={onCoinsChange} />)
+  render(<Storage onCoinsChange={onCoinsChange} />)
 
   fireEvent.click(await screen.findByRole('button', { name: /, 3 en stock/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Une de plus' }))
@@ -65,7 +70,7 @@ it('vend deux coupons et met à jour les sous', async () => {
 
 it('demande confirmation avant de jeter', async () => {
   const fetchMock = mockApi()
-  render(<StoragePanel onCoinsChange={vi.fn()} />)
+  render(<Storage onCoinsChange={vi.fn()} />)
 
   fireEvent.click(await screen.findByRole('button', { name: /, 1 en stock/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Jeter' }))
