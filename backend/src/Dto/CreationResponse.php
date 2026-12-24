@@ -20,6 +20,8 @@ final readonly class CreationResponse
         public ?Color $accentColor,
         public Color $threadColor,
         public array $steps,
+        public ?SewingStep $currentStep,
+        public ?int $quality,
     ) {
     }
 
@@ -36,6 +38,8 @@ final readonly class CreationResponse
             $creation->getAccentColor(),
             $creation->getThreadColor(),
             $pattern->getSteps(),
+            $creation->getCurrentStep(),
+            $creation->getQuality(),
         );
     }
 }

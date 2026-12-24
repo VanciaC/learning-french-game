@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Enum\Color;
+use App\Enum\SewingStep;
+use App\Exception\UnexpectedStepException;
 use App\Repository\CreationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -16,6 +18,12 @@ class Creation
 
     #[ORM\Column]
     private \DateTimeImmutable $startedAt;
+
+    /**
+     * @var list<int> une note sur 100 par étape terminée, dans l'ordre du modèle
+     */
+    #[ORM\Column]
+    private array $scores = [];
 
     public function __construct(
         #[ORM\ManyToOne]
@@ -75,5 +83,34 @@ class Creation
     public function getStartedAt(): \DateTimeImmutable
     {
         return $this->startedAt;
+    }
+
+    /**
+     * L'étape à faire maintenant, ou null quand le vêtement est fini.
+     */
+    public function getCurrentStep(): ?SewingStep
+    {
+        return $this->pattern->getSteps()[count($this->scores)] ?? null;
+    }
+
+    public function completeStep(SewingStep $step, int $score): void
+    {
+        if ($step !== $this->getCurrentStep()) {
+            throw new UnexpectedStepException();
+        }
+
+        $this->scores[] = $score;
+    }
+
+    /**
+     * La moyenne des étapes, connue seulement quand le vêtement est fini.
+     */
+    public function getQuality(): ?int
+    {
+        if (null !== $this->getCurrentStep()) {
+            return null;
+        }
+
+        return (int) round(array_sum($this->scores) / count($this->scores));
     }
 }
