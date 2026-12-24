@@ -120,7 +120,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Atelier vivant : étagère remplie selon le stock, étagère, bocal et machine à coudre cliquables
 - [x] Bocal à boutons, boutons comptés un par un, et achat en un clic de ce qui manque, `POST /api/patterns/{id}/supply`
 - [x] Décorations et papiers peints en vente à la mercerie
-- [ ] Vente des vêtements, avec un prix selon la qualité
+- [x] Vente des vêtements à des clientes, avec un prix selon la qualité, et l'effet du mannequin, `POST /api/me/creations/{id}/sell`
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des exercices par IA
 - [ ] Déploiement
