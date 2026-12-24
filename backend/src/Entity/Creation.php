@@ -11,6 +11,14 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: CreationRepository::class)]
 class Creation
 {
+    /** En dessous, l'étape laisse une trace sur le vêtement : les mêmes seuils que flaws.ts. */
+    private const CLEAN_SCORE = 70;
+    private const PASSABLE_SCORE = 50;
+
+    /** Un vêtement avec un gros défaut est au mieux « Bancal », avec un petit au mieux « Portable ». */
+    private const MAX_WITH_BIG_FLAW = 49;
+    private const MAX_WITH_SMALL_FLAW = 64;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -118,7 +126,8 @@ class Creation
     }
 
     /**
-     * La moyenne des étapes, connue seulement quand le vêtement est fini.
+     * Connue seulement quand le vêtement est fini. L'étape la plus ratée compte
+     * autant que la moyenne de toutes : une grosse erreur ne se rattrape pas.
      */
     public function getQuality(): ?int
     {
@@ -126,6 +135,14 @@ class Creation
             return null;
         }
 
-        return (int) round(array_sum($this->scores) / count($this->scores));
+        $worst = min($this->scores);
+        $average = array_sum($this->scores) / count($this->scores);
+        $quality = (int) round(($average + $worst) / 2);
+
+        return match (true) {
+            $worst < self::PASSABLE_SCORE => min($quality, self::MAX_WITH_BIG_FLAW),
+            $worst < self::CLEAN_SCORE => min($quality, self::MAX_WITH_SMALL_FLAW),
+            default => $quality,
+        };
     }
 }

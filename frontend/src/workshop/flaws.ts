@@ -8,7 +8,7 @@ export type Flaw = {
 
 /** Les mêmes seuils que les commentaires de StepGame. */
 const CLEAN_SCORE = 70
-const PASSABLE_SCORE = 45
+const PASSABLE_SCORE = 50
 
 /** Les étapes ratées, qui laissent une trace sur le vêtement. */
 export function getFlaws({ steps, scores }: Pick<Creation, 'steps' | 'scores'>): Flaw[] {
