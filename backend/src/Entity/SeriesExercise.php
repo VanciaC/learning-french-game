@@ -6,21 +6,22 @@ use App\Exception\ExerciseAlreadyAnsweredException;
 use App\Exception\NothingToClaimException;
 use App\Exception\UnknownChoiceException;
 use App\Repository\SeriesExerciseRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: SeriesExerciseRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_SERIES_EXERCISE', fields: ['series', 'exercise'])]
 class SeriesExercise
 {
-    /** Deux ou trois phrases, comme à l'examen. */
-    public const int MAX_LENGTH = 500;
+    /** La place d'un long essai. Les questions courtes ont leur propre limite, à l'écran. */
+    public const int MAX_LENGTH = 6000;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: self::MAX_LENGTH, nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $answer = null;
 
     #[ORM\Column(nullable: true)]

@@ -8,7 +8,7 @@ function takeExam(...correctCounts: [number, number, number, number]): SeriesExe
   const places: PlaceId[] = ['radio', 'library', 'mill', 'stage']
 
   return places.flatMap((place, part) =>
-    Array.from({ length: 6 }, (_, index) => ({ place, correct: index < correctCounts[part] }) as SeriesExercise),
+    Array.from({ length: 6 }, (_, index) => ({ place, correct: index < correctCounts[part], minWords: null }) as SeriesExercise),
   )
 }
 
@@ -27,4 +27,12 @@ it('refuse le diplôme si une épreuve est sous 5, même avec un bon total', () 
 it('refuse le diplôme sous 50', () => {
   expect(gradeExam(takeExam(2, 2, 2, 2)).hasPassed).toBe(false)
   expect(gradeExam(takeExam(3, 3, 3, 3)).hasPassed).toBe(true)
+})
+
+it('fait de l’essai la moitié de la production écrite', () => {
+  const essay = (correct: boolean) => ({ place: 'academy', correct, minWords: 250 }) as SeriesExercise
+
+  expect(gradeExam([...takeExam(6, 6, 6, 6), essay(false)]).marks[2].mark).toBe(13)
+  expect(gradeExam([...takeExam(6, 6, 0, 6), essay(true)]).marks[2].mark).toBe(13)
+  expect(gradeExam([...takeExam(6, 6, 6, 6), essay(true)]).total).toBe(100)
 })

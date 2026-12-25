@@ -5,6 +5,7 @@ import CoinPile from '../CoinPile/CoinPile'
 import Coins from '../Coins/Coins'
 import CorrectionCard from '../CorrectionCard/CorrectionCard'
 import DailyTickets from '../DailyTickets/DailyTickets'
+import EssayReview from '../EssayReview/EssayReview'
 import ExamResult from '../ExamResult/ExamResult'
 import NightNotice from '../NightNotice/NightNotice'
 import Speech from '../Speech/Speech'
@@ -58,15 +59,13 @@ function SeriesResult({ series, game, paidSeriesLeft, day, busy, onRestart, onCl
 
       <h3 className="ribbon">Corrections</h3>
       <ul className="series-recap" aria-label="Corrections">
-        {exercises.map((exercise, index) => (
-          <CorrectionCard
-            key={exercise.id}
-            exercise={exercise}
-            position={index + 1}
-            busy={busy}
-            onClaim={() => onClaim(exercise.id)}
-          />
-        ))}
+        {exercises.map((exercise, index) => {
+          const props = { exercise, busy, onClaim: () => onClaim(exercise.id) }
+
+          return exercise.minWords === null
+            ? <CorrectionCard key={exercise.id} position={index + 1} {...props} />
+            : <EssayReview key={exercise.id} {...props} />
+        })}
       </ul>
     </>
   )

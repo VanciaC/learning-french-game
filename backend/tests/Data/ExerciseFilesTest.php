@@ -8,13 +8,18 @@ use PHPUnit\Framework\TestCase;
 
 class ExerciseFilesTest extends TestCase
 {
+    /** L'examen n'en prend qu'un à la fois : pas besoin de séries de six. */
+    private const string ESSAYS = 'academy.json';
+
     public function testEveryExerciseIsPlayable(): void
     {
         $codes = [];
 
         foreach (glob(dirname(__DIR__, 2).'/data/exercises/*/*.json') as $file) {
             $rows = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
-            self::assertGreaterThanOrEqual(180, count($rows), basename($file).' : il faut 30 séries de 6');
+            if (self::ESSAYS !== basename($file)) {
+                self::assertGreaterThanOrEqual(180, count($rows), basename($file).' : il faut 30 séries de 6');
+            }
 
             foreach ($rows as $row) {
                 // Un trou, une expression entre étoiles, ou une simple question.
@@ -23,7 +28,13 @@ class ExerciseFilesTest extends TestCase
                     $row['sentence'],
                     $row['code'].' : il faut au plus un trou ou une expression entre étoiles',
                 );
-                if (isset($row['rubric'])) {
+                if (isset($row['rubric']['minWords'])) {
+                    self::assertGreaterThanOrEqual(
+                        $row['rubric']['minWords'],
+                        count(preg_grep('/[\pL\pN]/u', preg_split('/\s+/u', $row['answer']))),
+                        $row['code'].' : l’essai modèle doit respecter la longueur demandée',
+                    );
+                } elseif (isset($row['rubric'])) {
                     self::assertTrue(
                         Rubric::fromArray($row['rubric'])->isMetBy($row['answer']),
                         $row['code'].' : la réponse modèle doit contenir les idées attendues',

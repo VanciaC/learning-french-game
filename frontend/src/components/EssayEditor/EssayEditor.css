@@ -1,0 +1,68 @@
+.essay-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* Une feuille à grandes lignes, avec sa marge rouge. */
+.essay-editor textarea {
+  --line: 32px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 14px 0 34px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, transparent 22px, #d99a8c 22px 25px, transparent 25px) local,
+    repeating-linear-gradient(transparent 0 calc(var(--line) - 2px), #c9d4d2 calc(var(--line) - 2px) var(--line)) local,
+    var(--cream);
+  color: var(--ink);
+  font: inherit;
+  line-height: var(--line);
+  resize: vertical;
+}
+
+.essay-length {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.essay-length p,
+.essay-editor .essay-saved {
+  margin: 0;
+}
+
+.essay-length p {
+  flex: none;
+}
+
+.essay-length progress {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 14px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  appearance: none;
+}
+
+.essay-length progress::-webkit-progress-bar {
+  background: var(--cream);
+}
+
+.essay-length progress::-webkit-progress-value {
+  background: var(--teal);
+}
+
+.essay-length progress::-moz-progress-bar {
+  background: var(--teal);
+}
+
+.essay-long-enough {
+  color: #38592a;
+}
+
+.essay-saved {
+  font-size: 0.85em;
+}

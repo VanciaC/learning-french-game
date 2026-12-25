@@ -47,6 +47,7 @@ const EXERCISE: SeriesExercise = {
   place: 'bridge',
   document: null,
   ideasNeeded: null,
+  minWords: null,
   ideas: null,
 }
 

@@ -18,6 +18,7 @@ const EXERCISE: SeriesExercise = {
   place: 'market',
   document: null,
   ideasNeeded: null,
+  minWords: null,
   ideas: null,
 }
 

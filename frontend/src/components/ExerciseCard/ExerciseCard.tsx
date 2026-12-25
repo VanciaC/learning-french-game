@@ -4,6 +4,7 @@ import type { SeriesExercise } from '../../types/Series'
 import { getPlace } from '../../village/places'
 import ChoiceList from '../ChoiceList/ChoiceList'
 import ClaimButton from '../ClaimButton/ClaimButton'
+import EssayEditor from '../EssayEditor/EssayEditor'
 import Explanation from '../Explanation/Explanation'
 import IdeaList from '../IdeaList/IdeaList'
 import OpenAnswer from '../OpenAnswer/OpenAnswer'
@@ -31,7 +32,7 @@ function getVerdict({ correct, ideas, solution }: SeriesExercise): string {
 }
 
 function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onClaim, onNext, practice }: ExerciseCardProps) {
-  const { ideasNeeded, ideas } = exercise
+  const { ideasNeeded, ideas, minWords } = exercise
   const isAnswered = exercise.answer !== null
   const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
 
@@ -52,7 +53,10 @@ function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, o
 
       {expression && <p>Que veut dire l’expression soulignée ?</p>}
 
-      {ideasNeeded !== null && !isAnswered && <OpenAnswer key={exercise.id} ideasNeeded={ideasNeeded} busy={busy} onAnswer={onAnswer} />}
+      {minWords !== null && !isAnswered && (
+        <EssayEditor key={exercise.id} exerciseId={exercise.id} minWords={minWords} busy={busy} onAnswer={onAnswer} />
+      )}
+      {ideasNeeded !== null && minWords === null && !isAnswered && <OpenAnswer key={exercise.id} ideasNeeded={ideasNeeded} busy={busy} onAnswer={onAnswer} />}
       {ideasNeeded === null && (
         <ChoiceList exercise={exercise} isCompact={hasGap} disabled={busy || isAnswered} onAnswer={onAnswer} />
       )}

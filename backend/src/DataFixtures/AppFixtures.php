@@ -58,7 +58,7 @@ class AppFixtures extends Fixture
             [Place::Radio, 'Les bobines perdues', 'Écoute une émission et réponds à 6 questions.'],
             [Place::Mill, 'Moudre ses arguments', 'Affûte ton essai en 6 questions.'],
             [Place::Field, 'Récolter ses erreurs', 'Réponds de nouveau aux questions ratées, dans tous les lieux.'],
-            [Place::Academy, 'Le grand examen', 'Passe les quatre épreuves du DALF en 24 questions.'],
+            [Place::Academy, 'Le grand examen', 'Passe les quatre épreuves du DALF, essai compris.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {

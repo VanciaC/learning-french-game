@@ -275,10 +275,29 @@ class SeriesControllerTest extends WebTestCase
         $exercises = $this->start()['exercises'];
 
         self::assertSame(
-            ['radio' => 6, 'library' => 6, 'gazette' => 3, 'mill' => 3, 'stage' => 6],
+            ['radio' => 6, 'library' => 6, 'gazette' => 3, 'mill' => 3, 'academy' => 1, 'stage' => 6],
             array_count_values(array_column($exercises, 'place')),
         );
         self::assertCount(1, array_unique(array_column(array_slice($exercises, 0, 6), 'document'), \SORT_REGULAR));
+    }
+
+    public function testAnEssayWaitsForThePlayersOwnVerdict(): void
+    {
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        $this->seriesUri = '/api/quests/'.array_column($quests, 'id', 'place')['academy'].'/series';
+        $series = $this->start();
+        $essay = array_column($series['exercises'], null, 'place')['academy'];
+        self::assertSame(250, $essay['minWords']);
+
+        $copy = str_repeat('Certes, il faut nuancer. ', 100);
+        $response = $this->answer($series, $essay['id'], $copy);
+        $answered = array_column($response['series']['exercises'], null, 'place')['academy'];
+
+        self::assertSame($copy, $answered['answer']);
+        self::assertFalse($answered['correct']);
+
+        $response = $this->send('POST', '/api/series/'.$series['id'].'/claims', ['exerciseId' => $essay['id']]);
+        self::assertTrue(array_column($response['series']['exercises'], null, 'place')['academy']['correct']);
     }
 
     public function testAWrittenAnswerIsCheckedThenClaimed(): void

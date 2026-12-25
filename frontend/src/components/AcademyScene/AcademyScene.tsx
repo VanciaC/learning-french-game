@@ -9,19 +9,21 @@ import PixelClock from '../PixelClock/PixelClock'
 import './AcademyScene.css'
 
 /** Pendant l'examen, un carreau dit seulement qu'on a répondu. Sa couleur tombe avec les notes. */
-function getPane({ correct }: SeriesExercise, isOver: boolean): string {
+function getPane({ correct, minWords }: SeriesExercise, isOver: boolean): string {
+  // L'essai attend le verdict de la joueuse : il ne passe jamais au rouge.
+  if (minWords !== null) return isOver && correct ? 'academy-pane academy-essay academy-right' : 'academy-pane academy-essay'
   if (!isOver) return 'academy-pane'
 
   return correct ? 'academy-pane academy-right' : 'academy-pane academy-wrong'
 }
 
-/** Un vitrail par épreuve, un carreau par question. */
+/** Un vitrail par épreuve, un carreau par question. L'essai éclaire le livre, sous l'horloge. */
 function AcademyScene({ exercises, current, document }: SceneProps) {
   const answered = exercises.filter(({ answer }) => answer !== null).length
   const isOver = answered === exercises.length
 
   const hall = (
-    <div className="academy-hall" role="img" aria-label={`La salle d’examen : ${answered} réponses sur ${exercises.length || 24}`}>
+    <div className="academy-hall" role="img" aria-label={`La salle d’examen : ${answered} réponses sur ${exercises.length || 25}`}>
       <PixelClock radius={10} className="academy-clock" />
       {EXAM_PARTS.flatMap((part, window) =>
         getPartExercises(exercises, part).map((exercise, pane) => exercise.answer !== null && (

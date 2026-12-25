@@ -19,15 +19,20 @@ final readonly class Rubric
         /** Le nombre d'idées à donner : on en demande parfois deux parmi quatre. */
         public int $needed,
         public array $ideas,
+        /**
+         * La longueur demandée, pour un essai. Aucun indice ne dit si une page est bien écrite :
+         * ses critères n'en ont pas, et c'est la joueuse qui se note, à côté de l'essai modèle.
+         */
+        public ?int $minWords = null,
     ) {
     }
 
     /**
-     * @param array{needed: int, ideas: list<array{label: string, clues: list<string>}>} $row
+     * @param array{needed: int, ideas: list<array{label: string, clues: list<string>}>, minWords?: int|null} $row
      */
     public static function fromArray(array $row): self
     {
-        return new self($row['needed'], $row['ideas']);
+        return new self($row['needed'], $row['ideas'], $row['minWords'] ?? null);
     }
 
     public function isMetBy(string $answer): bool
