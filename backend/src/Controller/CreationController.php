@@ -7,6 +7,7 @@ use App\Dto\StartCreationRequest;
 use App\Entity\Creation;
 use App\Entity\Pattern;
 use App\Entity\User;
+use App\Exception\CreationAlreadyFinishedException;
 use App\Exception\MissingButtonColorException;
 use App\Exception\NotEnoughMaterialException;
 use App\Exception\PatternLockedException;
@@ -15,6 +16,7 @@ use App\Exception\WorkbenchFullException;
 use App\Repository\CreationRepository;
 use App\Repository\UserItemRepository;
 use App\Service\Clientele;
+use App\Service\CreationAbandoner;
 use App\Service\CreationStarter;
 use App\Service\GarmentPlanner;
 use App\Service\GarmentPricer;
@@ -76,5 +78,21 @@ final class CreationController extends AbstractController
         }
 
         return $this->json(CreationResponse::fromCreation($creation, null), Response::HTTP_CREATED);
+    }
+
+    #[Route('/api/me/creations/{id:creation}', name: 'api_me_creation_abandon', methods: ['DELETE'])]
+    public function abandon(Creation $creation, #[CurrentUser] User $user, CreationAbandoner $abandoner): Response
+    {
+        if ($creation->getUser() !== $user) {
+            throw $this->createNotFoundException();
+        }
+
+        try {
+            $abandoner->abandon($user, $creation);
+        } catch (CreationAlreadyFinishedException) {
+            return $this->json(['error' => 'Ce vêtement est fini : vends-le ou garde-le'], Response::HTTP_CONFLICT);
+        }
+
+        return new Response(status: Response::HTTP_NO_CONTENT);
     }
 }

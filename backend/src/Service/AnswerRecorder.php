@@ -17,6 +17,7 @@ final readonly class AnswerRecorder
         private SeriesAllowance $allowance,
         private RewardPayer $payer,
         private QuestCompletionRepository $completions,
+        private VillageRound $round,
         private EntityManagerInterface $em,
     ) {
     }
@@ -47,5 +48,9 @@ final readonly class AnswerRecorder
         if (!$this->completions->findOneBy(['user' => $user, 'quest' => $quest])) {
             $this->em->persist(new QuestCompletion($user, $quest, $coins));
         }
+
+        // La tournée se lit dans la base : cette série doit y être.
+        $this->em->flush();
+        $this->round->endDayIfDone($user, $quest->getActivity()->getCourse());
     }
 }

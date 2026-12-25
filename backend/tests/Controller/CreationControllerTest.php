@@ -46,6 +46,50 @@ class CreationControllerTest extends WebTestCase
         self::assertSame([], $this->responseData()['creations']);
     }
 
+    public function testAbandonGivesTheMaterialsBack(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 2);
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+        $id = $this->responseData()['id'];
+        $this->send('POST', "/api/me/creations/$id/steps", ['step' => 'knitting', 'score' => 20]);
+
+        $this->send('DELETE', "/api/me/creations/$id");
+        self::assertResponseStatusCodeSame(204);
+
+        // Tout est revenu : on peut recommencer sans rien racheter.
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame([], $this->responseData()['scores']);
+    }
+
+    public function testAFinishedGarmentCannotBeAbandoned(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 2);
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+        $id = $this->responseData()['id'];
+        $this->send('POST', "/api/me/creations/$id/steps", ['step' => 'knitting', 'score' => 80]);
+        $this->send('POST', "/api/me/creations/$id/steps", ['step' => 'ironing', 'score' => 80]);
+
+        $this->send('DELETE', "/api/me/creations/$id");
+
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testAGarmentOfAnotherAccountCannotBeAbandoned(): void
+    {
+        $this->buyMaterial('cotton', 'sage', 1);
+        $this->buyMaterial('thread', 'cream', 2);
+        $this->start('scarf', 'cotton', 'sage', 'cream');
+        $id = $this->responseData()['id'];
+
+        $this->switchToAnotherAccount();
+        $this->send('DELETE', "/api/me/creations/$id");
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testPatternsShowWhatTheyNeed(): void
     {
         $patterns = $this->patterns();

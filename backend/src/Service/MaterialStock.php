@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\Material;
 use App\Entity\User;
+use App\Entity\UserMaterial;
 use App\Enum\Color;
 use App\Exception\NotEnoughMaterialException;
 use App\Repository\UserMaterialRepository;
@@ -17,6 +18,14 @@ final readonly class MaterialStock
     ) {
     }
 
+    public function add(User $user, Material $material, Color $color, int $quantity): void
+    {
+        $stock = $this->find($user, $material, $color) ?? new UserMaterial($user, $material, $color);
+        $stock->add($quantity);
+
+        $this->em->persist($stock);
+    }
+
     /**
      * À appeler dans une transaction, une fois la joueuse verrouillée.
      *
@@ -24,11 +33,7 @@ final readonly class MaterialStock
      */
     public function take(User $user, Material $material, Color $color, int $quantity): int
     {
-        $stock = $this->userMaterials->findOneBy([
-            'user' => $user,
-            'material' => $material,
-            'color' => $color,
-        ]) ?? throw new NotEnoughMaterialException();
+        $stock = $this->find($user, $material, $color) ?? throw new NotEnoughMaterialException();
 
         $stock->take($quantity);
 
@@ -37,5 +42,10 @@ final readonly class MaterialStock
         }
 
         return $stock->getQuantity();
+    }
+
+    private function find(User $user, Material $material, Color $color): ?UserMaterial
+    {
+        return $this->userMaterials->findOneBy(['user' => $user, 'material' => $material, 'color' => $color]);
     }
 }

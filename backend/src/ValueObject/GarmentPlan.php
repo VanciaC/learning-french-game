@@ -2,6 +2,7 @@
 
 namespace App\ValueObject;
 
+use App\Entity\Creation;
 use App\Entity\Material;
 use App\Entity\Pattern;
 use App\Enum\Color;
@@ -28,5 +29,18 @@ final readonly class GarmentPlan
         }
 
         $this->buttonColor = $pattern->hasButtons() ? $buttonColor : null;
+    }
+
+    /** Ce qui avait été choisi pour un vêtement déjà commencé. */
+    public static function fromCreation(Creation $creation): self
+    {
+        return new self(
+            $creation->getPattern(),
+            $creation->getFabric(),
+            $creation->getColor(),
+            $creation->getAccentColor(),
+            $creation->getThreadColor(),
+            $creation->getButtonColor(),
+        );
     }
 }

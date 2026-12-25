@@ -9,15 +9,16 @@ use App\Repository\SeriesRepository;
 final readonly class SeriesAllowance
 {
     private const int PAID_SERIES_PER_DAY = 3;
-    private const string TIMEZONE = 'Europe/Paris';
 
-    public function __construct(private SeriesRepository $series)
-    {
+    public function __construct(
+        private SeriesRepository $series,
+        private VillageDay $day,
+    ) {
     }
 
     /**
-     * Le nombre de séries encore payées aujourd'hui dans ce lieu. Au-delà, le lieu est fermé : on peut
-     * s'y entraîner de nuit, mais sans gagner de sous.
+     * Le nombre de séries encore payées aujourd'hui dans ce lieu. Au-delà, le lieu est fermé.
+     * La nuit, plus aucun lieu ne paie : on s'entraîne.
      */
     public function countLeft(User $user, Quest $quest): int
     {
@@ -33,12 +34,14 @@ final readonly class SeriesAllowance
      */
     public function countLeftByQuest(User $user, array $quests): array
     {
-        $midnight = new \DateTimeImmutable('today', new \DateTimeZone(self::TIMEZONE));
-        $finished = $this->series->countFinishedSince($user, $midnight);
+        $isNight = $this->day->isNightFor($user);
+        $finished = $this->series->countFinishedSince($user, $this->day->getStart());
 
         $left = [];
         foreach ($quests as $quest) {
-            $left[$quest->getId()] = max(0, self::PAID_SERIES_PER_DAY - ($finished[$quest->getId()] ?? 0));
+            $left[$quest->getId()] = $isNight
+                ? 0
+                : max(0, self::PAID_SERIES_PER_DAY - ($finished[$quest->getId()] ?? 0));
         }
 
         return $left;

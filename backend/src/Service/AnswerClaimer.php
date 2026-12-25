@@ -16,6 +16,7 @@ final readonly class AnswerClaimer
     public function __construct(
         private SeriesPricer $pricer,
         private RewardPayer $payer,
+        private VillageRound $round,
         private EntityManagerInterface $em,
     ) {
     }
@@ -37,6 +38,10 @@ final readonly class AnswerClaimer
                 $this->payer->pay($user, $series->getQuest(), $missing);
                 $series->raise($missing);
             }
+
+            // La dernière erreur à reprendre au champ vient peut-être de disparaître.
+            $this->em->flush();
+            $this->round->endDayIfDone($user, $series->getQuest()->getActivity()->getCourse());
         });
     }
 }

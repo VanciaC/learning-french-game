@@ -7,6 +7,7 @@ use App\Entity\Series;
 use App\Entity\User;
 use App\Exception\NoExerciseException;
 use App\Exception\NotEnrolledException;
+use App\Exception\PlaceClosedException;
 use App\Exception\SeriesInProgressException;
 use App\Repository\EnrollmentRepository;
 use App\Repository\SeriesRepository;
@@ -19,6 +20,8 @@ final readonly class SeriesStarter
         private PickerSelector $pickers,
         private SeriesRepository $series,
         private EnrollmentRepository $enrollments,
+        private SeriesAllowance $allowance,
+        private VillageDay $day,
         private EntityManagerInterface $em,
     ) {
     }
@@ -34,6 +37,10 @@ final readonly class SeriesStarter
 
             if (false === $this->series->findLatest($user, $quest)?->isFinished()) {
                 throw new SeriesInProgressException();
+            }
+
+            if (!$this->day->isNightFor($user) && 0 === $this->allowance->countLeft($user, $quest)) {
+                throw new PlaceClosedException();
             }
 
             $picks = $this->pickers->select($quest)->pick($user, $quest);

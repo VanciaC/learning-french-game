@@ -33,12 +33,12 @@ class CreationSaleControllerTest extends WebTestCase
         $token = $this->createToken($user);
 
         $this->send($token, 'GET', '/api/me/creations');
-        self::assertSame(2, $this->responseData()['clients']);
-        self::assertSame(50, $this->responseData()['coinsBeforeNextClient']);
+        self::assertSame(4, $this->responseData()['clients']);
+        self::assertSame(70, $this->responseData()['coinsBeforeNextClient']);
         self::assertSame(40, $this->responseData()['creations'][0]['price']);
 
         $this->send($token, 'POST', "/api/me/creations/$id/sell");
-        self::assertSame(['price' => 40, 'coins' => 40, 'clients' => 1], $this->responseData());
+        self::assertSame(['price' => 40, 'coins' => 40, 'clients' => 3], $this->responseData());
 
         $this->send($token, 'GET', '/api/me/creations');
         self::assertSame([], $this->responseData()['creations']);
@@ -59,10 +59,15 @@ class CreationSaleControllerTest extends WebTestCase
 
     public function testSaleNeedsAClient(): void
     {
-        $user = $this->createUser('joueuse@example.com', 99);
-        $id = $this->createGarment($user, [100, 100]);
+        $user = $this->createUser('joueuse@example.com', 79);
+        $first = $this->createGarment($user, [100, 100]);
+        $second = $this->createGarment($user, [100, 100]);
+        $token = $this->createToken($user);
 
-        $this->send($this->createToken($user), 'POST', "/api/me/creations/$id/sell");
+        // La première cliente vient par curiosité, la suivante se mérite.
+        $this->send($token, 'POST', "/api/me/creations/$first/sell");
+        self::assertResponseIsSuccessful();
+        $this->send($token, 'POST', "/api/me/creations/$second/sell");
 
         self::assertResponseStatusCodeSame(409);
         self::assertSame(['error' => 'Pas de cliente pour l’instant'], $this->responseData());
