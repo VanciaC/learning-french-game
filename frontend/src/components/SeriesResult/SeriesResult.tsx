@@ -3,6 +3,7 @@ import { getCorrectedSentence } from '../../exercises/sentence'
 import type { Series } from '../../types/Series'
 import CoinPile from '../CoinPile/CoinPile'
 import Coins from '../Coins/Coins'
+import ExamResult from '../ExamResult/ExamResult'
 import Explanation from '../Explanation/Explanation'
 import HostSpeech from '../HostSpeech/HostSpeech'
 import './SeriesResult.css'
@@ -11,6 +12,7 @@ type SeriesResultProps = {
   series: Series
   host: Host
   comments: ExerciseGame['comments']
+  isExam: boolean
   paidReviewsLeft: number
   /** La série vient d'être finie : on fait tomber les pièces gagnées. */
   justFinished: boolean
@@ -25,7 +27,7 @@ function getComment(comments: ExerciseGame['comments'], score: number, total: nu
   return comments.hard
 }
 
-function SeriesResult({ series, host, comments, paidReviewsLeft, justFinished, busy, onRestart }: SeriesResultProps) {
+function SeriesResult({ series, host, comments, isExam, paidReviewsLeft, justFinished, busy, onRestart }: SeriesResultProps) {
   const { exercises } = series
   const coins = series.coinsEarned ?? 0
   const isReview = exercises.some(({ isNew }) => !isNew)
@@ -34,7 +36,7 @@ function SeriesResult({ series, host, comments, paidReviewsLeft, justFinished, b
   return (
     <>
       <section className="series-result">
-        <h3>{score} / {exercises.length}</h3>
+        {isExam ? <ExamResult exercises={exercises} /> : <h3>{score} / {exercises.length}</h3>}
         <HostSpeech host={host} text={getComment(comments, score, exercises.length)} />
         {coins > 0 ? (
           <CoinPile amount={coins} animated={justFinished} sparkling={score === exercises.length} />
@@ -45,7 +47,7 @@ function SeriesResult({ series, host, comments, paidReviewsLeft, justFinished, b
           <p>Tu as déjà gagné tes révisions payées du jour ici. Tu peux continuer à t’entraîner, et les sous reviennent demain.</p>
         )}
         <button type="button" className="main-button" disabled={busy} onClick={onRestart}>
-          Nouveaux exercices
+          {isExam ? 'Nouvel examen' : 'Nouveaux exercices'}
         </button>
       </section>
 

@@ -29,6 +29,8 @@ export type ExerciseGame = {
   isSpoken: boolean
   /** Le lieu ne propose que des questions déjà vues : elles y sont payées en entier. */
   isReview?: boolean
+  /** Rien n'est corrigé avant la fin, et le résultat est un relevé de notes. */
+  isExam?: boolean
   /** Ce que dit l'hôte quand il n'a aucun exercice à donner. */
   nothingToDo?: string
   Scene: ComponentType<SceneProps>

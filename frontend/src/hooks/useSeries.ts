@@ -6,7 +6,14 @@ import type { SeriesProgress } from '../types/Series'
 import { COURSE_CODE } from '../village/course'
 import type { PlaceId } from '../village/places'
 
-export function useSeries(placeId: PlaceId, onCoinsChange: (coins: number) => void) {
+type SeriesOptions = {
+  placeId: PlaceId
+  /** Montre la correction après chaque réponse, avant de passer à la suite. */
+  showsCorrections: boolean
+  onCoinsChange: (coins: number) => void
+}
+
+export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOptions) {
   const [quest, setQuest] = useState<Quest | null>(null)
   const [{ series, paidReviewsLeft }, setProgress] = useState<SeriesProgress>({ series: null, paidReviewsLeft: 0 })
   /** La phrase dont on lit la correction, avant de passer à la suivante. */
@@ -60,7 +67,7 @@ export function useSeries(placeId: PlaceId, onCoinsChange: (coins: number) => vo
     return run(async () => {
       const result = await answerExercise(series.id, exerciseId, choice)
       setProgress(result)
-      setCorrectedId(exerciseId)
+      if (showsCorrections) setCorrectedId(exerciseId)
       setHasPlayed(true)
       onCoinsChange(result.coins)
     })

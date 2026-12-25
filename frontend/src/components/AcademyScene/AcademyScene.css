@@ -1,0 +1,29 @@
+.academy-hall {
+  position: relative;
+  flex: none;
+  aspect-ratio: 320 / 110;
+  background: url('../../assets/academy/hall.png') 0 0 / 100% 100%;
+}
+
+/* Chaque vitrail a deux colonnes et trois rangées de carreaux de 17 x 15 pixels. */
+.academy-pane {
+  position: absolute;
+  top: calc(24.55% + var(--row) * 15.45%);
+  left: calc(var(--window) + var(--column) * 5.9375%);
+  width: 5.3125%;
+  aspect-ratio: 17 / 15;
+  background: url('../../assets/academy/panes.png') 0 0 / 300% 100%;
+}
+
+.academy-window-0 { --window: 7.1875%; }
+.academy-window-1 { --window: 29.6875%; }
+.academy-window-2 { --window: 59.0625%; }
+.academy-window-3 { --window: 81.5625%; }
+
+.academy-right {
+  background-position-x: 50%;
+}
+
+.academy-wrong {
+  background-position-x: 100%;
+}
