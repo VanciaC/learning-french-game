@@ -38,7 +38,7 @@ class AppFixtures extends Fixture
             [Place::Stage, 'Exposé', 10, Difficulty::Practice, 12],
             [Place::Gazette, 'Synthèse', 15, Difficulty::Practice, 12],
             [Place::Mill, 'Essai argumenté', 10, Difficulty::Practice, 12],
-            [Place::Academy, 'Examen blanc complet', 330, Difficulty::Exam, 4],
+            [Place::Academy, 'Examen blanc', 30, Difficulty::Exam, 4],
         ];
 
         $activities = [];
@@ -58,6 +58,7 @@ class AppFixtures extends Fixture
             [Place::Radio, 'Les bobines perdues', 'Écoute une émission et réponds à 6 questions.'],
             [Place::Mill, 'Moudre ses arguments', 'Affûte ton essai en 6 questions.'],
             [Place::Field, 'Récolter ses erreurs', 'Réponds de nouveau aux questions ratées, dans tous les lieux.'],
+            [Place::Academy, 'Le grand examen', 'Passe les quatre épreuves du DALF en 24 questions.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {

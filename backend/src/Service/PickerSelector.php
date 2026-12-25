@@ -13,6 +13,7 @@ final readonly class PickerSelector
     public function __construct(
         private BankPicker $bank,
         private MistakePicker $mistakes,
+        private ExamPicker $exam,
     ) {
     }
 
@@ -20,6 +21,7 @@ final readonly class PickerSelector
     {
         return match ($quest->getActivity()->getPlace()) {
             Place::Field => $this->mistakes,
+            Place::Academy => $this->exam,
             default => $this->bank,
         };
     }

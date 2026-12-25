@@ -202,6 +202,20 @@ class SeriesControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testTheExamFollowsTheFourPartsOfTheDiploma(): void
+    {
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        $this->seriesUri = '/api/quests/'.array_column($quests, 'id', 'place')['academy'].'/series';
+
+        $exercises = $this->start()['exercises'];
+
+        self::assertSame(
+            ['radio' => 6, 'library' => 6, 'gazette' => 3, 'mill' => 3, 'stage' => 6],
+            array_count_values(array_column($exercises, 'place')),
+        );
+        self::assertCount(1, array_unique(array_column(array_slice($exercises, 0, 6), 'document'), \SORT_REGULAR));
+    }
+
     public function testImportingTwiceDoesNotDuplicate(): void
     {
         $container = static::getContainer();
