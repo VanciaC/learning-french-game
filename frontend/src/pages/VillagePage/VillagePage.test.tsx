@@ -149,6 +149,7 @@ it('ferme un lieu après les trois séries du jour, mais laisse entrer de nuit',
   mockApi({ quest: { ...QUEST, place: 'bridge', paidSeriesLeft: 0 } })
   renderVillage()
 
+  expect(await screen.findByRole('button', { name: 'Pont des connecteurs, fini pour aujourd’hui' })).toBeInTheDocument()
   expect(await screen.findByRole('button', { name: 'Fermé jusqu’à demain' })).toBeDisabled()
   expect(screen.getByText(/Le pont rouvre demain matin/)).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Entrer' })).not.toBeInTheDocument()
