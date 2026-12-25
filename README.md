@@ -131,6 +131,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Marché aux mots : 180 mots à trouver, 120 sur les thèmes du DALF et 60 du français de tous les jours
 - [x] Café des expressions : 180 expressions idiomatiques, à comprendre ou à compléter, avec leur registre
 - [x] Bibliothèque : 30 textes à lire, avec 6 questions chacun, comme à l'épreuve écrite du DALF
+- [x] Gazette : 30 dossiers de deux documents à croiser, en suivant les étapes d'une synthèse
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
