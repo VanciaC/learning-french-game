@@ -1,0 +1,2342 @@
+[
+    {
+        "code": "talk-001",
+        "theme": "link",
+        "sentence": "J’___ d’abord la question du coût.",
+        "answer": "aborderai",
+        "distractors": [
+            "accosterai",
+            "amarrerai",
+            "abriterai"
+        ],
+        "explanation": "On « aborde » une question, un sujet, un thème : on commence à en parler.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0104"
+    },
+    {
+        "code": "talk-002",
+        "theme": "link",
+        "sentence": "Mon exposé comporte deux ___.",
+        "answer": "volets",
+        "distractors": [
+            "valises",
+            "vitres",
+            "virages"
+        ],
+        "explanation": "Un « volet » est une partie d’un ensemble. « Le premier volet de mon exposé » : plus varié que « partie ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1146"
+    },
+    {
+        "code": "talk-003",
+        "theme": "link",
+        "sentence": "___ maintenant aux conséquences sociales.",
+        "answer": "Passons",
+        "distractors": [
+            "Poussons",
+            "Plaçons",
+            "Pesons"
+        ],
+        "explanation": "« Passons maintenant à… » : la transition orale la plus simple et la plus claire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0853"
+    },
+    {
+        "code": "talk-004",
+        "theme": "link",
+        "sentence": "J’en ___ à mon deuxième point.",
+        "answer": "viens",
+        "distractors": [
+            "tiens",
+            "prends",
+            "mets"
+        ],
+        "explanation": "« En venir à » veut dire arriver à un sujet. « J’en viens à… » annonce la suite à l’auditoire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0378"
+    },
+    {
+        "code": "talk-005",
+        "theme": "link",
+        "sentence": "Je ___ sur ce point dans ma conclusion.",
+        "answer": "reviendrai",
+        "distractors": [
+            "retiendrai",
+            "reverrai",
+            "remettrai"
+        ],
+        "explanation": "« Revenir sur un point » : en reparler plus tard. Attention, on « revient sur sa décision » quand on change d’avis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2376"
+    },
+    {
+        "code": "talk-006",
+        "theme": "link",
+        "sentence": "Je ne m’___ pas sur les détails techniques.",
+        "answer": "attarderai",
+        "distractors": [
+            "arrangerai",
+            "amuserai",
+            "abriterai"
+        ],
+        "explanation": "« S’attarder sur » veut dire passer du temps sur quelque chose. Utile pour montrer que vous choisissez.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3023"
+    },
+    {
+        "code": "talk-007",
+        "theme": "link",
+        "sentence": "À cet ___, l’exemple du Danemark est intéressant.",
+        "answer": "égard",
+        "distractors": [
+            "écart",
+            "espoir",
+            "effort"
+        ],
+        "explanation": "« À cet égard » veut dire « sur ce point ». Il relie un exemple à l’idée précédente.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0542"
+    },
+    {
+        "code": "talk-008",
+        "theme": "link",
+        "sentence": "J’illustrerai mon ___ par deux exemples.",
+        "answer": "propos",
+        "distractors": [
+            "prochain",
+            "profit",
+            "propre"
+        ],
+        "explanation": "« Mon propos » : ce que je veux dire, le sujet de mon discours.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4631"
+    },
+    {
+        "code": "talk-009",
+        "theme": "link",
+        "sentence": "Je voudrais ___ un point essentiel.",
+        "answer": "souligner",
+        "distractors": [
+            "sourire",
+            "soulager",
+            "soutirer"
+        ],
+        "explanation": "« Souligner » veut dire ici insister sur quelque chose, comme si on tirait un trait dessous.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2272"
+    },
+    {
+        "code": "talk-010",
+        "theme": "link",
+        "sentence": "Je ___ d’abord les faits, puis mon avis.",
+        "answer": "présenterai",
+        "distractors": [
+            "préviendrai",
+            "prétendrai",
+            "présiderai"
+        ],
+        "explanation": "On « présente » des faits, un plan, une idée. « Prétendre » veut dire affirmer sans preuve.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4144"
+    },
+    {
+        "code": "talk-011",
+        "theme": "link",
+        "sentence": "Au ___ de cette analyse, une question demeure.",
+        "answer": "terme",
+        "distractors": [
+            "ton",
+            "trait",
+            "taux"
+        ],
+        "explanation": "« Au terme de » veut dire « à la fin de ». Parfait pour ouvrir une conclusion.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0757"
+    },
+    {
+        "code": "talk-012",
+        "theme": "link",
+        "sentence": "Pour ___, je dirai que rien n’est encore joué.",
+        "answer": "conclure",
+        "distractors": [
+            "exclure",
+            "inclure",
+            "éclore"
+        ],
+        "explanation": "« Conclure », c’est terminer un discours en donnant l’essentiel.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3406"
+    },
+    {
+        "code": "talk-013",
+        "theme": "link",
+        "sentence": "Je ___ ma position en une phrase.",
+        "answer": "résumerai",
+        "distractors": [
+            "résoudrai",
+            "résisterai",
+            "résilierai"
+        ],
+        "explanation": "« Résumer », c’est dire en peu de mots. « Résilier » veut dire mettre fin à un contrat.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2172"
+    },
+    {
+        "code": "talk-014",
+        "theme": "link",
+        "sentence": "À la ___ de ces chiffres, le doute n’est plus permis.",
+        "answer": "lumière",
+        "distractors": [
+            "lampe",
+            "lune",
+            "lanterne"
+        ],
+        "explanation": "« À la lumière de » veut dire « en tenant compte de ce que l’on vient d’apprendre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1339"
+    },
+    {
+        "code": "talk-015",
+        "theme": "link",
+        "sentence": "Par ___, le dossier signale un autre danger.",
+        "answer": "ailleurs",
+        "distractors": [
+            "dessus",
+            "fois",
+            "côté"
+        ],
+        "explanation": "« Par ailleurs » ajoute une information d’un autre genre. « D’ailleurs » ajoute une preuve à ce qu’on vient de dire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1008"
+    },
+    {
+        "code": "talk-016",
+        "theme": "link",
+        "sentence": "D’une part, le projet coûte cher ; d’autre ___, il divise les habitants.",
+        "answer": "part",
+        "distractors": [
+            "fois",
+            "côté",
+            "face"
+        ],
+        "explanation": "« D’une part… d’autre part » : les deux vont toujours ensemble.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0744"
+    },
+    {
+        "code": "talk-017",
+        "theme": "link",
+        "sentence": "En premier ___, je décrirai la situation.",
+        "answer": "lieu",
+        "distractors": [
+            "sol",
+            "fond",
+            "coin"
+        ],
+        "explanation": "« En premier lieu » veut dire « d’abord ». On continue avec « en second lieu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
+    },
+    {
+        "code": "talk-018",
+        "theme": "link",
+        "sentence": "___ son prix, ce projet pose un problème de sécurité.",
+        "answer": "Outre",
+        "distractors": [
+            "Hors",
+            "Dès",
+            "Vers"
+        ],
+        "explanation": "« Outre » veut dire « en plus de ». Il permet d’ajouter un argument sans répéter « aussi ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
+    },
+    {
+        "code": "talk-019",
+        "theme": "link",
+        "sentence": "___ aux jeunes, ils semblent moins inquiets.",
+        "answer": "Quant",
+        "distractors": [
+            "Quand",
+            "Tant",
+            "Pour"
+        ],
+        "explanation": "« Quant à » veut dire « en ce qui concerne ». Il s’écrit avec un t.",
+        "source": "https://www.cnrtl.fr/definition/quant"
+    },
+    {
+        "code": "talk-020",
+        "theme": "link",
+        "sentence": "Permettez-moi de ___ une évidence.",
+        "answer": "rappeler",
+        "distractors": [
+            "rapporter",
+            "raccrocher",
+            "ramasser"
+        ],
+        "explanation": "« Rappeler » : remettre en mémoire. Notez la construction : on rappelle quelque chose, sans « de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0493"
+    },
+    {
+        "code": "talk-021",
+        "theme": "link",
+        "sentence": "Je m’___ sur le deuxième document du dossier.",
+        "answer": "appuie",
+        "distractors": [
+            "approche",
+            "apprête",
+            "aperçois"
+        ],
+        "explanation": "« S’appuyer sur un document » veut dire l’utiliser comme preuve. Le jury attend que vous vous serviez du dossier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2285"
+    },
+    {
+        "code": "talk-022",
+        "theme": "link",
+        "sentence": "Ma réflexion s’___ autour de deux questions.",
+        "answer": "articule",
+        "distractors": [
+            "arrête",
+            "arrache",
+            "aligne"
+        ],
+        "explanation": "« S’articuler autour de » décrit la façon dont un plan est construit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2703"
+    },
+    {
+        "code": "talk-023",
+        "theme": "link",
+        "sentence": "De ce constat ___ une question plus large.",
+        "answer": "découle",
+        "distractors": [
+            "décolle",
+            "déboule",
+            "décale"
+        ],
+        "explanation": "« Découler de » veut dire « être la conséquence de ».",
+        "source": "https://www.cnrtl.fr/definition/d%C3%A9couler"
+    },
+    {
+        "code": "talk-024",
+        "theme": "link",
+        "sentence": "Au ___ des années, les habitudes ont changé.",
+        "answer": "fil",
+        "distractors": [
+            "but",
+            "bord",
+            "pli"
+        ],
+        "explanation": "« Au fil de » veut dire « tout au long de ». On le dit du temps comme de l’eau.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "talk-025",
+        "theme": "link",
+        "sentence": "À ___ d’exemple, je citerai la ville de Nantes.",
+        "answer": "titre",
+        "distractors": [
+            "force",
+            "moins",
+            "partir"
+        ],
+        "explanation": "« À titre d’exemple » : une variante soignée de « par exemple ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1308"
+    },
+    {
+        "code": "talk-026",
+        "theme": "link",
+        "sentence": "Il y a deux obstacles, à ___ le temps et l’argent.",
+        "answer": "savoir",
+        "distractors": [
+            "voir",
+            "peine",
+            "partir"
+        ],
+        "explanation": "« À savoir » annonce une liste ou une précision.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0657"
+    },
+    {
+        "code": "talk-027",
+        "theme": "link",
+        "sentence": "Je tiens à ___ que ces chiffres datent de deux ans.",
+        "answer": "préciser",
+        "distractors": [
+            "précipiter",
+            "précéder",
+            "prescrire"
+        ],
+        "explanation": "« Préciser », c’est ajouter un détail exact pour éviter un malentendu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3914"
+    },
+    {
+        "code": "talk-028",
+        "theme": "link",
+        "sentence": "La ville s’étend, ___ dit, la campagne recule.",
+        "answer": "autrement",
+        "distractors": [
+            "notamment",
+            "couramment",
+            "rarement"
+        ],
+        "explanation": "« Autrement dit » annonce une reformulation : la même idée avec d’autres mots.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3315"
+    },
+    {
+        "code": "talk-029",
+        "theme": "link",
+        "sentence": "___, personne n’a vraiment trouvé la solution.",
+        "answer": "Bref",
+        "distractors": [
+            "Vite",
+            "Court",
+            "Petit"
+        ],
+        "explanation": "« Bref » résume ce qui précède. Il passe à l’oral, mais une seule fois dans l’exposé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B2077"
+    },
+    {
+        "code": "talk-030",
+        "theme": "link",
+        "sentence": "Je terminerai en ___ le débat sur l’avenir.",
+        "answer": "ouvrant",
+        "distractors": [
+            "offrant",
+            "couvrant",
+            "souffrant"
+        ],
+        "explanation": "« Ouvrir le débat » : finir sur une question plus large, comme on le fait souvent en conclusion.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0179"
+    },
+    {
+        "code": "talk-031",
+        "theme": "nuance",
+        "sentence": "___, le télétravail fait gagner du temps, mais il isole.",
+        "answer": "Certes",
+        "distractors": [
+            "Malgré",
+            "Quoique",
+            "Outre"
+        ],
+        "explanation": "« Certes… mais » : on accorde un point avant d’en défendre un autre. L’outil principal de la nuance.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1407"
+    },
+    {
+        "code": "talk-032",
+        "theme": "nuance",
+        "sentence": "À mon ___, la loi arrive trop tard.",
+        "answer": "avis",
+        "distractors": [
+            "esprit",
+            "regard",
+            "conseil"
+        ],
+        "explanation": "« À mon avis » donne son opinion simplement. On ne dit pas « à mon avis, je pense que » : c’est dire deux fois la même chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3440"
+    },
+    {
+        "code": "talk-033",
+        "theme": "nuance",
+        "sentence": "Il me ___ que cette solution est trop rapide.",
+        "answer": "semble",
+        "distractors": [
+            "ressemble",
+            "rassemble",
+            "tremble"
+        ],
+        "explanation": "« Il me semble que » permet d’affirmer avec prudence.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1126"
+    },
+    {
+        "code": "talk-034",
+        "theme": "nuance",
+        "sentence": "Cette critique est juste dans une certaine ___.",
+        "answer": "mesure",
+        "distractors": [
+            "taille",
+            "longueur",
+            "hauteur"
+        ],
+        "explanation": "« Dans une certaine mesure » veut dire « en partie ». On accepte l’idée sans l’accepter toute.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
+    },
+    {
+        "code": "talk-035",
+        "theme": "nuance",
+        "sentence": "Je voudrais ___ ce que je viens de dire.",
+        "answer": "nuancer",
+        "distractors": [
+            "financer",
+            "devancer",
+            "renoncer"
+        ],
+        "explanation": "« Nuancer » : rendre un propos moins absolu, plus exact.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0774"
+    },
+    {
+        "code": "talk-036",
+        "theme": "nuance",
+        "sentence": "J’émettrais une ___ sur ce dernier point.",
+        "answer": "réserve",
+        "distractors": [
+            "remise",
+            "retenue",
+            "récolte"
+        ],
+        "explanation": "« Émettre une réserve », c’est dire poliment qu’on n’est pas entièrement d’accord.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2026"
+    },
+    {
+        "code": "talk-037",
+        "theme": "nuance",
+        "sentence": "Je ne ___ pas tout à fait cette opinion.",
+        "answer": "partage",
+        "distractors": [
+            "départage",
+            "découpe",
+            "distribue"
+        ],
+        "explanation": "« Partager une opinion », c’est penser la même chose. « Ne pas partager » est une façon polie de dire non.",
+        "source": "https://www.cnrtl.fr/definition/partager"
+    },
+    {
+        "code": "talk-038",
+        "theme": "nuance",
+        "sentence": "Je vous ___ sur ce point, mais pas sur le reste.",
+        "answer": "rejoins",
+        "distractors": [
+            "remplis",
+            "rattrape",
+            "reviens"
+        ],
+        "explanation": "« Rejoindre quelqu’un sur un point » : être du même avis que lui.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1440"
+    },
+    {
+        "code": "talk-039",
+        "theme": "nuance",
+        "sentence": "Il a sans ___ raison, mais il manque de preuves.",
+        "answer": "doute",
+        "distractors": [
+            "crainte",
+            "faute",
+            "peine"
+        ],
+        "explanation": "« Sans doute » veut dire « probablement ». Pour dire que c’est certain, on dit « sans aucun doute ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3162"
+    },
+    {
+        "code": "talk-040",
+        "theme": "nuance",
+        "sentence": "Ce projet peut réussir, à ___ d’être bien financé.",
+        "answer": "condition",
+        "distractors": [
+            "occasion",
+            "raison",
+            "situation"
+        ],
+        "explanation": "« À condition de » : la chose n’est vraie que si une autre est remplie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "talk-041",
+        "theme": "nuance",
+        "sentence": "C’est utile, du ___ à court terme.",
+        "answer": "moins",
+        "distractors": [
+            "plus",
+            "peu",
+            "mieux"
+        ],
+        "explanation": "« Du moins » limite ce qu’on vient de dire. Ici : à long terme, on ne sait pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
+    },
+    {
+        "code": "talk-042",
+        "theme": "nuance",
+        "sentence": "Il est riche ; il n’est pas heureux pour ___.",
+        "answer": "autant",
+        "distractors": [
+            "tant",
+            "peu",
+            "mieux"
+        ],
+        "explanation": "« Pour autant » veut dire « malgré cela ». Il se place souvent dans une phrase négative.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3201"
+    },
+    {
+        "code": "talk-043",
+        "theme": "nuance",
+        "sentence": "Selon l’enquête, un salarié sur trois ___ dormir mal.",
+        "answer": "dirait",
+        "distractors": [
+            "dirai",
+            "dirais",
+            "dît"
+        ],
+        "explanation": "Le conditionnel sert à rapporter une information sans la garantir soi-même.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3457"
+    },
+    {
+        "code": "talk-044",
+        "theme": "nuance",
+        "sentence": "Cette mesure s’est ___ moins efficace que prévu.",
+        "answer": "avérée",
+        "distractors": [
+            "aérée",
+            "assurée",
+            "arrivée"
+        ],
+        "explanation": "« S’avérer » veut dire « se révéler ». Il se construit avec un adjectif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3408"
+    },
+    {
+        "code": "talk-045",
+        "theme": "nuance",
+        "sentence": "On a ___ à oublier les petites villes.",
+        "answer": "tendance",
+        "distractors": [
+            "habitude",
+            "envie",
+            "coutume"
+        ],
+        "explanation": "« Avoir tendance à » évite de dire « toujours ». On dit bien « avoir l’habitude de » et « avoir envie de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0671"
+    },
+    {
+        "code": "talk-046",
+        "theme": "nuance",
+        "sentence": "Ces bons chiffres sont à ___ : l’emploi baisse encore.",
+        "answer": "tempérer",
+        "distractors": [
+            "temporiser",
+            "tremper",
+            "tempêter"
+        ],
+        "explanation": "« Tempérer » : rendre moins fort, calmer un enthousiasme.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0641"
+    },
+    {
+        "code": "talk-047",
+        "theme": "nuance",
+        "sentence": "Il serait ___ de parler de crise.",
+        "answer": "excessif",
+        "distractors": [
+            "exclusif",
+            "expressif",
+            "explosif"
+        ],
+        "explanation": "« Il serait excessif de » : une façon calme de corriger une exagération.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3248"
+    },
+    {
+        "code": "talk-048",
+        "theme": "nuance",
+        "sentence": "N’___ pas : la situation reste sous contrôle.",
+        "answer": "exagérons",
+        "distractors": [
+            "explorons",
+            "excellons",
+            "exigeons"
+        ],
+        "explanation": "« N’exagérons pas » modère un propos. À l’oral, dites-le avec le sourire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3200"
+    },
+    {
+        "code": "talk-049",
+        "theme": "nuance",
+        "sentence": "Je suis d’accord, ___ l’exemple soit mal choisi.",
+        "answer": "quoique",
+        "distractors": [
+            "puisque",
+            "lorsque",
+            "parce que"
+        ],
+        "explanation": "« Quoique » exprime l’opposition et demande le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0313"
+    },
+    {
+        "code": "talk-050",
+        "theme": "nuance",
+        "sentence": "C’est vrai en ___, mais il faut regarder les causes.",
+        "answer": "partie",
+        "distractors": [
+            "part",
+            "morceau",
+            "pièce"
+        ],
+        "explanation": "« En partie » veut dire « pas totalement ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0783"
+    },
+    {
+        "code": "talk-051",
+        "theme": "nuance",
+        "sentence": "Restons ___ : l’étude ne porte que sur cent personnes.",
+        "answer": "prudents",
+        "distractors": [
+            "prêtés",
+            "pressés",
+            "privés"
+        ],
+        "explanation": "Montrer les limites d’un chiffre, c’est montrer qu’on sait lire un document.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4850"
+    },
+    {
+        "code": "talk-052",
+        "theme": "nuance",
+        "sentence": "Il faut ___ : ce chiffre est le même depuis vingt ans.",
+        "answer": "relativiser",
+        "distractors": [
+            "rentabiliser",
+            "régulariser",
+            "rivaliser"
+        ],
+        "explanation": "« Relativiser », c’est comparer pour rendre à une chose sa juste importance.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1463"
+    },
+    {
+        "code": "talk-053",
+        "theme": "nuance",
+        "sentence": "Tout le monde y gagne, ___ les plus modestes.",
+        "answer": "sauf",
+        "distractors": [
+            "sous",
+            "vers",
+            "entre"
+        ],
+        "explanation": "« Sauf » introduit une exception. Un bon moyen de corriger une généralité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0569"
+    },
+    {
+        "code": "talk-054",
+        "theme": "nuance",
+        "sentence": "Je vous ___ que le calendrier est serré.",
+        "answer": "concède",
+        "distractors": [
+            "conçois",
+            "conseille",
+            "consulte"
+        ],
+        "explanation": "« Concéder que » : reconnaître que l’autre a raison sur un point.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3349"
+    },
+    {
+        "code": "talk-055",
+        "theme": "nuance",
+        "sentence": "Il faut ___ que la méthode a ses limites.",
+        "answer": "reconnaître",
+        "distractors": [
+            "renaître",
+            "remettre",
+            "recruter"
+        ],
+        "explanation": "« Reconnaître » : admettre comme vrai, même contre sa propre thèse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0949"
+    },
+    {
+        "code": "talk-056",
+        "theme": "nuance",
+        "sentence": "Peut-être ___ revoir notre définition du travail.",
+        "answer": "faut-il",
+        "distractors": [
+            "il faut",
+            "faut",
+            "il fallait"
+        ],
+        "explanation": "En langue soignée, « peut-être » en début de phrase demande l’inversion : « peut-être faut-il ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1877"
+    },
+    {
+        "code": "talk-057",
+        "theme": "nuance",
+        "sentence": "À ___ parler, ce n’est pas une interdiction.",
+        "answer": "proprement",
+        "distractors": [
+            "vaguement",
+            "largement",
+            "poliment"
+        ],
+        "explanation": "« À proprement parler » veut dire « au sens exact du mot ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4638"
+    },
+    {
+        "code": "talk-058",
+        "theme": "nuance",
+        "sentence": "Il est difficile de ___ entre ces deux thèses.",
+        "answer": "trancher",
+        "distractors": [
+            "tricher",
+            "tracer",
+            "trembler"
+        ],
+        "explanation": "« Trancher », c’est décider nettement. Dire que c’est difficile, c’est déjà nuancer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1835"
+    },
+    {
+        "code": "talk-059",
+        "theme": "nuance",
+        "sentence": "Cette solution est ___ d’être parfaite.",
+        "answer": "loin",
+        "distractors": [
+            "vers",
+            "hors",
+            "autour"
+        ],
+        "explanation": "« Loin d’être » nie avec élégance : elle n’est pas du tout parfaite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1155"
+    },
+    {
+        "code": "talk-060",
+        "theme": "nuance",
+        "sentence": "Il serait ___ de tout expliquer par l’argent.",
+        "answer": "réducteur",
+        "distractors": [
+            "séducteur",
+            "traducteur",
+            "conducteur"
+        ],
+        "explanation": "« Réducteur » : qui simplifie trop. Un mot précieux pour critiquer une explication unique.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1131"
+    },
+    {
+        "code": "talk-061",
+        "theme": "error",
+        "sentence": "___ les difficultés, le projet avance.",
+        "answer": "Malgré",
+        "distractors": [
+            "Bien que",
+            "Quoique",
+            "Même si"
+        ],
+        "explanation": "« Malgré » est suivi d’un nom. « Bien que », « quoique » et « même si » sont suivis d’une phrase.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
+    },
+    {
+        "code": "talk-062",
+        "theme": "error",
+        "sentence": "Il faut ___ le manque de médecins.",
+        "answer": "pallier",
+        "distractors": [
+            "pallier au",
+            "pallier du",
+            "pallier sur"
+        ],
+        "explanation": "On « pallie » quelque chose, directement, sans « à ».",
+        "source": "https://www.academie-francaise.fr/pallier"
+    },
+    {
+        "code": "talk-063",
+        "theme": "error",
+        "sentence": "Je me rappelle ___ cette émission.",
+        "answer": "très bien",
+        "distractors": [
+            "de",
+            "à",
+            "sur"
+        ],
+        "explanation": "On se « rappelle » quelque chose, sans « de ». Mais on se « souvient de » quelque chose.",
+        "source": "https://www.academie-francaise.fr/se-rappeler-quelque-chose-se-souvenir-de-quelque-chose"
+    },
+    {
+        "code": "talk-064",
+        "theme": "error",
+        "sentence": "Je vais ___ médecin.",
+        "answer": "chez le",
+        "distractors": [
+            "au",
+            "à le",
+            "vers"
+        ],
+        "explanation": "On va « chez » une personne : chez le médecin, chez le coiffeur. « Au » va avec un lieu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1972"
+    },
+    {
+        "code": "talk-065",
+        "theme": "error",
+        "sentence": "Si j’___ su, je serais venu plus tôt.",
+        "answer": "avais",
+        "distractors": [
+            "aurais",
+            "aurai",
+            "ai"
+        ],
+        "explanation": "Après « si » de condition, pas de conditionnel : « si j’avais su ». Une erreur que le jury entend tout de suite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
+    },
+    {
+        "code": "talk-066",
+        "theme": "error",
+        "sentence": "Après qu’il ___ parti, tout s’est calmé.",
+        "answer": "est",
+        "distractors": [
+            "soit",
+            "serait",
+            "sera"
+        ],
+        "explanation": "« Après que » est suivi de l’indicatif, car l’action a vraiment eu lieu.",
+        "source": "https://www.academie-francaise.fr/apres-que"
+    },
+    {
+        "code": "talk-067",
+        "theme": "error",
+        "sentence": "Voici le problème ___ je voulais parler.",
+        "answer": "dont",
+        "distractors": [
+            "que",
+            "duquel de",
+            "où"
+        ],
+        "explanation": "On parle « de » quelque chose, donc « dont ».",
+        "source": "https://www.academie-francaise.fr/cest-le-livre-que-je-te-parle"
+    },
+    {
+        "code": "talk-068",
+        "theme": "error",
+        "sentence": "C’est exactement ___ nous avons besoin.",
+        "answer": "ce dont",
+        "distractors": [
+            "ce que",
+            "ce qui",
+            "dont ce"
+        ],
+        "explanation": "On a besoin « de » quelque chose, donc « ce dont ».",
+        "source": "https://www.academie-francaise.fr/cest-le-livre-que-je-te-parle"
+    },
+    {
+        "code": "talk-069",
+        "theme": "error",
+        "sentence": "C’est un sujet ___ je tiens beaucoup.",
+        "answer": "auquel",
+        "distractors": [
+            "que",
+            "dont",
+            "lequel"
+        ],
+        "explanation": "On tient « à » un sujet : « à » et « lequel » donnent « auquel ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0590"
+    },
+    {
+        "code": "talk-070",
+        "theme": "error",
+        "sentence": "Ce sont des mesures ___ la population s’oppose.",
+        "answer": "auxquelles",
+        "distractors": [
+            "que",
+            "dont",
+            "lesquelles"
+        ],
+        "explanation": "On s’oppose « à » des mesures, donc « auxquelles ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0590"
+    },
+    {
+        "code": "talk-071",
+        "theme": "error",
+        "sentence": "Il a proposé ___ d’accord provisoire.",
+        "answer": "une espèce",
+        "distractors": [
+            "un espèce",
+            "cet espèce",
+            "quel espèce"
+        ],
+        "explanation": "« Espèce » est toujours féminin, même quand le nom qui suit est masculin.",
+        "source": "https://www.academie-francaise.fr/espece"
+    },
+    {
+        "code": "talk-072",
+        "theme": "error",
+        "sentence": "___ des habitants sont contre le projet.",
+        "answer": "La plupart",
+        "distractors": [
+            "La plus part",
+            "Le plupart",
+            "Les plupart"
+        ],
+        "explanation": "« La plupart » s’écrit en deux mots et le verbe se met au pluriel.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2969"
+    },
+    {
+        "code": "talk-073",
+        "theme": "error",
+        "sentence": "Tout le monde ___ d’accord sur ce point.",
+        "answer": "est",
+        "distractors": [
+            "sont",
+            "soient",
+            "étaient"
+        ],
+        "explanation": "« Tout le monde » est au singulier, même s’il désigne beaucoup de gens.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2597"
+    },
+    {
+        "code": "talk-074",
+        "theme": "error",
+        "sentence": "Il faut que nous ___ ensemble.",
+        "answer": "réfléchissions",
+        "distractors": [
+            "réfléchissons",
+            "réfléchirons",
+            "réfléchissent"
+        ],
+        "explanation": "« Il faut que » demande le subjonctif : « que nous réfléchissions ».",
+        "source": "https://www.cnrtl.fr/definition/falloir"
+    },
+    {
+        "code": "talk-075",
+        "theme": "error",
+        "sentence": "Je doute qu’il ___ réussir seul.",
+        "answer": "puisse",
+        "distractors": [
+            "peut",
+            "pourra",
+            "peuvent"
+        ],
+        "explanation": "« Douter que » appelle le subjonctif : « je doute qu’il puisse ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3163"
+    },
+    {
+        "code": "talk-076",
+        "theme": "error",
+        "sentence": "J’espère que vous ___ convaincus.",
+        "answer": "serez",
+        "distractors": [
+            "soyez",
+            "seriez",
+            "fussiez"
+        ],
+        "explanation": "« Espérer que » demande l’indicatif, souvent au futur. Ce n’est pas comme « souhaiter que ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2630"
+    },
+    {
+        "code": "talk-077",
+        "theme": "error",
+        "sentence": "Les petites villes manquent ___ médecins.",
+        "answer": "de",
+        "distractors": [
+            "des",
+            "en",
+            "à"
+        ],
+        "explanation": "On manque « de » quelque chose. Le nom suit sans article : « manquer de temps ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0575"
+    },
+    {
+        "code": "talk-078",
+        "theme": "error",
+        "sentence": "Je m’intéresse ___ histoire des villes.",
+        "answer": "à l’",
+        "distractors": [
+            "de l’",
+            "sur l’",
+            "par l’"
+        ],
+        "explanation": "On « s’intéresse à » quelque chose. Mais on est « intéressé par » quelque chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1674"
+    },
+    {
+        "code": "talk-079",
+        "theme": "error",
+        "sentence": "Les habitants ont participé ___ débat.",
+        "answer": "au",
+        "distractors": [
+            "dans le",
+            "sur le",
+            "le"
+        ],
+        "explanation": "On « participe à » quelque chose : « à » et « le » donnent « au ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0773"
+    },
+    {
+        "code": "talk-080",
+        "theme": "error",
+        "sentence": "Tout dépend ___ budget disponible.",
+        "answer": "du",
+        "distractors": [
+            "au",
+            "sur le",
+            "par le"
+        ],
+        "explanation": "« Dépendre de » : « de » et « le » donnent « du ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1468"
+    },
+    {
+        "code": "talk-081",
+        "theme": "error",
+        "sentence": "Je vais répondre ___ votre question.",
+        "answer": "à",
+        "distractors": [
+            "sur",
+            "de",
+            "par"
+        ],
+        "explanation": "On « répond à » une question, à une personne, à une lettre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1899"
+    },
+    {
+        "code": "talk-082",
+        "theme": "error",
+        "sentence": "Cette mesure aide ___ familles modestes.",
+        "answer": "les",
+        "distractors": [
+            "aux",
+            "à les",
+            "pour les"
+        ],
+        "explanation": "« Aider » se construit directement : aider quelqu’un, sans « à ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0958"
+    },
+    {
+        "code": "talk-083",
+        "theme": "error",
+        "sentence": "Personne n’est capable ___ prédire l’avenir.",
+        "answer": "de",
+        "distractors": [
+            "à",
+            "pour",
+            "en"
+        ],
+        "explanation": "« Capable de » : toujours « de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0588"
+    },
+    {
+        "code": "talk-084",
+        "theme": "error",
+        "sentence": "Les jeunes sont prêts ___ changer leurs habitudes.",
+        "answer": "à",
+        "distractors": [
+            "de",
+            "pour de",
+            "en"
+        ],
+        "explanation": "« Prêt à » veut dire « disposé à ». Ne le confondez pas avec « près de », qui veut dire « sur le point de ».",
+        "source": "https://www.academie-francaise.fr/pret-pres-de"
+    },
+    {
+        "code": "talk-085",
+        "theme": "error",
+        "sentence": "L’accord qui a été ___ hier change tout.",
+        "answer": "signé",
+        "distractors": [
+            "signée",
+            "signer",
+            "signés"
+        ],
+        "explanation": "Avec « être », le participe s’accorde avec le sujet : « l’accord » est masculin singulier.",
+        "source": "https://www.academie-francaise.fr/questions-de-langue#64_strong-em-participe-pass-accord-em-strong"
+    },
+    {
+        "code": "talk-086",
+        "theme": "error",
+        "sentence": "Les décisions que le maire a ___ sont contestées.",
+        "answer": "prises",
+        "distractors": [
+            "pris",
+            "prise",
+            "prendre"
+        ],
+        "explanation": "Avec « avoir », on accorde avec le complément placé avant : « les décisions que ». À l’oral, on entend le z de « prises ».",
+        "source": "https://www.academie-francaise.fr/questions-de-langue#64_strong-em-participe-pass-accord-em-strong"
+    },
+    {
+        "code": "talk-087",
+        "theme": "error",
+        "sentence": "Les erreurs que nous avons ___ nous ont appris beaucoup.",
+        "answer": "faites",
+        "distractors": [
+            "fait",
+            "faite",
+            "faits"
+        ],
+        "explanation": "Le complément « les erreurs » est placé avant : on accorde. À l’oral, on entend « faites ».",
+        "source": "https://www.academie-francaise.fr/questions-de-langue#64_strong-em-participe-pass-accord-em-strong"
+    },
+    {
+        "code": "talk-088",
+        "theme": "error",
+        "sentence": "Plus on attend, ___ la situation s’aggrave.",
+        "answer": "plus",
+        "distractors": [
+            "et le plus",
+            "au plus",
+            "de plus"
+        ],
+        "explanation": "« Plus…, plus… » : les deux parties se répondent, sans rien ajouter entre les deux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "talk-089",
+        "theme": "error",
+        "sentence": "Les uns approuvent, ___ refusent.",
+        "answer": "les autres",
+        "distractors": [
+            "des autres",
+            "autres",
+            "d’autre"
+        ],
+        "explanation": "« Les uns… les autres » : la paire est fixe quand on partage un groupe en deux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3313"
+    },
+    {
+        "code": "talk-090",
+        "theme": "error",
+        "sentence": "Il faut choisir entre la vitesse ___ la qualité.",
+        "answer": "et",
+        "distractors": [
+            "ou",
+            "à",
+            "contre"
+        ],
+        "explanation": "On choisit « entre » une chose « et » une autre, jamais « entre… ou ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1924"
+    },
+    {
+        "code": "talk-091",
+        "theme": "opening",
+        "sentence": "Le sujet est « Faut-il interdire le téléphone à l’école ? ». Quelle première phrase est la meilleure ?",
+        "answer": "Combien de fois avez-vous regardé votre téléphone ce matin ?",
+        "distractors": [
+            "Le téléphone a été inventé il y a longtemps par un homme.",
+            "Bon, alors moi, je vais parler du téléphone, voilà.",
+            "En conclusion, il faut vraiment interdire le téléphone."
+        ],
+        "explanation": "Une question directe réveille l’auditoire et amène le sujet. C’est ce qu’on appelle une accroche.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1867"
+    },
+    {
+        "code": "talk-092",
+        "theme": "opening",
+        "sentence": "Le sujet est le tourisme de masse. Quelle phrase pose la meilleure problématique ?",
+        "answer": "Comment accueillir des visiteurs sans chasser les habitants ?",
+        "distractors": [
+            "Le tourisme est-il pratiqué par beaucoup de personnes ?",
+            "Quels sont les pays les plus visités dans le monde ?",
+            "Est-ce que vous partez souvent en vacances en été ?"
+        ],
+        "explanation": "Une problématique montre une tension entre deux choses. Les autres questions attendent juste un fait ou une habitude.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4380"
+    },
+    {
+        "code": "talk-093",
+        "theme": "opening",
+        "sentence": "Le sujet est le télétravail. Quelle phrase pose la meilleure problématique ?",
+        "answer": "Peut-on travailler loin des autres sans perdre l’esprit d’équipe ?",
+        "distractors": [
+            "Depuis quand le mot « télétravail » existe-t-il en français ?",
+            "Combien de jours par semaine télétravaille-t-on en moyenne ?",
+            "Le télétravail se fait-il plutôt avec un ordinateur portable ?"
+        ],
+        "explanation": "Elle oppose un avantage et un risque : il y a donc quelque chose à discuter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4380"
+    },
+    {
+        "code": "talk-094",
+        "theme": "opening",
+        "sentence": "Quelle phrase annonce clairement un plan ?",
+        "answer": "Je décrirai d’abord les causes, puis je proposerai des solutions.",
+        "distractors": [
+            "Je vais vous parler de beaucoup de choses très intéressantes.",
+            "Il y a énormément à dire sur ce sujet qui me passionne.",
+            "Je ne sais pas encore si je finirai par les solutions ou non."
+        ],
+        "explanation": "Annoncer son plan, c’est dire l’ordre des parties. Le jury sait où vous allez et vous suit mieux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1834"
+    },
+    {
+        "code": "talk-095",
+        "theme": "opening",
+        "sentence": "Quel plan répond le mieux à « Faut-il rendre les musées gratuits ? » ?",
+        "answer": "Les effets de la gratuité, puis ses limites et d’autres solutions",
+        "distractors": [
+            "L’histoire des musées, puis la liste des musées de Paris",
+            "Les tableaux célèbres, puis les sculptures les plus connues",
+            "Les heures d’ouverture, puis le prix des visites guidées"
+        ],
+        "explanation": "Le plan doit répondre à la question posée. Les autres parlent des musées, mais pas de leur gratuité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2693"
+    },
+    {
+        "code": "talk-096",
+        "theme": "opening",
+        "sentence": "Le sujet est « La sobriété numérique ». Que fait-on d’abord ?",
+        "answer": "Expliquer ce que signifie « sobriété numérique »",
+        "distractors": [
+            "Donner tout de suite son avis sur les réseaux sociaux",
+            "Raconter en détail l’histoire de son ordinateur",
+            "Lire à voix haute le premier document en entier"
+        ],
+        "explanation": "On définit les mots du sujet avant d’en discuter. Sinon, chacun parle d’autre chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0802"
+    },
+    {
+        "code": "talk-097",
+        "theme": "opening",
+        "sentence": "Quelle phrase présente le mieux le sujet d’un dossier ?",
+        "answer": "Ces documents posent la question de la place des écrans chez les enfants.",
+        "distractors": [
+            "Ces documents, je les ai lus tout à l’heure et je les ai bien aimés.",
+            "Le premier document est un texte et le deuxième aussi est un texte.",
+            "Les écrans, c’est très mauvais et tout le monde le sait parfaitement."
+        ],
+        "explanation": "On dit le thème commun des documents, sans raconter sa lecture ni donner déjà son avis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3349"
+    },
+    {
+        "code": "talk-098",
+        "theme": "opening",
+        "sentence": "Quelle phrase exprime une position claire ?",
+        "answer": "Je défendrai l’idée que l’essai vaut mieux que l’interdiction.",
+        "distractors": [
+            "Il y a du pour et du contre, chacun pense ce qu’il veut.",
+            "C’est un sujet compliqué sur lequel on peut dire des choses.",
+            "Je n’ai pas vraiment d’idée, mais je vais essayer d’en parler."
+        ],
+        "explanation": "L’exposé doit défendre un point de vue. On peut nuancer, mais il faut choisir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1082"
+    },
+    {
+        "code": "talk-099",
+        "theme": "opening",
+        "sentence": "Quelle phrase fait la meilleure transition entre causes et solutions ?",
+        "answer": "Une fois ces causes connues, que peut-on faire ?",
+        "distractors": [
+            "Voilà, c’était la première partie, maintenant la deuxième.",
+            "Je vais maintenant parler d’autre chose, si vous voulez.",
+            "Bon, ça, c’est fait, on continue avec la suite du plan."
+        ],
+        "explanation": "Une bonne transition rappelle ce qui précède et amène ce qui suit. Elle montre la logique du plan.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1923"
+    },
+    {
+        "code": "talk-100",
+        "theme": "opening",
+        "sentence": "Que doit contenir une bonne conclusion ?",
+        "answer": "La réponse à la question posée au début",
+        "distractors": [
+            "Un nouvel argument gardé pour la fin",
+            "La liste complète des documents lus",
+            "Des excuses pour les fautes de français"
+        ],
+        "explanation": "La conclusion répond à la problématique. Un argument nouveau y arriverait trop tard pour être développé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3408"
+    },
+    {
+        "code": "talk-101",
+        "theme": "opening",
+        "sentence": "Quelle phrase fait la meilleure ouverture de conclusion ?",
+        "answer": "Reste à savoir si nos voisins européens suivront cet exemple.",
+        "distractors": [
+            "Voilà, j’ai fini, je crois que je n’ai plus rien à vous dire.",
+            "Pour finir, je vais vous relire toute mon introduction.",
+            "D’ailleurs, j’ai oublié de vous parler d’un autre document."
+        ],
+        "explanation": "L’ouverture élargit la question vers l’avenir, un autre pays ou un autre domaine.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3408"
+    },
+    {
+        "code": "talk-102",
+        "theme": "opening",
+        "sentence": "Vous dites que les petites librairies résistent. Quel exemple est le plus solide ?",
+        "answer": "Dans mon quartier, deux librairies ont ouvert depuis trois ans.",
+        "distractors": [
+            "Tout le monde sait bien que les librairies résistent très bien.",
+            "Les librairies résistent, parce qu’elles sont très résistantes.",
+            "J’adore les librairies, surtout quand il pleut le dimanche."
+        ],
+        "explanation": "Un exemple est précis : un lieu, un nombre, une date. Les autres phrases affirment ou racontent un goût.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3312"
+    },
+    {
+        "code": "talk-103",
+        "theme": "opening",
+        "sentence": "Que vaut-il mieux écrire sur sa feuille de préparation ?",
+        "answer": "Des mots-clés et l’ordre des idées",
+        "distractors": [
+            "Le texte entier, à lire sans lever les yeux",
+            "Rien du tout, pour paraître plus naturel",
+            "Seulement la phrase de conclusion"
+        ],
+        "explanation": "Avec des mots-clés, on parle en regardant le jury. Un texte rédigé pousse à lire, et la voix devient plate.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0694"
+    },
+    {
+        "code": "talk-104",
+        "theme": "opening",
+        "sentence": "Comment utiliser les documents du dossier pendant l’exposé ?",
+        "answer": "S’en servir pour nourrir ses propres idées",
+        "distractors": [
+            "Les résumer l’un après l’autre, sans rien ajouter",
+            "Ne jamais en parler, pour montrer sa mémoire",
+            "En lire de longs passages à voix haute"
+        ],
+        "explanation": "Un exposé n’est pas un compte rendu. Les documents donnent des faits et des idées pour construire votre point de vue.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2919"
+    },
+    {
+        "code": "talk-105",
+        "theme": "opening",
+        "sentence": "Le sujet est « Les villes sans voitures ». Quelle problématique est trop fermée ?",
+        "answer": "Y a-t-il des villes sans voitures en Europe ?",
+        "distractors": [
+            "Comment se déplacer si la voiture disparaît ?",
+            "Qui gagne et qui perd quand la voiture recule ?",
+            "À quelles conditions une ville peut-elle s’en passer ?"
+        ],
+        "explanation": "On y répond par oui ou par non, et tout est dit. Une problématique doit obliger à réfléchir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4380"
+    },
+    {
+        "code": "talk-106",
+        "theme": "opening",
+        "sentence": "Le sujet est « L’art doit-il être utile ? ». Quelle partie est hors sujet ?",
+        "answer": "La vie amoureuse des peintres célèbres",
+        "distractors": [
+            "Le rôle de l’art pendant les crises",
+            "Le plaisir de regarder sans but précis",
+            "L’art comme moyen de critiquer la société"
+        ],
+        "explanation": "La vie amoureuse des peintres ne dit rien de l’utilité de l’art.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3349"
+    },
+    {
+        "code": "talk-107",
+        "theme": "opening",
+        "sentence": "Le sujet est le gaspillage alimentaire. Quelle accroche est la plus concrète ?",
+        "answer": "Ouvrez votre réfrigérateur : qu’allez-vous jeter ce soir ?",
+        "distractors": [
+            "Le gaspillage alimentaire est un sujet qui parle d’aliments.",
+            "De tout temps, les hommes ont mangé et jeté de la nourriture.",
+            "Je vais vous présenter un exposé sur le thème du gaspillage."
+        ],
+        "explanation": "L’image du réfrigérateur parle à tout le monde. « De tout temps, les hommes » est une formule usée à éviter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1867"
+    },
+    {
+        "code": "talk-108",
+        "theme": "opening",
+        "sentence": "Quelle formule d’introduction est trop vague et trop usée ?",
+        "answer": "Depuis toujours, l’homme se pose des questions.",
+        "distractors": [
+            "Cette semaine encore, la presse en a parlé.",
+            "Une ville voisine vient de voter cette mesure.",
+            "Voici une scène que nous connaissons tous."
+        ],
+        "explanation": "« Depuis toujours, l’homme… » marche avec tous les sujets, donc n’en présente aucun.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2584"
+    },
+    {
+        "code": "talk-109",
+        "theme": "opening",
+        "sentence": "Votre première partie dure sept minutes et la seconde deux. Quel est le problème ?",
+        "answer": "Le plan est déséquilibré",
+        "distractors": [
+            "Le plan est hors sujet",
+            "Le plan n’a pas d’exemple",
+            "Le plan est trop ancien"
+        ],
+        "explanation": "Des parties de longueur proche montrent que chaque idée a été travaillée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2402"
+    },
+    {
+        "code": "talk-110",
+        "theme": "opening",
+        "sentence": "Quelle phrase relie deux documents ?",
+        "answer": "Là où le premier s’inquiète, le second voit une chance.",
+        "distractors": [
+            "Le premier document est court et le second a une photo.",
+            "J’ai préféré le premier document, il est bien écrit.",
+            "Le second document vient après le premier dans le dossier."
+        ],
+        "explanation": "Relier, c’est comparer les idées. La longueur, la photo ou l’ordre des pages ne disent rien du fond.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3201"
+    },
+    {
+        "code": "talk-111",
+        "theme": "opening",
+        "sentence": "Comment citer une étude avec sérieux ?",
+        "answer": "Selon une étude de l’Insee citée dans le dossier…",
+        "distractors": [
+            "J’ai lu quelque part, je ne sais plus où, que…",
+            "Une étude, enfin je crois que c’en était une, dit…",
+            "Il paraît que des gens ont calculé que…"
+        ],
+        "explanation": "On dit qui a fait l’étude et où on l’a trouvée. L’Insee est l’institut national de la statistique.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2303"
+    },
+    {
+        "code": "talk-112",
+        "theme": "opening",
+        "sentence": "Dans quel ordre présente-t-on d’habitude un problème ?",
+        "answer": "Le constat, les causes, puis les solutions",
+        "distractors": [
+            "Les solutions, le constat, puis les causes",
+            "Les causes, les solutions, puis le constat",
+            "La conclusion, les solutions, puis le constat"
+        ],
+        "explanation": "On montre d’abord ce qui se passe, ensuite pourquoi, enfin que faire. Chaque étape prépare la suivante.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0676"
+    },
+    {
+        "code": "talk-113",
+        "theme": "opening",
+        "sentence": "Une partie s’appelle « Les effets sur la santé ». Quelle idée va dedans ?",
+        "answer": "Le bruit empêche de bien dormir",
+        "distractors": [
+            "Les transports coûtent moins cher",
+            "Les magasins ferment plus tôt",
+            "Les loyers montent en banlieue"
+        ],
+        "explanation": "Le sommeil touche à la santé. Les trois autres idées parlent d’argent ou de commerce.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0783"
+    },
+    {
+        "code": "talk-114",
+        "theme": "opening",
+        "sentence": "Pourquoi citer un argument contraire à sa thèse ?",
+        "answer": "Pour y répondre et rendre sa position plus solide",
+        "distractors": [
+            "Pour changer d’avis au milieu de l’exposé",
+            "Pour gagner du temps quand on n’a plus d’idées",
+            "Pour montrer que toutes les opinions se valent"
+        ],
+        "explanation": "Répondre à une objection avant qu’on vous la pose montre que vous avez réfléchi au sujet entier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0025"
+    },
+    {
+        "code": "talk-115",
+        "theme": "opening",
+        "sentence": "Quel titre de partie est le plus parlant ?",
+        "answer": "Une mesure efficace, mais injuste",
+        "distractors": [
+            "Première partie de mon exposé",
+            "Quelques idées sur la mesure",
+            "Des choses à dire en plus"
+        ],
+        "explanation": "Un bon titre contient déjà l’idée. En l’entendant, le jury connaît votre point de vue.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1308"
+    },
+    {
+        "code": "talk-116",
+        "theme": "opening",
+        "sentence": "Quelle question rhétorique convient dans un exposé ?",
+        "answer": "Peut-on vraiment parler de progrès ?",
+        "distractors": [
+            "Vous m’écoutez toujours, là, non ?",
+            "Je peux boire un peu d’eau d’abord ?",
+            "C’est bientôt fini, vous croyez ?"
+        ],
+        "explanation": "Une question rhétorique n’attend pas de réponse : elle fait réfléchir et amène l’idée suivante.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2498"
+    },
+    {
+        "code": "talk-117",
+        "theme": "opening",
+        "sentence": "Quel usage d’un chiffre est le plus clair à l’oral ?",
+        "answer": "Près d’un Français sur trois : un convive sur trois autour de la table.",
+        "distractors": [
+            "Exactement 32,847 % des personnes interrogées en France.",
+            "Un certain nombre, plus ou moins élevé selon les cas.",
+            "Trente-deux virgule huit cent quarante-sept pour cent."
+        ],
+        "explanation": "À l’oral, on arrondit et on donne une image. Personne ne retient trois chiffres après la virgule.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2008"
+    },
+    {
+        "code": "talk-118",
+        "theme": "opening",
+        "sentence": "Vous passez à un exemple. Quelle phrase l’annonce le mieux ?",
+        "answer": "Prenons le cas d’une petite ville du Jura.",
+        "distractors": [
+            "Je vais dire un truc sur une ville, attendez.",
+            "Exemple numéro un de la liste d’exemples.",
+            "Et puis il y a une ville, enfin, voilà quoi."
+        ],
+        "explanation": "« Prenons le cas de » invite l’auditoire à regarder l’exemple avec vous.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0972"
+    },
+    {
+        "code": "talk-119",
+        "theme": "opening",
+        "sentence": "Quelle phrase ne va pas dans une conclusion ?",
+        "answer": "J’ai encore un troisième argument à développer.",
+        "distractors": [
+            "Pour toutes ces raisons, la mesure me paraît utile.",
+            "Nous avons vu que le problème a deux causes.",
+            "Il faudra donc du temps pour changer les habitudes."
+        ],
+        "explanation": "Une conclusion ferme le raisonnement. Un argument de plus aurait dû venir avant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3408"
+    },
+    {
+        "code": "talk-120",
+        "theme": "opening",
+        "sentence": "Quelle phrase distingue bien l’auteur du document et votre avis ?",
+        "answer": "L’auteur y voit un danger. Pour ma part, j’y vois une chance.",
+        "distractors": [
+            "C’est dangereux, enfin lui le dit, et moi aussi peut-être un peu.",
+            "On dit que c’est dangereux et on a sûrement raison de le dire.",
+            "Le document pense que c’est dangereux et le document a raison."
+        ],
+        "explanation": "« L’auteur… pour ma part » sépare nettement les deux voix. Et un document ne « pense » pas, c’est son auteur.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0744"
+    },
+    {
+        "code": "talk-121",
+        "theme": "reply",
+        "sentence": "Vous n’avez pas compris la question du jury. Que dites-vous ?",
+        "answer": "Pourriez-vous reformuler votre question, s’il vous plaît ?",
+        "distractors": [
+            "Quoi ? J’ai rien compris, vous parlez trop vite.",
+            "Votre question n’est pas claire, changez-la.",
+            "Hein ? Vous pouvez répéter, ou pas ?"
+        ],
+        "explanation": "Demander de reformuler est permis et poli. « Quoi ? » et « hein ? » sont familiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1237"
+    },
+    {
+        "code": "talk-122",
+        "theme": "reply",
+        "sentence": "Il vous faut quelques secondes pour réfléchir. Que dites-vous ?",
+        "answer": "C’est une question intéressante. Laissez-moi y réfléchir un instant.",
+        "distractors": [
+            "Alors, euh, attendez, euh, je sais pas, euh, voilà.",
+            "Je préfère ne pas répondre, passez à la question suivante.",
+            "Vous auriez pu me prévenir de cette question avant."
+        ],
+        "explanation": "Une phrase calme vous donne du temps sans silence gênant ni « euh » à répétition.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1202"
+    },
+    {
+        "code": "talk-123",
+        "theme": "reply",
+        "sentence": "Vous n’êtes pas d’accord avec le jury. Que dites-vous ?",
+        "answer": "Je comprends votre point de vue, mais je le vois autrement.",
+        "distractors": [
+            "Vous avez tort, et je peux vous le prouver tout de suite.",
+            "N’importe quoi, ça ne se passe pas du tout comme ça.",
+            "Si vous le dites, c’est vous le professeur après tout."
+        ],
+        "explanation": "On reconnaît l’idée de l’autre, puis on donne la sienne. Le désaccord est bienvenu, l’attaque ne l’est pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3089"
+    },
+    {
+        "code": "talk-124",
+        "theme": "reply",
+        "sentence": "Le jury vous demande un chiffre que vous ignorez. Que dites-vous ?",
+        "answer": "Je n’ai pas le chiffre exact, mais la tendance est à la hausse.",
+        "distractors": [
+            "C’est 47 %, enfin je dis ça au hasard, ne vérifiez pas.",
+            "Ce n’était pas dans le dossier, votre question est injuste.",
+            "Je ne sais pas, je ne sais rien sur ce sujet, désolé."
+        ],
+        "explanation": "On reconnaît honnêtement la limite, puis on apporte ce qu’on sait. Inventer un chiffre est risqué.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0671"
+    },
+    {
+        "code": "talk-125",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Vous êtes contre le progrès, alors ? » Comment corriger ?",
+        "answer": "Ce n’est pas tout à fait ce que je voulais dire. Je précise.",
+        "distractors": [
+            "Vous n’avez rien écouté, je n’ai jamais dit une chose pareille.",
+            "Oui, si vous voulez, je suis contre le progrès, en effet.",
+            "Peu importe, chacun comprend mes phrases comme il l’entend."
+        ],
+        "explanation": "On corrige sans accuser l’autre d’avoir mal écouté, puis on redit son idée plus clairement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3914"
+    },
+    {
+        "code": "talk-126",
+        "theme": "reply",
+        "sentence": "Le jury demande : « Auriez-vous un exemple ? » Quelle réponse est la meilleure ?",
+        "answer": "Oui, à Grenoble, les affiches publicitaires ont reculé en ville.",
+        "distractors": [
+            "Oui, il y en a énormément, on en voit partout tous les jours.",
+            "Un exemple de quoi ? Je crois que mon idée était déjà claire.",
+            "Non, mais je peux vous répéter mon argument, si vous voulez."
+        ],
+        "explanation": "Un exemple a un lieu, un fait, un moment. « Il y en a partout » n’en donne aucun.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3312"
+    },
+    {
+        "code": "talk-127",
+        "theme": "reply",
+        "sentence": "Le jury demande : « Pourquoi ce choix ? » Quelle réponse répond vraiment ?",
+        "answer": "Parce qu’il touche d’abord les familles les plus modestes.",
+        "distractors": [
+            "J’ai fait ce choix quand j’ai préparé mon exposé ce matin.",
+            "C’est un choix que beaucoup de personnes font aussi.",
+            "Je vous remercie pour cette question sur mon choix."
+        ],
+        "explanation": "À « pourquoi », on répond par une cause. Les autres phrases disent quand, qui, ou ne disent rien.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
+    },
+    {
+        "code": "talk-128",
+        "theme": "reply",
+        "sentence": "Le jury vous oppose un bon argument. Quelle réponse est la plus solide ?",
+        "answer": "Vous avez raison sur ce point, mais cela ne change pas le fond.",
+        "distractors": [
+            "Ah oui, c’est vrai, alors tout mon exposé est faux.",
+            "Votre argument ne compte pas, je garde mon avis.",
+            "Je n’avais pas prévu cet argument, passons à la suite."
+        ],
+        "explanation": "Accorder un point ne fait pas perdre le débat. On montre qu’on sait écouter et garder sa ligne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3376"
+    },
+    {
+        "code": "talk-129",
+        "theme": "reply",
+        "sentence": "Vous avez perdu le fil. Que dites-vous ?",
+        "answer": "Je reprends mon idée : je parlais des conséquences.",
+        "distractors": [
+            "Oh là là, je suis nul, j’ai complètement tout oublié.",
+            "Bon, tant pis, on va s’arrêter là, c’est mieux comme ça.",
+            "C’est de votre faute, vous m’avez regardé bizarrement."
+        ],
+        "explanation": "« Je reprends mon idée » vous remet sur les rails. Tout le monde perd le fil, l’important est de repartir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "talk-130",
+        "theme": "reply",
+        "sentence": "Le mot « embouteillage » vous échappe. Que faites-vous ?",
+        "answer": "Vous dites : « ces longues files de voitures arrêtées »",
+        "distractors": [
+            "Vous dites le mot dans votre langue et vous continuez",
+            "Vous gardez le silence jusqu’à ce que le mot revienne",
+            "Vous abandonnez votre idée et vous changez de sujet"
+        ],
+        "explanation": "Expliquer un mot avec d’autres mots s’appelle une périphrase. Cela montre votre aisance en français.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1583"
+    },
+    {
+        "code": "talk-131",
+        "theme": "reply",
+        "sentence": "Le jury vous interrompt. Que faites-vous ?",
+        "answer": "Vous l’écoutez, vous répondez, puis vous reprenez votre idée",
+        "distractors": [
+            "Vous parlez plus fort pour pouvoir finir votre phrase",
+            "Vous lui faites remarquer qu’on ne coupe pas la parole",
+            "Vous vous taisez et vous attendez la fin de l’épreuve"
+        ],
+        "explanation": "L’échange fait partie de l’épreuve. On répond avec souplesse sans perdre son plan.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1771"
+    },
+    {
+        "code": "talk-132",
+        "theme": "reply",
+        "sentence": "Vous avez dit « la problème » et vous entendez votre faute. Que faites-vous ?",
+        "answer": "Vous corrigez d’un mot, puis vous continuez",
+        "distractors": [
+            "Vous vous excusez longuement auprès du jury",
+            "Vous reprenez l’exposé depuis le début",
+            "Vous demandez au jury si c’était une faute"
+        ],
+        "explanation": "Se corriger soi-même est une qualité. Un mot suffit : « le problème ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1930"
+    },
+    {
+        "code": "talk-133",
+        "theme": "reply",
+        "sentence": "Le jury demande votre avis personnel. Quelle réponse convient ?",
+        "answer": "Pour ma part, je pense que la gratuité est une bonne piste.",
+        "distractors": [
+            "Je n’ai pas le droit de donner mon avis dans un examen.",
+            "Mon avis, c’est exactement celui du premier document.",
+            "Les gens pensent en général des choses très différentes."
+        ],
+        "explanation": "On vous demande une position personnelle. « Pour ma part » l’introduit nettement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0744"
+    },
+    {
+        "code": "talk-134",
+        "theme": "reply",
+        "sentence": "Le jury demande : « Et si la loi était refusée ? » Quelle réponse est correcte ?",
+        "answer": "Dans ce cas, les villes devraient agir seules.",
+        "distractors": [
+            "Dans ce cas, les villes doivent agi seules.",
+            "Dans ce cas, les villes auraient agir seules.",
+            "Dans ce cas, les villes devrait agir seules."
+        ],
+        "explanation": "La question est une hypothèse, on répond au conditionnel : « devraient », au pluriel comme « les villes ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H1407"
+    },
+    {
+        "code": "talk-135",
+        "theme": "reply",
+        "sentence": "Quelle réponse ferme la discussion, et donc est à éviter ?",
+        "answer": "Oui, c’est ça.",
+        "distractors": [
+            "Oui, et j’ajouterais un autre point.",
+            "Oui, surtout dans les petites villes.",
+            "Oui, même si cela prendra du temps."
+        ],
+        "explanation": "Une réponse de trois mots ne montre rien de votre français. Développez toujours un peu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2202"
+    },
+    {
+        "code": "talk-136",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Les jeunes ne lisent plus. » Quelle réponse est la plus fine ?",
+        "answer": "Tous les jeunes ne se ressemblent pas : beaucoup lisent autrement.",
+        "distractors": [
+            "C’est vrai, les jeunes ne lisent plus du tout, c’est terrible.",
+            "C’est faux, tous les jeunes lisent énormément chaque jour.",
+            "Les vieux non plus ne lisent pas, ils regardent la télévision."
+        ],
+        "explanation": "On refuse la généralité sans tomber dans la généralité contraire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0484"
+    },
+    {
+        "code": "talk-137",
+        "theme": "reply",
+        "sentence": "Le jury vous provoque : « Votre solution est naïve, non ? » Que dites-vous ?",
+        "answer": "Elle peut sembler simple, mais elle a déjà fonctionné ailleurs.",
+        "distractors": [
+            "C’est vous qui êtes naïf si vous ne voyez pas l’intérêt.",
+            "Oui, elle est naïve, j’aurais dû en trouver une meilleure.",
+            "Je ne répondrai pas à une question posée sur ce ton."
+        ],
+        "explanation": "Une provocation du jury teste votre calme. On garde le sourire et on répond par un fait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4837"
+    },
+    {
+        "code": "talk-138",
+        "theme": "reply",
+        "sentence": "Le jury demande : « Qu’entendez-vous par \"ville durable\" ? » Que veut-il ?",
+        "answer": "La définition que vous donnez à ces mots",
+        "distractors": [
+            "Le nom d’une ville que vous connaissez",
+            "Le son que vous entendez dans cette ville",
+            "La traduction de ces mots en anglais"
+        ],
+        "explanation": "« Qu’entendez-vous par… ? » veut dire « que voulez-vous dire par… ? ». Rien à voir avec les oreilles.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1839"
+    },
+    {
+        "code": "talk-139",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Pourriez-vous développer ? » Que veut-il ?",
+        "answer": "Que vous alliez plus loin dans votre idée",
+        "distractors": [
+            "Que vous répétiez la même phrase plus fort",
+            "Que vous passiez vite à la partie suivante",
+            "Que vous arrêtiez de parler de ce sujet"
+        ],
+        "explanation": "« Développer » une idée, c’est l’expliquer davantage, avec des raisons et des exemples.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2202"
+    },
+    {
+        "code": "talk-140",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Si je vous suis bien, vous proposez une taxe. » Que fait-il ?",
+        "answer": "Il vérifie qu’il a bien compris",
+        "distractors": [
+            "Il vous annonce qu’il vous accompagne",
+            "Il vous reproche d’aller trop vite",
+            "Il propose lui-même une taxe"
+        ],
+        "explanation": "« Si je vous suis bien » veut dire « si je comprends bien ». À vous de confirmer ou de préciser.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3347"
+    },
+    {
+        "code": "talk-141",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Je me fais l’avocat du diable. » Que veut-il dire ?",
+        "answer": "Il défend l’idée contraire pour vous faire réagir",
+        "distractors": [
+            "Il est en colère contre vos arguments",
+            "Il travaille dans un tribunal pendant la semaine",
+            "Il trouve que votre exposé est mauvais"
+        ],
+        "explanation": "« Se faire l’avocat du diable » : défendre une position sans y croire, pour tester celle de l’autre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3456"
+    },
+    {
+        "code": "talk-142",
+        "theme": "reply",
+        "sentence": "Le jury dit : « N’est-ce pas contradictoire ? » Comment répondre au mieux ?",
+        "answer": "En apparence seulement : l’un vaut à court terme, l’autre à long terme.",
+        "distractors": [
+            "Oui, je me contredis souvent, c’est un défaut que j’ai depuis toujours.",
+            "Non, ce n’est pas contradictoire, parce que ça ne l’est pas du tout.",
+            "Je ne vois pas de quoi vous parlez, mon exposé est très clair."
+        ],
+        "explanation": "On explique pourquoi les deux idées tiennent ensemble. Dire « non » sans raison ne convainc personne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3876"
+    },
+    {
+        "code": "talk-143",
+        "theme": "reply",
+        "sentence": "Le jury demande : « Et dans votre pays ? » Quelle réponse est la plus riche ?",
+        "answer": "Chez nous, la loi existe déjà, mais elle est peu appliquée.",
+        "distractors": [
+            "Chez nous, c’est pareil, enfin, à peu près comme ici.",
+            "Mon pays est très beau et on y mange vraiment bien.",
+            "Je préfère parler de la France, c’est plus simple."
+        ],
+        "explanation": "Une comparaison précise enrichit l’échange. « C’est pareil » ne donne rien à discuter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3201"
+    },
+    {
+        "code": "talk-144",
+        "theme": "reply",
+        "sentence": "Quelle réponse dit un accord total ?",
+        "answer": "Je suis entièrement de votre avis.",
+        "distractors": [
+            "Je suis assez partagé là-dessus.",
+            "Je vous suis jusqu’à un certain point.",
+            "Je n’en suis pas si sûr que vous."
+        ],
+        "explanation": "« Entièrement » ne laisse pas de doute. « Partagé » veut dire hésitant entre deux avis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3440"
+    },
+    {
+        "code": "talk-145",
+        "theme": "reply",
+        "sentence": "Quelle réponse exprime poliment un désaccord ?",
+        "answer": "Permettez-moi d’en douter.",
+        "distractors": [
+            "Je n’y vois aucun inconvénient.",
+            "Je n’aurais pas dit mieux.",
+            "Cela tombe sous le sens."
+        ],
+        "explanation": "« Permettez-moi d’en douter » : je n’y crois pas. Les trois autres expriment un accord.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3163"
+    },
+    {
+        "code": "talk-146",
+        "theme": "reply",
+        "sentence": "Le jury dit : « Cela va de soi, non ? » Que pense-t-il ?",
+        "answer": "Que l’idée est évidente",
+        "distractors": [
+            "Que l’idée est égoïste",
+            "Que l’idée est dépassée",
+            "Que l’idée est dangereuse"
+        ],
+        "explanation": "« Cela va de soi » veut dire « c’est évident ». À vous de montrer que ce n’est pas si simple.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1934"
+    },
+    {
+        "code": "talk-147",
+        "theme": "reply",
+        "sentence": "Quelle phrase montre une hésitation réfléchie ?",
+        "answer": "Je suis partagé : l’idée est juste, son prix m’inquiète.",
+        "distractors": [
+            "Bof, ça dépend, je ne sais pas trop quoi en penser.",
+            "Ça m’est égal, faites comme vous voulez, vraiment.",
+            "Peut-être que oui, peut-être que non, on verra bien."
+        ],
+        "explanation": "Hésiter est permis si l’on dit entre quoi et quoi. Les autres phrases ne donnent aucune raison.",
+        "source": "https://www.cnrtl.fr/definition/partager"
+    },
+    {
+        "code": "talk-148",
+        "theme": "reply",
+        "sentence": "L’échange se termine. Que dites-vous ?",
+        "answer": "Je vous remercie de votre attention.",
+        "distractors": [
+            "Bon ben voilà, salut, à la prochaine.",
+            "Alors, j’ai réussi ou pas, finalement ?",
+            "C’est tout, je peux y aller maintenant ?"
+        ],
+        "explanation": "Une formule courte et polie. On dit « remercier de » ou « remercier pour » : les deux sont corrects.",
+        "source": "https://www.cnrtl.fr/definition/remercier"
+    },
+    {
+        "code": "talk-149",
+        "theme": "reply",
+        "sentence": "Le jury pose une question loin de votre sujet. Que faites-vous ?",
+        "answer": "Vous répondez brièvement, puis vous la reliez à votre thème",
+        "distractors": [
+            "Vous dites au jury que sa question est hors sujet",
+            "Vous faites semblant de ne pas l’avoir entendue",
+            "Vous récitez de nouveau la fin de votre exposé"
+        ],
+        "explanation": "Relier une question inattendue à son thème montre de la souplesse, une qualité attendue dans un débat.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2497"
+    },
+    {
+        "code": "talk-150",
+        "theme": "reply",
+        "sentence": "Vous voulez redire votre idée centrale. Quelle phrase convient ?",
+        "answer": "J’insiste sur ce point, car tout le reste en dépend.",
+        "distractors": [
+            "Je l’ai déjà dit trois fois, mais vous n’écoutez pas.",
+            "Comme je dis toujours à mes amis, c’est comme ça.",
+            "Bref, vous avez compris, je ne vais pas recommencer."
+        ],
+        "explanation": "« J’insiste sur » met en valeur, et la raison donnée justifie la répétition.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1472"
+    },
+    {
+        "code": "talk-151",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « J’ai trop la flemme. » Comment le dire devant un jury ?",
+        "answer": "Je manque de motivation.",
+        "distractors": [
+            "J’ai grave pas envie.",
+            "Je suis une grosse feignasse.",
+            "Ça me saoule, en fait."
+        ],
+        "explanation": "« Avoir la flemme » est familier : très courant entre amis, à éviter devant un jury.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0973"
+    },
+    {
+        "code": "talk-152",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « C’est chelou, ton truc. » Comment le dire devant un jury ?",
+        "answer": "Votre idée est surprenante.",
+        "distractors": [
+            "Votre idée est zarbi.",
+            "Votre machin est louche.",
+            "C’est space, votre idée."
+        ],
+        "explanation": "« Chelou » est le mot « louche » en verlan, l’argot qui inverse les syllabes. « Zarbi » vient de « bizarre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1246"
+    },
+    {
+        "code": "talk-153",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « Il s’est planté. » Comment le dire devant un jury ?",
+        "answer": "Il s’est trompé.",
+        "distractors": [
+            "Il s’est gouré.",
+            "Il s’est vautré.",
+            "Il a foiré."
+        ],
+        "explanation": "« Se planter » et « se gourer » sont familiers. « Se tromper » convient partout.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2749"
+    },
+    {
+        "code": "talk-154",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « Ça craint. » Comment le dire devant un jury ?",
+        "answer": "La situation est inquiétante.",
+        "distractors": [
+            "La situation est pourrie.",
+            "C’est la cata, cette situation.",
+            "C’est chaud, comme situation."
+        ],
+        "explanation": "Entre amis, « ça craint » veut dire « c’est mauvais » ou « c’est dangereux ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4767"
+    },
+    {
+        "code": "talk-155",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « J’en ai marre. » Comment le dire devant un jury ?",
+        "answer": "Je suis lassé de cette situation.",
+        "distractors": [
+            "J’en ai ras le bol de cette situation.",
+            "J’en ai ma claque de cette situation.",
+            "Cette situation me gonfle."
+        ],
+        "explanation": "« En avoir marre » se dit tous les jours, mais reste familier. « Lassé » est neutre et précis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1201"
+    },
+    {
+        "code": "talk-156",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « Laisse tomber. » Que veut-il dire ?",
+        "answer": "N’y pense plus",
+        "distractors": [
+            "Pose ça par terre",
+            "Fais attention à toi",
+            "Aide-moi à porter"
+        ],
+        "explanation": "« Laisser tomber », au sens figuré, veut dire abandonner. On dit aussi « tant pis ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1379"
+    },
+    {
+        "code": "talk-157",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « Tu m’étonnes ! » Que veut-il dire ?",
+        "answer": "C’est évident, je te comprends",
+        "distractors": [
+            "Je suis très surpris par ça",
+            "Je ne te crois pas du tout",
+            "Tu me fais vraiment peur"
+        ],
+        "explanation": "Dans la conversation, la formule est ironique : justement, on n’est pas étonné du tout.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2947"
+    },
+    {
+        "code": "talk-158",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « Ça marche. » Que veut-il dire ?",
+        "answer": "D’accord",
+        "distractors": [
+            "Allons à pied",
+            "C’est réparé",
+            "J’arrive bientôt"
+        ],
+        "explanation": "« Ça marche » veut dire « d’accord » entre amis. Devant un jury, dites « très bien » ou « entendu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1056"
+    },
+    {
+        "code": "talk-159",
+        "theme": "oral",
+        "sentence": "Votre ami dit : « T’inquiète. » Quelle forme convient devant un jury ?",
+        "answer": "Ne vous inquiétez pas.",
+        "distractors": [
+            "Ne t’inquiète.",
+            "Vous inquiétez.",
+            "T’inquiète pas, hein."
+        ],
+        "explanation": "À l’oral familier, on fait tomber le « ne » et même le « pas ». Devant un jury, on garde la négation entière.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1409"
+    },
+    {
+        "code": "talk-160",
+        "theme": "oral",
+        "sentence": "Quelle phrase garde la négation complète ?",
+        "answer": "Je ne sais pas encore.",
+        "distractors": [
+            "Je sais pas encore.",
+            "J’sais pas encore.",
+            "Chais pas encore."
+        ],
+        "explanation": "Entre amis, presque tout le monde oublie le « ne ». Dans un exposé, le garder montre que vous maîtrisez les deux registres.",
+        "source": "https://www.academie-francaise.fr/hesitez-pas-utiliser-une-negation-complete"
+    },
+    {
+        "code": "talk-161",
+        "theme": "oral",
+        "sentence": "Quelle phrase convient devant un jury ?",
+        "answer": "Il y a deux raisons à ce refus.",
+        "distractors": [
+            "Y a deux raisons à ce refus.",
+            "Ya genre deux raisons à ça.",
+            "Deux raisons, quoi, à ce refus."
+        ],
+        "explanation": "« Y a » pour « il y a » s’entend tout le temps, mais pas dans une langue soignée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3461"
+    },
+    {
+        "code": "talk-162",
+        "theme": "oral",
+        "sentence": "Quel petit mot faut-il éviter dans « C’est, genre, un vrai problème » ?",
+        "answer": "genre",
+        "distractors": [
+            "vrai",
+            "un",
+            "problème"
+        ],
+        "explanation": "« Genre » sert ici de béquille, comme « du coup » ou « voilà ». Trop répétés, ces mots fatiguent l’auditoire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0530"
+    },
+    {
+        "code": "talk-163",
+        "theme": "oral",
+        "sentence": "Que faire à la place d’un « euh » ?",
+        "answer": "Une courte pause silencieuse",
+        "distractors": [
+            "Un petit rire nerveux",
+            "Un claquement de langue",
+            "Un coup sur la table"
+        ],
+        "explanation": "Une pause d’une ou deux secondes paraît longue à celui qui parle, mais très naturelle à celui qui écoute.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1065"
+    },
+    {
+        "code": "talk-164",
+        "theme": "oral",
+        "sentence": "Le jury fronce les sourcils parce que vous parlez trop vite. Que faites-vous ?",
+        "answer": "Vous ralentissez et vous articulez",
+        "distractors": [
+            "Vous accélérez pour finir plus tôt",
+            "Vous parlez beaucoup plus bas",
+            "Vous lisez la suite sur la feuille"
+        ],
+        "explanation": "Le « débit » est la vitesse de la parole. Un débit calme laisse le temps de comprendre et de choisir ses mots.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0203"
+    },
+    {
+        "code": "talk-165",
+        "theme": "oral",
+        "sentence": "« Avoir le trac », c’est…",
+        "answer": "avoir peur avant de parler en public",
+        "distractors": [
+            "avoir oublié sa feuille à la maison",
+            "avoir une voix forte et assurée",
+            "avoir déjà préparé son exposé"
+        ],
+        "explanation": "Le « trac » est la peur des comédiens avant d’entrer en scène. Même les plus grands le connaissent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1714"
+    },
+    {
+        "code": "talk-166",
+        "theme": "oral",
+        "sentence": "« Avoir un trou de mémoire », c’est…",
+        "answer": "oublier soudain ce qu’on allait dire",
+        "distractors": [
+            "se rappeler un très vieux souvenir",
+            "avoir mal à la tête après un examen",
+            "apprendre un texte trop rapidement"
+        ],
+        "explanation": "On dit aussi, familièrement, « j’ai un trou ». Une respiration, et l’idée revient souvent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T2514"
+    },
+    {
+        "code": "talk-167",
+        "theme": "oral",
+        "sentence": "Au théâtre, « souffler » une réplique, c’est…",
+        "answer": "la dire tout bas à l’acteur qui l’a oubliée",
+        "distractors": [
+            "la dire très fort pour le dernier rang",
+            "la supprimer parce qu’elle est trop longue",
+            "l’écrire sur une grande affiche"
+        ],
+        "explanation": "C’est le métier du souffleur, caché près de la scène. Pendant un examen, bien sûr, c’est interdit !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2229"
+    },
+    {
+        "code": "talk-168",
+        "theme": "oral",
+        "sentence": "« Improviser », c’est…",
+        "answer": "parler sans avoir préparé son texte",
+        "distractors": [
+            "parler plus fort que tout le monde",
+            "parler une langue qu’on ne connaît pas",
+            "parler à la place de quelqu’un"
+        ],
+        "explanation": "Le débat demande d’improviser un peu. Les formules apprises par cœur servent justement à ça.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0498"
+    },
+    {
+        "code": "talk-169",
+        "theme": "oral",
+        "sentence": "« Avoir un mot sur le bout de la langue », c’est…",
+        "answer": "le connaître, mais ne pas le retrouver",
+        "distractors": [
+            "le prononcer avec un fort accent",
+            "le répéter plusieurs fois par erreur",
+            "le dire trop vite et le regretter"
+        ],
+        "explanation": "Ça arrive aussi dans sa langue maternelle. La solution : expliquer le mot avec d’autres mots.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1888"
+    },
+    {
+        "code": "talk-170",
+        "theme": "oral",
+        "sentence": "« Prendre la parole », c’est…",
+        "answer": "commencer à parler devant les autres",
+        "distractors": [
+            "empêcher quelqu’un de parler",
+            "répéter les mots d’une autre personne",
+            "promettre de garder un secret"
+        ],
+        "explanation": "On « prend », on « demande », on « donne » et on « coupe » la parole.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0708"
+    },
+    {
+        "code": "talk-171",
+        "theme": "oral",
+        "sentence": "« Couper la parole » à quelqu’un, c’est…",
+        "answer": "l’interrompre pendant qu’il parle",
+        "distractors": [
+            "le traduire dans une autre langue",
+            "l’aider à finir son discours",
+            "le remercier après son discours"
+        ],
+        "explanation": "Dans un débat poli, on attend la fin de la phrase, ou on dit « permettez-moi de vous interrompre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0708"
+    },
+    {
+        "code": "talk-172",
+        "theme": "oral",
+        "sentence": "« Tourner autour du pot », c’est…",
+        "answer": "ne pas dire franchement ce qu’on veut",
+        "distractors": [
+            "répéter un exposé avant l’examen",
+            "marcher sur scène pendant qu’on parle",
+            "répondre trop vite aux questions"
+        ],
+        "explanation": "Le contraire : « aller droit au but ». C’est ce qu’on attend d’une réponse au jury.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3650"
+    },
+    {
+        "code": "talk-173",
+        "theme": "oral",
+        "sentence": "« Aller droit au but », c’est…",
+        "answer": "dire tout de suite l’essentiel",
+        "distractors": [
+            "marquer beaucoup de points",
+            "arriver en avance à l’examen",
+            "suivre le plan sans le changer"
+        ],
+        "explanation": "Une réponse au jury commence par l’idée principale, puis vient l’explication.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B2476"
+    },
+    {
+        "code": "talk-174",
+        "theme": "oral",
+        "sentence": "« Être à l’aise à l’oral », c’est…",
+        "answer": "parler facilement et sans gêne",
+        "distractors": [
+            "parler assis dans un fauteuil",
+            "parler de sujets sans importance",
+            "parler sans jamais faire de faute"
+        ],
+        "explanation": "« À l’aise » veut dire détendu. On peut être à l’aise et faire quelques fautes.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1032"
+    },
+    {
+        "code": "talk-175",
+        "theme": "oral",
+        "sentence": "Quelle différence entre « convaincre » et « persuader » ?",
+        "answer": "On convainc par la raison, on persuade plutôt par les émotions",
+        "distractors": [
+            "On convainc une seule personne, on persuade tout un public",
+            "On convainc à l’écrit, on persuade seulement à l’oral",
+            "On convainc un ami, on persuade quelqu’un qu’on ne connaît pas"
+        ],
+        "explanation": "La différence est utile en rhétorique. Dans la vie courante, les deux mots se remplacent souvent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4072"
+    },
+    {
+        "code": "talk-176",
+        "theme": "oral",
+        "sentence": "Comment s’adresse-t-on au jury ?",
+        "answer": "Avec « vous »",
+        "distractors": [
+            "Avec « tu »",
+            "Avec « on »",
+            "Avec « toi »"
+        ],
+        "explanation": "On « vouvoie » les personnes qu’on ne connaît pas ou dans une situation officielle.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1242"
+    },
+    {
+        "code": "talk-177",
+        "theme": "oral",
+        "sentence": "Dans « les enjeux », comment se fait la liaison ?",
+        "answer": "On entend « lé-z-enjeux »",
+        "distractors": [
+            "On entend « lé-t-enjeux »",
+            "On entend « lé-n-enjeux »",
+            "On n’entend aucune liaison"
+        ],
+        "explanation": "Le s de « les » se prononce z devant une voyelle. Cette liaison est obligatoire.",
+        "source": "https://www.academie-francaise.fr/questions-de-langue#47_strong-em-liaisons-em-strong"
+    },
+    {
+        "code": "talk-178",
+        "theme": "oral",
+        "sentence": "Devant quel mot n’y a-t-il pas de liaison après « les » ?",
+        "answer": "héros",
+        "distractors": [
+            "hommes",
+            "histoires",
+            "habitants"
+        ],
+        "explanation": "Le h de « héros » est aspiré : on dit « les héros » sans z. Avec la liaison, on entendrait « les zéros ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0576"
+    },
+    {
+        "code": "talk-179",
+        "theme": "oral",
+        "sentence": "Où regarder pendant l’exposé ?",
+        "answer": "Le jury, avec de brefs coups d’œil à ses notes",
+        "distractors": [
+            "Ses notes, sans jamais lever la tête",
+            "Le plafond, pour mieux se concentrer",
+            "La porte, en attendant de pouvoir sortir"
+        ],
+        "explanation": "Le regard garde le contact et vous montre si l’on vous suit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1292"
+    },
+    {
+        "code": "talk-180",
+        "theme": "oral",
+        "sentence": "Votre ami vous dit « Merde ! » juste avant votre examen. Pourquoi ?",
+        "answer": "Il vous souhaite bonne chance",
+        "distractors": [
+            "Il est fâché contre vous",
+            "Il a oublié son propre examen",
+            "Il pense que vous allez échouer"
+        ],
+        "explanation": "C’est une tradition venue du théâtre : dire « bonne chance » porterait malheur. Le mot reste grossier, gardez-le pour les proches.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1779"
+    }
+]
