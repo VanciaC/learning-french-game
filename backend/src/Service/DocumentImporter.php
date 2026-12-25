@@ -4,7 +4,7 @@ namespace App\Service;
 
 use App\Entity\Document;
 use App\Repository\DocumentRepository;
-use App\ValueObject\Recording;
+use App\ValueObject\Publication;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -30,13 +30,13 @@ final readonly class DocumentImporter
 
         foreach (glob($this->directory.'/*/*.json') as $file) {
             foreach (json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) as $row) {
-                $recording = isset($row['recording']) ? Recording::fromArray($row['recording']) : null;
+                $publication = isset($row['publication']) ? Publication::fromArray($row['publication']) : null;
                 $document = $this->documents->findOneBy(['code' => $row['code']]);
 
                 if ($document) {
-                    $document->rewrite($row['title'], $row['genre'], $row['paragraphs'], $recording);
+                    $document->rewrite($row['title'], $row['genre'], $row['paragraphs'], $publication);
                 } else {
-                    $document = new Document($row['code'], $row['title'], $row['genre'], $row['paragraphs'], $recording);
+                    $document = new Document($row['code'], $row['title'], $row['genre'], $row['paragraphs'], $publication);
                     $this->em->persist($document);
                 }
 

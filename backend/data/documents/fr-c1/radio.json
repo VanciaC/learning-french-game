@@ -7,7 +7,7 @@
             "Isabelle Carrère : Ce sont les mêmes qui nous rappellent quelque temps après : bah, l’ordinateur ne marche pas. Ah bon ? Il marchait quand on te l’a donné, pourtant. Oui, mais là, ça marche plus. Bah, qu’est-ce qui ne fonctionne pas ? Bah, là, c’est le clavier. On essaie de comprendre, et finalement : les chiffres, là, en haut, ils s’écrivent pas. Ah. Et comment tu fais pour taper les chiffres ? Un silence, dans lequel j’entends : en fait, elle est stupide, elle, pourquoi elle me demande ça ? Je tape sur la touche ! Et j’insiste : mais tu frappes juste, par exemple, sur le zéro ? Bah oui ! Et ça ne donne pas un zéro, ça donne un « à ». Vous voyez la suite.",
             "Isabelle Carrère : On n’avait pas dit comment utiliser le clavier. Maintenant, on vérifie systématiquement que les personnes le savent. Bref, en tout cas, ils et elles nous demandent de leur donner des réponses toutes faites, des codes pour arriver, vite, à ce qu’il leur faut faire. Pas le temps de comprendre comment ça marche, et pourquoi tel élément a été conçu ainsi plutôt qu’autrement."
         ],
-        "recording": {
+        "publication": {
             "file": "show-01.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 13 avril 2021",
             "license": "Art Libre 1.3",
@@ -23,7 +23,7 @@
             "Emmanuel Charpentier : Donc Booky en a un, elle est assez contente, et son père aussi. Moi, je pense acheter la prochaine génération. Et elle a déjà cassé l’écran, oui, je la regarde… Oui, bon, je dirai pas combien de fois, mais trop de fois. Et elle l’a réparé elle-même. Donc c’est plutôt sympa. Elle en était très contente, elle était enchantée de pouvoir recevoir par la poste l’écran, d’avoir le petit tournevis qui va avec. La chose est bien conçue, bien prévue, et on peut changer, il y a des modules, il y a des éléments, on peut enlever la batterie : un truc extraordinaire, incroyable avec les technologies actuelles.",
             "Emmanuel Charpentier : Et je pense que ça va dans le sens de l’histoire. Il faut aller vers là, avoir des matériels qu’on puisse s’approprier. Ça va aussi dans le sens du logiciel libre : on n’est pas juste dépendant de choses qu’on nous donne."
         ],
-        "recording": {
+        "publication": {
             "file": "show-02.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
             "license": "Art Libre 1.3",
@@ -39,7 +39,7 @@
             "Isabelle Carrère : Il a reposé la question des ressources nécessaires à la fabrication d’un ordinateur. Juste quelques chiffres, comme ça, parce que c’est toujours sympathique de s’en rappeler régulièrement : une tonne et demie d’eau, 800 kilos de matières premières, 240 kilos de combustibles fossiles et 22 kilos de produits chimiques. Ça fait bizarre, hein !",
             "Isabelle Carrère : Et ensuite, les émissions de carbone, toujours en hausse malgré les belles paroles et les promesses, ici ou là, avec une orientation de trois fois plus en 2050 que celles de 2020, si on ne fait rien d’autre. Alors c’est peut-être de ça qu’ils veulent parler quand ils parlent de la transition, mais je sais pas où est le début."
         ],
-        "recording": {
+        "publication": {
             "file": "show-03.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 14 novembre 2023",
             "license": "Art Libre 1.3",
@@ -55,7 +55,7 @@
             "Maud Royer : Donc c’est un peu pour ça que j’avais envie de soulever le sujet, avec aussi, en fait, comment cette loi, elle va s’imposer à des réseaux sociaux décentralisés. Est-ce que, maintenant, maintenir un serveur Mastodon, ça veut dire devoir mettre en place une vérification de l’identité de ses utilisateurs ?",
             "Maud Royer : En fait, c’est comme d’habitude, le législateur qui légifère en oubliant la question des logiciels libres. C’était la même chose avec les logiciels de caisse, qui devaient être certifiés, sans avoir pensé aux logiciels libres et à cette question de la certification, comment ça se passait quand il n’y avait pas un éditeur qui était une entreprise. Donc voilà, j’avais envie de mettre le sujet sur la table pour ça."
         ],
-        "recording": {
+        "publication": {
             "file": "show-04.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
             "license": "Art Libre 1.3",
@@ -71,7 +71,7 @@
             "Frédéric Couchet : Alors, avant de vous laisser réagir, je vais citer juste les trois formes principales d’intensification que les chercheuses ont identifiées : élargissement du périmètre des tâches effectuées, flou qui s’instaure entre travail et vie privée, et banalisation du multitâche, qui génère beaucoup de charge cognitive, donc beaucoup de fatigue. Est-ce que vous voulez réagir là-dessus ? Maud, Vincent ou Gee aussi, bien sûr.",
             "Vincent Calame : Oui, ça rejoint la discussion qu’on a eue tout à l’heure. En fait, ce que dit l’article, je trouve ça intéressant, c’est-à-dire maintenant, on a l’impression, grâce à l’IA, qu’on peut faire énormément de choses qui ne sont pas dans notre domaine de compétences, et sans risque. Et en fait, ce qu’il dit, c’est qu’effectivement des gens vont se mêler de code, ou un codeur va se mêler de compta. Enfin, ça donne l’impression qu’en fait on peut tout faire, et tout le monde devient des hommes et des femmes-orchestres, et capables de jouer plusieurs instruments à la fois. Et j’ai trouvé ça, effectivement, c’est un point intéressant de cet article : soulever ce fantasme, effectivement, tout d’un coup, d’être capable de mener toutes les tâches d’un projet collectif."
         ],
-        "recording": {
+        "publication": {
             "file": "show-05.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
             "license": "Art Libre 1.3",
@@ -87,7 +87,7 @@
             "Florence Chabanois : Un des arguments de la CAF, c’était : oui, il y a des informations sur les revenus des personnes, mais c’est un critère parmi bien, bien d’autres. Ce qu’on voit dans l’article, c’est que, techniquement, ce n’est pas faux, mais qu’en réalité, il y a des faisceaux de facteurs qui vont finalement dire un peu la même chose, et du coup augmenter le poids des revenus dans l’algorithme. Et pour la faire courte, en gros, les pauvres, enfin, les personnes qui ont moins de revenus, sont des tricheurs et des tricheuses, et vont être plus contrôlées. Voilà, ça, c’est un point, déjà, qui est assez intéressant.",
             "Florence Chabanois : Et l’autre point, c’est le côté… Ah oui, ça y est ! C’est même la notion de fraude qui est complètement incroyable, parce que, du coup, la fraude, c’est uniquement les trop-perçus. Donc, enfin, ça peut être complètement non intentionnel. Honnêtement, c’est un peu compliqué de comprendre toutes les règles. Il me semble qu’il y avait quelqu’un du personnel qui avait été puni, parce que justement il aidait les gens à mieux s’en sortir avec l’administration. Et du coup, même ce caractère de fraude, dans le modèle, est litigieux."
         ],
-        "recording": {
+        "publication": {
             "file": "show-06.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
             "license": "Art Libre 1.3",
@@ -103,7 +103,7 @@
             "Florence Chabanois : Camille porte des vêtements sombres, a des trous sur ses pantalons, monte les toboggans à l’envers, court partout, fait du bruit, pousse les autres. Il faut bien que jeunesse se fasse. Sacré Camille ! Un vrai petit gars. Noa, chut ! Tu parles trop fort. Attention, tu vas te faire mal. Ah bah voilà, tu vois ! Tu n’aurais pas dû essayer, tu aurais dû m’écouter.",
             "Florence Chabanois : Connaissez-vous le test de la planche inclinée ? Il s’agit d’un test de motricité que l’on fait faire à des bébés d’un an, où on leur fait descendre une planche inclinée. À cet âge, quel que soit leur genre, les bébés font des performances similaires. On fait ensuite venir les parents, qui doivent régler l’inclinaison de la planche pour le bébé, en fonction des capacités estimées de l’enfant. L’expérience montre que les parents surestiment les capacités de leur fils et sous-estiment celles de leur fille."
         ],
-        "recording": {
+        "publication": {
             "file": "show-07.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 décembre 2024",
             "license": "Art Libre 1.3",
@@ -119,7 +119,7 @@
             "Gee : Dans le premier cas, on met, avec notre rat dans la boîte, un bouton qui, lorsqu’on appuie dessus, fait tomber de la nourriture dans la boîte. Le rat comprend rapidement le principe et, quand il a faim, il appuie sur le bouton, mange la nourriture, et tout se passe bien.",
             "Gee : Là où ça devient intéressant, et vachement pervers au passage, c’est ce qui se passe si on introduit de l’aléatoire. Maintenant, lorsqu’on appuie sur le bouton, il y a de la nourriture qui tombe… ou pas, avec une certaine probabilité. Et bien, vous savez ce qui se passe ? Le rat se met à appuyer frénétiquement sur le bouton et mange de plus en plus de nourriture, même s’il n’a plus faim."
         ],
-        "recording": {
+        "publication": {
             "file": "show-08.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
             "license": "Art Libre 1.3",
@@ -134,7 +134,7 @@
             "Gee : Évidemment, on imagine aisément qu’un numérique soutenable serait nécessairement low tech, c’est-à-dire qu’on arrêterait la course à l’échalote de la puissance de calcul, qu’on minimiserait le nombre d’appareils numériques et qu’on les ferait durer le plus longtemps possible. Un état d’esprit assez incompatible avec le modèle économique des industries du logiciel propriétaire, ou privateur, industries qui pratiquent l’obsolescence programmée à tout-va, et pour qui l’augmentation de la consommation énergétique du numérique est une excellente nouvelle. Et vas-y que je te construis un nouveau datacenter, et vas-y que je te remets une couche de 4G, de 5G, de 6G, avec l’explosion de la bande passante, les nouveaux téléphones qui vont avec et les anciens qu’on peut jeter. Merci la fuite en avant !",
             "Gee : Le logiciel libre, en revanche, permet souvent de donner une deuxième vie à de vieux appareils, avec des distributions GNU/Linux légères pour remplacer votre vieux Windows plus maintenu par Microsoft, etc. Bon, en général, le modèle économique du logiciel libre n’est pas non plus basé sur la publicité ou la recherche de croissance infinie, mais sur la recherche d’un certain équilibre, ce qui serait déjà plus compatible avec une société sobre et décroissante."
         ],
-        "recording": {
+        "publication": {
             "file": "show-09.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 18 avril 2023",
             "license": "Art Libre 1.3",
@@ -153,7 +153,7 @@
             "Pascal Beel : Voilà, c’est des ordinateurs qui ont un format carte de crédit, à peu près. Et donc ça, ça date, ça fait une dizaine d’années, quoi. Et donc, comme le système d’exploitation qui tourne sur ces nano-calculateurs est un dérivé de Debian, voilà, je suis venu au logiciel libre par l’intermédiaire de mes projets, en fait, que j’ai développés.",
             "Frédéric Couchet : D’accord. Alors, Debian, c’est un système d’exploitation libre, on en a déjà parlé dans l’émission."
         ],
-        "recording": {
+        "publication": {
             "file": "show-10.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 avril 2024",
             "license": "Art Libre 1.3",
@@ -168,7 +168,7 @@
             "Pascal Baratoux : J’ai travaillé très longtemps, quasiment tout le temps, dans des sociétés multinationales, en plus américaines. Donc là, le logiciel libre est très utilisé, au contraire de ce qu’on pourrait croire, puisque l’ensemble de ce qu’on appelle le back-office, les serveurs, ce qui va héberger l’ensemble des sites web qu’on utilise tous les jours, utilise aussi l’open source et, des fois aussi, le logiciel libre. Et je me suis dit : pourquoi ne pas aussi l’apporter en termes de l’utilisateur, de le rendre visible, en fait, à l’utilisateur, au commun des mortels que nous sommes ? C’est un petit peu ça, le choix que j’ai fait. Et puis c’est vrai que la pandémie, il faut regarder les bons côtés des choses, m’a permis de voir comment on pouvait faire différemment.",
             "Pascal Baratoux : Et c’est là où j’ai regardé le logiciel libre. Et moi-même, personnellement, j’étais très dans le monde Apple, et là, aujourd’hui, mon Mac, je l’ai gardé d’un point de vue matériel, mais j’ai installé et j’utilise Linux Mint dessus. De temps en temps, je retourne sur macOS, mais je reviens vite sur Linux Mint, puisque je construis mon monde complet. Et au-delà de l’utilisation, c’est aussi une satisfaction personnelle de pouvoir avoir la maîtrise de ce que l’on fait, et ne plus subir, même si des fois c’est de la simplicité, mais ne plus subir l’utilisation de produits de grandes industries."
         ],
-        "recording": {
+        "publication": {
             "file": "show-11.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 février 2021",
             "license": "Art Libre 1.3",
@@ -184,7 +184,7 @@
             "Vincent Calame : Donc ça a mis beaucoup de temps. Il y a eu des condamnations de la poste, des annulations. Et là, ça ressort parce qu’il y a eu, c’est intéressant aussi d’un point de vue médiatique, une mini-série télévisée, qui a été un succès, qui a été vue par des millions de téléspectateurs. Et c’est devenu une affaire d’État du fait de cette série télévisée, avec excuses publiques du Premier ministre et ainsi de suite, qui a qualifié ça de plus grande erreur judiciaire britannique.",
             "Vincent Calame : Donc il y a plein de choses là-dedans. Il y a le fait de cette ubérisation, qui fait cette solitude. Le fait que, finalement, le logiciel a été pris comme référence, et avec, en plus, disparition de tout document papier qui permettait de contrer, de vérifier. Et, bien sûr, aucun accès au code source, évidemment, et aucune condamnation des responsables, que ce soit de l’entreprise initiale productrice, que ce soit des dirigeants de la poste."
         ],
-        "recording": {
+        "publication": {
             "file": "show-12.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 janvier 2024",
             "license": "Art Libre 1.3",
@@ -202,7 +202,7 @@
             "Isabelle Carrère : Mais les pauvres, il n’y en aura plus bientôt ! Non, c’est pas ça ? On les a pas tous tués !",
             "Magali Garnero : Alors moi, j’ai la réponse au pourquoi : pour faire de la thune, là ! Parce qu’il ne faut pas se leurrer, quoi. Les puissances mondiales dans la bourse, maintenant, c’est justement toutes les entreprises de la tech. Et depuis quand ? Depuis qu’elles parlent d’intelligence artificielle. L’intelligence artificielle, ça a été le mot buzz pour se renflouer, pour faire des investissements sur l’avenir, et effectivement, on en a partout. On en a partout, partout, partout ! Vous pouvez voir, même dans les moteurs de recherche, dans des logiciels, même dans certains logiciels libres, il y en a partout, et c’est le truc à la mode. Ça fait mal, parce que, franchement, quand on y réfléchit, on n’en a pas besoin."
         ],
-        "recording": {
+        "publication": {
             "file": "show-13.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 janvier 2025",
             "license": "Art Libre 1.3",
@@ -218,7 +218,7 @@
             "Frédéric Couchet : Alors ça, c’est le rapporteur de la commission. On revient en tout cas sur les commissions, et ensuite ?",
             "Samuel Le Goff : Une fois que ce travail est fait en commission, on passe à la séance publique, où là, c’est plus théâtral, on va dire, c’est plus politique. Autant le travail en commission, c’est travail de fond, c’est-à-dire on travaille sur le texte, il y a moins d’emphase, il y a moins d’enjeux politiques. Par contre, la séance publique, c’est la mise en scène des accords ou des désaccords politiques, et où on fait vraiment une forme de théâtre, mais qui fait également partie du jeu, puisque c’est là aussi que se construit la légitimité d’un texte. C’est-à-dire un texte adopté dans le bruit et la fureur en hémicycle, bon, ça se passe rarement bien après. On sent justement qu’il n’est pas consensuel, on sent qu’il y a un problème, et c’est arrivé parfois, notamment sur les libertés numériques, que le Conseil constitutionnel finisse par achever le travail en censurant."
         ],
-        "recording": {
+        "publication": {
             "file": "show-14.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 juin 2022",
             "license": "Art Libre 1.3",
@@ -234,7 +234,7 @@
             "Jean-Luc Cazaillon : Les CEMEA sont partis de là, et puis après, c’est un élargissement des champs de préoccupation. Des colonies de vacances, donc du monde des loisirs, on est passé, bien sûr, au monde de l’école : comment parler d’éducation aujourd’hui sans s’intéresser à ce qui se passe autour de l’école ? Et puis, bien sûr, la santé mentale, la psychiatrie, parce que les questions de vie collective, de vie quotidienne, de relations entre médecins, patients, parents, touchent aussi l’ensemble des champs d’intervention, et notamment celui de la santé.",
             "Jean-Luc Cazaillon : Et puis, bien sûr, aussi, une implication assez rapidement présente au sein du mouvement, qui est celle du monde de la culture, avec notamment le festival d’Avignon, où Jean Vilar vient chercher les CEMEA, en 1954, pour essayer de faire que le festival d’Avignon accueille des publics qui ne viendraient pas spontanément. Donc culture, éducation, animation, jeunesse, tout ça, c’est, ça fait partie d’un peu de l’histoire du mouvement, qui a grandi au fil des ans et qui est encore présent aujourd’hui."
         ],
-        "recording": {
+        "publication": {
             "file": "show-15.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 septembre 2021",
             "license": "Art Libre 1.3",
@@ -250,7 +250,7 @@
             "Isabella Vanni : Et c’est pas un trac bloquant.",
             "Julie Chaumard : Voilà. Parfois, oui, quand même ! Surtout la première émission, donc celle-là avec WeasyPrint, j’avoue, j’avais tout bien préparé, bien écrit. Maintenant, je structure, voilà, ce que je vais dire, mais je ne prépare plus les phrases."
         ],
-        "recording": {
+        "publication": {
             "file": "show-16.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 29 octobre 2024",
             "license": "Art Libre 1.3",
@@ -266,7 +266,7 @@
             "Pierre Meunier-Sirven : Aujourd’hui, les Restos du Cœur, c’est 161 millions de repas distribués, ça, c’était sur la campagne 2024-2025. Ça, c’est l’activité qui est à l’esprit de tout le monde. On a accueilli également 1,3 million de personnes. Ce qu’il faut savoir, et ça, je pense que vous le savez, parce qu’il y a eu pas mal de communication autour de ça, c’est que, malheureusement, les Restos du Cœur accueillent de plus en plus de personnes, dans le sens repas mis à disposition.",
             "Pierre Meunier-Sirven : Mais au-delà de ça, ce qu’il faut savoir, c’est que les Restos du Cœur peuvent œuvrer sur l’accès à la justice, l’accès à la santé, l’aide alimentaire, la petite enfance, le coin café, l’atelier cuisine, les vestiaires. Enfin, il y a plein d’accompagnements, également, pour faire en sorte de pouvoir sortir les gens de la précarité."
         ],
-        "recording": {
+        "publication": {
             "file": "show-17.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 30 juin 2026",
             "license": "Art Libre 1.3",
@@ -282,7 +282,7 @@
             "Florence Chabanois : Prenez l’enseignement. C’était un métier respecté, très honorable, avec une vraie place dans la société. Aujourd’hui, les professeurs sont moins bien payés et bien plus malmenés qu’avant, y compris par les institutions. La tâche n’est pourtant pas devenue plus simple, elle est même devenue plus difficile. Ce qui a changé, c’est que les métiers de l’enseignement sont désormais majoritairement féminins. La médecine, la magistrature, des professions en cours de féminisation, où la parité commence à être réelle, et, presque simultanément, on voit apparaître les premières tensions, les premières remises en cause institutionnelles. Coïncidence ?",
             "Florence Chabanois : Et puis le cas inverse, qui est peut-être le plus révélateur : les hommes qui évoluent dans des métiers majoritairement féminins ne subissent pas la même pénalité, du tout. Au contraire ! Ils progressent plus vite, ils prennent la lumière. On appelle cela l’escalator de verre, par opposition au plafond de verre. Les femmes butent contre un plafond, les hommes, eux, montent sur un escalator."
         ],
-        "recording": {
+        "publication": {
             "file": "show-18.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 31 mars 2026",
             "license": "Art Libre 1.3",
@@ -298,7 +298,7 @@
             "Vincent Calame : Alors, je vais essayer de m’expliquer avec le raisonnement suivant. Si on se place du point de vue de la consommation d’énergie, le numérique a indéniablement un rôle à jouer. Par exemple, une batterie de capteurs bien disposés peut grandement améliorer la connaissance d’un processus industriel et permettre son optimisation. C’est d’ailleurs l’argument des villes connectées, smart cities, pour faire chic, qui imagine un déploiement à grande échelle du numérique pour arriver à la neutralité carbone.",
             "Vincent Calame : En poussant le raisonnement jusqu’au bout, un partisan du tout-numérique pourrait tenir le discours suivant, bon, et c’est peut-être d’ailleurs déjà le cas, donc ouvrez les guillemets : certes, le numérique pollue, mais les gains qu’il procure dans les autres secteurs sont largement supérieurs à son coût. Et si ça se trouve, il aura raison, lorsqu’on envisage les choses uniquement en termes de bilan énergétique. Mais c’est là que le concept de sobriété numérique me paraît précieux. Il s’inscrit pleinement dans la sobriété énergétique, c’est une de ses déclinaisons, mais il est aussi une réponse aux autres enjeux posés par le tout-numérique dans notre société."
         ],
-        "recording": {
+        "publication": {
             "file": "show-19.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 décembre 2022",
             "license": "Art Libre 1.3",
@@ -314,7 +314,7 @@
             "Koffi Hukportie : Et puis il y a eu d’autres idées, par exemple une que je reprends, c’est, voilà, apprendre aux gens à réparer. C’est pas évident, mais bon, il y a des gens qui essayent. Donc quand quelqu’un apporte son objet, on lui montre, on lui donne des conseils sur l’utilisation de l’objet, sur la panne, et puis voilà, les gens repartent satisfaits d’avoir appris quelque chose.",
             "Koffi Hukportie : En gros, c’est ça, le principe. Et ça va dans tous les domaines : tous les objets, les objets électriques, électroniques, les ordinateurs, les, voilà, les smartphones, etc., même table, une chaise, etc., on répare tout. Voilà le principe."
         ],
-        "recording": {
+        "publication": {
             "file": "show-20.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 octobre 2026",
             "license": "Art Libre 1.3",
@@ -330,7 +330,7 @@
             "Agnès Crepet : Par contre, la chose un peu spécifique et agréable, on va dire, qui m’est arrivée quand j’ai commencé de bosser, c’est que, vu que j’ai 44 ans, et donc je suis un peu plus vieille que les filles qui parlent avec moi aujourd’hui, en fait, j’ai eu la chance, pendant deux-trois ans, de côtoyer des femmes développeuses qui ont commencé leur carrière dans les années 60-70. Donc en fait, quand moi, j’ai commencé de bosser, en 2000, 2001, ces femmes-là étaient en fin de carrière.",
             "Agnès Crepet : Et donc j’ai eu la chance d’avoir, on va dire, des mentors, voilà, des filles qui avaient 40 ans de métier de développeuse derrière elles, même si c’est pas tout à fait le même genre de métier : elles-mêmes se considéraient plus sur des métiers, on va dire, à basse valeur ajoutée, etc., plus que comme des software engineers rockstars, etc. Ça, on y reviendra, justement, sur ce stéréotype autour du métier de développeur et de développeuse. Mais on va dire que quand j’ai vraiment fait mes premières armes dans l’industrie, j’avais pas mal de filles."
         ],
-        "recording": {
+        "publication": {
             "file": "show-21.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 juin 2022",
             "license": "Art Libre 1.3",
@@ -345,7 +345,7 @@
             "Isabelle Carrère : En tout cas, à l’intérieur de ce Chiffon-là, il y a une cartographie, donc, de où sont, en Île-de-France, puisque c’est là où on est basés, nous autres, où sont les centres de données, donc les datacenters, et comment est-ce que ça se passe. Et en fait, moi, je trouve ça assez criant, qu’en Île-de-France, donc, il y a un tiers des centres de données de l’Hexagone. C’est quand même pas rien !",
             "Isabelle Carrère : C’est-à-dire que c’est un territoire sur lequel de plus en plus de sites qui étaient, donc, avant, quoi, peut-être déjà des sites industriels, mais peut-être aussi des sites agricoles, peut-être aussi des jardins partagés, comme à Aubervilliers, ou que sais-je. Bref, en tout cas, c’est une destruction majeure, à chaque fois, de territoires qui auraient pu être destinés, de manière intelligente, à autre chose."
         ],
-        "recording": {
+        "publication": {
             "file": "show-22.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 octobre 2025",
             "license": "Art Libre 1.3",
@@ -361,7 +361,7 @@
             "Isabelle Carrère : Je prends un exemple très concret et d’actualité. Les lois qui sortent actuellement sur des outils numériques se basent désormais sur une modalité de consentement a priori. Celle sur l’ouverture et la gestion d’un espace santé, par exemple. Elle est passée en catimini en août dernier, 2021, à l’Assemblée. Le texte est assez clair, pour peu qu’on s’y attarde un peu, ce que j’ai fait. Le dossier médical partagé, DMP, il avait été lancé avec une autre modalité, puisque là, il fallait demander à ce qu’il soit ouvert, et ensuite utilisé par les professionnels de santé. Mais il n’y a eu que, je crois, que, j’ai vu un chiffre comme dix millions, je ne sais pas s’il est juste, mais en tout cas, de demandes d’ouverture, et ça, ce n’était pas assez pour les tenants du tout-numérique.",
             "Isabelle Carrère : Alors a été inventé l’espace santé. L’espace santé est prévu pour être ouvert pour chaque personne, par avance, par un opérateur commandité par l’assurance maladie, et il est alimenté par toutes les données de santé individuelles, personnelles, que connaissent les services : assurance maladie, j’imagine complémentaire santé, peut-être les pharmacies, les médecins, les assurances, les hôpitaux, je ne sais pas."
         ],
-        "recording": {
+        "publication": {
             "file": "show-23.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 février 2022",
             "license": "Art Libre 1.3",
@@ -379,7 +379,7 @@
             "Frédéric Couchet : Ah non, tu as le droit !",
             "Loïc Gervais : J’ai plus l’impression que, parfois, il s’agit de questions de marketing que d’autre chose. Moi, historiquement, j’ai toujours employé le terme de médiation numérique. Ce que j’aime bien, dans inclusion numérique, c’est qu’on peut poser la question de deux manières : est-ce qu’il s’agit d’inclure AU numérique, ou est-ce qu’il s’agit d’inclure PAR le numérique ? À la rigueur, c’est peut-être vraiment l’intérêt que je vois de ce mot, parce qu’il peut être bivalent."
         ],
-        "recording": {
+        "publication": {
             "file": "show-24.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2024",
             "license": "Art Libre 1.3",
@@ -398,7 +398,7 @@
             "Frédéric Couchet : C’est-à-dire que tu étais aussi passionnée de musique.",
             "Charlène Hounsou-Guédé : Je suis mélomane."
         ],
-        "recording": {
+        "publication": {
             "file": "show-25.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 décembre 2025",
             "license": "Art Libre 1.3",
@@ -415,7 +415,7 @@
             "Vincent Calame : Alors, je ne voulais pas lancer un troll, mais on pourrait tout à fait discuter de mon affirmation que le logiciel libre est plus lent dans son développement que le logiciel propriétaire, surtout en voyant tout ce qu’a produit le logiciel libre en une quarantaine d’années. Cependant, il y a un fait objectif quand on regarde les moyens mis en œuvre : un logiciel développé par des bénévoles ne peut pas rivaliser avec les millions levés par une start-up. Et même quand le logiciel libre est développé par un éditeur qui a pu mettre en place un modèle économique pour assurer son développement, cet éditeur atteint rarement la taille des gros éditeurs de logiciels privateurs.",
             "Vincent Calame : Mais l’important, c’est de mettre de côté l’image négative que l’on peut associer au terme lenteur, et de voir tout ce qu’il a de positif si on regarde sous l’angle de la stabilité, de la sécurité."
         ],
-        "recording": {
+        "publication": {
             "file": "show-26.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 juillet 2024",
             "license": "Art Libre 1.3",
@@ -433,7 +433,7 @@
             "Frédéric Couchet : Je parle avec un téléphone mobile, qui permet de scanner.",
             "Pierre Slamich : Alors, c’était une idée absolument nouvelle à l’époque, c’est-à-dire qu’il n’y avait pas de base de données ouverte, il y avait juste des bases qui appartenaient aux fabricants agroalimentaires. Et, en plus, on ne pouvait pas scanner le code-barres pour obtenir, en un instant, une fraction de seconde, des résultats clairs et synthétiques. Donc ça a été une grosse nouveauté d’Open Food Facts. Et la deuxième grosse nouveauté d’Open Food Facts, c’était que chacun pouvait participer à la révolution alimentaire en ajoutant des produits qui n’existaient pas encore dans la base."
         ],
-        "recording": {
+        "publication": {
             "file": "show-27.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 novembre 2019",
             "license": "Art Libre 1.3",
@@ -450,7 +450,7 @@
             "Frédéric Couchet : Doctolib.",
             "Claude Guedj : Doctolib. Des choses comme ça. Pas que ça m’effraie, mais je ne sais pas très bien comment m’y prendre. Par contre, j’aime bien rechercher des thèmes musicaux, des informations sur des musiciens que j’aime, sur des questions culturelles, sur la lecture, la peinture, des choses comme ça. Bon, j’arrive à le faire, et c’était avec beaucoup de plaisir. Mais des choses pratiques de la vie quotidienne, je ne sais pas pourquoi, mais ça me rebute, ça me rejette un peu."
         ],
-        "recording": {
+        "publication": {
             "file": "show-28.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2019",
             "license": "Art Libre 1.3",
@@ -466,7 +466,7 @@
             "Pierre Beyssac : Et ils se sont aperçus, en fait, que le constructeur avait mis du logiciel à l’intérieur du logiciel du train pour bloquer automatiquement le train, sans message d’erreur, comme une panne, si le train restait 21 jours, je crois, au même endroit. Donc c’était vérifié par le GPS. Et il y avait une autre disposition, qui vérifiait si le train était dans certains lieux particuliers.",
             "Pierre Beyssac : Donc ils ont retrouvé les coordonnées géographiques des endroits correspondants, et ça correspondait à tous les ateliers, en fait, concurrents, y compris les ateliers du constructeur lui-même, parce que ça permettait au constructeur de tester que sa virgule logicielle fonctionnait bien pour bloquer les trains."
         ],
-        "recording": {
+        "publication": {
             "file": "show-29.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 janvier 2024",
             "license": "Art Libre 1.3",
@@ -482,7 +482,7 @@
             "Vincent Calame : Dans l’agriculture biologique, la sélection variétale ne va pas aboutir à un produit standardisé, elle doit être adaptée au terroir, au type d’exploitation agricole, répondre à d’autres critères que le rendement, comme la valeur gustative, etc. Il est à noter que cette approche n’est pas propre à l’agriculture biologique. S’il y a un produit où ce discours sur les terroirs est devenu incontournable, c’est bien le vin, en particulier en France, avec les AOC, les appellations d’origine contrôlées. Rares sont les étiquettes de vin où on ne parlerait que du cépage sans évoquer le sol ou le climat.",
             "Vincent Calame : Et ce phénomène de valorisation du terroir déborde largement le monde du vin. Les AOC se multiplient, comme le piment d’Espelette, ou comme l’exemple du haricot tarbais, décrit par les auteurs de l’ouvrage, et qui est une sélection récente qui rencontre un franc succès."
         ],
-        "recording": {
+        "publication": {
             "file": "show-30.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
             "license": "Art Libre 1.3",
@@ -502,7 +502,7 @@
             "Frédéric Couchet : Manu, Florence ? Pas obligés.",
             "Florence Chabanois : En tout cas, j’aime beaucoup son commentaire, en effet, il pointe des problématiques sont réelles. La plupart des personnes, au moins une moitié de la population, n’a pas forcément conscience du côté espace partagé, que ce soit sonore ou public. Je trouve très cool que Stéphane le dise et le souligne. Je pense aussi qu’il y a le côté virilisme qui est plutôt encouragé chez les enfants : c’est marrant d’aller bousculer les gens. Quand on est enfant, c’est mieux, c’est plus prestigieux d’embêter les autres que d’être juste sages. Ce livre surfe un peu sur cette vague, mais je pense que c’est aussi ce qui peut faire son succès dans le sens où les enfants vont, malheureusement peut-être, apprécier ce côté coquin."
         ],
-        "recording": {
+        "publication": {
             "file": "show-31.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
             "license": "Art Libre 1.3",
@@ -518,7 +518,7 @@
             "Eda Nano : Si je résume, Laurent et Pascal, en tant que citoyenne je peux demander à n’importe quelle administration de mon État, par exemple une mairie, un ministère ou un service d’un ministère, une préfecture, un document qu’ils détiennent, par exemple un marché qui a été passé, un contrat qui a été passé. Ils auront un mois pour me répondre. Si, au bout d’un mois, je n’ai pas de réponse, l’étape d’après c’est de saisir la Commission d’accès aux documents administratifs, la CADA que nous avons reçue ici à l’April dans une émission spéciale CADA, donc j’ai un mois pour la saisir. La CADA va ensuite décider si le document que j’ai demandé peut ou ne peut pas m’être transmis et va demander, de façon non obligatoire si j’ai bien compris, à l’administration de me donner ce document-là. Son avis est juste consultatif, il n’est pas obligatoire. Si l’administration ne le fait, à partir de ce moment-là je peux, en tant que citoyenne, porter un recours devant le tribunal administratif et l’avis de la CADA jouera peut-être un rôle important dans ce recours, même s’il était consultatif avant. Laurent, en quoi est-ce que Ma Dada facilite ce processus qui semble administrativement complexe ? Qu’est-ce que Ma Dada permet justement de faire ?",
             "Laurent Savaëte : En fait, je pense que juste en écoutant la longueur et la complexité de la réponse de Pascal, on a à peu près 80 % de la réponse à ta question. La loi est compliquée. C’est extrêmement simple de se perdre dans les différentes étapes de la progression d’une demande, donc Ma Dada simplifie un petit tout ça. On prend l’utilisateur ou l’utilisatrice par la main et on va lui demander à qui la demande doit être faite, à quelle autorité, à quelle partie de l’administration française la demande doit être faite. On fournit un modèle de demande qui est pratiquement rempli, il suffit de rajouter deux phrases pour dire le document qu’on veut obtenir ou les documents qu’on veut obtenir, on appuie sur « envoyer » et c’est parti. Le site s’occupe de trouver la bonne adresse mail pour envoyer la demande. La demande est transmise à la bonne personne. Les réponses sont reçues sur la plateforme et, pour toutes ces histoires de délai d’un mois, deux mois, etc., la plateforme envoie des mails de rappel à la demandeuse ou au demandeur de même qu’à l’autorité pour, justement, signaler que, attention, votre délai d’un mois est presque écoulé, qu’est-ce que vous voulez faire ?, ou le délai est échu, etc. Et puis, à chaque fois, on aiguille les demandeuses et demandeurs vers les différentes options qui sont possibles. Pour ça il y a une partie qui est automatique par la magie de l’informatique, si j’ose dire, et puis il y a aussi pas mal d’huile de coude derrière de la part de quelques-uns de nos volontaires que je ne nommerai pas ici ! L’essentiel de la valeur ajoutée du site, pour simplifier, c’est qu’on permet à des gens qui ne connaissent pas l’essentiel de la loi, qui ne connaissent pas tous les détails de la loi, de pouvoir en bénéficier quand même."
         ],
-        "recording": {
+        "publication": {
             "file": "show-32.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 13 avril 2021",
             "license": "Art Libre 1.3",
@@ -541,7 +541,7 @@
             "Gee : Si on fait des statistiques sur le PDF de l’AG, est-ce que c’est un usage ? Je ne sais pas.",
             "Pierre Beyssac : Il y aurait une minimisation des données à faire. C’est clair."
         ],
-        "recording": {
+        "publication": {
             "file": "show-33.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 décembre 2024",
             "license": "Art Libre 1.3",
@@ -569,7 +569,7 @@
             "Caroline Desprat : Pour compléter ce qu’a dit Maxime, dans les profils on a vu que ce sont souvent des gens qui travaillent aux impôts, qui vont regarder ces bases de données, des banques, aussi, qui vont regarder si leurs clients apparaissent dans cette base de données, ça peut être aussi d’autres journalistes pour de la recherche. Il y a plusieurs bases de données ouvertes, comme Offshore Leaks, qui permettent de recouper des informations, justement pour avoir des informations sur la finance offshore, pour savoir qui est le bénéficiaire ultime, pour avoir accès à cette information de manière plus transparente. Et, comme disait Maxime, on va justement faire un gros effort cette année pour faciliter l’usage de cette base de données, continuer de l’enrichir avec les informations des précédentes enquêtes mises à jour régulièrement.",
             "Frédéric Couchet : D’accord. Dernier sujet qui va être rapide. Dans vos objectifs ou dans les projets de l’équipe technique, est-ce que vous avez des priorités, pas forcément autour de l’évasion fiscale, ça peut être l’empreinte carbone ou autre ? Avez-vous des choses, dans votre feuille de route, pour les mois et années à venir ? Vas-y Maxime."
         ],
-        "recording": {
+        "publication": {
             "file": "show-34.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 19 mars 2024",
             "license": "Art Libre 1.3",
@@ -595,7 +595,7 @@
             "Laure-Élise Déniel : Je n’aborde pas ça tout à fait de la même manière, déjà parce que j’apprends beaucoup des chroniques de Marie-Odile, ça m’intéresse énormément de lire les transcriptions et de pouvoir partager ce qu’il en ressort via cette chronique. J’aborde ça plus comme un reportage, en fait, pour partager du savoir et partager une réflexion. Avant de la lire, il y a plutôt différentes étapes. Je commence par lire la transcription qui se prête à la chronique pour bien comprendre les enjeux et les idées que Marie-Odile a voulu mettre en avant, faire ressortir les concepts qui sont abordés. Je suis assez novice en ce qui concerne l’informatique et l’informatique libre, donc je réfléchis parfois pas mal pour être bien sûre de l’intention et du sens qui sont donnés dans son texte. Après, pour la lecture en elle-même et l’enregistrement, c’est là que je me sers de mon expérience de comédienne, c’est à mon tour de me réapproprier ce message et ses valeurs et de transmettre ces informations à votre audience.",
             "Étienne Gonnu : Ce que je trouve intéressant dans ce que tu nous dis c’est qu’effectivement tu ne te contentes pas de recevoir le texte, de le lire et c’est fini. On entend que c’est aussi du travail parce que tu prends le temps de t’approprier les concepts, de comprendre ce que tu vas lire et ça se ressent puisqu’on n’a pas l’impression que tu lis simplement un texte quelconque. C’est intéressant."
         ],
-        "recording": {
+        "publication": {
             "file": "show-35.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 22 mars 2022",
             "license": "Art Libre 1.3",
@@ -614,7 +614,7 @@
             "Étienne Gonnu : Plus on est dépendants de l’informatique, effectivement plus il y a de surface vulnérable. Cyril Cotonat, comment ça s’est passé côté Ladevèze-Rivière ?",
             "Cyril Cotonat : À peu près de façon similaire. J’étais déjà élu, réélu, mais le conseil, l’équipe municipale n’était pas en place, donc il a fallu gérer avec les anciens et les nouveaux. On a communiqué par mail, parce qu’on a réussi à avoir à peu près la moitié de la commune dont on connaissait les adresses mail. On a aussi utilisé une solution d’information de la population via smartphone, c’est l’application qui est aussi en partenariat avec l’Association des maires ruraux de France. On a la chance d’avoir un site internet qui avait été réalisé dans le cadre d’un projet avec les étudiants de l’IUT informatique de Toulouse, sur lequel on a pu mettre en place un certain nombre de choses pour informer et communiquer régulièrement auprès des personnes, de nos administrés. Avec la secrétaire et l’ensemble des élus cela fait maintenant bien dix ans qu’on utilise des solutions de partage de fichiers, des solutions open source également. C’est vrai que c’est beaucoup plus simple, beaucoup plus rapide pour pouvoir travailler et ceci de façon collaborative. On l’utilise maintenant et c’est vraiment entré dans les mœurs au niveau de l’équipe municipale et au niveau de la secrétaire."
         ],
-        "recording": {
+        "publication": {
             "file": "show-36.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 février 2021",
             "license": "Art Libre 1.3",
@@ -636,7 +636,7 @@
             "Laurent Costy : J’étais tombé sur l’article, j’ai mis le lien, le lien est sur le site. Je trouve que c’est un éclairage extrêmement intéressant.",
             "Aquilegia Nox : Je voulais préciser qu’il y a aussi des petites structures qui font du print on demand et qui essayent de fournir aux auteurs un maximum d’outils, sans chercher du tout à leur mentir sur ce qu’elles vont pouvoir en tirer : elles ne vont pas dire « vous allez avoir le même le même travail d’édition que chez un éditeur à compte d’éditeur ou quoi », mais elles vont proposer des outils pour essayer de donner aux auteurs le meilleur moyen de s’en tirer, c’est notamment le cas d’Artramenta que j’utilise, qui fait du print on demand aussi et qui va essayer de donner, comme ça, ces outils au maximum. Il y a aussi, effectivement, des éditeurs à compte d’éditeur qui vont publier plus d’une centaine d’auteurs par an. Si les auteurs vendent dix bouquins, ils vont quand même publier éventuellement la suite, en fait ils vont se reposer sur très peu de livres vendus par beaucoup d’auteurs. Je ne sais pas exactement comment ils arrivent à tirer leur épingle du jeu, mais, disons que ce n’est pas parce qu’on est édité par un éditeur qu’il va se passer quoi que ce soit."
         ],
-        "recording": {
+        "publication": {
             "file": "show-37.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 24 octobre 2023",
             "license": "Art Libre 1.3",
@@ -663,7 +663,7 @@
             "Étienne Gonnu : Je t’entends, tu vas pouvoir continuer, mais on va revenir plus en détail. On suit déjà ton cheminement jusqu’à maintenant, puis on va reparler plus précisément de cela.",
             "Sarah Trichet-Allaire : OK. Ça marche. Toujours est-il qu’à ce moment-là j’ai voulu changer, j’ai voulu revenir sur l’informatique, donc j’ai arrêté la librairie. J’ai fait plusieurs choses et aujourd’hui, du coup, je fais de l’enseignement à l’université plus des prestations, soit de l’installation GNU/Linux sur des machines, soit des petits développements web, mais toujours auprès de structures qui ont un sens."
         ],
-        "recording": {
+        "publication": {
             "file": "show-38.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 avril 2026",
             "license": "Art Libre 1.3",
@@ -687,7 +687,7 @@
             "Koffi Hukportie : Très bien. Je suis souvent accompagné d’informaticiens qui expliquent là où je vais lacker ! J’ai été séduit par ce qu’ils faisaient, j’ai voulu le faire à Vauréal et à Cergy. Malheureusement on n’a pas réussi ! On a tout fait, ça ne fonctionnait pas pour des tas de raisons. Les gens sont habitués à Windows, les gens se sentaient perdus.",
             "Isabella Vanni : Quand tu dis que ça ne fonctionnait pas, c’est que le public ne venait pas ?"
         ],
-        "recording": {
+        "publication": {
             "file": "show-39.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 octobre 2026",
             "license": "Art Libre 1.3",
@@ -704,7 +704,7 @@
             "Frédéric Couchet : Je précise que fair trade c’est le commerce équitable.",
             "Agnès Crepet : Commerce équitable oui. Il y a plein de boîtes qui ont rejoint le truc comme Tesla, Volvo, etc. Des gens peuvent dire que ça ne fait pas rêver que ces gros groupes rejoignent des initiatives comme ça. En même temps, Tesla et Volvo achètent dix fois plus de cobalt que Fairphone. Donc, en termes de volume, heureusement qu’il y a des boîtes automobiles qui rejoignent ce genre d’initiative ; le nerf de la guerre c’est un peu le volume. Fairphone bosse depuis des années par exemple au Congo et quand vous arrivez sur place en disant « ça serait super cool de lancer une mine de commerce équitable autour du cobalt », les gens, sur place, vont vous dire « oui, mais tu en achètes combien ? Est-ce que tu en achètes 10 kg par mois ou trois tonnes ? » Tout démarre de l’extraction des minerais et ce n’est jamais vraiment évident, c’est vraiment un combat pas évident. Moi je dis souvent qu’à FairPhone les vrais héros et héroïnes sont vraiment celles et ceux qui bossent sur ces problématiques de minerai parce qu’on est vraiment face à des gouvernements corrompus, à des entreprises qui se cachent un peu les yeux, le marché noir est hallucinant. Beaucoup de mines industrielles embauchent beaucoup de mineurs artisanaux donc des familles de mineurs, enfants compris, sans que ça se sache. Voilà ! Énormément de problèmes sociétaux et environnementaux. Donc le nerf de la guerre c’est d’arriver à faire des solutions qui durent pour éviter d’avoir trop de téléphones sur le marché. Aujourd’hui, la durée de vie d’un téléphone est à peu près de deux ans, ce qui n’est quand même pas terrible. Si on revient sur la partie software, logicielle, qui nous intéresse un peu plus aujourd’hui, un rapport de la Commission européenne est sorti l’année dernière, qui montre que dans 20 % des cas les gens changent leur téléphone alors que, matériellement, leur appareil est absolument parfait, donc à cause d’un problème software, ce qui est beaucoup. C’est-à-dire que vous cassez votre téléphone, l’écran est cassé, c’est une chose, ça serait bien de pouvoir le réparer, c’est ce qu’on essaye aussi de faire avec Fairphone. Mais imaginez que votre téléphone va très bien, il n’a aucun problème matériel, eh bien quand il y a un problème de software, les gens sont bloqués. Si jamais vous êtes fan de TikTok, mais que vous ne pouvez pas utiliser TikTok – je fais exprès de prendre cet exemple parce que je suis sûre qu’il y a beaucoup de fans de TikTok ici –, vous prenez une personne qui est fan d’une app qui ne tourne plus sur son téléphone aujourd’hui, la personne va arrêter d’utiliser son téléphone. Donc le problème software, logiciel, est quand même vachement important, et c’est le boulot que je fais à Fairphone, on en parlera plus tard. Donc il faut vraiment arriver à faire des téléphones qui durent et, pour que le téléphone dure, il faut qu’il soit et réparable et qu’il ait un support logiciel long terme. Donc des solutions comme /e/ c’est aussi super pour ça. LineageOS, /e/, beaucoup de solutions open source permettent à des utilisatrices et utilisateurs de pouvoir garder leur téléphone longtemps. Là-dessus, on va dire que Fairphone ne fait rien de complètement exotique si ce n’est de pousser des versions Android qui durent longtemps, qui durent dans le temps."
         ],
-        "recording": {
+        "publication": {
             "file": "show-40.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 décembre 2021",
             "license": "Art Libre 1.3",
@@ -732,7 +732,7 @@
             "Pierre Beyssac : Non, pas forcément. En fait, ça tourne sur ton PC. Open WebUI, un logiciel libre web, de frontal, pour des IA auto-hébergées. Ça utilise quelque chose qui s’appelle Ollama. Il y a donc toute une communauté du Libre de recherche autour de ces trucs-là grâce à l’économie qu’on arrive à faire avec les IA frugales maintenant et qui n’ont pas forcément besoin de datacenters derrière avec une grosse consommation de ressources. De toute façon, même OpenAI et compagnie ont tout intérêt eux-mêmes à réduire leur consommation énergétique, sinon ils ne pourront pas avoir un service à bas coût économique, parce que, à la fin, on ne peut pas la planquer la facture de l’électricité sous le tapis. On ne peut pas filer gratuitement des services ultra-consommateurs d’énergie, fût-ce avec de la pub pour les financer. C’est une sorte d’alignement vertueux et je pense, justement, qu’il ne faut pas trop, à mon sens, se traumatiser, il ne faut pas voir uniquement les gros de l’IA, il faut voir qu’il y a des actions beaucoup plus discrètes mais non moins utiles, qui se passent, c’est toujours l’histoire du mindshare. De la même manière que je refuse de parler d’Excel quand on parle de tableur, je refuse de parler de ChatGPT quand on parle d’IA, pour montrer qu’il y a d’autres choix disponibles. Pour revenir sur ce que disait Vincent sur le matériel, le poids du matériel est effectivement beaucoup plus important en France, parce qu’on a de l’électricité très décarbonée, donc la phase d’usage est comparativement peu impactante. Aux États-Unis, le mix électrique est plus carboné, l’usage a donc plus d’impact.",
             "Isabelle Carrère : Je voulais juste dire une petite phrase. Je ne sais plus exactement comment c’était, quelqu’un disait une très jolie chose : « On ne combat pas le maître avec ses armes et ses outils. »"
         ],
-        "recording": {
+        "publication": {
             "file": "show-41.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 octobre 2025",
             "license": "Art Libre 1.3",
@@ -752,7 +752,7 @@
             "Loïc Gervais : Tout à fait. Tous les départements ont, comme compétence obligatoire, le handicap. Tous les départements portent ce qu’on appelle une MDPH , une maison départementale pour les publics en situation de handicap. Toutes les MDPH de France et de Navarre ont un site internet et elles ont toutes, aussi, une manifestation physique. Tout le monde est au clair pour dire que le bâtiment physique doit être accessible, typiquement pour des fauteuils roulants, tout le monde sait faire, tous les architectes intègrent ça dans leur cahier des charges. Par contre, il est vrai que sur la version numérique on a pris beaucoup plus de retard, d’une manière générale en France. Je crois qu’il y a quelque chose comme 95 % des sites de service public qui ne sont pas du tout accessibles aux personnes en situation de handicap. Quand je présente ça comme ça, je demande : est-ce que c’est une question vraiment numérique ou est-ce que c’est une question de la considération des personnes en situation de handicap dans la société ? Je préfère la deuxième version de la question, puisque, du coup, ça me dit que je ne suis pas vraiment en train de faire du numérique en tant que tel, « pur jus », entre guillemets, même si, quelque part, ça va se transformer en une adaptation du site internet avec du codage informatique, je suis en train de participer, très petitement évidemment, à une meilleure intégration, une meilleure prise en compte de la situation de ces personnes dans la société en général.",
             "Frédéric Couchet : Je relaie une remarque. Tout à l’heure Audric, sur le salon web, disait « inclure le numérique dans la vie des gens », c’est donc ça l’enjeu de la médiation numérique ? Julie."
         ],
-        "recording": {
+        "publication": {
             "file": "show-42.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2024",
             "license": "Art Libre 1.3",
@@ -786,7 +786,7 @@
             "Ludine Pierquin : Ce n’est pas très radiophonique !",
             "Frédéric Couchet : C’est pour ça que j’explique aux personnes qui écoutent. Quand tu parles des outils pour comprendre ce monde, Raphaël, Tony et moi on est à peu près de la même génération, on a eu beaucoup de cours de physique et de biologie à l’époque parce que le monde est physique, industriel, c’était une base pour comprendre ce monde. Aujourd’hui le monde devient de plus en plus informatique, donc il paraît naturel d’apprendre l’informatique en général – on y reviendra tout à l’heure – et pas simplement la programmation aux enfants et aussi aux grands évidemment pour comprendre ce monde en pleine évolution."
         ],
-        "recording": {
+        "publication": {
             "file": "show-43.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 10 septembre 2019",
             "license": "Art Libre 1.3",
@@ -811,7 +811,7 @@
             "Pierre Slamich : Oui. Dans un monde parfait Open food Facts n’existerait pas, donc on est pour que le Nutri-Score devienne obligatoire et qu’on n’ait pas à utiliser forcément une application, une béquille pour pouvoir faire son choix en rayon. C’est-à-dire que devoir scanner les produits un à un pour voir le Nutri-Score, on commence à le voir en France, c’est tellement mieux quand on peut comparer d’un seul coup d’œil le soir quand on fait son marché. Effectivement le Nutri-Score et après, si les fabricants voulaient afficher des choses comme le NOVA ou l’impact carbone, ça serait génial.",
             "Frédéric Couchet : D’accord. Là on comprend mieux ce que sont le Nutri-Score et l’indice NOVA."
         ],
-        "recording": {
+        "publication": {
             "file": "show-44.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 novembre 2019",
             "license": "Art Libre 1.3",
@@ -835,7 +835,7 @@
             "Manuela Geirnaert : Effectivement tout est gratuit aussi, par contre on demande une inscription pour ce qui est ateliers et pour les animations ça dépend, mais si le nombre de places est limité parce qu’on a des ateliers où, effectivement, on ne va pas pouvoir prendre plus de six ou huit enfants, dans ces cas-là on prend aussi une inscription. Je pense aussi qu’il y a moins de passage, ce n’est pas comme la Cité des sciences. Nous, en général pour les animations – sauf si vraiment ce sont des animations où on peut accueillir beaucoup de public, où là on ne demande pas d’inscription, sinon on demande des inscriptions et pour les ateliers aussi.",
             "Frédéric Couchet : D’accord. J’invite clairement les personnes qui nous écoutent à aller sur les sites : pour le Carrefour numérique c’est cité-sciences.fr et vous retrouverez le lien directement parce que sinon l’URL est beaucoup trop longue, et côté Bfm c’est bfm.limoges.fr et vous retrouverez toutes les activités. On ne va pas forcément toutes les détailler aujourd’hui, on va rentrer dans certaines, notamment les ateliers et, comme Mélissa a parlé tout à l’heure du fab lab, et aussi des événements, de certains évènements qui sont récurrents, soit annuels soit mensuels."
         ],
-        "recording": {
+        "publication": {
             "file": "show-45.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 22 octobre 2019",
             "license": "Art Libre 1.3",
@@ -869,7 +869,7 @@
             "Nadine Le Lirzin : Je trouve que dans l’ensemble les contributeurs au long cours sont tous de bonne foi, essaient tous de respecter cette neutralité au mieux. Ce sont souvent les discussions qui font ressortir la neutralité parce qu’on se confronte aux idées de l’autre et que les problèmes, quand il y en a, viennent de l’extérieur, c’est-à-dire de personnes qui ne viennent contribuer que sur un seul sujet, qui ne sont pas souples, qui sont persuadées de détenir une vérité ou d’avoir autorité sur un sujet.",
             "Frédéric Couchet : Justement on prendra un exemple tout à l’heure, dans la suite de l’émission, pour mieux faire comprendre aux personnes qui nous écoutent comment ça se vit au quotidien."
         ],
-        "recording": {
+        "publication": {
             "file": "show-46.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 avril 2019",
             "license": "Art Libre 1.3",
@@ -897,7 +897,7 @@
             "Frédéric Couchet : Fabien Tarissan.",
             "Fabien Tarissan : C’est marrant. Si on part sur le côté technique, sur les machines, j’aime bien aussi compléter ce genre de machines avec des machines qui n’ont rien à voir avec l’informatique à priori, en tout cas auxquelles on ne pense pas en premier, que sont la machine à tisser. Pourquoi ? Parce que ce sont des exemples de machines programmables. Donc la machine à tisser, les orgues de Barbarie sont des machines dans lesquelles on va changer un petit bout à l’intérieur et ça va totalement changer la sortie de cette machine et c’est quelque chose qui est aussi au cœur du fonctionnement de l’informatique, enfin de l’aspect technique de l’informatique."
         ],
-        "recording": {
+        "publication": {
             "file": "show-47.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 15 septembre 2020",
             "license": "Art Libre 1.3",
@@ -922,7 +922,7 @@
             "Frédéric Couchet : Bonne question !",
             "Samuel Le Goff : Donc regarder un peu quel est l’environnement, notamment européen, est-ce qu’il y a déjà du droit européen, est-ce qu’il y a déjà des décrets, est-ce que ça relève vraiment de la loi ? Si la réponse est oui, ensuite on commence à écrire la loi. Le problème c’est que ça a été détourné jusqu’à maintenant, c’est-à-dire qu’on commence par écrire la loi et ensuite on utilise l’étude d’impact pour justifier la loi, transformant l’étude d’impact en, je dirais, un exposé développé des motifs. Ça a son utilité parce que souvent, quand on lit l’étude d’impact, on a plein d’informations qu’on ne retrouve pas en lisant l’exposé des motifs du texte, on trouve plein de chiffres, de statistiques, d’éléments. C’est utile, mais ça pourrait l’être encore plus si on respectait effectivement le processus. Je dirais, comme toute réforme d’ampleur, quand on introduit quelque chose de nouveau, il faut parfois du temps pour que ça vienne. Ce n’est pas à des informaticiens qu’on va apprendre que, parfois, l’usage d’un outil est totalement détourné par les utilisateurs et qu’il sert à tout autre chose que ce pourquoi il a été conçu et parfois ça change aussi. Je dirais que les études d’impact c’est quelque chose encore en cours, ce n’est pas abouti, mais c’est quand même utile pour donner de l’information."
         ],
-        "recording": {
+        "publication": {
             "file": "show-48.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 juin 2022",
             "license": "Art Libre 1.3",
@@ -947,7 +947,7 @@
             "Laurent Costy : Morgane, peut-être sur la dimension internationale.",
             "Morgane Péroche : Je peux compléter un petit peu. Comme je vous le disais, je suis arrivée directement dans la dimension internationale du mouvement des CEMEA, donc avec la FICEMEA, la Fédération internationale. De là j’ai découvert un petit peu toute cette pluralité d’acteurs et d’actrices qu’il y avait à travers le monde, qui étaient dans la même dynamique de la question de l’éducation nouvelle. J’ai aussi été très en lien à échelle politique, en fait sur la Fédération internationale, sur la question de la marchandisation de l’éducation. C’est à travers cette dimension politique de la marchandisation de l’éducation que j’ai découvert tout l’enjeu du Libre et pourquoi le Libre avait sa place aussi dans cet aspect-là. Aujourd’hui il y a la Fédération internationale des CEMEA, mais il y a aussi tout le travail qu’on a avec des partenaires différents à l’échelle européenne et internationale et qui sont toujours dans cette dimension, du coup, de l’éducation nouvelle, mais là ce ne sont pas forcément des organisations CEMEA étant donné que chacune d’entre d’elles, même au sein de la Fédération internationale, est indépendante."
         ],
-        "recording": {
+        "publication": {
             "file": "show-49.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 septembre 2021",
             "license": "Art Libre 1.3",
@@ -977,11 +977,61 @@
             "Claude Guedj : Et de comprendre, ce que disait Alain, comprendre les choses. Oui c’est ça qui me paraît le plus important, enfin en ce qui me concerne, avec mes limites.",
             "Frédéric Couchet : Sur le salon web de la radio, sur causecommune.fm, où les auditeurs et auditrices peuvent nous rejoindre, il y a plusieurs réactions qui confirment effectivement que cette compréhension, ce besoin de compréhension est quelque chose qui est partagé par les seniors, notamment Marie-Odile. Non ! Marie-Odile parle d’autre chose, c’est WhatApps, on parlera tout à l’heure de WhatApps et de la méfiance, en tout cas c’est quelque chose qui est partagé."
         ],
-        "recording": {
+        "publication": {
             "file": "show-50.mp3",
             "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2019",
             "license": "Art Libre 1.3",
             "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+        }
+    },
+    {
+        "code": "show-51",
+        "title": "Trop de monde à Venise",
+        "genre": "Décryptage en vidéo",
+        "paragraphs": [
+            "L’essentiel : Zoé a réservé ses vacances d’été à Venise. Stéphanie lui apprend que la ville fait payer 5 euros l’entrée les jours d’affluence, pour lutter contre le tourisme de masse.",
+            "L’économie : Le tourisme compte beaucoup pour la France, pays le plus visité du monde, avec 74,5 millions de touristes en 2022. Le problème vient de leur concentration aux mêmes endroits et aux mêmes moments.",
+            "Les causes : Le niveau de vie a augmenté, les voyages coûtent moins cher, l’avion raccourcit les distances, et les réseaux sociaux attirent la foule vers des lieux qui n’y sont pas préparés.",
+            "Les effets : À Étretat, des visiteurs emportent les galets qui protègent les falaises, et celles-ci s’effondrent peu à peu. Pour les habitants, le coût de la vie et les loyers montent, et les logements se font rares.",
+            "Les réponses : Des sites limitent le nombre d’entrées, comme Dubrovnik ou Porquerolles. Au Pays basque, 24 communes demandent aux propriétaires de meublés touristiques de louer aussi un logement à l’année. Le démarketing fait connaître d’autres lieux et d’autres saisons."
+        ],
+        "publication": {
+            "video": "7Vk-Sx8HS5U",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+        }
+    },
+    {
+        "code": "show-52",
+        "title": "Qui cultivera demain ?",
+        "genre": "Entretien en vidéo",
+        "paragraphs": [
+            "Première question : Quelles sont les grandes transformations ? François Purseigle rappelle que la France n’a jamais eu aussi peu de chefs d’exploitation, environ 400 000. La moitié aura bientôt l’âge de la retraite. La plupart travaillent seuls, car leur conjoint a un autre métier, et ils font davantage appel à des salariés. Les fermes deviennent des entreprises très différentes les unes des autres. Et moins il y a d’agriculteurs, plus on débat d’agriculture.",
+            "Deuxième question : Qui sont les nouveaux agriculteurs ? Il n’y a pas de portrait type. L’agriculture est souvent une étape dans une carrière. 30 % gardent une autre activité, 30 % ne viennent pas du monde agricole et 30 % des jeunes installés sont des femmes, ce qui ne suffit pas pour parler de féminisation.",
+            "Troisième question : Comment attirer les jeunes ? Il faut leur montrer les enjeux du métier, faciliter l’accès à la terre et au capital, y compris avec des investisseurs extérieurs, alléger le travail grâce au numérique, qui ne remplacera pas les agriculteurs, et garantir un revenu."
+        ],
+        "publication": {
+            "video": "Byt-4l1zk-8",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle"
+        }
+    },
+    {
+        "code": "show-53",
+        "title": "Neuf limites pour une planète",
+        "genre": "Entretien en vidéo",
+        "paragraphs": [
+            "Première question : Qu’est-ce qu’une limite planétaire ? François Laugier explique que nos activités pèsent sur l’environnement et qu’au-delà de certains seuils, la Terre devient moins habitable. L’idée vient d’une étude publiée en 2009 par 26 chercheurs. Il existe neuf limites, dont le climat, la biodiversité, l’eau douce et l’acidification des océans. Six sont déjà franchies.",
+            "Deuxième question : Que se passe-t-il quand on en franchit une ? La Terre absorbe les petits chocs. Mais au-delà d’un seuil, elle bascule vers un autre équilibre : une forêt peut devenir une savane, voire un désert. On ne sait pas exactement quand. Il ne faut pas confondre ces limites avec le « jour du dépassement », qui mesure notre consommation en nombre de planètes.",
+            "Troisième question : À quoi sert cette idée pour décider ? Elle rassemble des sujets qu’on traite souvent séparément, alors qu’agir sur l’un modifie les autres. Elle sert de grille d’analyse aux élus. L’économiste Kate Raworth en a tiré l’image du « donut » : entre un plancher social et un plafond environnemental se trouve un espace juste et sûr."
+        ],
+        "publication": {
+            "video": "c34sCdrnsQ8",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier"
         }
     }
 ]

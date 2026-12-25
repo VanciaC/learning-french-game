@@ -9,8 +9,9 @@ export const LIBRARY: ExerciseGame = {
   story:
     'Chut, doucement, {name}… Virgule, mon chat, a dormi sur le fichier, et plus un seul livre n’est à sa place. Pour ranger un texte, il faut l’avoir vraiment compris : ce qu’il dit, et surtout ce qu’il ne dit pas. Tu m’aides ? Moi, je tiens le chat.',
   rules: [
-    'Lis d’abord le texte en entier, sans te presser. Il reste sous tes yeux jusqu’à la fin.',
-    'Six questions, comme à l’épreuve écrite du DALF : l’idée principale, un détail, un sous-entendu, le ton, un mot en contexte et la construction du texte.',
+    'Tu tires un texte au hasard : une page courte et très travaillée, ou un vrai article de chercheur, de 1 200 à 1 900 mots, comme à l’épreuve écrite du DALF.',
+    'Lis-le en entier avant de répondre, en regardant d’abord les intertitres. Il reste sous tes yeux jusqu’à la fin. À l’examen, tu aurais 50 minutes pour un texte de cette longueur.',
+    'Six questions : l’idée principale, un détail, un sous-entendu, le ton, un mot en contexte, la construction du texte. Pour les articles, tu rédiges certaines réponses avec tes mots, puis tu vois les idées attendues.',
     'Une bonne réponse remet un livre debout sur l’étagère. Une erreur le laisse couché, et tu lis quel passage donnait la solution.',
   ],
   night: {

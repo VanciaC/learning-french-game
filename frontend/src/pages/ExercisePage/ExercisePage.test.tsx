@@ -218,7 +218,7 @@ it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => 
 })
 
 it('garde le texte sous les yeux pendant les questions', async () => {
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'], recording: null }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'], publication: null }
   const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], place: 'library' as const, document }
   renderExercises(LIBRARY, { ...STARTED, exercises: [question] })
   await enter('Reprendre ma série')
@@ -229,7 +229,7 @@ it('garde le texte sous les yeux pendant les questions', async () => {
 })
 
 it('présente les articles du dossier un par un, et compose la une', () => {
-  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Le calme\nTribune, par Lou\nJe dors mieux.', 'Le bruit\nEntretien\nOn apprend moins vite.'], recording: null }
+  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Le calme\nTribune, par Lou\nJe dors mieux.', 'Le bruit\nEntretien\nOn apprend moins vite.'], publication: null }
   const { container } = render(
     <GAZETTE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }]} current={null} document={document} />,
   )
@@ -268,7 +268,7 @@ const SHOW = {
   title: 'La girafe du parking',
   genre: 'Émission',
   paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'],
-  recording: { file: 'girafe.mp3', video: null, author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
+  publication: { file: 'girafe.mp3', video: null, counter: null, author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
 }
 
 /** jsdom ne sait pas lire un son : ce faux lecteur prévient comme un vrai. */
@@ -311,6 +311,21 @@ it('fait écouter une vraie voix sans montrer le texte, et cite sa source', () =
 
   fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
   expect(screen.getByRole('button', { name: 'Écouter' })).toBeInTheDocument()
+})
+
+it('cite les auteurs d’un article et garde ses intertitres', () => {
+  const article = {
+    title: 'Où sont les lecteurs ?',
+    genre: 'Article de sociologie',
+    paragraphs: ['## Un écart ancien', 'On lisait plus avant.'],
+    publication: { author: 'Lou Petit, Université de Brest', license: 'CC BY-ND', source: 'https://revue.test/lecteurs', file: null, video: null, counter: 'https://revue.test/count.gif' },
+  }
+  const { container } = render(<LIBRARY.Scene exercises={[]} current={null} document={article} />)
+
+  expect(screen.getByRole('heading', { name: 'Un écart ancien' })).toBeInTheDocument()
+  expect(screen.getByText(/Lou Petit, Université de Brest/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'l’article original' })).toHaveAttribute('href', 'https://revue.test/lecteurs')
+  expect(container.querySelector('img')).toHaveAttribute('src', 'https://revue.test/count.gif')
 })
 
 it.each([
@@ -379,7 +394,7 @@ it('corrige une réponse rédigée avec la grille, et accepte une idée dite aut
 })
 
 it('montre une vidéo sans la copier, et garde le texte pour la fin', () => {
-  const document = { ...SHOW, recording: { ...SHOW.recording, file: null, video: 'abc123' } }
+  const document = { ...SHOW, publication: { ...SHOW.publication, file: null, video: 'abc123' } }
   render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={document} />)
 
   expect(screen.getByTitle(SHOW.title)).toHaveAttribute('src', expect.stringContaining('youtube-nocookie.com/embed/abc123'))
@@ -417,7 +432,7 @@ it('donne le texte à lire si l’enregistrement ne se lance pas', () => {
 
 it('fait pousser une récolte par erreur corrigée, et montre le texte de la question', () => {
   const current = { ...EXERCISE, id: 13, place: 'library' as const }
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'], recording: null }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'], publication: null }
   const { container } = render(
     <FIELD.Scene exercises={[{ ...ANSWERED, correct: true }, ANSWERED, current]} current={current} document={document} />,
   )

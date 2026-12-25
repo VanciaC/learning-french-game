@@ -23,7 +23,7 @@ function ExerciseDocument({ place, document, questions, isKnown }: ExerciseDocum
 }
 
 function RadioPlayer({ document, questions, isKnown }: Omit<ExerciseDocumentProps, 'place'>) {
-  const player = useRecording(document.recording?.file)
+  const player = useRecording(document.publication?.file)
 
   return <RadioShow document={document} player={player} questions={questions} isOver={isKnown} />
 }

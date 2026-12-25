@@ -18,8 +18,8 @@ type RadioShowProps = {
 
 /** Une émission : on l'écoute comme à l'examen, puis on peut la réécouter et la lire. */
 function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
-  const { title, paragraphs, recording } = document
-  const video = recording?.video
+  const { title, paragraphs, publication } = document
+  const video = publication?.video
   const [isFree, setIsFree] = useState(false)
   const [wantsText, setWantsText] = useState(false)
   // Le texte vient à la fin, ou tout de suite si l'enregistrement ne se lance pas.
@@ -49,13 +49,17 @@ function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
         </dl>
       ) : (
         <button type="button" className="radio-link" onClick={() => setWantsText(true)}>
-          Je préfère lire le texte
+          {video ? 'Je préfère lire un résumé' : 'Je préfère lire le texte'}
         </button>
       )}
 
-      {recording && (
+      {video && isOver && (
+        <a className="radio-link" href={publication.source} target="_blank" rel="noreferrer">Lire la transcription complète</a>
+      )}
+
+      {publication && (
         <p className="radio-credit">
-          De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={recording.source} target="_blank" rel="noreferrer">{recording.author}</a>, licence {recording.license}.
+          De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={publication.source} target="_blank" rel="noreferrer">{publication.author}</a>, licence {publication.license}.
         </p>
       )}
     </article>

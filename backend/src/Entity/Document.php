@@ -3,7 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\DocumentRepository;
-use App\ValueObject\Recording;
+use App\ValueObject\Publication;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -30,7 +30,7 @@ class Document
 
     /** @var array{file: string, author: string, license: string, source: string}|null */
     #[ORM\Column(nullable: true)]
-    private ?array $recording;
+    private ?array $publication;
 
     /**
      * @param string[] $paragraphs
@@ -41,20 +41,20 @@ class Document
         string $title,
         string $genre,
         array $paragraphs,
-        ?Recording $recording = null,
+        ?Publication $publication = null,
     ) {
-        $this->rewrite($title, $genre, $paragraphs, $recording);
+        $this->rewrite($title, $genre, $paragraphs, $publication);
     }
 
     /**
      * @param string[] $paragraphs
      */
-    public function rewrite(string $title, string $genre, array $paragraphs, ?Recording $recording = null): void
+    public function rewrite(string $title, string $genre, array $paragraphs, ?Publication $publication = null): void
     {
         $this->title = $title;
         $this->genre = $genre;
         $this->paragraphs = $paragraphs;
-        $this->recording = $recording ? get_object_vars($recording) : null;
+        $this->publication = $publication ? get_object_vars($publication) : null;
     }
 
     public function getId(): ?int
@@ -86,8 +86,8 @@ class Document
     }
 
     /** Ce qu'on écoute à la radio. Un texte à lire n'en a pas. */
-    public function getRecording(): ?Recording
+    public function getPublication(): ?Publication
     {
-        return $this->recording ? Recording::fromArray($this->recording) : null;
+        return $this->publication ? Publication::fromArray($this->publication) : null;
     }
 }

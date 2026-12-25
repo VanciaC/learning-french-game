@@ -26,21 +26,25 @@ export type SeriesExercise = {
   ideas: Idea[] | null
 }
 
-/** Une vraie émission, et ce qu'il faut citer pour avoir le droit de la diffuser. */
-export type Recording = {
-  /** Un fichier à nous, ou une vidéo qui reste chez YouTube. */
-  file: string | null
-  video: string | null
+/** Une œuvre publiée ailleurs, et ce qu'il faut citer pour avoir le droit de la montrer. */
+export type Publication = {
   author: string
   license: string
+  /** La page d'origine. */
   source: string
+  /** Le fichier son, dans public/recordings. */
+  file: string | null
+  /** L'identifiant sur YouTube. */
+  video: string | null
+  /** L'image qui compte les lectures, quand l'éditeur demande de l'afficher. */
+  counter: string | null
 }
 
 export type SeriesDocument = {
   title: string
   genre: string
   paragraphs: string[]
-  recording: Recording | null
+  publication: Publication | null
 }
 
 export type Series = {

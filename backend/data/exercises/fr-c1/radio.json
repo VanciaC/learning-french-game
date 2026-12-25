@@ -5229,5 +5229,499 @@
         ],
         "explanation": "« Je ne les traite pas parce que je ne sais pas l’utiliser », avoue-t-il. Puis il plaisante : « il faut que je me soigne sérieusement ».",
         "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+    },
+    {
+        "code": "listening-301",
+        "document": "show-51",
+        "theme": "topic",
+        "sentence": "Quelle question les deux collègues abordent-elles ?",
+        "answer": "Les dégâts d’un tourisme trop concentré",
+        "distractors": [
+            "Le recul du tourisme en France",
+            "Le prix trop élevé des billets d’avion",
+            "Les meilleures adresses pour visiter Venise"
+        ],
+        "explanation": "Les vacances de Zoé à Venise servent de point de départ. Stéphanie élargit aussitôt au tourisme de masse : trop de visiteurs, aux mêmes endroits, au même moment. Le tourisme ne recule pas, et les voyages deviennent au contraire moins chers.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "listening-302",
+        "document": "show-51",
+        "theme": "reason",
+        "sentence": "Citez deux raisons qui expliquent le tourisme de masse.",
+        "answer": "Les voyages sont devenus moins chers, et les réseaux sociaux attirent la foule vers les mêmes lieux.",
+        "distractors": [],
+        "explanation": "Stéphanie cite quatre causes. Deux tiennent à l’argent : on vit mieux, et le voyage est plus accessible. Les deux autres tiennent à la facilité : l’avion réduit les distances, et les réseaux sociaux montrent à tous les mêmes endroits.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le niveau de vie a augmenté",
+                    "clues": [
+                        "niveau de vie",
+                        "plus riche",
+                        "moyens",
+                        "enrichi",
+                        "pouvoir d'achat"
+                    ]
+                },
+                {
+                    "label": "les voyages coûtent moins cher",
+                    "clues": [
+                        "moins cher",
+                        "accessible",
+                        "prix",
+                        "abordable",
+                        "bon marche",
+                        "low cost"
+                    ]
+                },
+                {
+                    "label": "l’avion raccourcit les distances",
+                    "clues": [
+                        "avion",
+                        "distance",
+                        "aerien"
+                    ]
+                },
+                {
+                    "label": "les réseaux sociaux font la publicité de certains lieux",
+                    "clues": [
+                        "reseaux",
+                        "instagram",
+                        "publicite",
+                        "influenceur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-303",
+        "document": "show-51",
+        "theme": "detail",
+        "sentence": "Pourquoi les falaises d’Étretat sont-elles menacées ?",
+        "answer": "Des touristes emportent les galets, alors qu’ils protègent les falaises de l’érosion.",
+        "distractors": [],
+        "explanation": "Il faut le geste et sa conséquence. Le visiteur emporte un galet en souvenir. Or ces galets amortissent la mer au pied des falaises : sans eux, la roche s’use et finit par s’effondrer.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des visiteurs emportent des galets",
+                    "clues": [
+                        "galet",
+                        "caillou",
+                        "pierre",
+                        "emport",
+                        "ramass",
+                        "vol",
+                        "prenn"
+                    ]
+                },
+                {
+                    "label": "les galets protègent les falaises de l’érosion",
+                    "clues": [
+                        "proteg",
+                        "erosion",
+                        "mer",
+                        "vague",
+                        "rempart"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-304",
+        "document": "show-51",
+        "theme": "detail",
+        "sentence": "Que demandent 24 communes du Pays basque au propriétaire d’un meublé touristique ?",
+        "answer": "De louer un logement équivalent à l’année",
+        "distractors": [
+            "De ne louer que pendant l’été",
+            "De payer une taxe pour chaque visiteur",
+            "De réserver ses locations aux gens du pays"
+        ],
+        "explanation": "C’est la mesure dite « de compensation ». On peut louer à des vacanciers, à condition de mettre un bien équivalent en location à l’année. La taxe par visiteur, elle, concerne l’entrée à Venise.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "listening-305",
+        "document": "show-51",
+        "theme": "phrase",
+        "sentence": "Que cherche-t-on à obtenir avec le « démarketing » ?",
+        "answer": "On veut envoyer les touristes vers des lieux moins connus et étaler les visites sur l’année.",
+        "distractors": [],
+        "explanation": "Le marketing attire. Le « démarketing », avec le préfixe « dé- », cherche à détourner une partie du public : on vante des sites moins connus, ou les mêmes sites à d’autres périodes.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "envoyer les touristes vers d’autres lieux",
+                    "clues": [
+                        "autre",
+                        "ailleurs",
+                        "moins connu",
+                        "rediriger",
+                        "detourn",
+                        "repart",
+                        "disperser"
+                    ]
+                },
+                {
+                    "label": "étaler les visites dans l’année",
+                    "clues": [
+                        "etaler",
+                        "saison",
+                        "annee",
+                        "periode",
+                        "hiver"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-306",
+        "document": "show-51",
+        "theme": "hint",
+        "sentence": "Pourquoi Stéphanie plaisante-t-elle en disant à Zoé qu’elle reste « au boulot » ?",
+        "answer": "Parce que Zoé vient de repousser ses vacances",
+        "distractors": [
+            "Parce que Zoé n’a pas assez travaillé cette année",
+            "Parce que Zoé trouve la taxe trop chère",
+            "Parce que Zoé veut partir plus loin"
+        ],
+        "explanation": "Convaincue, Zoé annonce qu’elle partira plus tard pour éviter l’été à Venise. Stéphanie en tire une conséquence malicieuse : pas de départ cet été, donc du travail. « Le boulot » est le mot familier pour « le travail ».",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "listening-307",
+        "document": "show-52",
+        "theme": "topic",
+        "sentence": "Quel est le sujet principal de l’entretien ?",
+        "answer": "Le renouvellement d’une profession qui change",
+        "distractors": [
+            "La concurrence des produits étrangers",
+            "Les dangers des nouvelles machines agricoles",
+            "Le retour des citadins à la campagne"
+        ],
+        "explanation": "Les trois questions se suivent : ce qui change, qui arrive, comment attirer les jeunes. Tout tourne donc autour de la relève. Les robots sont évoqués, mais comme une aide, pas comme un danger.",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle"
+    },
+    {
+        "code": "listening-308",
+        "document": "show-52",
+        "theme": "reason",
+        "sentence": "Pourquoi le départ des agriculteurs inquiète-t-il pour les prochaines années ?",
+        "answer": "Parce que la moitié des chefs d’exploitation aura bientôt l’âge de partir à la retraite.",
+        "distractors": [],
+        "explanation": "Le chiffre à noter est 50 % : la moitié des chefs d’exploitation atteindra l’âge de la retraite. Comme ils n’ont jamais été aussi peu nombreux, chaque ferme sans repreneur compte.",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "la moitié d’entre eux aura l’âge de la retraite",
+                    "clues": [
+                        "retraite",
+                        "moitie",
+                        "50",
+                        "age",
+                        "vieilli",
+                        "partir"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-309",
+        "document": "show-52",
+        "theme": "detail",
+        "sentence": "Pourquoi la plupart des chefs d’exploitation travaillent-ils seuls ?",
+        "answer": "Leur conjoint exerce un autre métier",
+        "distractors": [
+            "Ils refusent d’employer des salariés",
+            "Leurs enfants reprennent d’autres fermes",
+            "Les robots font le travail à leur place"
+        ],
+        "explanation": "Seuls 18 % ont un conjoint qui fait le même métier. L’exploitation du couple devient donc rare. Les salariés, eux, sont de plus en plus présents, souvent par l’intermédiaire de groupements ou d’entreprises.",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle"
+    },
+    {
+        "code": "listening-310",
+        "document": "show-52",
+        "theme": "opinion",
+        "sentence": "Que pense François Purseigle de la « féminisation » du métier ?",
+        "answer": "Le mot est exagéré, le métier reste masculin",
+        "distractors": [
+            "Le mouvement est rapide et déjà achevé",
+            "Le sujet ne mérite pas d’être étudié",
+            "Les femmes préfèrent rester salariées"
+        ],
+        "explanation": "30 % des jeunes installés sont des femmes. Mais il refuse d’en tirer une grande conclusion, car le métier reste « essentiellement masculin ». C’est une nuance typique du DALF : un chiffre en hausse, une interprétation prudente.",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle"
+    },
+    {
+        "code": "listening-311",
+        "document": "show-52",
+        "theme": "detail",
+        "sentence": "Citez deux choses à faire pour que des jeunes reprennent des fermes.",
+        "answer": "Il faut les aider à financer la terre et leur garantir un revenu.",
+        "distractors": [],
+        "explanation": "Il énumère plusieurs pistes : montrer les enjeux du métier, ouvrir l’accès à la terre et au capital, alléger certaines tâches, mieux former à la gestion. Et il termine par la condition qui commande tout : « du revenu au bout ».",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "faciliter l’accès à la terre",
+                    "clues": [
+                        "terre",
+                        "foncier",
+                        "terrain"
+                    ]
+                },
+                {
+                    "label": "les aider à financer leur exploitation",
+                    "clues": [
+                        "financ",
+                        "capital",
+                        "investi",
+                        "argent",
+                        "pret"
+                    ]
+                },
+                {
+                    "label": "rendre le travail moins dur, notamment avec le numérique",
+                    "clues": [
+                        "travail",
+                        "numerique",
+                        "robot",
+                        "penib",
+                        "allege",
+                        "tache"
+                    ]
+                },
+                {
+                    "label": "garantir un revenu",
+                    "clues": [
+                        "revenu",
+                        "contrat",
+                        "gagner",
+                        "salaire",
+                        "remunera",
+                        "vivre"
+                    ]
+                },
+                {
+                    "label": "montrer les enjeux du métier et mieux former",
+                    "clues": [
+                        "enjeu",
+                        "sensibilis",
+                        "former",
+                        "formation",
+                        "sens",
+                        "environnement",
+                        "alimenta"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-312",
+        "document": "show-52",
+        "theme": "hint",
+        "sentence": "Quel paradoxe remarque-t-il entre le nombre d’agriculteurs et la place de l’agriculture dans le débat ?",
+        "answer": "Moins il y a d’agriculteurs, plus on débat d’agriculture.",
+        "distractors": [],
+        "explanation": "Un paradoxe réunit deux idées qui semblent se contredire, donc il faut les deux. La profession se réduit, et pourtant l’agriculture est de plus en plus discutée. La tournure « moins…, plus… » est parfaite pour le dire.",
+        "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "les agriculteurs sont de moins en moins nombreux",
+                    "clues": [
+                        "moins",
+                        "peu",
+                        "diminu",
+                        "baiss",
+                        "rare",
+                        "disparai"
+                    ]
+                },
+                {
+                    "label": "on parle de plus en plus d’agriculture",
+                    "clues": [
+                        "plus",
+                        "debat",
+                        "parle",
+                        "politi",
+                        "public",
+                        "conteste"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-313",
+        "document": "show-53",
+        "theme": "topic",
+        "sentence": "Que cherche surtout à faire l’invité ?",
+        "answer": "Expliquer une notion et montrer son utilité",
+        "distractors": [
+            "Dénoncer une loi qu’il juge insuffisante",
+            "Raconter la carrière d’un grand chercheur",
+            "Prouver que le climat est le seul danger"
+        ],
+        "explanation": "L’entretien définit d’abord la notion, décrit ensuite ce qui arrive quand on dépasse un seuil, puis explique à quoi elle sert pour décider. Le climat n’est qu’une limite sur neuf.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier"
+    },
+    {
+        "code": "listening-314",
+        "document": "show-53",
+        "theme": "detail",
+        "sentence": "Combien de limites sont déjà franchies, selon l’invité ?",
+        "answer": "Six sur neuf",
+        "distractors": [
+            "Neuf sur vingt-six",
+            "Trois sur neuf",
+            "Aucune pour le moment"
+        ],
+        "explanation": "« Sur ces neuf limites, six sont déjà franchies. » Attention au piège : 26 est le nombre de chercheurs qui ont signé l’étude de 2009.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier"
+    },
+    {
+        "code": "listening-315",
+        "document": "show-53",
+        "theme": "reason",
+        "sentence": "Que se passe-t-il quand une limite est franchie ?",
+        "answer": "La Terre n’absorbe plus les chocs : elle bascule vers un nouvel équilibre.",
+        "distractors": [],
+        "explanation": "La Terre est décrite comme résiliente : elle encaisse les petits chocs. Une fois le seuil dépassé, elle ne revient pas en arrière, elle change d’équilibre.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la Terre n’arrive plus à absorber le choc, un seuil est dépassé",
+                    "clues": [
+                        "absorb",
+                        "resist",
+                        "resili",
+                        "seuil",
+                        "choc",
+                        "supporte"
+                    ]
+                },
+                {
+                    "label": "elle bascule vers un autre équilibre",
+                    "clues": [
+                        "bascul",
+                        "equilibre",
+                        "autre etat",
+                        "change",
+                        "transform",
+                        "devien"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-316",
+        "document": "show-53",
+        "theme": "detail",
+        "sentence": "Quel exemple donne-t-il pour faire comprendre ce changement ?",
+        "answer": "Une forêt peut devenir une savane, ou même un désert.",
+        "distractors": [],
+        "explanation": "L’exemple de la forêt suit exactement son raisonnement : elle supporte quelques perturbations, mais des canicules plus nombreuses, plus intenses et plus longues finissent par la transformer en savane, voire en désert.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "une forêt qui devient une savane ou un désert",
+                    "clues": [
+                        "foret",
+                        "savane",
+                        "desert",
+                        "arbre"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-317",
+        "document": "show-53",
+        "theme": "opinion",
+        "sentence": "Quelle erreur invite-t-il à éviter ?",
+        "answer": "Mélanger limites planétaires et jour du dépassement",
+        "distractors": [
+            "Croire que les limites sont déjà franchies",
+            "Penser que les élus peuvent agir",
+            "Faire confiance aux études trop anciennes"
+        ],
+        "explanation": "Les deux idées se ressemblent, mais le « jour du dépassement » vient de l’empreinte écologique et compte notre consommation en nombre de planètes. Les limites, elles, sont des seuils à ne pas dépasser.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier"
+    },
+    {
+        "code": "listening-318",
+        "document": "show-53",
+        "theme": "reason",
+        "sentence": "Pourquoi cette notion est-elle utile à ceux qui décident ?",
+        "answer": "Elle réunit des sujets qu’on traite séparément et permet de mesurer l’effet d’une décision sur chacun d’eux.",
+        "distractors": [],
+        "explanation": "Il critique une vision « en silos », c’est-à-dire où chacun travaille dans son coin. Une action sur le climat touche aussi l’eau ou la biodiversité : la notion sert donc de grille pour tout regarder ensemble.",
+        "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "elle réunit des sujets traités séparément",
+                    "clues": [
+                        "silo",
+                        "separe",
+                        "ensemble",
+                        "reli",
+                        "lien",
+                        "global",
+                        "rassembl",
+                        "reuni"
+                    ]
+                },
+                {
+                    "label": "elle permet de mesurer l’effet d’une décision sur tous les sujets",
+                    "clues": [
+                        "grille",
+                        "analyse",
+                        "mesur",
+                        "evalu",
+                        "effet",
+                        "impact",
+                        "consequence"
+                    ]
+                },
+                {
+                    "label": "elle fait comprendre clairement ce qui peut arriver",
+                    "clues": [
+                        "compren",
+                        "pedagog",
+                        "visible",
+                        "montr",
+                        "claire"
+                    ]
+                }
+            ]
+        }
     }
 ]

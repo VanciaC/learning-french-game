@@ -10,6 +10,8 @@ const SOURCE_LABELS: Record<string, string> = {
   'www.dictionnaire-academie.fr': 'Voir le mot dans le dictionnaire de l’Académie française',
   'www.academie-francaise.fr': 'Lire la règle sur le site de l’Académie française',
   'www.cnrtl.fr': 'Voir le mot dans le Trésor de la langue française (CNRS)',
+  'theconversation.com': 'Relire l’article original sur The Conversation',
+  'www.librealire.org': 'Lire la transcription complète de l’émission',
   'www.larousse.fr': 'Voir le mot dans le dictionnaire Larousse',
 }
 
