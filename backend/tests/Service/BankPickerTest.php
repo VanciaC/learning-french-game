@@ -8,13 +8,13 @@ use App\Entity\Quest;
 use App\Entity\User;
 use App\Repository\ExerciseRepository;
 use App\Repository\SeriesExerciseRepository;
-use App\Service\ExercisePicker;
+use App\Service\BankPicker;
 use App\Service\ThemeAnalyzer;
 use App\ValueObject\ExerciseContent;
 use App\ValueObject\PickedExercise;
 use PHPUnit\Framework\TestCase;
 
-class ExercisePickerTest extends TestCase
+class BankPickerTest extends TestCase
 {
     private const array THEMES = ['cause', 'condition', 'goal', 'time', 'addition'];
 
@@ -90,7 +90,7 @@ class ExercisePickerTest extends TestCase
         $seriesExercises = $this->createStub(SeriesExerciseRepository::class);
         $seriesExercises->method('findAnswers')->willReturn($answers);
 
-        return (new ExercisePicker($exercises, $seriesExercises, new ThemeAnalyzer()))->pick(new User(), $quest);
+        return (new BankPicker($exercises, $seriesExercises, new ThemeAnalyzer()))->pick(new User(), $quest);
     }
 
     private function createExercise(Quest $quest, int $id, ?Document $document = null): Exercise

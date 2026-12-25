@@ -35,7 +35,7 @@ class QuestControllerTest extends WebTestCase
 
         $quests = json_decode($this->client->getResponse()->getContent(), true);
 
-        self::assertCount(8, $quests);
+        self::assertCount(9, $quests);
         self::assertArrayHasKey('title', $quests[0]);
         self::assertArrayHasKey('rewardCoins', $quests[0]);
         self::assertSame(20, $quests[0]['rewardCoins']);

@@ -57,6 +57,7 @@ class AppFixtures extends Fixture
             [Place::Library, 'Lire entre les lignes', 'Lis un texte et réponds à 6 questions.'],
             [Place::Radio, 'Les bobines perdues', 'Écoute une émission et réponds à 6 questions.'],
             [Place::Mill, 'Moudre ses arguments', 'Affûte ton essai en 6 questions.'],
+            [Place::Field, 'Récolter ses erreurs', 'Réponds de nouveau aux questions ratées, dans tous les lieux.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {
