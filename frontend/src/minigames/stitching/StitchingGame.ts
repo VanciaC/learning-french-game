@@ -6,7 +6,7 @@ import { drawStitching } from './drawStitching'
 import { getSeam, type Seam } from './seam'
 
 /** En pixels, de chaque côté de la ligne. */
-const TOLERANCE = 3
+const TOLERANCE = 4
 const PUSH_SPEED = 60
 /** Ce qu'on peut coudre d'une traite loin de la ligne, en pixels (plus d'une seconde), avant que ça s'ouvre. */
 const MAX_STRAY = 60
