@@ -1,0 +1,64 @@
+.entrance {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100svh;
+  padding: 110px 12px 24px;
+}
+
+.entrance-map {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.entrance-pitch,
+.entrance form {
+  box-sizing: border-box;
+  width: min(440px, 100%);
+  margin: 0;
+}
+
+.entrance-pitch {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 6px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
+  background: var(--paper);
+}
+
+.entrance-pitch h2 {
+  font-size: 34px;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .entrance {
+    gap: 16px;
+    padding-top: 84px;
+  }
+
+  .entrance-pitch {
+    padding: 12px 14px;
+  }
+
+  .entrance-pitch h2 {
+    font-size: 28px;
+  }
+
+  .entrance-pitch .host-speech {
+    font-size: 21px;
+  }
+}

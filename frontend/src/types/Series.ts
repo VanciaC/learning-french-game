@@ -31,8 +31,8 @@ export type Series = {
 
 export type SeriesProgress = {
   series: Series | null
-  /** Combien de révisions rapportent encore des sous aujourd'hui, dans ce lieu. */
-  paidReviewsLeft: number
+  /** Combien de séries rapportent encore des sous aujourd'hui, dans ce lieu. À zéro, il est fermé. */
+  paidSeriesLeft: number
 }
 
 export type StartedSeries = SeriesProgress & { series: Series }

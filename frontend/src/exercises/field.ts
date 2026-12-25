@@ -13,6 +13,11 @@ export const FIELD: ExerciseGame = {
     'Si la question porte sur un texte ou une émission, tu le retrouves au-dessus du champ.',
     'Une bonne réponse donne une récolte, et la question quitte le champ. Une erreur laisse l’herbe pousser, et elle reviendra.',
   ],
+  night: {
+    closed: 'La nuit tombe, on ne voit plus la mauvaise herbe. Reviens demain !',
+    action: 'Jardiner au clair de lune',
+    story: 'Personne n’achète de légumes à cette heure-ci. Mais la lune éclaire bien, et une erreur reprise ce soir ne repoussera pas demain.',
+  },
   comments: {
     perfect: 'Tout est récolté ! Ces erreurs-là, tu ne les feras plus.',
     good: 'Belle récolte ! Le reste repoussera, on s’en occupera la prochaine fois.',

@@ -1,0 +1,55 @@
+.correction-card {
+  --tone: #4d7a3a;
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+}
+
+.correction-wrong {
+  --tone: #b4561a;
+}
+
+.correction-card h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -12px;
+  padding: 3px 12px 6px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--tone);
+  color: var(--cream);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.correction-card dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.correction-card dl div {
+  padding-left: 10px;
+  border-left: 5px solid #4d7a3a;
+}
+
+.correction-card .correction-given {
+  border-color: #b4561a;
+}
+
+.correction-card dt {
+  color: #6b4634;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.correction-card dd {
+  margin: 0;
+}
+
+.correction-given dd {
+  text-decoration: line-through;
+  text-decoration-color: #b4561a;
+  text-decoration-thickness: 2px;
+}

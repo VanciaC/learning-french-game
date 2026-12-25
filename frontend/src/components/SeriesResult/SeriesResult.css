@@ -19,7 +19,10 @@
   font-size: 32px;
 }
 
+.series-result .speech,
+.series-result .daily-tickets,
 .series-result .main-button {
+  box-sizing: border-box;
   width: 100%;
 }
 
@@ -29,9 +32,4 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.series-recap li {
-  display: grid;
-  gap: 6px;
 }

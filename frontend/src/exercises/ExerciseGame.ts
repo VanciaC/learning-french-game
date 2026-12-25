@@ -17,6 +17,16 @@ export type Host = {
   portrait: string
 }
 
+/** Après les séries payées du jour, le lieu ferme. On peut encore s'y entraîner, sans gagner de sous. */
+export type Night = {
+  /** Ce que dit l'hôte devant la porte fermée. */
+  closed: string
+  /** Le bouton pour entrer quand même. */
+  action: string
+  /** Son accueil, une fois à l'intérieur. */
+  story: string
+}
+
 /** Tout ce qui change d'un lieu à l'autre. Le reste (questions, corrections, sous) est commun. */
 export type ExerciseGame = {
   placeId: PlaceId
@@ -24,6 +34,7 @@ export type ExerciseGame = {
   host: Host
   story: string
   rules: string[]
+  night: Night
   comments: { perfect: string; good: string; hard: string }
   /** La phrase est dite par quelqu'un : on l'affiche dans une bulle. */
   isSpoken: boolean

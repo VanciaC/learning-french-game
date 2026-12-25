@@ -13,6 +13,11 @@ export const BRIDGE: ExerciseGame = {
     'Regarde le sens (cause, conséquence, opposition, condition) et le verbe qui suit : le subjonctif est un bon indice.',
     'Une bonne réponse pose une planche solide. Une erreur pose une planche rafistolée, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'Je range mes outils, on n’y voit plus rien. Le pont rouvre demain matin !',
+    action: 'Clouer à la lanterne',
+    story: 'Tu es encore là ? Les passants dorment, alors personne ne te paiera. Mais les planches, elles, attendent toujours. Tiens, prends ma lanterne.',
+  },
   comments: {
     perfect: 'Ça, c’est du solide ! On pourrait y faire passer une charrette.',
     good: 'Tu es passée, malgré quelques planches rafistolées. Je repasserai avec mon marteau.',

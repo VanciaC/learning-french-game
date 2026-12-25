@@ -15,11 +15,13 @@ type SeriesOptions = {
 
 export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOptions) {
   const [quest, setQuest] = useState<Quest | null>(null)
-  const [{ series, paidReviewsLeft }, setProgress] = useState<SeriesProgress>({ series: null, paidReviewsLeft: 0 })
+  const [{ series, paidSeriesLeft }, setProgress] = useState<SeriesProgress>({ series: null, paidSeriesLeft: 0 })
   /** La phrase dont on lit la correction, avant de passer à la suivante. */
   const [correctedId, setCorrectedId] = useState<number | null>(null)
-  /** Vrai si on a répondu depuis l'ouverture de la page : on ne refête pas une série déjà finie en revenant. */
-  const [hasPlayed, setHasPlayed] = useState(false)
+  /** On arrive toujours à l'accueil, même avec une série en cours. */
+  const [isAtWelcome, setIsAtWelcome] = useState(true)
+  /** Ne change pas pendant une série : la nuit tombe seulement à la suivante. */
+  const [isNight, setIsNight] = useState(false)
   const [hasNothingToDo, setHasNothingToDo] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -30,7 +32,10 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
       const found = quests.find((candidate) => candidate.place === placeId)
       if (!found) throw new Error('Aucune quête ici')
 
-      setProgress(await fetchSeries(found.id))
+      const saved = await fetchSeries(found.id)
+      // Une série finie appartient à la visite d'avant.
+      setProgress(saved.series?.finished ? { ...saved, series: null } : saved)
+      setIsNight(saved.paidSeriesLeft === 0)
       setQuest(found)
     }
 
@@ -53,11 +58,21 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
   function start() {
     if (!quest) return
 
+    // La série en cours attendait : on la reprend où on l'avait laissée.
+    if (series && !series.finished) {
+      setIsAtWelcome(false)
+      return
+    }
+
     return run(async () => {
       const started = await startSeries(quest.id)
 
       setHasNothingToDo(started === null)
-      if (started) setProgress(started)
+      if (!started) return
+
+      setProgress(started)
+      setIsNight(started.paidSeriesLeft === 0)
+      setIsAtWelcome(false)
     })
   }
 
@@ -68,7 +83,6 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
       const result = await answerExercise(series.id, exerciseId, choice)
       setProgress(result)
       if (showsCorrections) setCorrectedId(exerciseId)
-      setHasPlayed(true)
       onCoinsChange(result.coins)
     })
   }
@@ -81,8 +95,9 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
   return {
     quest,
     series,
-    paidReviewsLeft,
-    hasPlayed,
+    paidSeriesLeft,
+    isAtWelcome,
+    isNight,
     hasNothingToDo,
     current,
     error,

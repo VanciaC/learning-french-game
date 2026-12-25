@@ -1,0 +1,141 @@
+.topbar {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px clamp(12px, 2vw, 28px);
+  pointer-events: none;
+}
+
+.topbar h1,
+.topbar nav {
+  border: 4px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink);
+  background: var(--paper);
+  padding: 5px 14px 7px;
+  pointer-events: auto;
+}
+
+.topbar h1 {
+  margin-right: auto;
+  font-size: 32px;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar a,
+.topbar button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 2px 12px 5px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  color: var(--cream);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 25%), inset 0 3px 0 rgb(255 255 255 / 20%);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar a:hover,
+.topbar button:hover {
+  filter: brightness(1.12);
+}
+
+/* Une petite flèche en pixels, vers la sortie. */
+.topbar-exits a:first-child::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  background: url('../../assets/village/arrow.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  transform: rotate(90deg);
+}
+
+.topbar a.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px;
+    padding: 4px 6px 4px 10px;
+    border: 4px solid var(--wood);
+    box-shadow: 0 0 0 3px var(--ink);
+    background: var(--paper);
+    pointer-events: auto;
+  }
+
+  .topbar h1,
+  .topbar nav {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    white-space: nowrap;
+  }
+
+  .topbar h1 {
+    font-size: clamp(18px, 5.6vw, 25px);
+  }
+
+  .topbar nav {
+    gap: clamp(6px, 2vw, 12px);
+    font-size: clamp(17px, 5vw, 21px);
+  }
+
+  .topbar a,
+  .topbar button {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 385px) {
+  .topbar {
+    justify-content: flex-end;
+  }
+
+  .topbar h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .topbar nav {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
+/* Dans un lieu, sur mobile, les sorties prennent la place du titre. On se déconnecte depuis le village. */
+@media (max-width: 640px) {
+  .topbar-inside {
+    justify-content: space-between;
+    padding-left: 6px;
+  }
+
+  .topbar-inside h1,
+  .topbar-inside button {
+    display: none;
+  }
+
+  .topbar-inside nav {
+    flex: none;
+  }
+}

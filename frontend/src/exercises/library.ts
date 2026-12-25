@@ -13,6 +13,11 @@ export const LIBRARY: ExerciseGame = {
     'Six questions, comme à l’épreuve écrite du DALF : l’idée principale, un détail, un sous-entendu, le ton, un mot en contexte et la construction du texte.',
     'Une bonne réponse remet un livre debout sur l’étagère. Une erreur le laisse couché, et tu lis quel passage donnait la solution.',
   ],
+  night: {
+    closed: 'La bibliothèque est fermée. Même Virgule dort. Reviens demain !',
+    action: 'Lire à la bougie',
+    story: 'Chut… Officiellement, c’est fermé, et je ne peux rien te payer. Mais je n’ai jamais su refuser une bougie à quelqu’un qui veut lire.',
+  },
   comments: {
     perfect: 'Tout est debout, et par ordre alphabétique ! Même Virgule est impressionné.',
     good: 'L’étagère a fière allure. Relis les passages des livres couchés, ils t’attendent.',

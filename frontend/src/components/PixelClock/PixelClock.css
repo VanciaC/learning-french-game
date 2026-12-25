@@ -1,0 +1,14 @@
+.pixel-clock {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
+.pixel-clock-hour {
+  fill: var(--ink);
+}
+
+.pixel-clock-minute {
+  fill: var(--brick);
+}

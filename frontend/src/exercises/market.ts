@@ -13,6 +13,11 @@ export const MARKET: ExerciseGame = {
     'À l’étal bleu, on parle des grands thèmes du DALF, dans un français soigné. À l’étal orange, on discute entre amis : ces mots-là, garde-les pour l’oral de tous les jours, pas pour l’examen.',
     'Une bonne réponse remplit le panier. Une erreur fait tomber un fruit par terre, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'Le marché est plié, mes clients sont rentrés. Reviens demain, j’aurai des mots tout frais !',
+    action: 'Préparer l’étal de nuit',
+    story: 'Pas un client à cette heure, donc pas un sou. Mais si tu veux trier les ardoises avec moi pour demain, je ne dis pas non.',
+  },
   comments: {
     perfect: 'Pas un panier vide ! Je devrais t’embaucher, tiens.',
     good: 'Beau travail ! Il reste un peu de tomate par terre, mais les clients repartent contents.',

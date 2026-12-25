@@ -35,8 +35,6 @@ function SewingGamePage() {
   return (
     <RoomLayout
       title={creation.name}
-      placeId="workshop"
-      shortcut={{ path: '/atelier?coin=couture', label: 'Retour à l’atelier' }}
       room={<SewingScene garment={creation} flaws={getFlaws(creation)} quality={creation.quality} />}
     >
       {level && (

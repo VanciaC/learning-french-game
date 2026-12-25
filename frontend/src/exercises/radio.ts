@@ -14,6 +14,11 @@ export const RADIO: ExerciseGame = {
     'Le texte s’affiche à la fin, pour relire ce que tu as entendu. Si tu ne peux pas écouter, un bouton le montre tout de suite.',
     'Une bonne réponse range une bobine. Une erreur emmêle la bande, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'L’antenne est coupée jusqu’à demain. Bonne nuit, chers auditeurs !',
+    action: 'Rester après l’antenne',
+    story: 'On n’émet plus, alors la nuit n’est pas payée. Mais le studio est à nous : prends un casque, on réécoute les bandes.',
+  },
   comments: {
     perfect: 'Quelle oreille ! Six bobines rangées, on repasse l’émission ce soir.',
     good: 'Bien entendu ! Réécoute avec le texte sous les yeux, ça aide pour les bandes emmêlées.',

@@ -21,12 +21,12 @@
 }
 
 /* Une pièce toutes les 70 ms, qui rebondit en touchant le tas. */
-.coin-pile-animated .coin-heap img {
+.coin-pile .coin-heap img {
   animation: coin-fall 0.55s calc(var(--order) * 70ms) backwards;
 }
 
 /* La somme apparaît quand la dernière pièce est tombée. */
-.coin-pile-animated .coins {
+.coin-pile .coins {
   animation: coin-total 0.4s calc(var(--coins) * 70ms + 0.4s) steps(6) backwards;
 }
 
@@ -64,8 +64,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin-pile-animated .coin-heap img,
-  .coin-pile-animated .coins,
+  .coin-pile .coin-heap img,
+  .coin-pile .coins,
   .coin-sparkle {
     animation: none;
   }

@@ -1,0 +1,137 @@
+.speech {
+  display: grid;
+  grid-template: 'portrait name' auto 'portrait bubble' 1fr / auto 1fr;
+  gap: 0 16px;
+  margin: 0;
+  text-align: left;
+}
+
+.speech img {
+  grid-area: portrait;
+  width: 88px;
+  height: 88px;
+  border: 4px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink);
+  margin: 3px 0 0 3px;
+  image-rendering: pixelated;
+}
+
+/* L'étiquette du nom est posée sur le bord de la bulle. */
+.speech figcaption {
+  grid-area: name;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  width: fit-content;
+  margin: 0 0 -14px 12px;
+  padding: 1px 12px 4px;
+  background: var(--teal);
+  box-shadow: 0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink);
+  color: var(--cream);
+  line-height: 1;
+}
+
+.speech strong {
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.speech small {
+  font-size: 19px;
+  color: var(--gold);
+}
+
+/* Des coins arrondis au pixel : la bordure est faite de quatre ombres, sans les angles. */
+.speech blockquote {
+  position: relative;
+  grid-area: bubble;
+  box-sizing: border-box;
+  min-height: 72px;
+  margin: 3px;
+  padding: 20px 14px 14px;
+  background: var(--cream);
+  box-shadow:
+    0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink),
+    inset 0 -4px 0 var(--paper-edge);
+  line-height: 1.2;
+}
+
+.speech blockquote::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  right: 100%;
+  width: 15px;
+  height: 21px;
+  background: url('../../assets/bubble-tail-left.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* Dans un lieu, la colonne est étroite : la bulle passe sous le portrait. */
+.room-panel .speech {
+  grid-template: 'portrait name' auto 'bubble bubble' auto / auto 1fr;
+  align-items: center;
+  gap: 16px 14px;
+}
+
+.room-panel .speech figcaption {
+  display: grid;
+  margin: 3px;
+}
+
+.room-panel .speech blockquote {
+  min-height: 0;
+  padding-top: 11px;
+}
+
+.room-panel .speech blockquote::before {
+  top: auto;
+  right: auto;
+  bottom: 100%;
+  left: 34px;
+  width: 21px;
+  height: 15px;
+  background-image: url('../../assets/bubble-tail-up.png');
+}
+
+.speech-unsaid {
+  visibility: hidden;
+}
+
+.speech-talking {
+  cursor: pointer;
+}
+
+.speech-talking img {
+  animation: speech-nod 0.36s steps(2) infinite;
+}
+
+@keyframes speech-nod {
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 640px) {
+  .speech {
+    gap: 0 14px;
+  }
+
+  .speech img {
+    width: 60px;
+    height: 60px;
+    border-width: 3px;
+  }
+
+  .speech blockquote {
+    font-size: 21px;
+  }
+
+  .speech strong {
+    font-size: 23px;
+  }
+
+  .speech small {
+    font-size: 17px;
+  }
+}

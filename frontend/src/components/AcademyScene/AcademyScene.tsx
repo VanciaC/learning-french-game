@@ -4,6 +4,7 @@ import type { SceneProps } from '../../exercises/ExerciseGame'
 import type { SeriesExercise } from '../../types/Series'
 import DeskLayout from '../DeskLayout/DeskLayout'
 import ExerciseDocument from '../ExerciseDocument/ExerciseDocument'
+import PixelClock from '../PixelClock/PixelClock'
 import './AcademyScene.css'
 
 /** Pendant l'examen, un carreau dit seulement qu'on a répondu. Sa couleur tombe avec les notes. */
@@ -20,6 +21,7 @@ function AcademyScene({ exercises, current, document }: SceneProps) {
 
   const hall = (
     <div className="academy-hall" role="img" aria-label={`La salle d’examen : ${answered} réponses sur ${exercises.length || 24}`}>
+      <PixelClock radius={10} className="academy-clock" />
       {EXAM_PARTS.flatMap((part, window) =>
         getPartExercises(exercises, part).map((exercise, pane) => exercise.answer !== null && (
           <span

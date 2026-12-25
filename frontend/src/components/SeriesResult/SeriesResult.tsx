@@ -1,21 +1,17 @@
-import type { ExerciseGame, Host } from '../../exercises/ExerciseGame'
-import { getCorrectedSentence } from '../../exercises/sentence'
+import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import type { Series } from '../../types/Series'
 import CoinPile from '../CoinPile/CoinPile'
 import Coins from '../Coins/Coins'
+import CorrectionCard from '../CorrectionCard/CorrectionCard'
+import DailyTickets from '../DailyTickets/DailyTickets'
 import ExamResult from '../ExamResult/ExamResult'
-import Explanation from '../Explanation/Explanation'
-import HostSpeech from '../HostSpeech/HostSpeech'
+import Speech from '../Speech/Speech'
 import './SeriesResult.css'
 
 type SeriesResultProps = {
   series: Series
-  host: Host
-  comments: ExerciseGame['comments']
-  isExam: boolean
-  paidReviewsLeft: number
-  /** La série vient d'être finie : on fait tomber les pièces gagnées. */
-  justFinished: boolean
+  game: ExerciseGame
+  paidSeriesLeft: number
   busy: boolean
   onRestart: () => void
 }
@@ -27,36 +23,36 @@ function getComment(comments: ExerciseGame['comments'], score: number, total: nu
   return comments.hard
 }
 
-function SeriesResult({ series, host, comments, isExam, paidReviewsLeft, justFinished, busy, onRestart }: SeriesResultProps) {
+function SeriesResult({ series, game, paidSeriesLeft, busy, onRestart }: SeriesResultProps) {
+  const { host, comments, night, isExam } = game
   const { exercises } = series
   const coins = series.coinsEarned ?? 0
-  const isReview = exercises.some(({ isNew }) => !isNew)
   const score = exercises.filter(({ correct }) => correct).length
+  const isClosed = paidSeriesLeft === 0
+
+  function getRestartLabel(): string {
+    if (isClosed) return night.action
+
+    return isExam ? 'Nouvel examen' : 'Nouveaux exercices'
+  }
 
   return (
     <>
       <section className="series-result">
         {isExam ? <ExamResult exercises={exercises} /> : <h3>{score} / {exercises.length}</h3>}
-        <HostSpeech host={host} text={getComment(comments, score, exercises.length)} />
-        {coins > 0 ? (
-          <CoinPile amount={coins} animated={justFinished} sparkling={score === exercises.length} />
-        ) : (
-          <Coins amount={coins} />
-        )}
-        {isReview && paidReviewsLeft === 0 && (
-          <p>Tu as déjà gagné tes révisions payées du jour ici. Tu peux continuer à t’entraîner, et les sous reviennent demain.</p>
-        )}
-        <button type="button" className="main-button" disabled={busy} onClick={onRestart}>
-          {isExam ? 'Nouvel examen' : 'Nouveaux exercices'}
+        <Speech {...host} text={getComment(comments, score, exercises.length)} />
+        {coins > 0 ? <CoinPile amount={coins} sparkling={score === exercises.length} /> : <Coins amount={coins} />}
+        <DailyTickets left={paidSeriesLeft} />
+        {isClosed && <p>Le lieu ferme jusqu’à demain. Tu peux continuer à t’entraîner, mais sans gagner de sous.</p>}
+        <button type="button" className={isClosed ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={onRestart}>
+          {getRestartLabel()}
         </button>
       </section>
 
+      <h3 className="ribbon">Corrections</h3>
       <ul className="series-recap" aria-label="Corrections">
-        {exercises.map((exercise) => (
-          <li key={exercise.id}>
-            <p>{exercise.correct ? '✓' : '✗'} {getCorrectedSentence(exercise.sentence, exercise.solution ?? '')}</p>
-            <Explanation exercise={exercise} />
-          </li>
+        {exercises.map((exercise, index) => (
+          <CorrectionCard key={exercise.id} exercise={exercise} position={index + 1} />
         ))}
       </ul>
     </>

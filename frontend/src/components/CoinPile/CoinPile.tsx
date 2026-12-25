@@ -9,8 +9,6 @@ const SPARKLES = 5
 
 type CoinPileProps = {
   amount: number
-  /** Fait pleuvoir les pièces. Sinon, le tas est déjà là. */
-  animated: boolean
   sparkling: boolean
 }
 
@@ -26,13 +24,13 @@ function getCoins(amount: number): { column: number; row: number }[] {
   })
 }
 
-function CoinPile({ amount, animated, sparkling }: CoinPileProps) {
+function CoinPile({ amount, sparkling }: CoinPileProps) {
   const coins = getCoins(amount)
   const height = (coins.at(-1)?.row ?? 0) + 1
 
   return (
     <div
-      className={animated ? 'coin-pile coin-pile-animated' : 'coin-pile'}
+      className="coin-pile"
       style={{ '--rows': height, '--coins': coins.length } as CSSProperties}
     >
       <div className="coin-heap" aria-hidden="true">

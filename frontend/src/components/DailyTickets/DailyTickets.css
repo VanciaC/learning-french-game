@@ -1,0 +1,21 @@
+.daily-tickets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 8px 12px 10px;
+  border: 3px dashed #d9a441;
+  background: #fbeec2;
+  line-height: 1;
+  text-align: center;
+}
+
+.daily-tickets span {
+  display: flex;
+  gap: 5px;
+}
+
+.daily-tickets img {
+  image-rendering: pixelated;
+}

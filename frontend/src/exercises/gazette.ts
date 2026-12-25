@@ -14,6 +14,11 @@ export const GAZETTE: ExerciseGame = {
     'Une synthèse reste neutre : pas d’avis personnel, pas de phrase recopiée, et jamais un document résumé après l’autre.',
     'Une bonne réponse imprime un article à la une. Une erreur fait une tache d’encre, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'Le journal est parti à l’imprimerie. Prochaine édition demain matin !',
+    action: 'Préparer le numéro de demain',
+    story: 'La rédaction est vide, et la caisse aussi. Si tu veux avancer sur les dossiers de demain, garde une lampe allumée et prends ton temps.',
+  },
   comments: {
     perfect: 'Une une sans une tache ! On double le tirage, et tu signes l’éditorial.',
     good: 'Ça part à l’imprimerie. Relis les corrections des taches, elles t’aideront pour demain.',

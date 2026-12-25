@@ -35,8 +35,6 @@ function ShopPage() {
   return (
     <RoomLayout
       title="La mercerie"
-      placeId="shop"
-      shortcut={{ path: '/atelier', label: 'Aller à l’atelier' }}
       room={<ShopRoom items={items} selectedCode={selectedCode} onSelect={handleSelect} />}
     >
       <Tabs label="Rayons" options={AISLES} selectedId={aisle} onSelect={setAisle} />

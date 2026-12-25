@@ -1,5 +1,8 @@
 .info-button {
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 0;
   border: 0;
   background: none;
@@ -44,15 +47,8 @@
 .info-text {
   flex: 1;
   display: grid;
-  gap: 6px;
+  gap: 10px;
   min-width: 0;
-}
-
-.info-text h3 {
-  margin: 0;
-  font-size: 34px;
-  font-weight: 400;
-  line-height: 1;
 }
 
 .info-bubble .main-button {

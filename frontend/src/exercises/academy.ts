@@ -14,6 +14,11 @@ export const ACADEMY: ExerciseGame = {
     'Chaque épreuve est notée sur 25. Comme au vrai DALF, il faut 50 sur 100, et au moins 5 à chaque épreuve.',
     'Le jour du vrai examen, tu rédigeras et tu parleras devant un jury. Ici, on vérifie que tu connais la méthode.',
   ],
+  night: {
+    closed: 'Les salles d’examen sont fermées. Se reposer, c’est aussi réviser. À demain !',
+    action: 'Composer dans le couloir',
+    story: 'Vous insistez ? Soit. Le couloir est éclairé, et je corrigerai votre copie. Mais la nuit, l’académie ne verse aucune bourse.',
+  },
   comments: {
     perfect: 'Vingt-quatre sur vingt-quatre. Je me lève, et croyez-moi, je ne me lève pas souvent.',
     good: 'C’est du bon travail. Lisez vos corrections, puis passez au champ : vos erreurs vous y attendent.',

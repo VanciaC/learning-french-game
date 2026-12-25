@@ -126,3 +126,8 @@
     animation: none;
   }
 }
+
+/* De nuit, les clients sont rentrés : il ne reste que les paniers. */
+.room-layout-night .client-body {
+  visibility: hidden;
+}

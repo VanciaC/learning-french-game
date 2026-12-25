@@ -3,11 +3,14 @@ import mapImage from '../../assets/village/map.png'
 import type { Quest } from '../../types/Quest'
 import { getPlace, MAP, PLACES, type PlaceId } from '../../village/places'
 import type { Walk } from '../../village/useWalk'
+import PixelClock from '../PixelClock/PixelClock'
 import './VillageMap.css'
 
 type VillageMapProps = {
   quests: Quest[]
   selectedId: PlaceId
+  /** Le lieu que montre la flèche du tutoriel. */
+  guidedId?: PlaceId
   walk: Walk
   onSelect: (id: PlaceId) => void
 }
@@ -15,7 +18,13 @@ type VillageMapProps = {
 const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
 
-function VillageMap({ quests, selectedId, walk, onSelect }: VillageMapProps) {
+function getStatus({ paidSeriesLeft }: Quest): string {
+  if (paidSeriesLeft === 0) return 'fermé jusqu’à demain'
+
+  return paidSeriesLeft === 1 ? 'encore 1 série payée' : `encore ${paidSeriesLeft} séries payées`
+}
+
+function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
   const viewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -35,10 +44,11 @@ function VillageMap({ quests, selectedId, walk, onSelect }: VillageMapProps) {
     <div className="village-view" ref={viewRef}>
       <div className="village-land">
         <img className="village-image" src={mapImage} alt="" />
+        <PixelClock radius={8} className="academy-tower-clock" />
 
         {PLACES.map(({ id, name, area }) => {
           const quest = quests.find((candidate) => candidate.place === id)
-          const status = quest && (quest.completed ? 'quête terminée' : 'quête du jour')
+          const status = quest && getStatus(quest)
 
           return (
             <button
@@ -55,7 +65,11 @@ function VillageMap({ quests, selectedId, walk, onSelect }: VillageMapProps) {
                 height: percentY(area.height),
               }}
             >
-              {quest && <span className={quest.completed ? 'marker marker-done' : 'marker'} />}
+              {id === guidedId ? (
+                <span className="guide-arrow" />
+              ) : (
+                quest && <span className={quest.paidSeriesLeft === 0 ? 'marker marker-closed' : 'marker'} />
+              )}
               <span className="place-name">{name}</span>
             </button>
           )

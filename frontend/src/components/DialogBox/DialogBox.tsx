@@ -1,8 +1,11 @@
 import { Link } from 'react-router'
-import portrait from '../../assets/village/portrait.png'
+import { GAMES } from '../../exercises/games'
 import type { Quest } from '../../types/Quest'
+import { getHost } from '../../village/hosts'
 import type { Place } from '../../village/places'
 import Coins from '../Coins/Coins'
+import DailyTickets from '../DailyTickets/DailyTickets'
+import Speech from '../Speech/Speech'
 import './DialogBox.css'
 
 type DialogBoxProps = {
@@ -13,33 +16,37 @@ type DialogBoxProps = {
 }
 
 function DialogBox({ place, quest, error, arrived }: DialogBoxProps) {
+  const night = GAMES.find(({ placeId }) => placeId === place.id)?.night
+  const isClosed = quest?.paidSeriesLeft === 0
+  const text = quest?.description ?? place.text
+
   return (
     <section className="dialog-box" aria-live="polite">
-      <img className="dialog-portrait" src={portrait} alt="" />
-
       <div className="dialog-text">
-        {quest && <small>{place.name} · {quest.skill}</small>}
         <h2>{quest ? quest.title : place.name}</h2>
-        <p>{quest ? quest.description : place.text}</p>
+        <Speech {...getHost(place.id)} text={isClosed && night ? night.closed : text} />
         {error && <p role="alert">{error}</p>}
       </div>
 
-      {quest && (
-        <div className="dialog-actions">
-          <Coins amount={quest.rewardCoins} />
-          {quest.completed && <p>✓ Terminée</p>}
-        </div>
-      )}
+      <div className="dialog-actions">
+        {quest && !isClosed && <Coins amount={quest.rewardCoins} />}
+        {quest && !isClosed && <DailyTickets left={quest.paidSeriesLeft} />}
 
-      {place.path && (
-        <div className="dialog-actions">
-          {arrived ? (
+        {isClosed && night && place.path && (
+          <>
+            <button type="button" className="main-button" disabled>Fermé jusqu’à demain</button>
+            {arrived && <Link className="main-button night-button" to={place.path}>{night.action}</Link>}
+          </>
+        )}
+
+        {!isClosed && place.path && (
+          arrived ? (
             <Link className="main-button" to={place.path}>Entrer</Link>
           ) : (
             <button type="button" className="main-button" disabled>En chemin…</button>
-          )}
-        </div>
-      )}
+          )
+        )}
+      </div>
     </section>
   )
 }
