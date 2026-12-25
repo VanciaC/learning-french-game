@@ -18,7 +18,7 @@ type RadioShowProps = {
 
 /** Une émission : on l'écoute comme à l'examen, puis on peut la réécouter et la lire. */
 function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
-  const { title, paragraphs, publication } = document
+  const { title, genre, paragraphs, publication, introduction } = document
   const video = publication?.video
   const [isFree, setIsFree] = useState(false)
   const [wantsText, setWantsText] = useState(false)
@@ -27,7 +27,9 @@ function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
 
   return (
     <article className="radio-show" aria-label={title}>
+      <p className="radio-genre">{genre}</p>
       <h3>{title}</h3>
+      {introduction && <p className="radio-introduction">{introduction}</p>}
 
       {video && <RadioVideo id={video} title={title} />}
 

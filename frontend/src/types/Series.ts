@@ -45,6 +45,8 @@ export type SeriesDocument = {
   genre: string
   paragraphs: string[]
   publication: Publication | null
+  /** Qui parle, et de quoi : à lire avant d'écouter. */
+  introduction: string | null
 }
 
 export type Series = {

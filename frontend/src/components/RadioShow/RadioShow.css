@@ -13,6 +13,22 @@
   font-weight: 400;
 }
 
+.radio-genre {
+  margin: 0;
+  color: var(--brick);
+  font-size: 19px;
+}
+
+/* Ce qu'un présentateur dirait avant de lancer la bande. */
+.radio-introduction {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 6px solid var(--gold);
+  background: var(--paper);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
 .radio-credit {
   margin: 14px 0 0;
   font-size: 17px;

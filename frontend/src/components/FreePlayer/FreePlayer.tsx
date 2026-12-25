@@ -1,5 +1,6 @@
 import { formatTime } from '../../exercises/time'
 import type { RecordingPlayer } from '../../hooks/useRecording'
+import VolumeSlider from '../VolumeSlider/VolumeSlider'
 import './FreePlayer.css'
 
 const SLOW = 0.8
@@ -8,7 +9,7 @@ const REPLAY = 5
 
 /** L'écoute libre : on arrête, on ralentit, on revient en arrière. */
 function FreePlayer({ player }: { player: RecordingPlayer }) {
-  const { isPlaying, position, duration, play, pause, moveTo } = player
+  const { isPlaying, position, duration, play, pause, moveTo, volume, setVolume } = player
 
   return (
     <>
@@ -24,6 +25,7 @@ function FreePlayer({ player }: { player: RecordingPlayer }) {
         />
         <span aria-hidden="true">{formatTime(position)} / {formatTime(duration)}</span>
       </div>
+      <VolumeSlider volume={volume} onChange={setVolume} />
       <div className="radio-buttons">
         {isPlaying ? (
           <button type="button" className="main-button" onClick={pause}>Pause</button>

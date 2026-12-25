@@ -1,5 +1,7 @@
 .exam-player {
   display: grid;
+  /* Sans ce zéro, le curseur du volume élargit la colonne et le texte déborde sur téléphone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 

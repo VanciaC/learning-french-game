@@ -65,6 +65,7 @@ afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  localStorage.clear()
 })
 
 /** Sans HeroProvider, les habitants parlent au personnage par défaut. */
@@ -218,7 +219,7 @@ it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => 
 })
 
 it('garde le texte sous les yeux pendant les questions', async () => {
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'], publication: null }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'], publication: null, introduction: null }
   const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], place: 'library' as const, document }
   renderExercises(LIBRARY, { ...STARTED, exercises: [question] })
   await enter('Reprendre ma série')
@@ -229,7 +230,7 @@ it('garde le texte sous les yeux pendant les questions', async () => {
 })
 
 it('présente les articles du dossier un par un, et compose la une', () => {
-  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Le calme\nTribune, par Lou\nJe dors mieux.', 'Le bruit\nEntretien\nOn apprend moins vite.'], publication: null }
+  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Le calme\nTribune, par Lou\nJe dors mieux.', 'Le bruit\nEntretien\nOn apprend moins vite.'], publication: null, introduction: null }
   const { container } = render(
     <GAZETTE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }]} current={null} document={document} />,
   )
@@ -269,6 +270,7 @@ const SHOW = {
   genre: 'Émission',
   paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'],
   publication: { file: 'girafe.mp3', video: null, counter: null, author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
+  introduction: 'Une photo intrigue tout le quartier. Sami interroge Léa.',
 }
 
 /** jsdom ne sait pas lire un son : ce faux lecteur prévient comme un vrai. */
@@ -276,6 +278,7 @@ class FakeAudio {
   static last: FakeAudio
   src: string
   playbackRate = 1
+  volume = 1
   currentTime = 0
   duration = 60
   onloadedmetadata?: () => void
@@ -319,6 +322,7 @@ it('cite les auteurs d’un article et garde ses intertitres', () => {
     genre: 'Article de sociologie',
     paragraphs: ['## Un écart ancien', 'On lisait plus avant.'],
     publication: { author: 'Lou Petit, Université de Brest', license: 'CC BY-ND', source: 'https://revue.test/lecteurs', file: null, video: null, counter: 'https://revue.test/count.gif' },
+    introduction: null,
   }
   const { container } = render(<LIBRARY.Scene exercises={[]} current={null} document={article} />)
 
@@ -328,33 +332,37 @@ it('cite les auteurs d’un article et garde ses intertitres', () => {
   expect(container.querySelector('img')).toHaveAttribute('src', 'https://revue.test/count.gif')
 })
 
-it.each([
-  { duration: 60, reading: 50, plays: 1 },
-  { duration: 360, reading: 180, plays: 2 },
-])('fait écouter $plays fois un document de $duration secondes, après $reading secondes de lecture', ({ duration, reading, plays }) => {
+it('suit le déroulé d’un document court du DALF, avec un temps adapté au nombre de questions', () => {
   vi.useFakeTimers()
   vi.stubGlobal('Audio', FakeAudio)
-  const exercise = { ...EXERCISE, document: SHOW, sentence: 'De quoi parle-t-on ?' }
-  render(<RADIO.Scene exercises={[exercise]} current={exercise} document={SHOW} />)
-  act(() => {
-    FakeAudio.last.duration = duration
-    FakeAudio.last.onloadedmetadata?.()
-  })
+  const exercises = ['De quoi parle-t-on ?', 'Que veut Léa ?'].map((sentence, index) => ({ ...EXERCISE, id: index, document: SHOW, sentence }))
+  render(<RADIO.Scene exercises={exercises} current={exercises[0]} document={SHOW} />)
+  act(() => FakeAudio.last.onloadedmetadata?.())
 
-  expect(screen.getByText('De quoi parle-t-on ?')).toBeInTheDocument()
-  expect(screen.getByRole('timer')).toHaveTextContent(formatTime(reading))
+  expect(screen.getByText(/Sami interroge Léa/)).toBeInTheDocument()
+  expect(screen.getByText('Que veut Léa ?')).toBeInTheDocument()
+  expect(screen.getByRole('timer')).toHaveTextContent(formatTime(30))
 
-  act(() => vi.advanceTimersByTime(reading * 1000))
+  act(() => vi.advanceTimersByTime(30_000))
   expect(screen.getByRole('progressbar', { name: 'Avancée de l’écoute' })).toBeInTheDocument()
 
-  for (let left = plays - 1; left > 0; left--) {
-    act(() => FakeAudio.last.onended?.())
-    fireEvent.click(screen.getByRole('button', { name: 'Lancer la deuxième écoute' }))
-  }
   act(() => FakeAudio.last.onended?.())
-
   expect(screen.queryByRole('button', { name: /Lancer/ })).not.toBeInTheDocument()
   expect(screen.getByText(/Termine tes réponses/)).toBeInTheDocument()
+  expect(screen.getByRole('timer')).toHaveTextContent(formatTime(50))
+})
+
+it('règle le volume pendant l’écoute, et s’en souvient', () => {
+  vi.stubGlobal('Audio', FakeAudio)
+  const { unmount } = render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Baisser le son' }))
+  expect(FakeAudio.last.volume).toBe(0.9)
+
+  unmount()
+  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+  expect(FakeAudio.last.volume).toBe(0.9)
+  expect(screen.getByRole('slider', { name: 'Volume' })).toHaveValue('0.9')
 })
 
 it('corrige une réponse rédigée avec la grille, et accepte une idée dite autrement', async () => {
@@ -461,7 +469,7 @@ it('donne le texte à lire si l’enregistrement ne se lance pas', () => {
 
 it('fait pousser une récolte par erreur corrigée, et montre le texte de la question', () => {
   const current = { ...EXERCISE, id: 13, place: 'library' as const }
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'], publication: null }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'], publication: null, introduction: null }
   const { container } = render(
     <FIELD.Scene exercises={[{ ...ANSWERED, correct: true }, ANSWERED, current]} current={current} document={document} />,
   )

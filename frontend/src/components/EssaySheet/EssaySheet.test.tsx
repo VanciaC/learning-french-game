@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 import type { SeriesDocument, SeriesExercise } from '../../types/Series'
 import EssaySheet from './EssaySheet'
 
-const SUBJECT: SeriesDocument = { title: 'Faut-il lire ?', genre: 'Sujet d’essai', paragraphs: ['On lit moins.'], publication: null }
+const SUBJECT: SeriesDocument = { title: 'Faut-il lire ?', genre: 'Sujet d’essai', paragraphs: ['On lit moins.'], publication: null, introduction: null }
 
 const QUESTION: SeriesExercise = {
   id: 1,
