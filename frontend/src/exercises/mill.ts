@@ -13,6 +13,11 @@ export const MILL: ExerciseGame = {
     'Parfois tu complètes une phrase, parfois tu réponds à une question sur un petit extrait.',
     'Une bonne réponse fait tourner les ailes et remplit un sac de farine. Une erreur arrête le moulin, le sac se perce, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'Le vent est tombé, et mes ailes se reposent. Reviens demain !',
+    action: 'Moudre à la main',
+    story: 'Sans vent, le moulin ne rapporte rien. Mais une idée, ça se moud aussi à la main. C’est plus lent, et ça muscle !',
+  },
   comments: {
     perfect: 'Six beaux sacs ! Avec ça, tu peux nourrir un essai entier.',
     good: 'Bonne mouture ! Passe un coup de balai sur la farine, et relis les corrections.',

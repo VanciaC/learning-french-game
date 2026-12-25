@@ -13,6 +13,11 @@ export const CAFE: ExerciseGame = {
     'Ne traduis pas mot à mot : aide-toi de la phrase autour. L’explication te dit ensuite avec qui utiliser l’expression.',
     'Une bonne réponse, et la tasse arrive bien chaude. Une erreur la renverse sur la nappe, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'On ferme ! Les chaises sont déjà sur les tables. À demain !',
+    action: 'Aider à la fermeture',
+    story: 'Les habitués sont rentrés, et la caisse est vide. Reste si tu veux : on révise leurs expressions en essuyant les verres.',
+  },
   comments: {
     perfect: 'Pas une goutte à côté ! Les habitués te réclament déjà pour demain.',
     good: 'Joli service ! Une nappe à laver, mais la salle est contente.',

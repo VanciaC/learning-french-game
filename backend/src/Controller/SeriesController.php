@@ -15,7 +15,7 @@ use App\Exception\UnknownChoiceException;
 use App\Exception\UnknownExerciseException;
 use App\Repository\SeriesRepository;
 use App\Service\AnswerRecorder;
-use App\Service\ReviewAllowance;
+use App\Service\SeriesAllowance;
 use App\Service\SeriesStarter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -26,7 +26,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class SeriesController extends AbstractController
 {
-    public function __construct(private readonly ReviewAllowance $reviews)
+    public function __construct(private readonly SeriesAllowance $allowance)
     {
     }
 
@@ -37,7 +37,7 @@ final class SeriesController extends AbstractController
 
         return $this->json([
             'series' => $series ? SeriesResponse::fromSeries($series) : null,
-            'paidReviewsLeft' => $this->reviews->countLeft($user, $quest),
+            'paidSeriesLeft' => $this->allowance->countLeft($user, $quest),
         ]);
     }
 
@@ -56,7 +56,7 @@ final class SeriesController extends AbstractController
 
         return $this->json([
             'series' => SeriesResponse::fromSeries($series),
-            'paidReviewsLeft' => $this->reviews->countLeft($user, $quest),
+            'paidSeriesLeft' => $this->allowance->countLeft($user, $quest),
         ], Response::HTTP_CREATED);
     }
 
@@ -85,7 +85,7 @@ final class SeriesController extends AbstractController
 
         return $this->json([
             'series' => SeriesResponse::fromSeries($series),
-            'paidReviewsLeft' => $this->reviews->countLeft($user, $series->getQuest()),
+            'paidSeriesLeft' => $this->allowance->countLeft($user, $series->getQuest()),
             'coins' => $user->getCoins(),
         ]);
     }

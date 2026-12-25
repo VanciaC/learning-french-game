@@ -101,10 +101,19 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
     '/api/me': { status: 200, body: USER },
     '/api/courses/fr-c1/quests': {
       status: 200,
-      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', place: 'gazette', rewardCoins: 15, completed: false }],
+      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', place: 'gazette', rewardCoins: 15, completed: false, paidSeriesLeft: 1 }],
     },
   })
   renderApp('/')
 
-  expect(await screen.findByRole('button', { name: 'La gazette, quête du jour' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'La gazette, encore 1 série payée' })).toBeInTheDocument()
+})
+
+it('met les sorties d’un lieu dans la barre du haut', async () => {
+  localStorage.setItem('token', 'faux-token')
+  mockApi({ '/api/me': { status: 200, body: USER } })
+  renderApp('/mercerie')
+
+  expect(await screen.findByRole('link', { name: 'Retour au village' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Aller : Atelier' })).toHaveAttribute('href', '/atelier')
 })

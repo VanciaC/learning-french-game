@@ -44,3 +44,8 @@
     animation: none;
   }
 }
+
+/* De nuit, on répète devant une salle vide. */
+.room-layout-night .spectator {
+  visibility: hidden;
+}

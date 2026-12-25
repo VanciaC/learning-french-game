@@ -10,7 +10,7 @@ it.each([
   [20, 20],
   [100, 22],
 ])('pour %i sous, empile %i pièces', (amount, expected) => {
-  const { container } = render(<CoinPile amount={amount} animated sparkling={false} />)
+  const { container } = render(<CoinPile amount={amount} sparkling={false} />)
 
   expect(container.querySelectorAll('.coin-heap img')).toHaveLength(expected)
 })

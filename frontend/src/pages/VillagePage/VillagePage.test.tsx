@@ -12,6 +12,7 @@ const QUEST = {
   place: 'gazette',
   rewardCoins: 150,
   completed: false,
+  paidSeriesLeft: 3,
 }
 
 afterEach(() => {
@@ -19,8 +20,12 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function mockApi() {
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify([QUEST])))
+const NEWCOMER = { learn: false, supply: false, sew: false, sell: false }
+
+function mockApi({ quest = QUEST, tutorial = NEWCOMER } = {}) {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
+    new Response(JSON.stringify(String(url).endsWith('/tutorial') ? tutorial : [quest])),
+  )
 }
 
 function renderVillage(entry: InitialEntry = '/') {
@@ -35,7 +40,7 @@ it('affiche la quête du lieu choisi', async () => {
   mockApi()
   renderVillage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, quête du jour' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' }))
 
   expect(screen.getByRole('heading', { name: 'Synthèse express' })).toBeInTheDocument()
   expect(screen.getByText(/150 sous/)).toBeInTheDocument()
@@ -48,7 +53,7 @@ it('présente un lieu sans quête', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Moulin à idées' }))
 
   expect(screen.getByRole('heading', { name: 'Moulin à idées' })).toBeInTheDocument()
-  await screen.findByRole('button', { name: 'La gazette, quête du jour' })
+  await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' })
 })
 
 it('affiche un message si l’API ne répond pas', async () => {
@@ -76,15 +81,80 @@ it('ressort devant le lieu que l’héroïne vient de quitter', async () => {
 
   expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/mercerie')
-  await screen.findByRole('button', { name: 'La gazette, quête du jour' })
+  await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' })
 })
 
 it('fait entrer sur le pont pour jouer sa quête', async () => {
-  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    new Response(JSON.stringify([{ ...QUEST, title: 'Les connecteurs', place: 'bridge' }])),
-  )
+  mockApi({ quest: { ...QUEST, title: 'Les connecteurs', place: 'bridge' } })
   renderVillage()
 
   expect(await screen.findByRole('heading', { name: 'Les connecteurs' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/pont')
+})
+
+it('accueille une nouvelle joueuse et lui montre la première étape', async () => {
+  const open = vi.spyOn(HTMLElement.prototype, 'showPopover')
+  mockApi()
+  renderVillage()
+
+  const star = await screen.findByRole('button', { name: 'Premiers pas, étape 1 sur 4' })
+  expect(screen.queryByText('Gagne tes premiers sous')).not.toBeInTheDocument()
+
+  fireEvent.click(star)
+
+  expect(screen.getByRole('heading', { name: 'Gagne tes premiers sous' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'M’y conduire' })).not.toBeInTheDocument()
+  expect(open).toHaveBeenCalledOnce()
+})
+
+it('conduit l’héroïne au lieu de l’étape suivante, sans répéter l’accueil', async () => {
+  const open = vi.spyOn(HTMLElement.prototype, 'showPopover')
+  mockApi({ tutorial: { ...NEWCOMER, learn: true } })
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Premiers pas, étape 2 sur 4' }))
+  fireEvent.click(screen.getByRole('button', { name: 'M’y conduire' }))
+
+  expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'Achète du tissu et du fil' })).not.toBeInTheDocument()
+  expect(open).not.toHaveBeenCalled()
+})
+
+it('range le tutoriel quand tout est fait, mais garde l’aide', async () => {
+  mockApi({ tutorial: { learn: true, supply: true, sew: true, sell: true } })
+  renderVillage()
+
+  await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' })
+
+  expect(screen.queryByRole('button', { name: /Premiers pas/ })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Bienvenue au village !' })).toBeInTheDocument()
+})
+
+it('laisse jouer même si le tutoriel ne charge pas', async () => {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
+    String(url).endsWith('/tutorial') ? new Response('', { status: 500 }) : new Response(JSON.stringify([QUEST])),
+  )
+  renderVillage()
+
+  expect(await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' })).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+it('fait parler l’habitante du lieu', async () => {
+  mockApi()
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' }))
+
+  expect(screen.getByRole('figure')).toHaveTextContent('Solange')
+})
+
+it('ferme un lieu après les trois séries du jour, mais laisse entrer de nuit', async () => {
+  mockApi({ quest: { ...QUEST, place: 'bridge', paidSeriesLeft: 0 } })
+  renderVillage()
+
+  expect(await screen.findByRole('button', { name: 'Fermé jusqu’à demain' })).toBeDisabled()
+  expect(screen.getByText(/Le pont rouvre demain matin/)).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Entrer' })).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Clouer à la lanterne' })).toHaveAttribute('href', '/pont')
 })

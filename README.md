@@ -139,6 +139,9 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Académie : un examen blanc en 24 questions, noté sur 100 avec le barème du DALF C1
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [x] Des exercices dans les dix lieux de français du village
+- [x] Tutoriel : l'habitante qui accueille, et les quatre premières étapes, `GET /api/me/tutorial`
+- [x] Trois séries payées par jour et par lieu, puis le lieu ferme : on peut encore s'entraîner de nuit, sans sous
+- [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement

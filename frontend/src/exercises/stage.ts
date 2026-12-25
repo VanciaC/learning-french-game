@@ -13,6 +13,11 @@ export const STAGE: ExerciseGame = {
     'Tu trouves aussi des phrases entre amis, à comprendre ou à redire comme devant un jury.',
     'Chaque réponse s’adresse à une personne du public. Bonne réponse, elle applaudit. Erreur, elle s’endort, et tu lis pourquoi.',
   ],
+  night: {
+    closed: 'Rideau ! Le public est rentré se coucher. À demain !',
+    action: 'Répéter devant une salle vide',
+    story: 'Plus personne dans la salle, donc pas de recette ce soir. C’est le meilleur moment pour répéter : si tu te trompes, je serai la seule à le savoir.',
+  },
   comments: {
     perfect: 'Toute la salle est debout ! Je n’ai rien eu à souffler.',
     good: 'Beaux applaudissements ! Relis les corrections, on réveillera les autres demain.',

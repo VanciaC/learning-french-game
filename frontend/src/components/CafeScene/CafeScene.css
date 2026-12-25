@@ -135,3 +135,8 @@
     animation: none;
   }
 }
+
+/* De nuit, les habitués sont rentrés. */
+.room-layout-night .regular {
+  visibility: hidden;
+}

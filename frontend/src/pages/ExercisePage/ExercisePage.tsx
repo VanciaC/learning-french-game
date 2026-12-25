@@ -1,104 +1,96 @@
 import { useAuth } from '../../auth/AuthContext'
+import DailyTickets from '../../components/DailyTickets/DailyTickets'
 import ExerciseCard from '../../components/ExerciseCard/ExerciseCard'
-import HostSpeech from '../../components/HostSpeech/HostSpeech'
 import InfoBubble from '../../components/InfoBubble/InfoBubble'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
+import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
+import Speech from '../../components/Speech/Speech'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
 import './ExercisePage.css'
 
 type RulesProps = {
-  rules: string[]
-  isReview: boolean
+  game: ExerciseGame
   rewardCoins: number
-  paidReviewsLeft: number
 }
 
-function Rules({ rules, isReview, rewardCoins, paidReviewsLeft }: RulesProps) {
+function Rules({ game, rewardCoins }: RulesProps) {
   return (
-    <>
-      {rules.map((rule) => <p key={rule}>{rule}</p>)}
+    <RuleList rules={game.rules}>
       <p>Un sans-faute rapporte {rewardCoins} sous, et chaque erreur en fait perdre une part. Seule ta première réponse compte.</p>
       <p>
-        {isReview ? 'Ici, tu es payée' : 'Une phrase déjà vue rapporte moitié,'} dans la limite de 3 révisions payées par jour.
-        Il t’en reste {paidReviewsLeft}.
+        {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Après
+        3 séries dans la journée, le lieu ferme jusqu’au lendemain.
       </p>
-    </>
+    </RuleList>
   )
 }
 
 function ExercisePage({ game }: { game: ExerciseGame }) {
-  const { placeId, title, host, story, comments, isSpoken, Scene } = game
+  const { placeId, title, host, night, isSpoken, Scene } = game
   const { updateCoins } = useAuth()
-  const { quest, series, paidReviewsLeft, hasPlayed, hasNothingToDo, current, error, busy, start, answer, next } =
+  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
-  const exercises = series?.exercises ?? []
-  const showsResult = series?.finished && !current
+  const story = isNight ? night.story : game.story
+  const rules = quest && <Rules game={game} rewardCoins={quest.rewardCoins} />
 
-  const rules = quest && (
-    <Rules
-      rules={game.rules}
-      isReview={game.isReview ?? false}
-      rewardCoins={quest.rewardCoins}
-      paidReviewsLeft={paidReviewsLeft}
-    />
-  )
+  // À l'accueil, le décor attend : on ne montre pas encore le texte d'une série en cours.
+  const isPlaying = !isAtWelcome && !hasNothingToDo
+  const exercises = isPlaying && series ? series.exercises : []
+  const shown = isPlaying ? current : null
+
+  function getStartLabel(): string {
+    if (series) return 'Reprendre ma série'
+
+    return isNight ? night.action : 'Commencer'
+  }
 
   return (
     <RoomLayout
       title={title}
-      placeId={placeId}
-      room={<Scene key={series?.id} exercises={exercises} current={current} document={(current ?? exercises[0])?.document ?? null} />}
-      help={series && rules && (
-        <InfoBubble title="Comment jouer" portrait={host.portrait}>
-          <p className="exercise-story">{story}</p>
+      isNight={isNight}
+      room={<Scene key={series?.id} exercises={exercises} current={shown} document={(shown ?? exercises[0])?.document ?? null} />}
+      help={isPlaying && (
+        <InfoBubble title="Comment jouer" label="Comment jouer" portrait={host.portrait}>
           {rules}
         </InfoBubble>
       )}
     >
       {error && <p role="alert">{error}</p>}
 
-      {hasNothingToDo && <HostSpeech host={host} text={game.nothingToDo ?? 'Je n’ai pas encore d’exercice pour toi. Repasse bientôt !'} />}
+      {hasNothingToDo && <Speech {...host} text={game.nothingToDo ?? 'Je n’ai pas encore d’exercice pour toi. Repasse bientôt !'} />}
 
-      {quest && !series && !hasNothingToDo && (
+      {quest && isAtWelcome && !hasNothingToDo && (
         <>
-          <HostSpeech host={host} text={story} />
-          <button type="button" className="main-button" disabled={busy} onClick={start}>
-            Commencer
+          <Speech {...host} text={story} />
+          <DailyTickets left={paidSeriesLeft} />
+          <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
+            {getStartLabel()}
           </button>
           <section className="exercise-rules">
-            <h3>Comment jouer</h3>
+            <h3 className="ribbon">Comment jouer</h3>
             {rules}
           </section>
         </>
       )}
 
-      {current && (
+      {shown && (
         <ExerciseCard
-          exercise={current}
-          position={exercises.indexOf(current) + 1}
+          exercise={shown}
+          position={exercises.indexOf(shown) + 1}
           total={exercises.length}
-          isSpoken={isSpoken}
-          showsPlace={current.place !== placeId}
+          isSpoken={isSpoken && !isNight}
+          showsPlace={shown.place !== placeId}
           busy={busy}
-          onAnswer={(choice) => answer(current.id, choice)}
+          onAnswer={(choice) => answer(shown.id, choice)}
           onNext={next}
         />
       )}
 
-      {showsResult && !hasNothingToDo && (
-        <SeriesResult
-          series={series}
-          host={host}
-          comments={comments}
-          isExam={game.isExam ?? false}
-          paidReviewsLeft={paidReviewsLeft}
-          justFinished={hasPlayed}
-          busy={busy}
-          onRestart={start}
-        />
+      {isPlaying && series?.finished && !shown && (
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} />
       )}
     </RoomLayout>
   )

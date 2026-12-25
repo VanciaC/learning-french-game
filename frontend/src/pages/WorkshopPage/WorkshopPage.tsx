@@ -51,8 +51,6 @@ function WorkshopPage() {
   return (
     <RoomLayout
       title="Mon atelier"
-      placeId="workshop"
-      shortcut={{ path: '/mercerie', label: 'Aller à la mercerie' }}
       room={
         isSewing ? (
           <SewingScene garment={garment} onBack={() => openCorner('decor')} />

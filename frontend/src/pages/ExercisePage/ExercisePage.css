@@ -1,17 +1,11 @@
 .exercise-rules {
   display: grid;
   gap: 8px;
-  padding: 12px 14px 14px;
+  padding: 14px 14px 16px 0;
   border: 3px solid var(--paper-edge);
   background: #fdf4dc;
 }
 
-.exercise-rules h3 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 400;
-}
-
-.exercise-story {
-  color: var(--teal-dark);
+.exercise-rules .rule-list {
+  padding-left: 14px;
 }

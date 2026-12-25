@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 class SeriesPricerTest extends TestCase
 {
     #[DataProvider('provideSeries')]
-    public function testPrice(int $correctCount, bool $isNew, bool $paysReview, int $expectedPrice): void
+    public function testPrice(int $correctCount, bool $isNew, bool $isOpen, int $expectedPrice): void
     {
         // 10 minutes de pratique : la quête vaut 20 sous.
         $activity = new Activity(new Course('test', 'fr', 'C1', 'DALF'), Place::Bridge, 'Test', 10, Difficulty::Practice, 1);
@@ -33,7 +33,7 @@ class SeriesPricerTest extends TestCase
             $item->answer($i < $correctCount ? 'oui' : 'non');
         }
 
-        self::assertSame($expectedPrice, (new SeriesPricer())->getPrice($series, $paysReview));
+        self::assertSame($expectedPrice, (new SeriesPricer())->getPrice($series, $isOpen));
     }
 
     /**
@@ -45,7 +45,7 @@ class SeriesPricerTest extends TestCase
         yield 'la moitié juste' => [3, true, true, 10];
         yield 'tout faux' => [0, true, true, 0];
         yield 'tout juste, déjà vu' => [6, false, true, 10];
-        yield 'tout juste, révision plus payée' => [6, false, false, 0];
-        yield 'nouvelles phrases, révision plus payée' => [6, true, false, 20];
+        yield 'tout juste, de nuit' => [6, false, false, 0];
+        yield 'nouvelles phrases, de nuit' => [6, true, false, 0];
     }
 }

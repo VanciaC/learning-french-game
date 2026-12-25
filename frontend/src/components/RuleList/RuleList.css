@@ -1,0 +1,43 @@
+.rule-list {
+  display: grid;
+  gap: 12px;
+}
+
+.rule-list ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rule-list li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  counter-increment: rule;
+}
+
+/* Le numéro est un bouton cousu, comme à la mercerie. */
+.rule-list li::before {
+  content: counter(rule);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 3px;
+  padding-bottom: 2px;
+  box-sizing: border-box;
+  background: var(--gold);
+  box-shadow: 0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink), inset 0 -4px 0 #d9a441;
+  line-height: 1;
+}
+
+.rule-reward {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 3px dashed var(--paper-edge);
+  color: var(--teal-dark);
+}

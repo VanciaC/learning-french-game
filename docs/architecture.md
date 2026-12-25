@@ -274,7 +274,7 @@ sequenceDiagram
 3. **`findRoute`** calcule les points de passage : les rues, les allées et le pont.
 4. **`useWalk`** avance d'un point à l'autre. À chaque étape, il donne la prochaine position et le temps pour y arriver.
 5. **Le CSS** fait glisser l'héroïne jusqu'à cette position. React ne calcule pas les images intermédiaires.
-6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant un lieu où l'on peut entrer, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
+6. **`DialogBox`** fait parler tout de suite l'habitant du lieu, qui présente la quête. Devant un lieu où l'on peut entrer, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée. Si le lieu est fermé, il propose d'y passer la nuit.
 
 Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en cours, puis prend le nouveau chemin.
 
@@ -313,9 +313,9 @@ sequenceDiagram
 2. **`api/quests.ts`** envoie la requête avec le token dans l'en-tête `Authorization`.
 3. **La sécurité Symfony** vérifie le token. S'il est absent ou invalide, la réponse est 401 et le contrôleur n'est jamais appelé.
 4. **Symfony** charge le parcours à partir du `code` de l'adresse. S'il n'existe pas, la réponse est 404.
-5. **`QuestController`** demande deux choses aux repositories : les quêtes du parcours, et celles que la joueuse a déjà terminées. Il n'a pas besoin de service : il n'y a aucune règle à appliquer.
-6. **`QuestResponse`** réunit les deux : une quête, et `completed`.
-7. **`VillagePage`** donne la quête du lieu choisi à **`DialogBox`**, qui affiche son titre, son gain et « ✓ Terminée » si c'est fait.
+5. **`QuestController`** demande deux choses aux repositories : les quêtes du parcours, et celles que la joueuse a déjà terminées. Il demande aussi à **`SeriesAllowance`** combien de séries sont encore payées dans chaque lieu.
+6. **`QuestResponse`** réunit le tout : une quête, `completed` et `paidSeriesLeft`.
+7. **`VillagePage`** donne la quête du lieu choisi à **`DialogBox`**, qui affiche son titre, son gain et les tickets qui restent pour la journée.
 
 Une quête ne se termine pas d'un clic : il faut y jouer une série. C'est le trajet suivant.
 
@@ -406,14 +406,14 @@ sequenceDiagram
 
 Étape par étape :
 
-1. **`useSeries`** demande la dernière série. Si elle n'est pas finie, la joueuse la reprend où elle s'était arrêtée.
+1. **`useSeries`** demande la dernière série. La joueuse arrive toujours à l'accueil du lieu. Si la série n'est pas finie, le bouton dit « Reprendre ma série », et elle la retrouve où elle l'avait laissée.
 2. **`SeriesStarter`** vérifie que la joueuse suit le parcours et qu'elle n'a pas déjà une série en cours. Sinon, la réponse est 403 ou 409.
 3. **`PickerSelector`** donne la façon de tirer du lieu. Dans les huit lieux qui ont leur réserve, c'est **`BankPicker`** : il choisit six phrases, selon ce que la joueuse a déjà vu et raté. Si la première a un texte, il prend les questions de ce texte. Au champ, c'est **`MistakePicker`** : il reprend six erreurs au plus. S'il n'y en a pas, la réponse est 404, et l'habitant le dit. À l'académie, c'est **`ExamPicker`** : il compose les quatre épreuves. Voir [une stratégie par façon de tirer](choix-techniques.md#strategy-côté-serveur--une-classe-par-façon-de-tirer).
 4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client. Au champ et à l'académie, `place` dit de quel lieu vient chaque phrase. À la bibliothèque et à la gazette, `document` contient ce qu'il faut lire. À la radio, ce qu'il faut écouter.
 5. **`AnswerRecorder`** verrouille la joueuse et enregistre la réponse. Une deuxième réponse à la même phrase est refusée avec une 409.
 6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche. À l'académie, l'écran passe tout de suite à la question suivante.
-7. Après la dernière réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
-8. **`useSeries`** transmet le nouveau solde, et **`SeriesResult`** montre le score, les sous et toutes les explications.
+7. Après la dernière réponse, **`SeriesAllowance`** dit si le lieu est encore ouvert, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
+8. **`useSeries`** transmet le nouveau solde, et **`SeriesResult`** montre le score, les sous et une fiche de correction par question.
 
 L'ordre du tirage et le calcul des sous sont expliqués dans [choix-techniques.md](choix-techniques.md#une-série-commence-par-ce-quon-na-jamais-vu).
 

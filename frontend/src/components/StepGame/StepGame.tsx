@@ -8,6 +8,7 @@ import { STEP_NAMES, type SewingStep } from '../../workshop/steps'
 import DifficultyMeter from '../DifficultyMeter/DifficultyMeter'
 import MiniGameCanvas from '../MiniGameCanvas/MiniGameCanvas'
 import RoomLayout from '../RoomLayout/RoomLayout'
+import RuleList from '../RuleList/RuleList'
 import './StepGame.css'
 
 type Phase = 'ready' | 'playing' | 'finished'
@@ -66,8 +67,6 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
   return (
     <RoomLayout
       title={STEP_NAMES[step]}
-      placeId="workshop"
-      shortcut={{ path: '/atelier?coin=couture', label: 'Retour à l’atelier' }}
       room={
         <MiniGameCanvas
           game={game}
@@ -102,10 +101,9 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
       )}
 
       <section className="step-rules">
-        <h3>Comment jouer</h3>
-        <p>{info.goal}</p>
+        <h3 className="ribbon">Comment jouer</h3>
+        <RuleList rules={[info.goal, info.controls]} />
         {info.fabricNotes && <p className="step-fabric">{info.fabricNotes[creation.fabric]}</p>}
-        <p>{info.controls}</p>
         <p className="step-mistake">Attention : {info.bigMistake}, et ta note ne dépasse plus {MAX_WITH_BIG_MISTAKE} %.</p>
         {tool && (
           <p className="step-tool">

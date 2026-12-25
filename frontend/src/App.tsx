@@ -1,7 +1,6 @@
-import { NavLink, Route, Routes } from 'react-router'
-import { useAuth } from './auth/AuthContext'
+import { Route, Routes } from 'react-router'
 import RequireAuth from './auth/RequireAuth'
-import Coins from './components/Coins/Coins'
+import Topbar from './components/Topbar/Topbar'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
@@ -13,26 +12,9 @@ import ExercisePage from './pages/ExercisePage/ExercisePage'
 import { getPlace } from './village/places'
 
 function App() {
-  const { user, signOut } = useAuth()
-
   return (
     <>
-      <header className="topbar">
-        <h1>L'atelier DALF</h1>
-        <nav>
-          {user ? (
-            <>
-              <Coins amount={user.coins} />
-              <button type="button" onClick={signOut}>Déconnexion</button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/login">Connexion</NavLink>
-              <NavLink to="/register">Inscription</NavLink>
-            </>
-          )}
-        </nav>
-      </header>
+      <Topbar />
       <main>
         <Routes>
           <Route element={<RequireAuth />}>

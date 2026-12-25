@@ -5,6 +5,12 @@
   background: url('../../assets/academy/hall.png') 0 0 / 100% 100%;
 }
 
+.academy-clock {
+  top: 24.09%;
+  left: 50.16%;
+  width: 6.5625%;
+}
+
 /* Chaque vitrail a deux colonnes et trois rangées de carreaux de 17 x 15 pixels. */
 .academy-pane {
   position: absolute;

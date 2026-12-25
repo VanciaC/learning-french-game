@@ -23,26 +23,36 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->findOneBy(['user' => $user, 'quest' => $quest], ['id' => 'DESC']);
     }
 
+    public function hasFinishedOne(User $user): bool
+    {
+        return null !== $this->createQueryBuilder('s')
+            ->select('s.id')
+            ->andWhere('s.user = :user')
+            ->andWhere('s.finishedAt IS NOT NULL')
+            ->setParameter('user', $user)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /**
-     * Une révision est une série où au moins une phrase avait déjà été vue.
+     * @return array<int, int> nombre de séries finies, par identifiant de quête
      */
-    public function countPaidReviewsSince(User $user, Quest $quest, \DateTimeImmutable $since): int
+    public function countFinishedSince(User $user, \DateTimeImmutable $since): array
     {
         // La base garde les dates sans fuseau, dans celui de PHP : on convertit avant de comparer.
         $since = $since->setTimezone(new \DateTimeZone(date_default_timezone_get()));
 
-        return (int) $this->createQueryBuilder('s')
-            ->select('COUNT(DISTINCT s.id)')
-            ->innerJoin('s.exercises', 'se')
+        $rows = $this->createQueryBuilder('s')
+            ->select('IDENTITY(s.quest) AS quest', 'COUNT(s.id) AS total')
             ->andWhere('s.user = :user')
-            ->andWhere('s.quest = :quest')
             ->andWhere('s.finishedAt >= :since')
-            ->andWhere('s.coinsEarned > 0')
-            ->andWhere('se.isNew = false')
+            ->groupBy('s.quest')
             ->setParameter('user', $user)
-            ->setParameter('quest', $quest)
             ->setParameter('since', $since)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getArrayResult();
+
+        return array_map(intval(...), array_column($rows, 'total', 'quest'));
     }
 }

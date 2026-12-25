@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -26,6 +26,7 @@ const QUEST = {
   place: 'bridge',
   rewardCoins: 20,
   completed: false,
+  paidSeriesLeft: 3,
 }
 
 const EXERCISE: SeriesExercise = {
@@ -61,18 +62,18 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function renderBridge(savedSeries: Series | null, updateCoins = vi.fn()) {
-  return renderExercises(BRIDGE, savedSeries, updateCoins)
+function renderBridge(savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3) {
+  return renderExercises(BRIDGE, savedSeries, updateCoins, paidSeriesLeft)
 }
 
-function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn()) {
+function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3, finished = FINISHED) {
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) => {
     if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: game.placeId }]))
-    if (String(url).endsWith('/answers')) return new Response(JSON.stringify({ series: FINISHED, paidReviewsLeft: 0, coins: 42 }))
+    if (String(url).endsWith('/answers')) return new Response(JSON.stringify({ series: finished, paidSeriesLeft, coins: 42 }))
 
     return new Response(JSON.stringify({
       series: options?.method === 'POST' ? STARTED : savedSeries,
-      paidReviewsLeft: 0,
+      paidSeriesLeft,
     }))
   })
 
@@ -89,6 +90,20 @@ function renderPage(game: ExerciseGame, updateCoins = vi.fn()) {
       </MemoryRouter>
     </AuthContext>,
   )
+}
+
+async function enter(button = 'Commencer') {
+  fireEvent.click(await screen.findByRole('button', { name: button }))
+}
+
+/** Répond à la seule question, puis passe la correction. */
+async function playToTheEnd(savedSeries: Series, finished: Series, paidSeriesLeft = 2) {
+  const fetchMock = renderExercises(BRIDGE, savedSeries, vi.fn(), paidSeriesLeft, finished)
+  await enter('Reprendre ma série')
+  fireEvent.click(await screen.findByRole('button', { name: 'car' }))
+  fireEvent.click(await screen.findByRole('button', { name: /Voir le résultat|Question suivante/ }))
+
+  return fetchMock
 }
 
 it('commence une série quand la joueuse le demande', async () => {
@@ -117,6 +132,7 @@ it('montre les règles avant de commencer, puis les range dans la bulle', async 
 it('corrige la réponse, puis montre le résultat', async () => {
   const updateCoins = vi.fn()
   renderBridge(STARTED, updateCoins)
+  await enter('Reprendre ma série')
 
   fireEvent.click(await screen.findByRole('button', { name: 'car' }))
 
@@ -131,12 +147,25 @@ it('corrige la réponse, puis montre le résultat', async () => {
   expect(screen.getByRole('heading', { name: '0 / 1' })).toBeInTheDocument()
 })
 
-it('montre le tas déjà posé quand on revient sur une série finie', async () => {
-  const paid = { ...FINISHED, coinsEarned: 20 }
-  renderBridge(paid)
+it('ramène à l’accueil quand on revient après une série finie', async () => {
+  renderBridge(FINISHED)
 
-  await screen.findByText('20 sous')
-  expect(document.querySelector('.coin-pile')).not.toHaveClass('coin-pile-animated')
+  expect(await screen.findByRole('button', { name: 'Commencer' })).toBeInTheDocument()
+  expect(screen.getByText('Encore 3 séries payées aujourd’hui')).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: '0 / 1' })).not.toBeInTheDocument()
+})
+
+it('travaille de nuit, sans client, quand le lieu est fermé', async () => {
+  renderExercises(MARKET, null, vi.fn(), 0)
+
+  expect(await screen.findByText(MARKET.night.story)).toBeInTheDocument()
+  expect(screen.getByText('Plus de série payée aujourd’hui')).toBeInTheDocument()
+
+  await enter('Préparer l’étal de nuit')
+
+  expect(await screen.findByText(/Question 1 sur 1/)).toBeInTheDocument()
+  expect(document.querySelector('.room-layout-night')).toBeInTheDocument()
+  expect(document.querySelector('.exercise-spoken')).not.toBeInTheDocument()
 })
 
 it('sert les clients au bon étal du marché', async () => {
@@ -153,7 +182,7 @@ it('sert les clients au bon étal du marché', async () => {
 it.each(GAMES)('raconte l’histoire du lieu avant de commencer ($title)', async (game) => {
   const quest = { ...QUEST, place: game.placeId }
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
-    new Response(JSON.stringify(String(url).endsWith('/quests') ? [quest] : { series: null, paidReviewsLeft: 3 })),
+    new Response(JSON.stringify(String(url).endsWith('/quests') ? [quest] : { series: null, paidSeriesLeft: 3 })),
   )
   render(
     <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}>
@@ -184,6 +213,7 @@ it('garde le texte sous les yeux pendant les questions', async () => {
   const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'] }
   const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], place: 'library' as const, document }
   renderExercises(LIBRARY, { ...STARTED, exercises: [question] })
+  await enter('Reprendre ma série')
 
   expect(await screen.findByRole('article')).toHaveTextContent('Je n’ai jamais ouvert un roman')
   expect(screen.getByText('Quel est le ton ?')).toBeInTheDocument()
@@ -279,6 +309,7 @@ it('fait pousser une récolte par erreur corrigée, et montre le texte de la que
 
 it('dit d’où vient une erreur récoltée au champ', async () => {
   renderExercises(FIELD, STARTED)
+  await enter('Reprendre ma série')
 
   expect(await screen.findByText(/Question 1 sur 1 · Pont des connecteurs/)).toBeInTheDocument()
 })
@@ -288,7 +319,7 @@ it('félicite la joueuse quand il ne reste aucune erreur', async () => {
     if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: 'field' }]))
     if (options?.method === 'POST') return new Response('{}', { status: 404 })
 
-    return new Response(JSON.stringify({ series: null, paidReviewsLeft: 3 }))
+    return new Response(JSON.stringify({ series: null, paidSeriesLeft: 3 }))
   })
   renderPage(FIELD)
 
@@ -300,6 +331,7 @@ it('félicite la joueuse quand il ne reste aucune erreur', async () => {
 it('passe à la suite sans corriger pendant l’examen, puis donne les notes', async () => {
   const exercise = { ...EXERCISE, place: 'radio' as const }
   const fetchMock = renderExercises(ACADEMY, { ...STARTED, exercises: [exercise] })
+  await enter('Reprendre ma série')
 
   fireEvent.click(await screen.findByRole('button', { name: 'car' }))
 
@@ -323,6 +355,7 @@ it('ne colore les vitraux qu’à la fin de l’examen', () => {
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {
   const idiom = { ...EXERCISE, sentence: 'Il *a ri jaune*.', choices: ['rire fort', 'rire gêné'] }
   renderBridge({ ...STARTED, exercises: [idiom] })
+  await enter('Reprendre ma série')
 
   expect(await screen.findByText('a ri jaune')).toBeInTheDocument()
   expect(screen.getByText('Que veut dire l’expression soulignée ?')).toBeInTheDocument()
@@ -330,34 +363,33 @@ it('demande le sens d’une expression au lieu d’un mot manquant', async () =>
 })
 
 it('ne demande de nouveaux exercices que si la joueuse clique', async () => {
-  const fetchMock = renderBridge(FINISHED)
+  const fetchMock = await playToTheEnd(STARTED, FINISHED)
 
   const button = await screen.findByRole('button', { name: 'Nouveaux exercices' })
-  expect(fetchMock).not.toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ method: 'POST' }))
+  expect(fetchMock).not.toHaveBeenCalledWith(expect.stringContaining('/quests/'), expect.objectContaining({ method: 'POST' }))
 
   fireEvent.click(button)
 
   expect(await screen.findByText('Question 1 sur 1')).toBeInTheDocument()
 })
 
-it('explique aussi les bonnes réponses', async () => {
-  renderBridge({ ...FINISHED, exercises: [{ ...ANSWERED, answer: 'donc', correct: true }] })
+it('range chaque correction dans son cadre', async () => {
+  const second = { ...ANSWERED, id: 11, answer: 'donc', correct: true, explanation: 'Bravo, c’est la suite logique.' }
+  await playToTheEnd(STARTED, { ...FINISHED, exercises: [ANSWERED, second] })
 
-  expect(await screen.findByText('✓ Il pleut, donc je reste ici.')).toBeInTheDocument()
-  expect(screen.getByText(ANSWERED.explanation!)).toBeInTheDocument()
+  const cards = within(screen.getByRole('list', { name: 'Corrections' })).getAllByRole('listitem')
+  expect(cards).toHaveLength(2)
+  expect(cards[0]).toHaveTextContent(/Question 1.*Raté.*Ta réponsecar.*La bonne réponsedonc/)
+  expect(cards[0]).toHaveTextContent(ANSWERED.explanation!)
+  expect(cards[1]).toHaveTextContent(/Question 2.*Juste.*Ta réponsedonc/)
+  expect(cards[1]).not.toHaveTextContent('La bonne réponse')
 })
 
-it('prévient quand les révisions du jour ne sont plus payées', async () => {
-  renderBridge({ ...FINISHED, exercises: [{ ...ANSWERED, isNew: false }] })
+it('ferme le lieu après la dernière série payée', async () => {
+  await playToTheEnd(STARTED, FINISHED, 0)
 
-  expect(await screen.findByText(/les sous reviennent demain/)).toBeInTheDocument()
-})
-
-it('ne parle pas de révision après des phrases nouvelles', async () => {
-  renderBridge(FINISHED)
-
-  await screen.findByRole('button', { name: 'Nouveaux exercices' })
-  expect(screen.queryByText(/les sous reviennent demain/)).not.toBeInTheDocument()
+  expect(screen.getByText(/Le lieu ferme jusqu’à demain/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Clouer à la lanterne' })).toBeInTheDocument()
 })
 
 it('affiche un message si l’API ne répond pas', async () => {

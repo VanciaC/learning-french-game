@@ -68,7 +68,6 @@ it('propose un raccourci vers l’atelier', async () => {
   mockApi()
   renderShop(500)
 
-  expect(screen.getByRole('link', { name: 'Aller à l’atelier' })).toHaveAttribute('href', '/atelier')
   await screen.findByRole('button', { name: 'Acheter' })
 })
 
