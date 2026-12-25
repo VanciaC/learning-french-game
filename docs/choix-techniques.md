@@ -535,11 +535,11 @@ S'ajoutent 60 questions sans sujet : le rôle d'une phrase, et les raisonnements
 
 **Les limites.** Une réponse peut contenir les bons mots et dire le contraire. Le programme ne voit ni la grammaire ni le style. C'est pour ça que la réponse modèle est toujours affichée.
 
-Il y a 129 questions ouvertes : à la radio, à la bibliothèque, à la gazette et au moulin. L'académie les reprend.
+Il y a 230 questions ouvertes courtes : à la radio, à la bibliothèque, à la gazette, au moulin et à l'estrade. L'académie les reprend, et ajoute [un essai entier](#lessai--se-corriger-soi-même).
 
 ### L'estrade : parler devant un jury
 
-À l'oral du DALF, on fait un exposé, puis on débat avec le jury. L'estrade a 180 exercices, en six familles de 30 :
+À l'oral du DALF, on fait un exposé, puis on débat avec le jury. L'estrade a 220 exercices. Quarante demandent de rédiger ce qu'on dirait : une accroche, un plan, une réponse à une objection du jury, un exemple. Les 180 autres sont en six familles de 30 :
 
 | Famille | Exemple |
 | --- | --- |
@@ -627,20 +627,20 @@ Une question ratée quelque part dans le village pousse au champ. On la reprend,
 
 ### L'académie : un examen blanc
 
-L'académie reprend les quatre épreuves du DALF C1, en 24 questions :
+L'académie reprend les quatre épreuves du DALF C1, en 24 questions et un essai :
 
 | Épreuve | Questions | Viennent de |
 | --- | --- | --- |
 | Compréhension de l'oral | 6 | la radio |
 | Compréhension des écrits | 6 | la bibliothèque |
-| Production écrite | 3 + 3 | la gazette et le moulin |
+| Production écrite | 3 + 3, et un essai | la gazette, le moulin et l'académie |
 | Production orale | 6 | l'estrade |
 
 **Le barème est celui du vrai examen** : chaque épreuve est sur 25, il faut 50 sur 100, et au moins 5 à chaque épreuve. Il est donné par [France Éducation international](https://france-education-international.fr/en/article/dalf-c1), qui organise le DALF. Un très bon total ne suffit donc pas si une épreuve est ratée.
 
 **`exam.ts` contient ces règles**, dans des fonctions pures. `gradeExam` reçoit les réponses et renvoie les quatre notes, le total et le résultat. On teste les cas limites sans écran : 50 pile, ou un bon total avec une épreuve sous 5. Chaque note est arrondie : trois bonnes réponses sur six donnent 13 sur 25.
 
-**On y rédige.** `pickForExam()` part d'une question ouverte, quand le lieu en a une : il y en a donc dans chaque examen, à l'oral, à l'écrit et dans l'essai. Pendant l'examen, on ne sait pas si la réponse a été reconnue. À la fin, les fiches montrent la grille, et on peut réclamer une idée : la note et les sous suivent.
+**On y rédige.** Quand un lieu ne donne que trois questions, `ExamPicker` garde d'abord celles où l'on écrit. `pickForExam()` part d'une question ouverte, quand le lieu en a une : il y en a donc dans chaque examen, à l'oral, à l'écrit et dans l'essai. Pendant l'examen, on ne sait pas si la réponse a été reconnue. À la fin, les fiches montrent la grille, et on peut réclamer une idée : la note et les sous suivent.
 
 **Aucune correction avant la fin.** `useSeries` reçoit `showsCorrections`, faux à l'académie : il passe tout de suite à la question suivante. Pendant l'examen, un carreau du vitrail dit seulement qu'on a répondu. À la fin, il se colore en juste ou en faux.
 
@@ -650,8 +650,26 @@ L'académie reprend les quatre épreuves du DALF C1, en 24 questions :
 
 **Les limites.**
 
-- **Ce n'est pas le vrai examen.** On rédige quelques phrases, mais pas une synthèse entière, et on ne parle pas devant un jury. Une bonne note dit qu'on connaît la méthode, pas qu'on aura le diplôme.
+- **Ce n'est pas le vrai examen.** On rédige un essai, mais pas une synthèse entière, et on ne parle pas devant un jury. Une bonne note dit qu'on connaît la méthode, pas qu'on aura le diplôme.
 - **La solution arrive quand même dans le navigateur** après chaque réponse, comme partout. C'est l'écran qui la cache. En ouvrant les outils du navigateur, on peut la lire, mais trop tard pour changer sa réponse.
+
+### L'essai : se corriger soi-même
+
+**Le besoin.** Au DALF C1, on écrit un essai d'au moins 250 mots. La joueuse voulait l'écrire seule, puis découvrir une correction, et décider elle-même s'il est réussi.
+
+**Pourquoi pas les indices ?** Ils trouvent une idée dans deux phrases. Dans une page entière, ils trouveraient toujours quelque chose, et diraient « juste » à un mauvais texte. Un essai a donc des critères **sans indices** : la correction automatique ne le valide jamais, et `AnswerClaimer` fait le reste. Aucune nouvelle route n'a été nécessaire.
+
+**Un seul champ de plus**, `Rubric::$minWords`. S'il est vide, c'est une question courte. S'il vaut 250, l'écran montre une grande feuille et un compteur de mots.
+
+**La grille est celle du DALF** : l'argumentation, l'organisation, le ton, le vocabulaire et la grammaire. Elle vient de la [grille officielle](https://france-education-international.fr/document/grille-pe-c1). Il faut quatre critères sur cinq pour valider.
+
+**La moitié de la note d'écriture.** Dans la grille officielle, la synthèse et l'essai valent chacun 12,5 points. `gradeExam()` compte donc l'essai comme les six autres questions réunies.
+
+**Ne pas perdre une heure de travail.** `EssayEditor` enregistre le brouillon dans le navigateur (`localStorage`) à chaque frappe, et l'efface quand la copie est rendue. On peut aussi rendre une copie blanche, après une confirmation : sinon, un jour sans temps bloquerait la tournée.
+
+**Pas au champ.** Une page entière ne se réécrit pas entre deux questions de révision : `findCourseAnswers()` laisse l'académie de côté. L'essai non validé reviendra à l'académie.
+
+Les 20 essais modèles suivent les 20 sujets du moulin : on y prépare ses idées, puis on les rédige ici. Un test vérifie que chaque modèle atteint 250 mots.
 
 ### Une table à la place des `if`
 
@@ -738,15 +756,31 @@ gain = arrondi(20 × parts gagnées / 6)
 
 Une phrase **déjà vue** vaut une demi-part, sauf [au champ](#le-champ--reprendre-ses-erreurs) : réviser reste utile, mais découvrir rapporte plus.
 
-**Trois séries payées par jour et par lieu.** Avant, seules les révisions étaient limitées. Maintenant, toutes les séries finies comptent, même sans aucune bonne réponse : la règle est plus simple à comprendre, et elle pousse à visiter plusieurs lieux. Après la troisième, le lieu ferme jusqu'au lendemain.
+**Trois séries payées par jour et par lieu, mais pas au même prix.** La première est payée en entier, les deux suivantes à moitié. On peut donc rejouer dans un lieu qu'on aime, sans que la journée rapporte trop : 540 sous au plus, au lieu de 810. L'enum `PayRate` porte ces tarifs (entier, moitié, rien), et `SeriesPricer` l'applique. Une série garde le tarif du jour où elle a été finie : une réponse réclamée le lendemain est payée au même prix.
 
-**Fermé, mais pas interdit.** Bloquer quelqu'un qui veut travailler son français serait dommage. On peut donc rester « de nuit » : les exercices sont les mêmes, mais `SeriesPricer` répond 0. Chaque lieu a son histoire de nuit, dans le champ `night` de son `ExerciseGame`. TypeScript la rend obligatoire : un nouveau lieu ne peut pas l'oublier.
+Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte celles qui sont finies depuis le matin. Il n'y a donc aucun compteur à remettre à zéro.
 
-**La nuit ne tombe pas au milieu d'une série.** `useSeries` retient `isNight` au début de la série. Sinon, la lumière baisserait pendant qu'on lit le résultat d'une série payée.
+### La tournée, puis la nuit
 
-**Une requête pour toute la carte.** `countLeftByQuest()` compte les séries de tous les lieux d'un coup, avec `GROUP BY`. Une requête par lieu en ferait dix à chaque affichage du village : c'est le problème « N+1 ».
+**Le besoin.** Avant, chaque lieu ouvrait sa nuit dès que ses trois séries étaient faites. Il pouvait faire nuit au pont et jour au marché. On voulait une seule nuit, pour tout le village, qui récompense d'être passée partout.
 
-Comme pour les clientes, **le nombre est calculé, jamais stocké** : `SeriesAllowance` compte les séries finies depuis minuit. Il n'y a donc aucun compteur à remettre à zéro. C'est minuit à Paris, sinon la journée changerait en pleine soirée ou en pleine nuit selon l'heure du serveur.
+**La règle.** Une série finie dans chacun des dix lieux termine la **tournée**. Alors seulement, un bouton propose de laisser tomber la nuit. Elle ne tombe jamais seule : on peut préférer rester en plein jour et finir ses séries payées. La nuit, on s'entraîne partout sans limite et sans sous, la mercerie est fermée, et les clientes dorment.
+
+**Trois petites classes, une question chacune.**
+
+| Classe | Sa question |
+| --- | --- |
+| `VillageDay` | Quand la journée a-t-elle commencé ? Fait-il nuit pour cette joueuse ? |
+| `VillageRound` | Quels lieux manquent à la tournée ? |
+| `SeriesAllowance` | Cette série est-elle encore payée, et à quel tarif ? |
+
+**La journée commence à 4 h, heure de Paris.** À minuit, quelqu'un qui joue le soir verrait ses séries revenir en pleine partie. À 4 h, presque personne ne joue.
+
+**Une date plutôt qu'un oui ou non.** `User.nightFellAt` garde le moment où la nuit est tombée. Il fait nuit si cette date est après 4 h du matin. Le lendemain, la même date est trop vieille, et le jour revient tout seul. Avec une colonne `isNight`, il aurait fallu une tâche programmée pour la remettre à faux.
+
+**Le serveur refuse, l'écran explique.** Démarrer une quatrième série de jour donne une 409 (`PlaceClosedException`), et la nuit avant la fin de la tournée aussi (`RoundNotFinishedException`). `NightNotice` dit donc, au bon endroit, quels lieux manquent. Sur la carte, `DayTracker` montre la même chose avec un soleil qui descend.
+
+**À l'écran**, la carte de nuit est une deuxième image. Les animations changent avec elle : fenêtres allumées, phare, lucioles, ronflements. `ambiences.ts` les décrit toujours comme des données : il y a une liste pour le jour et une pour la nuit.
 
 ### La solution n'est envoyée qu'après la réponse
 
@@ -967,17 +1001,23 @@ Les vêtements commencés avant cette règle ont reçu leur valeur dans la migra
 
 ### Les clientes viennent grâce au français
 
-Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perdrait son but. Il faut donc une cliente pour vendre, et il en vient une **tous les 100 sous gagnés en français**. Chacune achète un seul vêtement.
+Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perdrait son but. Il faut donc une cliente pour vendre, et il en vient une **tous les 50 sous gagnés en français**, plus une première, curieuse, qui attend dès le début. Une tournée sans faute rapporte 270 sous, donc environ cinq clientes. Chacune achète un seul vêtement.
+
+**Quand tout est acheté**, il y a toujours une cliente : les sous ne servent plus à rien, alors on laisse coudre librement. La nuit, il n'y en a aucune.
 
 **Pourquoi pas une limite par jour ?** Il suffirait d'attendre le lendemain, sans rien réviser. Ici, c'est le travail en français qui ouvre la vente.
 
-**Le nombre est calculé, jamais stocké.** `Clientele` fait une soustraction : `totalEarned` divisé par 100, moins les vêtements vendus. Une colonne `clients` en plus pourrait se tromper si on oubliait de la changer après une quête ou une vente. Ici, c'est impossible. `totalEarned` convient bien, car il ne diminue jamais et les ventes ne l'augmentent pas : vendre ne fait pas venir de cliente.
+**Le nombre est calculé, jamais stocké.** `Clientele` fait une soustraction : `totalEarned` divisé par 50, plus une, moins les vêtements vendus. Une colonne `clients` en plus pourrait se tromper si on oubliait de la changer après une quête ou une vente. Ici, c'est impossible. `totalEarned` convient bien, car il ne diminue jamais et les ventes ne l'augmentent pas : vendre ne fait pas venir de cliente.
 
 ### Un vêtement vendu n'est pas supprimé
 
 `Creation::sell()` remplit `soldAt` et `soldPrice`. La ligne reste en base, et `findUnsoldByUser()` ne la montre plus. On en a besoin pour compter les clientes déjà servies, et on pourra afficher un jour l'histoire des ventes.
 
 **Contre la double vente**, `CreationSeller` verrouille la joueuse, **puis** relit le vêtement avec `refresh()`. Sans cette relecture, la deuxième requête garderait en mémoire un vêtement pas encore vendu, chargé avant le verrou, et le paierait une deuxième fois. `Creation::sell()` refuse ensuite un vêtement déjà vendu ou pas fini : l'entité protège sa propre règle.
+
+### Abandonner un vêtement rend ses matières
+
+`CreationAbandoner` fait l'inverse de `CreationStarter`. Il refait la même liste avec `GarmentPlan::fromCreation()` et `listNeeds()`, puis remet chaque matière dans le stock avec `MaterialStock::add()`. La liste n'est écrite qu'une fois : ce qu'on prend et ce qu'on rend ne peuvent pas être différents. Un vêtement fini ne s'abandonne pas (409) : il se vend.
 
 ### Pourquoi React envoie le nom de l'étape
 
@@ -1534,17 +1574,19 @@ tempo: fabric.tempo * tool.tempo,
 margin: BASE_MARGIN * fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
 ```
 
-`BASE_MARGIN` vaut 1,25 : c'est la marge offerte à tout le monde. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
+`BASE_MARGIN` vaut 1,15 : c'est la marge offerte à tout le monde. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
 
 **Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté :
 
 | Marge | Sans outil | Avec outil |
 | --- | --- | --- |
-| Bonnet en coton | 2,11 | 3,80 |
-| Chemise en lin | 1,31 | 2,35 |
-| Manteau en soie | 0,66 | 1,18 |
+| Bonnet en coton | 1,94 | 2,91 |
+| Chemise en lin | 1,21 | 1,81 |
+| Manteau en soie | 0,61 | 0,91 |
 
 L'outil aide partout autant, mais un manteau en soie reste plus exigeant qu'un bonnet en coton.
+
+**L'outil doit aider, pas jouer à notre place.** Au début, il élargissait la marge de 80 %. À la coupe, on ne pouvait plus la dépasser, et ce n'était plus un jeu. Il l'élargit maintenant de 50 %. Pour choisir ces nombres, trois mains simulées (soigneuse, moyenne, pressée) ont joué la coupe et la piqûre. À la coupe avec l'outil, sur une jupe en lin, la soigneuse obtient 100, la moyenne 93 et la pressée 48 : une petite erreur est pardonnée, la précipitation ne l'est pas.
 
 **Le hasard ne doit pas cacher le tissu.** Au début, la vitesse de chaque pli pouvait changer de plus de 50 % au hasard. Un pli en lin pouvait donc être plus dur qu'un pli en soie. `RANDOM_TEMPOS` limite maintenant ce hasard à 5 %, et les tissus sont plus écartés. Le hasard change surtout la place et le motif.
 
@@ -1872,10 +1914,12 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 - **La radio vient d'une seule émission.** Les thèmes sont ceux du DALF : éducation, santé, travail, justice, égalité, environnement, alimentation, culture. Mais comme c'est une émission sur le numérique, on y revient souvent. Les trois vidéos et les autres lieux élargissent.
 - **La durée des trois vidéos n'est pas vérifiée.** YouTube ne la donne pas à un programme : il faut les ouvrir.
 - **Une réponse rédigée est corrigée par des indices.** Voir [les limites](#corriger-une-réponse-écrite-sans-ia).
-- **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni synthèse entière, ni oral devant un jury. Voir [ses limites](#lacadémie--un-examen-blanc).
+- **L'examen blanc n'est pas le vrai DALF.** On y écrit un essai, mais pas de synthèse entière, et il n'y a pas d'oral devant un jury. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la gazette, et pour les trente textes courts de la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **Des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes des textes courts, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Le nombre de séries payées est écrit deux fois** : dans `SeriesAllowance` côté Symfony, et dans `DailyTickets` côté React, pour dessiner les tickets. Si on change l'un, il faut changer l'autre.
+- **Un essai est noté par celle qui l'écrit.** La grille aide, mais elle ne remplace pas un professeur.
+- **Le brouillon d'un essai reste sur un seul appareil.** Il est dans le navigateur, pas sur le serveur.
 - **Une série ratée compte aussi.** Même sans gagner un sou, elle utilise une des trois séries du jour.
 - **Au champ, une petite série compte comme une grande.** Corriger une seule erreur rapporte 2 sous, mais utilise une des trois séries payées du jour. Mieux vaut attendre d'avoir six erreurs.
 - **La limite du jour est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
@@ -1888,7 +1932,6 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 - **L'écran de fin n'explique pas la qualité.** Elle peut être bien plus basse que la moyenne des étapes, sans dire laquelle l'a fait baisser.
 - **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** `CreationStepController` ne verrouille rien : deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Le vêtement n'avance que d'une étape, mais la note compte maintenant pour le prix. Il faudra ajouter le même verrou que pour la vente.
-- **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues. Sans l'étagère et le panier, il faut donc le finir pour en commencer un autre.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » n'est pas codée.
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
