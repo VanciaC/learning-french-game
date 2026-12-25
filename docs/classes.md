@@ -7,7 +7,9 @@
 | `GET /api/hello` | Public | 200 : un message de test | |
 | `POST /api/register` | Public | 201 : `id`, `email` | 409 email déjà utilisé, 422 données invalides |
 | `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe |
-| `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` | 401 |
+| `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` et `hero`, son personnage ou `null` | 401 |
+| `POST /api/me/hero` | Connectée | 201 : `name`, `gender` et `look` | 401, 409 personnage déjà créé, 422 prénom invalide, ou coiffure qui ne va pas avec le genre |
+| `PATCH /api/me/hero` | Connectée | 200 : comme à la création. Le genre ne change pas | 401, 404 pas encore de personnage, 422 comme à la création |
 | `GET /api/courses/{code}/quests` | Connectée | 200 : liste de quêtes | 401, 404 parcours inconnu |
 | `GET /api/me/tutorial` | Connectée | 200 : `learn`, `supply`, `sew` et `sell`, vrai pour chaque étape déjà faite | 401 |
 | `GET /api/quests/{id}/series` | Connectée | 200 : `series`, la dernière série de cette quête ou `null`, et `paidSeriesLeft` | 401, 404 quête inconnue |
@@ -33,6 +35,8 @@ Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `r
 
 Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie) et `exercises`. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`, l'expression à comprendre est entre étoiles), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation`, `source`, `place` et `document`. `answer`, `correct`, `solution`, `explanation` et `source` valent `null` tant qu'on n'a pas répondu. `place` est le lieu d'où vient la phrase. `document` est le texte à lire, avec `title`, `genre` et `paragraphs`, ou `null` s'il n'y en a pas. À la gazette, chaque paragraphe est un des deux témoignages. À la radio, c'est une réplique, avec le nom de la personne : « Inès : Bonjour ! ». `paidSeriesLeft` est le nombre de séries qui rapportent encore des sous aujourd'hui dans ce lieu. À 0, il est fermé. Pour répondre, on envoie `exerciseId` et `answer`.
 
+Un personnage est renvoyé avec `name`, `gender` (`woman` ou `man`) et `look`, qui contient `haircut`, `hairColor`, `skin`, `outfit`, `scarf` (une couleur ou `null`) et `glasses`.
+
 Un objet est renvoyé avec `id`, `code`, `category` (`tool`, `decor` ou `wallpaper`), `name`, `effect`, `description`, `price`, `owned` et `placed`. `owned` vaut vrai si la joueuse l'a déjà acheté, `placed` s'il est posé dans son atelier.
 
 Une matière est renvoyée avec `id`, `code`, `type` (`fabric`, `thread` ou `button`), `name`, `description`, `price`, `resalePrice`, `lockedBy`, `stock` et `extraSpools`. `price` tient déjà compte du rouet. `resalePrice` est ce que rapporte une unité revendue : la moitié de `price`, arrondie vers le bas. `lockedBy` est le nom de l'outil qui manque, ou `null`. `stock` donne la quantité par couleur, par exemple `{"sage": 3}`. `extraSpools` est le nombre de bobines en plus que ce tissu demande : 1 pour la soie, 0 sinon. `capacities` donne la place totale par type, par exemple `{"fabric": 2, "thread": 4, "button": 5}`.
@@ -56,6 +60,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `HelloController` | Vérifie que l'API répond | Personne dans le front, utile pour tester |
 | `RegisterController` | Reçoit une inscription et traduit le résultat en 201 ou 409 | `register()` dans `api/auth.ts` |
 | `MeController` | Renvoie la joueuse connectée et son solde | `fetchMe()` dans `api/auth.ts` |
+| `HeroController` | `create()` crée le personnage du compte, `update()` change son prénom et son apparence ; répond 201, 200, 404, 409 ou 422 | `api/hero.ts` |
 | `QuestController` | Renvoie les quêtes d'un parcours, avec celles déjà terminées | `fetchQuests()` dans `api/quests.ts` |
 | `SeriesController` | `latest()` renvoie la dernière série, `start()` en commence une, `answer()` reçoit une réponse ; traduit les refus en 403, 404, 409 ou 422 | `api/series.ts` |
 | `ItemController` | Renvoie les objets, tous ou d'une seule catégorie, avec ceux déjà achetés | `fetchItems()` dans `api/items.ts`, `fetchWorkshopItems()` dans `api/workshop.ts` |
@@ -126,6 +131,8 @@ Une entité correspond à une table de la base.
 | Classe | Rôle | À savoir |
 | --- | --- | --- |
 | `User` | Une joueuse : email, mot de passe haché, sous, papier peint | `earnCoins()` et `spendCoins()` sont les seules façons de changer le solde |
+| `Hero` | Le personnage d’un compte : prénom, genre, apparence | `changeLook()` refuse une coiffure qui ne va pas avec le genre ; aucune méthode ne change le genre |
+| `Look` | L’apparence : coiffure, cheveux, peau, vêtement, écharpe, lunettes | Un embeddable : ses colonnes sont dans la table `hero`. On le remplace, on ne le modifie pas |
 | `Course` | Un parcours : langue, niveau, examen | `DEFAULT_CODE` vaut `fr-c1` |
 | `Activity` | Une activité d'un parcours, dans un lieu | `getReward()` calcule le gain ; un lieu ne sert qu'une fois par parcours |
 | `Quest` | Une quête à faire | Sa compétence et son gain viennent de son activité |
@@ -170,6 +177,9 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `paidSeriesLeft` | `QuestController` |
+| `CreateHeroRequest` | Ce qu’on accepte pour créer un personnage : un prénom de 20 caractères au plus, un genre, une apparence | `HeroController` |
+| `UpdateHeroRequest` | La même chose, sans le genre | `HeroController` |
+| `HeroResponse` | Ce qu’on renvoie pour un personnage | `HeroController`, `MeController` |
 | `TutorialResponse` | Ce qu'on renvoie pour le tutoriel : ses quatre étapes, faites ou non | `TutorialController`, `TutorialTracker` |
 | `AnswerRequest` | Ce qu'on accepte pour répondre : une phrase et un choix | `SeriesController` |
 | `DocumentResponse` | Ce qu'on renvoie pour un texte : titre, genre, paragraphes | `SeriesExerciseResponse` |
@@ -197,12 +207,17 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `Wallpaper` | Les huit papiers peints. `isFree()` : crème, sauge et rose sont gratuits, les autres s'achètent | `User`, `WorkshopRequest`, `WallpaperChanger` |
 | `MaterialType` | Tissu, fil ou boutons. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `GarmentPlanner`, `Workbench`, `UserMaterialRepository`, `AppFixtures` |
 | `SewingStep` | Les sept étapes : coupe, piqûre, tricot, broderie, boutons, repassage, tissage | `Pattern`, `Creation`, `PatternResponse`, `CreationResponse`, `CompleteStepRequest`, `AppFixtures` |
+| `Gender` | Femme ou homme | `Hero`, `Haircut`, `CreateHeroRequest`, `HeroResponse` |
+| `Haircut` | Les dix coiffures, cinq par genre. `suits()` dit si une coiffure va avec un genre | `Look`, `Hero` |
+| `HairColor`, `SkinTone`, `Outfit`, `Scarf` | Les couleurs : cinq de cheveux, quatre de peau, cinq de vêtement, cinq d’écharpe | `Look` |
 
 ### Exception
 
 | Classe | Veut dire | Devient |
 | --- | --- | --- |
 | `EmailAlreadyUsedException` | Un compte existe déjà avec cet email | 409 |
+| `HeroAlreadyCreatedException` | Le compte a déjà son personnage | 409 |
+| `HaircutMismatchException` | Cette coiffure ne va pas avec le genre du personnage | 422 |
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
 | `NoExerciseException` | Il n'y a pas encore d'exercice ici | 404 |
 | `SeriesInProgressException` | La série précédente n'est pas finie | 409 |
@@ -254,6 +269,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
 | `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts`, `tutorial.ts` |
 | `tutorial.ts` | `fetchTutorial()` | `useTutorial` |
+| `hero.ts` | Crée le personnage, ou change son prénom et son apparence | `WelcomePage`, `HeroDialog` |
 | `quests.ts` | `fetchQuests()` | `useQuests`, `useSeries` |
 | `series.ts` | `fetchSeries()`, `startSeries()`, `answerExercise()` | `useSeries` |
 | `items.ts` | `fetchItems()`, `buyItem()` | `useShop`, `useWorkshop`, `useCreation` |
@@ -266,8 +282,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `Topbar`, `LoginPage`, `RequireAuth`, `ExercisePage`, `ShopPage`, `WorkshopPage` |
-| `AuthProvider.tsx` | Garde la joueuse connectée, et fournit `signIn`, `signOut` et `updateCoins` | `main.tsx` |
-| `RequireAuth.tsx` | Renvoie vers `/login` si personne n'est connecté | `App` |
+| `AuthProvider.tsx` | Garde la joueuse connectée, et fournit `signIn`, `signOut`, `updateCoins` et `updateHero` | `main.tsx` |
+| `RequireAuth.tsx` | Renvoie vers `/login` si personne n’est connecté, et vers Lucette si le compte n’a pas encore de personnage | `App` |
 
 ### hooks
 
@@ -298,12 +314,25 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité. On peut entrer dans les lieux qui ont un `path` : aujourd'hui, tous.
 
+### hero
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `looks.ts` | Toutes les options d'apparence, avec leur nom et leurs couleurs, et l'apparence de départ | `drawHero.ts`, `HeroEditor`, `WelcomePage`, `HeroContext.ts` |
+| `layers.json` | Les calques du personnage : une lettre par pixel, « cheveux » ou « écharpe », jamais une couleur | `drawHero.ts` |
+| `drawHero.ts` | `drawPortrait()` et `drawSprite()` : empilent les calques et mettent les couleurs | `HeroProvider`, `HeroPortrait`, `HeroEditor` |
+| `HeroProvider.tsx` | Donne le personnage à toutes les pages, et son image aux décors avec `--hero-sprite` | `RequireAuth` |
+| `HeroContext.ts` | `useHero()` donne le personnage et son portrait | `Speech`, `DialogBox`, `VillagePage` |
+| `personalize.ts` | Remplace `{name}` par le prénom et choisit entre `{arrivée\|arrivé}` | `Speech` |
+| `name.ts` | Les règles du prénom, les mêmes que dans l'API | `WelcomePage`, `HeroDialog` |
+
 ### tutorial
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses | `Entrance`, `VillagePage`, `hosts.ts` |
 | `steps.ts` | `TUTORIAL_STEPS` : le texte et le lieu des quatre étapes ; `getNextStep()` : la première qui manque | `VillagePage`, `TutorialNotice` |
+| `welcome.ts` | Ce que dit Lucette à l’arrivée, et ce qu’on lui répond | `WelcomePage` |
 
 ### exercises
 
@@ -421,6 +450,10 @@ Chaque composant a son dossier, avec son CSS.
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
 | `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages, ou la connexion. Un bruit de pièces quand le solde change | `App` |
 | `SettingsBubble/SettingsBubble.tsx` | Les réglages : volume de la musique et des bruitages, tout couper, et la déconnexion | `Topbar` |
+| `HeroEditor/HeroEditor.tsx` | Le miroir : le personnage en grand et en petit, et toutes ses options | `WelcomePage`, `HeroDialog` |
+| `HeroDialog/HeroDialog.tsx` | La fenêtre « Mon personnage », ouverte depuis les réglages | `Topbar` |
+| `HeroPortrait/HeroPortrait.tsx` | Le visage du personnage, dessiné d’après son apparence | `HeroEditor` |
+| `OptionPicker/OptionPicker.tsx` | Une rangée de choix, avec une couleur ou un nom | `HeroEditor` |
 | `Entrance/Entrance.tsx` | L'entrée du village : la carte en fond, et Lucette qui présente le jeu à côté du formulaire | `LoginPage`, `RegisterPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
 | `PixelClock/PixelClock.tsx` | Les aiguilles d'une horloge, à l'heure de l'ordinateur | `VillageMap`, `AcademyScene` |
@@ -481,6 +514,7 @@ Chaque composant a son dossier, avec son CSS.
 | Fichier | Rôle | Adresse |
 | --- | --- | --- |
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
+| `WelcomePage/WelcomePage.tsx` | L’arrivée au village : Lucette parle, demande le prénom, puis l’apparence | Toutes les pages, tant que le compte n’a pas de personnage |
 | `ExercisePage/ExercisePage.tsx` | Un lieu d'exercices, décrit par son `ExerciseGame` : relie la scène, la phrase en cours et le résultat. On arrive toujours à l'accueil, avec l'histoire, les tickets du jour et les règles. Pendant la série, les règles sont dans la bulle | `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
@@ -495,6 +529,7 @@ Les pages `/`, `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/mouli
 | Fichier | Décrit |
 | --- | --- |
 | `User.ts` | La réponse de `/api/me` |
+| `Hero.ts` | Le personnage et son apparence, et son genre |
 | `Quest.ts` | Une quête renvoyée par l'API |
 | `Series.ts` | `Series`, une série ; `SeriesExercise`, une phrase, son lieu et sa correction ; `SeriesDocument`, le texte à lire d'une phrase ; `SeriesProgress` et `StartedSeries`, les réponses de l'API, avec les séries encore payées |
 | `Tutorial.ts` | `TutorialProgress` : pour chaque étape du tutoriel, faite ou non |
@@ -512,6 +547,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `HelloControllerTest` | L'API répond |
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
+| `HeroControllerTest` | Personnage créé, une seule fois, retrouvé dans `/api/me`, coiffure et prénom refusés, apparence changée sans toucher au genre |
 | `QuestControllerTest` | Liste des quêtes et séries encore payées, token obligatoire, parcours inconnu |
 | `TutorialControllerTest` | Rien de fait au départ, une étape cochée par une série finie, par du tissu et du fil, par un vêtement fini puis vendu ; le compte d'une autre ne compte pas |
 | `SeriesControllerTest` | Six phrases nouvelles sans la solution, série reprise, une seule à la fois, solution après la réponse, première réponse gardée, choix inconnu, série d'une autre, gain et quête terminée, aucune phrase revue trop tôt, trois séries payées par jour, erreurs reprises au champ jusqu'à la bonne réponse, les 24 questions de l'examen dans l'ordre des épreuves, import sans doublon |
@@ -526,10 +562,11 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `CreationTest` | Sans base de données : ordre des étapes, qualité et ses plafonds, étape refusée deux fois |
 | `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
 | `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
-| `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
+| `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement, arrivée au village et création du personnage |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont, accueil d'une nouvelle joueuse, étape suivante du tutoriel, lieu fermé et porte de nuit, village qui marche sans le tutoriel |
 | `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le texte de la bibliothèque visible pendant les questions, les deux documents de la gazette et sa une, les ailes du moulin qui tournent ou s'arrêtent, le public de l'estrade qui applaudit ou s'endort, l'émission écoutée sans voir le texte, puis lue à la fin ou s'il n'y a pas de voix, les récoltes du champ, le lieu d'où vient une erreur et le message quand il n'y en a plus, l'examen sans correction puis ses notes, les vitraux colorés à la fin, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, lieu fermé et travail de nuit, accueil à chaque retour, API en panne |
 | `sentence.test.ts` | Une phrase à trou, une expression entre étoiles, une question simple, et leur correction |
+| `personalize.test.ts` | Le prénom à sa place, l’accord au féminin et au masculin, une phrase coupée au milieu du prénom |
 | `exam.test.ts` | Les notes sur 25, le total, le diplôme refusé sous 50 ou avec une épreuve sous 5 |
 | `transcript.test.ts` | Le nom séparé de la réplique, un texte sans nom, la coupe entre les phrases |
 | `Speech.test.tsx` | Le texte qui s'écrit peu à peu, tout affiché après un clic |
