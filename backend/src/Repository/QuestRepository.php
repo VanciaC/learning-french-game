@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Course;
 use App\Entity\Quest;
+use App\Enum\Place;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -30,5 +31,18 @@ class QuestRepository extends ServiceEntityRepository
             ->orderBy('q.id', 'ASC')
             ->getQuery()
             ->getResult();
+    }
+
+    public function findOneByPlace(string $courseCode, Place $place): ?Quest
+    {
+        return $this->createQueryBuilder('q')
+            ->innerJoin('q.activity', 'a')
+            ->innerJoin('a.course', 'c')
+            ->andWhere('c.code = :code')
+            ->andWhere('a.place = :place')
+            ->setParameter('code', $courseCode)
+            ->setParameter('place', $place)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }

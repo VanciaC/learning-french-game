@@ -1,0 +1,2342 @@
+[
+    {
+        "code": "connector-001",
+        "theme": "concession",
+        "sentence": "___ le loyer soit élevé, ils ont choisi d’habiter en centre-ville.",
+        "answer": "Bien que",
+        "distractors": [
+            "Alors que",
+            "Puisque",
+            "Étant donné que"
+        ],
+        "explanation": "« Bien que » exprime la concession et demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-002",
+        "theme": "condition",
+        "sentence": "Le musée restera ouvert cet été, ___ les travaux soient finis à temps.",
+        "answer": "pourvu que",
+        "distractors": [
+            "parce que",
+            "si bien que",
+            "dès lors que"
+        ],
+        "explanation": "« Pourvu que » pose une condition et demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
+    },
+    {
+        "code": "connector-003",
+        "theme": "consequence",
+        "sentence": "Le train a eu du retard, ___ nous avons manqué la correspondance.",
+        "answer": "si bien que",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "à moins que"
+        ],
+        "explanation": "« Si bien que » annonce une conséquence réelle, à l’indicatif : « avons manqué ». Les trois autres demandent le subjonctif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-004",
+        "theme": "condition",
+        "sentence": "Je te prête ma voiture ___ tu me la rendes avant ce soir.",
+        "answer": "à condition que",
+        "distractors": [
+            "puisque",
+            "parce que",
+            "si bien que"
+        ],
+        "explanation": "« À condition que » demande le subjonctif : « rendes ». Avec les trois autres, on dirait « tu me la rends ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "connector-005",
+        "theme": "condition",
+        "sentence": "Le projet sera abandonné ___ la mairie n’obtienne un nouveau financement.",
+        "answer": "à moins que",
+        "distractors": [
+            "étant donné que",
+            "de sorte que",
+            "dès que"
+        ],
+        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif, souvent avec un « ne » explétif qui n’a pas de sens négatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
+    },
+    {
+        "code": "connector-006",
+        "theme": "cause",
+        "sentence": "___ moyens suffisants, l’association a dû fermer ses portes.",
+        "answer": "Faute de",
+        "distractors": [
+            "Grâce à",
+            "En raison de",
+            "À force de"
+        ],
+        "explanation": "« Faute de » donne une cause par le manque : l’association n’avait pas assez de moyens.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
+    },
+    {
+        "code": "connector-007",
+        "theme": "concession",
+        "sentence": "___ son jeune âge, elle a déjà publié trois romans.",
+        "answer": "Malgré",
+        "distractors": [
+            "Grâce à",
+            "Faute de",
+            "Afin de"
+        ],
+        "explanation": "« Malgré » est suivi d’un nom et marque la concession : son âge aurait pu l’en empêcher.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
+    },
+    {
+        "code": "connector-008",
+        "theme": "cause",
+        "sentence": "___ la mobilisation des habitants, l’école n’a pas fermé.",
+        "answer": "Grâce à",
+        "distractors": [
+            "À cause de",
+            "Malgré",
+            "Faute de"
+        ],
+        "explanation": "« Grâce à » présente une cause favorable. « À cause de » s’emploie plutôt pour une cause négative.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
+    },
+    {
+        "code": "connector-009",
+        "theme": "opposition",
+        "sentence": "Les prix ont augmenté ; ___, les salaires sont restés les mêmes.",
+        "answer": "en revanche",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "autrement dit"
+        ],
+        "explanation": "« En revanche » oppose deux faits : les prix bougent, les salaires non.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
+    },
+    {
+        "code": "connector-010",
+        "theme": "consequence",
+        "sentence": "Tous les hommes sont mortels ; ___ Socrate est un homme ; donc Socrate est mortel.",
+        "answer": "or",
+        "distractors": [
+            "car",
+            "pourtant",
+            "puis"
+        ],
+        "explanation": "« Or » ajoute une étape au raisonnement, juste avant la conclusion introduite par « donc ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
+    },
+    {
+        "code": "connector-011",
+        "theme": "concession",
+        "sentence": "Cette étude est intéressante ; ___, elle ne porte que sur vingt personnes.",
+        "answer": "toutefois",
+        "distractors": [
+            "par conséquent",
+            "de même",
+            "en effet"
+        ],
+        "explanation": "« Toutefois » introduit une réserve : l’étude est intéressante, mais elle a une limite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
+    },
+    {
+        "code": "connector-012",
+        "theme": "consequence",
+        "sentence": "Il pleuvait très fort, ___ le match a été reporté.",
+        "answer": "c’est pourquoi",
+        "distractors": [
+            "car",
+            "pourtant",
+            "bien que"
+        ],
+        "explanation": "« C’est pourquoi » introduit la conséquence. « Car » introduirait la cause.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
+    },
+    {
+        "code": "connector-013",
+        "theme": "addition",
+        "sentence": "Le vélo est économique. ___, il est bon pour la santé.",
+        "answer": "De plus",
+        "distractors": [
+            "En revanche",
+            "Pourtant",
+            "C’est pourquoi"
+        ],
+        "explanation": "« De plus » ajoute un argument qui va dans le même sens que le premier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "connector-014",
+        "theme": "addition",
+        "sentence": "Ce médicament est efficace, ___ indispensable pour certains malades.",
+        "answer": "voire",
+        "distractors": [
+            "or",
+            "hormis",
+            "outre"
+        ],
+        "explanation": "« Voire » renforce ce qu’on vient de dire : efficace, et même indispensable.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
+    },
+    {
+        "code": "connector-015",
+        "theme": "cause",
+        "sentence": "Elle parle très bien breton ; ___, ses grands-parents le lui ont appris.",
+        "answer": "en effet",
+        "distractors": [
+            "néanmoins",
+            "en revanche",
+            "par conséquent"
+        ],
+        "explanation": "« En effet » explique ce qui vient d’être affirmé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
+    },
+    {
+        "code": "connector-016",
+        "theme": "opposition",
+        "sentence": "Elle préfère télétravailler ___ perdre deux heures par jour dans les transports.",
+        "answer": "plutôt que de",
+        "distractors": [
+            "afin de",
+            "faute de",
+            "quitte à"
+        ],
+        "explanation": "« Plutôt que de » compare deux possibilités et écarte la seconde.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
+    },
+    {
+        "code": "connector-017",
+        "theme": "concession",
+        "sentence": "Ils partiront en août, ___ payer leurs billets plus cher.",
+        "answer": "quitte à",
+        "distractors": [
+            "faute de",
+            "afin de",
+            "grâce à"
+        ],
+        "explanation": "« Quitte à » veut dire qu’on accepte un inconvénient pour obtenir ce qu’on veut.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0303"
+    },
+    {
+        "code": "connector-018",
+        "theme": "cause",
+        "sentence": "Cette loi est ___ contestée qu’elle a été votée sans débat.",
+        "answer": "d’autant plus",
+        "distractors": [
+            "aussi",
+            "beaucoup",
+            "davantage"
+        ],
+        "explanation": "« D’autant plus… que » renforce une idée en donnant une raison : le vote sans débat aggrave la contestation.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "connector-019",
+        "theme": "goal",
+        "sentence": "Elle n’a pas postulé, ___ son expérience ne soit pas suffisante.",
+        "answer": "de peur que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "si bien que"
+        ],
+        "explanation": "« De peur que » demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "connector-020",
+        "theme": "cause",
+        "sentence": "___ travailler jour et nuit, il est tombé malade.",
+        "answer": "À force de",
+        "distractors": [
+            "Au lieu de",
+            "Afin de",
+            "Faute de"
+        ],
+        "explanation": "« À force de » donne une cause répétée ou intense : c’est l’excès de travail qui l’a rendu malade.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
+    },
+    {
+        "code": "connector-021",
+        "theme": "addition",
+        "sentence": "Le directeur parlera du budget ; ___ calendrier, il sera présenté demain.",
+        "answer": "quant au",
+        "distractors": [
+            "grâce au",
+            "malgré le",
+            "hormis le"
+        ],
+        "explanation": "« Quant à » fait passer à un autre sujet. Il s’écrit avec un t, à ne pas confondre avec « quand ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
+    },
+    {
+        "code": "connector-022",
+        "theme": "opposition",
+        "sentence": "Tous les élèves étaient là, ___ deux.",
+        "answer": "hormis",
+        "distractors": [
+            "malgré",
+            "selon",
+            "dès"
+        ],
+        "explanation": "« Hormis » veut dire « sauf », dans un registre plus soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
+    },
+    {
+        "code": "connector-023",
+        "theme": "opposition",
+        "sentence": "Elle adore la ville, ___ son frère ne rêve que de campagne.",
+        "answer": "tandis que",
+        "distractors": [
+            "afin que",
+            "pourvu que",
+            "de peur que"
+        ],
+        "explanation": "« Tandis que » oppose ici deux personnes. Le verbe reste à l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
+    },
+    {
+        "code": "connector-024",
+        "theme": "goal",
+        "sentence": "Je ferme la fenêtre ___ les enfants n’aient pas froid.",
+        "answer": "pour que",
+        "distractors": [
+            "parce que",
+            "si bien que",
+            "puisque"
+        ],
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « aient ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
+    },
+    {
+        "code": "connector-025",
+        "theme": "cause",
+        "sentence": "___ vous avez déjà visité Lyon, vous pourrez nous servir de guide.",
+        "answer": "Puisque",
+        "distractors": [
+            "Bien que",
+            "Pour que",
+            "À moins que"
+        ],
+        "explanation": "« Puisque » présente une cause que tout le monde connaît déjà. Il se construit avec l’indicatif : « avez ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
+    },
+    {
+        "code": "connector-026",
+        "theme": "cause",
+        "sentence": "Il a refusé l’invitation ___ devoir travailler ; en réalité, il est allé au cinéma.",
+        "answer": "sous prétexte de",
+        "distractors": [
+            "au lieu de",
+            "à force de",
+            "afin de"
+        ],
+        "explanation": "« Sous prétexte de » donne une fausse raison. La fin de la phrase révèle la vraie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
+    },
+    {
+        "code": "connector-027",
+        "theme": "time",
+        "sentence": "Les loyers baissent ___ l’on s’éloigne du centre.",
+        "answer": "à mesure que",
+        "distractors": [
+            "afin que",
+            "de peur que",
+            "bien que"
+        ],
+        "explanation": "« À mesure que » décrit deux changements qui avancent ensemble : plus on s’éloigne, plus les loyers baissent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
+    },
+    {
+        "code": "connector-028",
+        "theme": "addition",
+        "sentence": "___ grandes villes européennes, Nantes développe ses pistes cyclables.",
+        "answer": "À l’instar des",
+        "distractors": [
+            "À force de",
+            "Au lieu des",
+            "Faute de"
+        ],
+        "explanation": "« À l’instar de » veut dire « à l’exemple de », dans un registre soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1522"
+    },
+    {
+        "code": "connector-029",
+        "theme": "consequence",
+        "sentence": "Le réchauffement est rapide ; ___, il faut agir dès maintenant.",
+        "answer": "par conséquent",
+        "distractors": [
+            "néanmoins",
+            "en revanche",
+            "de même"
+        ],
+        "explanation": "« Par conséquent » introduit la conséquence logique de ce qui précède.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
+    },
+    {
+        "code": "connector-030",
+        "theme": "concession",
+        "sentence": "Certes, ce quartier est bruyant, ___ il est très vivant.",
+        "answer": "mais",
+        "distractors": [
+            "car",
+            "donc",
+            "or"
+        ],
+        "explanation": "« Certes… mais » est une concession en deux temps : on accepte un argument, puis on lui répond.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
+    },
+    {
+        "code": "connector-031",
+        "theme": "addition",
+        "sentence": "___ son salaire, il touche une prime chaque année.",
+        "answer": "Outre",
+        "distractors": [
+            "Sauf",
+            "Dès",
+            "Faute de"
+        ],
+        "explanation": "« Outre » veut dire « en plus de ». Il est suivi directement du nom.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
+    },
+    {
+        "code": "connector-032",
+        "theme": "consequence",
+        "sentence": "Réserve maintenant, ___ il n’y aura plus de place.",
+        "answer": "sinon",
+        "distractors": [
+            "pourtant",
+            "or",
+            "c’est pourquoi"
+        ],
+        "explanation": "« Sinon » annonce ce qui arrivera si on ne suit pas le conseil.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
+    },
+    {
+        "code": "connector-033",
+        "theme": "cause",
+        "sentence": "Le texte est difficile, ___ il est rempli de termes juridiques.",
+        "answer": "car",
+        "distractors": [
+            "pourtant",
+            "donc",
+            "sinon"
+        ],
+        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
+    },
+    {
+        "code": "connector-034",
+        "theme": "cause",
+        "sentence": "___ les négociations ont échoué, la grève continue.",
+        "answer": "Étant donné que",
+        "distractors": [
+            "Bien que",
+            "Avant que",
+            "Pour que"
+        ],
+        "explanation": "« Étant donné que » présente une cause établie, à l’indicatif : « ont échoué ». Les trois autres demandent le subjonctif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
+    },
+    {
+        "code": "connector-035",
+        "theme": "time",
+        "sentence": "Téléphone-moi ___ tu seras arrivé.",
+        "answer": "dès que",
+        "distractors": [
+            "avant que",
+            "pour que",
+            "bien que"
+        ],
+        "explanation": "« Dès que » se construit avec l’indicatif, ici au futur antérieur : l’arrivée aura lieu avant l’appel.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
+    },
+    {
+        "code": "connector-036",
+        "theme": "time",
+        "sentence": "Allons-y ___ le magasin soit fermé.",
+        "answer": "avant que",
+        "distractors": [
+            "dès que",
+            "parce que",
+            "puisque"
+        ],
+        "explanation": "« Avant que » demande le subjonctif : « soit ». « Après que », lui, se construit avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
+    },
+    {
+        "code": "connector-037",
+        "theme": "concession",
+        "sentence": "Elle continue à courir chaque matin, ___ son médecin le lui ait déconseillé.",
+        "answer": "bien que",
+        "distractors": [
+            "parce que",
+            "dès que",
+            "si bien que"
+        ],
+        "explanation": "« Bien que » oppose deux faits qui sont vrais en même temps. Il demande le subjonctif : « ait déconseillé ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-038",
+        "theme": "condition",
+        "sentence": "Tu peux inviter qui tu veux, ___ la maison soit rangée demain matin.",
+        "answer": "pourvu que",
+        "distractors": [
+            "puisque",
+            "tandis que",
+            "si bien que"
+        ],
+        "explanation": "« Pourvu que » pose une condition suffisante et demande le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
+    },
+    {
+        "code": "connector-039",
+        "theme": "consequence",
+        "sentence": "Il a tellement plu cette nuit que la rivière a débordé, ___ la route est coupée.",
+        "answer": "si bien que",
+        "distractors": [
+            "afin que",
+            "à moins que",
+            "pourvu que"
+        ],
+        "explanation": "« Si bien que » introduit le résultat d’un fait, à l’indicatif : « est coupée ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-040",
+        "theme": "condition",
+        "sentence": "L’accord sera signé, ___ les deux parties soient d’accord sur ce point.",
+        "answer": "à condition que",
+        "distractors": [
+            "puisque",
+            "étant donné que",
+            "si bien que"
+        ],
+        "explanation": "« À condition que » veut dire « sous réserve que » : sans cet accord, pas de signature.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "connector-041",
+        "theme": "condition",
+        "sentence": "Nous dînerons sur la terrasse, ___ le temps ne soit trop frais.",
+        "answer": "à moins que",
+        "distractors": [
+            "puisque",
+            "étant donné que",
+            "si bien que"
+        ],
+        "explanation": "« À moins que » introduit la seule chose qui changerait le programme. Il demande le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
+    },
+    {
+        "code": "connector-042",
+        "theme": "cause",
+        "sentence": "___ preuves, le tribunal a relâché le suspect.",
+        "answer": "Faute de",
+        "distractors": [
+            "Grâce à",
+            "À force de",
+            "Afin de"
+        ],
+        "explanation": "« Faute de » veut dire « par manque de » : il n’y avait pas assez de preuves.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
+    },
+    {
+        "code": "connector-043",
+        "theme": "concession",
+        "sentence": "Le concert a eu lieu ___ la grève des transports.",
+        "answer": "malgré",
+        "distractors": [
+            "grâce à",
+            "faute de",
+            "afin de"
+        ],
+        "explanation": "« Malgré » marque la concession : la grève aurait pu empêcher le concert.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
+    },
+    {
+        "code": "connector-044",
+        "theme": "cause",
+        "sentence": "Il a retrouvé un emploi ___ l’aide d’une ancienne collègue.",
+        "answer": "grâce à",
+        "distractors": [
+            "afin de",
+            "faute de",
+            "à cause de"
+        ],
+        "explanation": "« Grâce à » introduit une cause dont l’effet est favorable.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
+    },
+    {
+        "code": "connector-045",
+        "theme": "opposition",
+        "sentence": "Le premier roman de cet auteur m’a ennuyée. ___, le second m’a passionnée.",
+        "answer": "En revanche",
+        "distractors": [
+            "Par conséquent",
+            "En effet",
+            "De plus"
+        ],
+        "explanation": "« En revanche » met en contraste deux faits opposés : l’ennui, puis la passion.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
+    },
+    {
+        "code": "connector-046",
+        "theme": "concession",
+        "sentence": "Le traitement donne de bons résultats ; ___, son prix reste un obstacle.",
+        "answer": "toutefois",
+        "distractors": [
+            "en effet",
+            "par conséquent",
+            "de plus"
+        ],
+        "explanation": "« Toutefois » a le sens de « cependant » : il ajoute une réserve à ce qui vient d’être dit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
+    },
+    {
+        "code": "connector-047",
+        "theme": "addition",
+        "sentence": "Cet appartement est trop petit pour nous. ___, il donne sur une rue bruyante.",
+        "answer": "De plus",
+        "distractors": [
+            "En revanche",
+            "Toutefois",
+            "Pourtant"
+        ],
+        "explanation": "« De plus » ajoute un second défaut au premier. Les trois autres annonceraient un point qui s’y oppose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "connector-048",
+        "theme": "cause",
+        "sentence": "Le musée est fermé ; ___, il est en travaux jusqu’en juin.",
+        "answer": "en effet",
+        "distractors": [
+            "toutefois",
+            "en revanche",
+            "par conséquent"
+        ],
+        "explanation": "En tête de proposition, « en effet » introduit une explication : les travaux expliquent la fermeture.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
+    },
+    {
+        "code": "connector-049",
+        "theme": "opposition",
+        "sentence": "Tu devrais lui parler franchement ___ te plaindre à tout le monde.",
+        "answer": "plutôt que de",
+        "distractors": [
+            "afin de",
+            "faute de",
+            "à force de"
+        ],
+        "explanation": "« Plutôt que de » écarte une possibilité au profit d’une autre, jugée meilleure.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
+    },
+    {
+        "code": "connector-050",
+        "theme": "concession",
+        "sentence": "Elle dira la vérité, ___ perdre quelques amis.",
+        "answer": "quitte à",
+        "distractors": [
+            "afin de",
+            "faute de",
+            "à force de"
+        ],
+        "explanation": "« Quitte à » introduit un risque qu’on accepte de courir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0303"
+    },
+    {
+        "code": "connector-051",
+        "theme": "cause",
+        "sentence": "Son succès est ___ remarquable qu’il a commencé sans aucun soutien.",
+        "answer": "d’autant plus",
+        "distractors": [
+            "aussi",
+            "si bien",
+            "davantage"
+        ],
+        "explanation": "« D’autant plus… que » renforce une idée en s’appuyant sur un autre fait : l’absence de soutien.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "connector-052",
+        "theme": "goal",
+        "sentence": "Il parle tout bas, ___ le bébé ne soit réveillé.",
+        "answer": "de peur que",
+        "distractors": [
+            "puisque",
+            "dès que",
+            "si bien que"
+        ],
+        "explanation": "« De peur que » veut dire « pour éviter que ». Il demande le subjonctif et accepte un « ne » explétif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "connector-053",
+        "theme": "cause",
+        "sentence": "___ répéter ce morceau, la pianiste le joue les yeux fermés.",
+        "answer": "À force de",
+        "distractors": [
+            "Grâce à",
+            "Faute de",
+            "Quitte à"
+        ],
+        "explanation": "Devant un infinitif, « à force de » marque la répétition : c’est en répétant qu’elle a réussi.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
+    },
+    {
+        "code": "connector-054",
+        "theme": "opposition",
+        "sentence": "La boutique est ouverte tous les jours, ___ le lundi.",
+        "answer": "hormis",
+        "distractors": [
+            "malgré",
+            "outre",
+            "selon"
+        ],
+        "explanation": "« Hormis » veut dire « excepté » : le lundi est le seul jour de fermeture.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
+    },
+    {
+        "code": "connector-055",
+        "theme": "opposition",
+        "sentence": "Les uns réclament des pistes cyclables, ___ les autres défendent les places de parking.",
+        "answer": "tandis que",
+        "distractors": [
+            "pour que",
+            "à moins que",
+            "pourvu que"
+        ],
+        "explanation": "« Tandis que » marque ici le contraste entre deux camps, à l’indicatif : « défendent ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
+    },
+    {
+        "code": "connector-056",
+        "theme": "goal",
+        "sentence": "Elle a tout expliqué deux fois ___ chacun comprenne bien.",
+        "answer": "pour que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "dès que"
+        ],
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « comprenne ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
+    },
+    {
+        "code": "connector-057",
+        "theme": "cause",
+        "sentence": "___ tu es si curieux, je vais tout te raconter.",
+        "answer": "Puisque",
+        "distractors": [
+            "Bien que",
+            "Pour que",
+            "De peur que"
+        ],
+        "explanation": "« Puisque » introduit une cause que l’autre connaît déjà : il sait bien qu’il est curieux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
+    },
+    {
+        "code": "connector-058",
+        "theme": "time",
+        "sentence": "___ nous vieillissons, les années semblent passer plus vite.",
+        "answer": "À mesure que",
+        "distractors": [
+            "Bien que",
+            "Pour que",
+            "De peur que"
+        ],
+        "explanation": "« À mesure que » indique que deux choses évoluent en même temps et en proportion.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
+    },
+    {
+        "code": "connector-059",
+        "theme": "addition",
+        "sentence": "Ce stage demande, ___ une bonne maîtrise du français, une vraie curiosité.",
+        "answer": "outre",
+        "distractors": [
+            "sauf",
+            "selon",
+            "dès"
+        ],
+        "explanation": "« Outre » veut dire « en plus de » : il faut les deux qualités.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
+    },
+    {
+        "code": "connector-060",
+        "theme": "time",
+        "sentence": "Je t’enverrai le dossier ___ je l’aurai relu.",
+        "answer": "dès que",
+        "distractors": [
+            "avant que",
+            "pour que",
+            "bien que"
+        ],
+        "explanation": "« Dès que » veut dire « aussitôt que ». Il se construit avec l’indicatif, ici au futur antérieur : « aurai relu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
+    },
+    {
+        "code": "connector-061",
+        "theme": "concession",
+        "sentence": "___ ce quartier soit bruyant, elle refuse de déménager.",
+        "answer": "Quoique",
+        "distractors": [
+            "Puisque",
+            "Étant donné que",
+            "Parce que"
+        ],
+        "explanation": "« Quoique » a le même sens que « bien que » et demande lui aussi le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0313"
+    },
+    {
+        "code": "connector-062",
+        "theme": "concession",
+        "sentence": "Il a accepté ce poste, ___ le salaire soit plus bas.",
+        "answer": "quoique",
+        "distractors": [
+            "parce que",
+            "si bien que",
+            "dès que"
+        ],
+        "explanation": "« Quoique », en un seul mot, marque la concession. Il demande le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0313"
+    },
+    {
+        "code": "connector-063",
+        "theme": "concession",
+        "sentence": "Le guide nous a attendus, ___ nous ayons une heure de retard.",
+        "answer": "bien que",
+        "distractors": [
+            "puisque",
+            "parce que",
+            "étant donné que"
+        ],
+        "explanation": "« Bien que » introduit un obstacle qui n’a rien empêché. Il demande le subjonctif : « ayons ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-064",
+        "theme": "concession",
+        "sentence": "L’équipe a gagné ___ l’absence de son capitaine.",
+        "answer": "en dépit de",
+        "distractors": [
+            "afin de",
+            "au lieu de",
+            "à force de"
+        ],
+        "explanation": "« En dépit de » a le sens de « malgré » : l’absence du capitaine aurait pu coûter la victoire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1499"
+    },
+    {
+        "code": "connector-065",
+        "theme": "concession",
+        "sentence": "___ la pluie, le marché était plein de monde.",
+        "answer": "En dépit de",
+        "distractors": [
+            "Quant à",
+            "Faute de",
+            "Afin de"
+        ],
+        "explanation": "« En dépit de » marque la concession : on attendait un marché vide.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1499"
+    },
+    {
+        "code": "connector-066",
+        "theme": "concession",
+        "sentence": "Elle avait mis son réveil ; ___, elle est arrivée en retard.",
+        "answer": "pourtant",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "de plus"
+        ],
+        "explanation": "« Pourtant » introduit un fait qui contredit ce qu’on attendait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3799"
+    },
+    {
+        "code": "connector-067",
+        "theme": "concession",
+        "sentence": "Ce film a reçu tous les prix, et ___ le public l’a boudé.",
+        "answer": "pourtant",
+        "distractors": [
+            "donc",
+            "de plus",
+            "par conséquent"
+        ],
+        "explanation": "« Pourtant » souligne la contradiction entre les prix et l’accueil du public.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3799"
+    },
+    {
+        "code": "connector-068",
+        "theme": "concession",
+        "sentence": "L’idée est séduisante ; ___, personne ne sait comment la financer.",
+        "answer": "cependant",
+        "distractors": [
+            "en effet",
+            "par conséquent",
+            "de même"
+        ],
+        "explanation": "« Cependant » introduit une réserve qui nuance la première affirmation.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1347"
+    },
+    {
+        "code": "connector-069",
+        "theme": "concession",
+        "sentence": "Le médecin se veut rassurant. ___, il demande un dernier examen.",
+        "answer": "Cependant",
+        "distractors": [
+            "Par conséquent",
+            "En effet",
+            "De même"
+        ],
+        "explanation": "« Cependant » a ici le sens de « toutefois » : l’examen vient nuancer le message rassurant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1347"
+    },
+    {
+        "code": "connector-070",
+        "theme": "concession",
+        "sentence": "Le voyage était épuisant ; j’en garde ___ un excellent souvenir.",
+        "answer": "néanmoins",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "de plus"
+        ],
+        "explanation": "« Néanmoins » veut dire « malgré cela » : la fatigue n’a pas gâché le souvenir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0178"
+    },
+    {
+        "code": "connector-071",
+        "theme": "concession",
+        "sentence": "La réforme est impopulaire ; le gouvernement entend ___ la mener à bien.",
+        "answer": "néanmoins",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "de même"
+        ],
+        "explanation": "« Néanmoins » marque que l’obstacle ne change pas la décision.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0178"
+    },
+    {
+        "code": "connector-072",
+        "theme": "concession",
+        "sentence": "Vous pouvez emprunter ces livres, sans ___ les sortir du bâtiment.",
+        "answer": "toutefois",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "de plus"
+        ],
+        "explanation": "« Sans toutefois » accorde une permission, puis en fixe la limite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
+    },
+    {
+        "code": "connector-073",
+        "theme": "concession",
+        "sentence": "J’irai jusqu’au bout, ___ le combat est perdu d’avance.",
+        "answer": "même si",
+        "distractors": [
+            "bien que",
+            "pour que",
+            "à moins que"
+        ],
+        "explanation": "« Même si » se construit avec l’indicatif : « est ». « Bien que » demanderait « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
+    },
+    {
+        "code": "connector-074",
+        "theme": "concession",
+        "sentence": "___ tu as raison, tu devrais lui présenter des excuses.",
+        "answer": "Même si",
+        "distractors": [
+            "Bien que",
+            "Quoique",
+            "Pour que"
+        ],
+        "explanation": "« Même si » se construit avec l’indicatif : « as ». Avec « bien que » ou « quoique », on dirait « tu aies raison ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
+    },
+    {
+        "code": "connector-075",
+        "theme": "concession",
+        "sentence": "Je ne vendrais pas cette maison, ___ vous m’en offririez une fortune.",
+        "answer": "quand bien même",
+        "distractors": [
+            "bien que",
+            "pourvu que",
+            "de peur que"
+        ],
+        "explanation": "« Quand bien même » introduit une hypothèse extrême, au conditionnel : « offririez ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0066"
+    },
+    {
+        "code": "connector-076",
+        "theme": "concession",
+        "sentence": "Cette solution me convient, ___ le prix soit un peu élevé.",
+        "answer": "encore que",
+        "distractors": [
+            "puisque",
+            "si bien que",
+            "parce que"
+        ],
+        "explanation": "« Encore que » ajoute une réserve après coup. Il demande le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1394"
+    },
+    {
+        "code": "connector-077",
+        "theme": "concession",
+        "sentence": "Le voyage est long, certes, ___ il vaut vraiment la peine.",
+        "answer": "mais",
+        "distractors": [
+            "car",
+            "donc",
+            "ni"
+        ],
+        "explanation": "« Certes » accorde un point, « mais » le dépasse. Les deux marchent souvent ensemble dans une concession.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
+    },
+    {
+        "code": "connector-078",
+        "theme": "concession",
+        "sentence": "Il est sorti sans manteau ___ ce froid glacial.",
+        "answer": "malgré",
+        "distractors": [
+            "faute de",
+            "afin de",
+            "quant à"
+        ],
+        "explanation": "« Malgré » est suivi d’un nom : le froid ne l’a pas arrêté.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
+    },
+    {
+        "code": "connector-079",
+        "theme": "concession",
+        "sentence": "Il est sorti ___ personne le voie.",
+        "answer": "sans que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "dès que"
+        ],
+        "explanation": "« Sans que » nie la seconde action : personne ne l’a vu. Il demande le subjonctif : « voie ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0380"
+    },
+    {
+        "code": "connector-080",
+        "theme": "concession",
+        "sentence": "La loi a été modifiée ___ les citoyens en soient informés.",
+        "answer": "sans que",
+        "distractors": [
+            "étant donné que",
+            "puisque",
+            "dès que"
+        ],
+        "explanation": "« Sans que » demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0380"
+    },
+    {
+        "code": "connector-081",
+        "theme": "opposition",
+        "sentence": "Paul travaille la nuit, ___ sa femme a des horaires de bureau.",
+        "answer": "alors que",
+        "distractors": [
+            "pour que",
+            "de peur que",
+            "à moins que"
+        ],
+        "explanation": "« Alors que » oppose ici deux situations. Il se construit avec l’indicatif : « a ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1282"
+    },
+    {
+        "code": "connector-082",
+        "theme": "opposition",
+        "sentence": "Les prix montent partout, ___ dans ce magasin ils ont baissé de moitié.",
+        "answer": "alors que",
+        "distractors": [
+            "afin que",
+            "pourvu que",
+            "de peur que"
+        ],
+        "explanation": "« Alors que » marque le contraste entre deux faits réels, à l’indicatif : « ont baissé ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1282"
+    },
+    {
+        "code": "connector-083",
+        "theme": "opposition",
+        "sentence": "L’aîné est bavard, ___ le cadet ne dit jamais un mot.",
+        "answer": "tandis que",
+        "distractors": [
+            "avant que",
+            "pour que",
+            "à moins que"
+        ],
+        "explanation": "« Tandis que » met ici deux personnes en contraste. Il se construit avec l’indicatif : « dit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
+    },
+    {
+        "code": "connector-084",
+        "theme": "opposition",
+        "sentence": "Je n’aime pas la mer ; la montagne, ___, me ravit.",
+        "answer": "en revanche",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "de plus"
+        ],
+        "explanation": "« En revanche » peut se glisser après le sujet : il oppose la montagne à la mer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
+    },
+    {
+        "code": "connector-085",
+        "theme": "opposition",
+        "sentence": "Le restaurant est cher. ___, la vue est magnifique.",
+        "answer": "En revanche",
+        "distractors": [
+            "Par conséquent",
+            "C’est pourquoi",
+            "De même"
+        ],
+        "explanation": "« En revanche » introduit un avantage qui compense le défaut cité avant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
+    },
+    {
+        "code": "connector-086",
+        "theme": "opposition",
+        "sentence": "Il ne parle pas allemand ; ___, il se débrouille très bien en japonais.",
+        "answer": "par contre",
+        "distractors": [
+            "par conséquent",
+            "en effet",
+            "c’est pourquoi"
+        ],
+        "explanation": "« Par contre » oppose deux faits. À l’écrit soutenu, on lui préfère souvent « en revanche ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3899"
+    },
+    {
+        "code": "connector-087",
+        "theme": "opposition",
+        "sentence": "___ se plaindre, il ferait mieux de chercher une solution.",
+        "answer": "Au lieu de",
+        "distractors": [
+            "À force de",
+            "Faute de",
+            "Afin de"
+        ],
+        "explanation": "« Au lieu de » remplace une action par une autre, jugée meilleure ici.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
+    },
+    {
+        "code": "connector-088",
+        "theme": "opposition",
+        "sentence": "Elle est montée à pied ___ prendre l’ascenseur.",
+        "answer": "au lieu de",
+        "distractors": [
+            "afin de",
+            "à force de",
+            "quitte à"
+        ],
+        "explanation": "« Au lieu de » oppose ce qu’elle a fait à ce qu’on attendait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
+    },
+    {
+        "code": "connector-089",
+        "theme": "opposition",
+        "sentence": "Ils ont réparé leur voiture ___ racheter une neuve.",
+        "answer": "plutôt que de",
+        "distractors": [
+            "quant à",
+            "à force de",
+            "sous prétexte de"
+        ],
+        "explanation": "« Plutôt que de » présente la solution qu’on a écartée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
+    },
+    {
+        "code": "connector-090",
+        "theme": "opposition",
+        "sentence": "Il travaille tous les jours, ___ en août.",
+        "answer": "sauf",
+        "distractors": [
+            "malgré",
+            "outre",
+            "quant à"
+        ],
+        "explanation": "« Sauf » exclut un élément de l’ensemble : août est la seule pause.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0569"
+    },
+    {
+        "code": "connector-091",
+        "theme": "opposition",
+        "sentence": "Tout le monde a signé la pétition, ___ Julie.",
+        "answer": "sauf",
+        "distractors": [
+            "dès",
+            "afin de",
+            "faute de"
+        ],
+        "explanation": "« Sauf » introduit une exception : Julie est la seule à ne pas avoir signé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0569"
+    },
+    {
+        "code": "connector-092",
+        "theme": "opposition",
+        "sentence": "Nous avons visité toutes les salles, ___ la dernière.",
+        "answer": "excepté",
+        "distractors": [
+            "malgré",
+            "selon",
+            "grâce à"
+        ],
+        "explanation": "« Excepté », placé devant le nom, reste invariable. Il a le sens de « sauf ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3242"
+    },
+    {
+        "code": "connector-093",
+        "theme": "opposition",
+        "sentence": "Rien n’a changé dans le village, ___ la couleur de la mairie.",
+        "answer": "hormis",
+        "distractors": [
+            "faute de",
+            "grâce à",
+            "afin de"
+        ],
+        "explanation": "« Hormis » introduit la seule exception : la couleur de la mairie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
+    },
+    {
+        "code": "connector-094",
+        "theme": "cause",
+        "sentence": "Elle apprend l’italien ___ son grand-père est né à Rome.",
+        "answer": "parce que",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "afin que"
+        ],
+        "explanation": "« Parce que » donne la cause, à l’indicatif : « est né ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0572"
+    },
+    {
+        "code": "connector-095",
+        "theme": "cause",
+        "sentence": "« Pourquoi es-tu en retard ? » « ___ le métro est en panne. »",
+        "answer": "Parce que",
+        "distractors": [
+            "Puisque",
+            "Pour que",
+            "Bien que"
+        ],
+        "explanation": "« Parce que » répond à la question « pourquoi ? ». « Puisque » ne peut jamais introduire cette réponse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0572"
+    },
+    {
+        "code": "connector-096",
+        "theme": "cause",
+        "sentence": "Reste dîner ___ tu es là.",
+        "answer": "puisque",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "avant que"
+        ],
+        "explanation": "« Puisque » s’appuie sur un fait évident pour les deux personnes, à l’indicatif : « es ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
+    },
+    {
+        "code": "connector-097",
+        "theme": "cause",
+        "sentence": "___ la nuit tombait, nous avons fait demi-tour.",
+        "answer": "Comme",
+        "distractors": [
+            "Pour que",
+            "Bien que",
+            "À moins que"
+        ],
+        "explanation": "« Comme », en tête de phrase, donne la cause avant la conséquence. Il se construit avec l’indicatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3099"
+    },
+    {
+        "code": "connector-098",
+        "theme": "cause",
+        "sentence": "___ nous étions en avance, nous avons pris un café.",
+        "answer": "Comme",
+        "distractors": [
+            "Afin que",
+            "Quoique",
+            "Avant que"
+        ],
+        "explanation": "Quand « comme » exprime la cause, il se place d’habitude au début de la phrase.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3099"
+    },
+    {
+        "code": "connector-099",
+        "theme": "cause",
+        "sentence": "Le vol est annulé ___ la tempête.",
+        "answer": "en raison de",
+        "distractors": [
+            "afin de",
+            "au lieu de",
+            "quant à"
+        ],
+        "explanation": "« En raison de » introduit une cause de façon neutre. On le trouve souvent dans les annonces officielles.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0321"
+    },
+    {
+        "code": "connector-100",
+        "theme": "cause",
+        "sentence": "___ la forte demande, les délais seront plus longs.",
+        "answer": "En raison de",
+        "distractors": [
+            "Au lieu de",
+            "Afin de",
+            "Quant à"
+        ],
+        "explanation": "« En raison de » est suivi d’un nom et donne la cause : la forte demande allonge les délais.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0321"
+    },
+    {
+        "code": "connector-101",
+        "theme": "cause",
+        "sentence": "J’ai mal dormi ___ la chaleur.",
+        "answer": "à cause de",
+        "distractors": [
+            "grâce à",
+            "afin de",
+            "faute de"
+        ],
+        "explanation": "« À cause de » introduit ici une cause gênante. « Grâce à » annoncerait un effet heureux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
+    },
+    {
+        "code": "connector-102",
+        "theme": "cause",
+        "sentence": "Nous avons raté l’avion ___ sa lenteur.",
+        "answer": "à cause de",
+        "distractors": [
+            "grâce à",
+            "faute de",
+            "quant à"
+        ],
+        "explanation": "La cause a un effet désagréable : on emploie « à cause de », pas « grâce à ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
+    },
+    {
+        "code": "connector-103",
+        "theme": "cause",
+        "sentence": "___ sa persévérance, elle a fini par décrocher son diplôme.",
+        "answer": "Grâce à",
+        "distractors": [
+            "Malgré",
+            "Au lieu de",
+            "Faute de"
+        ],
+        "explanation": "« Grâce à » introduit une cause dont le résultat est heureux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
+    },
+    {
+        "code": "connector-104",
+        "theme": "cause",
+        "sentence": "Il a abandonné ses études ___ moyens.",
+        "answer": "faute de",
+        "distractors": [
+            "grâce à",
+            "quant à",
+            "à force de"
+        ],
+        "explanation": "« Faute de » veut dire « par manque de » : il n’avait pas assez d’argent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
+    },
+    {
+        "code": "connector-105",
+        "theme": "cause",
+        "sentence": "___ temps, nous n’avons visité qu’un seul musée.",
+        "answer": "Faute de",
+        "distractors": [
+            "Grâce à",
+            "Au lieu de",
+            "Afin de"
+        ],
+        "explanation": "« Faute de temps » veut dire que le temps a manqué.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
+    },
+    {
+        "code": "connector-106",
+        "theme": "cause",
+        "sentence": "Il faudra réserver tôt, ___ la salle est petite.",
+        "answer": "étant donné que",
+        "distractors": [
+            "bien que",
+            "pour que",
+            "à moins que"
+        ],
+        "explanation": "« Étant donné que » s’appuie sur un fait établi, à l’indicatif : « est ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
+    },
+    {
+        "code": "connector-107",
+        "theme": "cause",
+        "sentence": "___ personne ne peut venir mardi, je reporte la séance.",
+        "answer": "Étant donné que",
+        "distractors": [
+            "Quoique",
+            "Avant que",
+            "Afin que"
+        ],
+        "explanation": "« Étant donné que » introduit la cause d’une décision. Il se construit avec l’indicatif : « peut ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
+    },
+    {
+        "code": "connector-108",
+        "theme": "cause",
+        "sentence": "Je suis ravie de ce prix, ___ je ne l’attendais pas du tout.",
+        "answer": "d’autant plus que",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "à moins que"
+        ],
+        "explanation": "« D’autant plus que » ajoute une raison qui renforce la première idée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3201"
+    },
+    {
+        "code": "connector-109",
+        "theme": "cause",
+        "sentence": "Couvre-toi bien, ___ il gèle ce matin.",
+        "answer": "car",
+        "distractors": [
+            "donc",
+            "pourtant",
+            "sinon"
+        ],
+        "explanation": "« Car » explique ce qu’on vient de dire. Il ne se place pas en tête de la phrase.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
+    },
+    {
+        "code": "connector-110",
+        "theme": "cause",
+        "sentence": "Elle ne viendra pas, ___ son train est supprimé.",
+        "answer": "car",
+        "distractors": [
+            "donc",
+            "sinon",
+            "pourtant"
+        ],
+        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
+    },
+    {
+        "code": "connector-111",
+        "theme": "cause",
+        "sentence": "Ce village est très isolé ; ___, aucun bus ne le dessert.",
+        "answer": "en effet",
+        "distractors": [
+            "pourtant",
+            "en revanche",
+            "sinon"
+        ],
+        "explanation": "« En effet » apporte la preuve de ce qu’on vient d’affirmer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
+    },
+    {
+        "code": "connector-112",
+        "theme": "cause",
+        "sentence": "___ chercher, tu finiras bien par trouver.",
+        "answer": "À force de",
+        "distractors": [
+            "Au lieu de",
+            "Faute de",
+            "De peur de"
+        ],
+        "explanation": "« À force de » marque l’insistance : c’est en cherchant encore et encore qu’on trouve.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
+    },
+    {
+        "code": "connector-113",
+        "theme": "cause",
+        "sentence": "Il a perdu sa voix ___ crier.",
+        "answer": "à force de",
+        "distractors": [
+            "afin de",
+            "au lieu de",
+            "faute de"
+        ],
+        "explanation": "« À force de » exprime une cause répétée : il a trop crié.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
+    },
+    {
+        "code": "connector-114",
+        "theme": "cause",
+        "sentence": "Elle est partie plus tôt ___ se rendre chez le dentiste, mais on l’a vue au café.",
+        "answer": "sous prétexte de",
+        "distractors": [
+            "à moins de",
+            "faute de",
+            "à force de"
+        ],
+        "explanation": "« Sous prétexte de » donne la raison annoncée, qui n’est pas la vraie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
+    },
+    {
+        "code": "connector-115",
+        "theme": "cause",
+        "sentence": "___ nous aider, il a surtout fouillé dans nos affaires.",
+        "answer": "Sous prétexte de",
+        "distractors": [
+            "À force de",
+            "De peur de",
+            "Quant à"
+        ],
+        "explanation": "« Sous prétexte de » dévoile une fausse raison : l’aide cachait la curiosité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
+    },
+    {
+        "code": "connector-116",
+        "theme": "consequence",
+        "sentence": "Elle a beaucoup économisé, ___ son projet est devenu possible.",
+        "answer": "si bien que",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "avant que"
+        ],
+        "explanation": "« Si bien que » introduit une conséquence réelle, à l’indicatif : « est devenu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-117",
+        "theme": "consequence",
+        "sentence": "La nuit est tombée d’un coup, ___ nous avons perdu le sentier.",
+        "answer": "si bien que",
+        "distractors": [
+            "afin que",
+            "quoique",
+            "à moins que"
+        ],
+        "explanation": "« Si bien que » annonce le résultat, à l’indicatif : « avons perdu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
+    },
+    {
+        "code": "connector-118",
+        "theme": "consequence",
+        "sentence": "Je pense, ___ je suis.",
+        "answer": "donc",
+        "distractors": [
+            "sinon",
+            "or",
+            "pourtant"
+        ],
+        "explanation": "« Donc » tire la conclusion. C’est la phrase célèbre de Descartes.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3028"
+    },
+    {
+        "code": "connector-119",
+        "theme": "consequence",
+        "sentence": "Son téléphone était déchargé, ___ elle n’a pas pu appeler.",
+        "answer": "donc",
+        "distractors": [
+            "car",
+            "sinon",
+            "pourtant"
+        ],
+        "explanation": "« Donc » introduit la conséquence : sans batterie, pas d’appel.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3028"
+    },
+    {
+        "code": "connector-120",
+        "theme": "consequence",
+        "sentence": "Ce sentier est dangereux ; ___ il est fermé en hiver.",
+        "answer": "c’est pourquoi",
+        "distractors": [
+            "à l’inverse",
+            "pourtant",
+            "sinon"
+        ],
+        "explanation": "« C’est pourquoi » introduit la conséquence de ce qui vient d’être dit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
+    },
+    {
+        "code": "connector-121",
+        "theme": "consequence",
+        "sentence": "L’eau manque chaque été. ___ la ville limite l’arrosage.",
+        "answer": "C’est pourquoi",
+        "distractors": [
+            "Car",
+            "Sinon",
+            "De même"
+        ],
+        "explanation": "« C’est pourquoi » relie une situation à la décision qu’elle entraîne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
+    },
+    {
+        "code": "connector-122",
+        "theme": "consequence",
+        "sentence": "Vous n’avez pas répondu à temps ; ___, votre demande est annulée.",
+        "answer": "par conséquent",
+        "distractors": [
+            "en effet",
+            "pourtant",
+            "en revanche"
+        ],
+        "explanation": "« Par conséquent » introduit une suite logique, dans un registre plutôt soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
+    },
+    {
+        "code": "connector-123",
+        "theme": "consequence",
+        "sentence": "Les deux témoins se contredisent ; ___, le juge demande une nouvelle enquête.",
+        "answer": "par conséquent",
+        "distractors": [
+            "néanmoins",
+            "en revanche",
+            "de même"
+        ],
+        "explanation": "« Par conséquent » montre que la décision découle de ce qui précède.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
+    },
+    {
+        "code": "connector-124",
+        "theme": "consequence",
+        "sentence": "Le terrain est instable, ___ a-t-on renoncé à construire.",
+        "answer": "aussi",
+        "distractors": [
+            "car",
+            "donc",
+            "mais"
+        ],
+        "explanation": "En tête de proposition, « aussi » exprime la conséquence et entraîne l’inversion : « a-t-on ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3190"
+    },
+    {
+        "code": "connector-125",
+        "theme": "consequence",
+        "sentence": "La situation est grave. ___ devons-nous agir vite.",
+        "answer": "Aussi",
+        "distractors": [
+            "Donc",
+            "Car",
+            "Or"
+        ],
+        "explanation": "« Aussi » a ici le sens de « c’est pourquoi ». L’inversion « devons-nous » est l’indice.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3190"
+    },
+    {
+        "code": "connector-126",
+        "theme": "consequence",
+        "sentence": "L’accusé a avoué ; ___, le procès sera plus court.",
+        "answer": "dès lors",
+        "distractors": [
+            "pourtant",
+            "en revanche",
+            "sinon"
+        ],
+        "explanation": "« Dès lors » veut dire ici « en conséquence » : les aveux changent la suite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1223"
+    },
+    {
+        "code": "connector-127",
+        "theme": "consequence",
+        "sentence": "Dépêche-toi, ___ nous raterons le début.",
+        "answer": "sinon",
+        "distractors": [
+            "donc",
+            "or",
+            "pourtant"
+        ],
+        "explanation": "« Sinon » veut dire « dans le cas contraire » : si tu ne te dépêches pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
+    },
+    {
+        "code": "connector-128",
+        "theme": "consequence",
+        "sentence": "Note son adresse, ___ tu vas encore l’oublier.",
+        "answer": "sinon",
+        "distractors": [
+            "donc",
+            "or",
+            "pourtant"
+        ],
+        "explanation": "« Sinon » annonce ce qui se passera si le conseil n’est pas suivi.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
+    },
+    {
+        "code": "connector-129",
+        "theme": "consequence",
+        "sentence": "Il prétend être resté chez lui ; ___ trois personnes l’ont vu en ville.",
+        "answer": "or",
+        "distractors": [
+            "car",
+            "donc",
+            "sinon"
+        ],
+        "explanation": "« Or » apporte un fait nouveau qui fait avancer le raisonnement, ici contre lui.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
+    },
+    {
+        "code": "connector-130",
+        "theme": "consequence",
+        "sentence": "Pour voter, il faut être inscrit ; ___ tu ne l’es pas ; donc tu ne pourras pas voter.",
+        "answer": "or",
+        "distractors": [
+            "car",
+            "sinon",
+            "puis"
+        ],
+        "explanation": "« Or » introduit le deuxième temps du raisonnement, avant « donc ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
+    },
+    {
+        "code": "connector-131",
+        "theme": "consequence",
+        "sentence": "Elle a déplacé l’armoire, ___ la pièce paraît plus grande.",
+        "answer": "de sorte que",
+        "distractors": [
+            "bien que",
+            "à moins que",
+            "avant que"
+        ],
+        "explanation": "Avec l’indicatif, « de sorte que » exprime un résultat réel : la pièce « paraît » plus grande.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2174"
+    },
+    {
+        "code": "connector-132",
+        "theme": "goal",
+        "sentence": "Parlez plus fort ___ tout le monde puisse vous entendre.",
+        "answer": "afin que",
+        "distractors": [
+            "parce que",
+            "si bien que",
+            "puisque"
+        ],
+        "explanation": "« Afin que » exprime le but et demande le subjonctif : « puisse ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
+    },
+    {
+        "code": "connector-133",
+        "theme": "goal",
+        "sentence": "Je te laisse mes clés ___ tu puisses entrer.",
+        "answer": "afin que",
+        "distractors": [
+            "dès que",
+            "parce que",
+            "puisque"
+        ],
+        "explanation": "On emploie « afin que » quand les deux verbes ont des sujets différents : « je » et « tu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
+    },
+    {
+        "code": "connector-134",
+        "theme": "goal",
+        "sentence": "Il suit des cours du soir ___ changer de métier.",
+        "answer": "afin de",
+        "distractors": [
+            "malgré",
+            "en raison de",
+            "quant à"
+        ],
+        "explanation": "On emploie « afin de » avec l’infinitif quand le sujet est le même : c’est lui qui change de métier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
+    },
+    {
+        "code": "connector-135",
+        "theme": "goal",
+        "sentence": "Nous avons baissé la lumière ___ mieux voir les étoiles.",
+        "answer": "afin de",
+        "distractors": [
+            "malgré",
+            "à force de",
+            "quant à"
+        ],
+        "explanation": "« Afin de » introduit le but, avec un infinitif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
+    },
+    {
+        "code": "connector-136",
+        "theme": "goal",
+        "sentence": "Baisse la musique ___ ta sœur fasse sa sieste.",
+        "answer": "pour que",
+        "distractors": [
+            "puisque",
+            "parce que",
+            "dès que"
+        ],
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « fasse ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
+    },
+    {
+        "code": "connector-137",
+        "theme": "goal",
+        "sentence": "Que faut-il faire ___ ce projet soit accepté ?",
+        "answer": "pour que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "si bien que"
+        ],
+        "explanation": "« Pour que » introduit le résultat souhaité, au subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
+    },
+    {
+        "code": "connector-138",
+        "theme": "goal",
+        "sentence": "Elle garde le secret, ___ son frère ne soit déçu.",
+        "answer": "de peur que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "si bien que"
+        ],
+        "explanation": "« De peur que » introduit ce qu’on veut éviter. Le « ne » n’a pas de sens négatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "connector-139",
+        "theme": "goal",
+        "sentence": "Il n’ose pas parler, ___ se tromper.",
+        "answer": "de peur de",
+        "distractors": [
+            "afin de",
+            "au lieu de",
+            "faute de"
+        ],
+        "explanation": "« De peur de » est suivi de l’infinitif quand le sujet est le même : c’est lui qui craint de se tromper.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "connector-140",
+        "theme": "goal",
+        "sentence": "Elle a noté le numéro, ___ l’oublier.",
+        "answer": "de peur de",
+        "distractors": [
+            "en raison de",
+            "faute de",
+            "sous prétexte de"
+        ],
+        "explanation": "« De peur de » veut dire « pour éviter de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "connector-141",
+        "theme": "condition",
+        "sentence": "Vous pouvez rester, ___ ne pas faire de bruit.",
+        "answer": "à condition de",
+        "distractors": [
+            "faute de",
+            "à force de",
+            "au lieu de"
+        ],
+        "explanation": "« À condition de » est suivi de l’infinitif quand le sujet est le même : « vous ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "connector-142",
+        "theme": "condition",
+        "sentence": "Ce vin se garde dix ans, ___ rester au frais.",
+        "answer": "à condition de",
+        "distractors": [
+            "faute de",
+            "quant à",
+            "au lieu de"
+        ],
+        "explanation": "« À condition de » pose une condition nécessaire, avec un infinitif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "connector-143",
+        "theme": "condition",
+        "sentence": "Je viendrai ___ ma sœur soit invitée aussi.",
+        "answer": "à condition que",
+        "distractors": [
+            "parce que",
+            "puisque",
+            "si bien que"
+        ],
+        "explanation": "« À condition que » demande le subjonctif : « soit ». Les deux sujets sont différents.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
+    },
+    {
+        "code": "connector-144",
+        "theme": "condition",
+        "sentence": "Peu importe le restaurant, ___ nous soyons ensemble.",
+        "answer": "pourvu que",
+        "distractors": [
+            "puisque",
+            "parce que",
+            "dès que"
+        ],
+        "explanation": "« Pourvu que » introduit la seule condition qui compte, au subjonctif : « soyons ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
+    },
+    {
+        "code": "connector-145",
+        "theme": "condition",
+        "sentence": "___ le train ne soit pas déjà parti !",
+        "answer": "Pourvu que",
+        "distractors": [
+            "Parce que",
+            "Puisque",
+            "Dès que"
+        ],
+        "explanation": "En tête d’une phrase exclamative, « pourvu que » exprime un souhait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
+    },
+    {
+        "code": "connector-146",
+        "theme": "condition",
+        "sentence": "L’avion décollera à l’heure, ___ le brouillard ne fasse des siennes.",
+        "answer": "à moins que",
+        "distractors": [
+            "puisque",
+            "si bien que",
+            "parce que"
+        ],
+        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif : « fasse ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
+    },
+    {
+        "code": "connector-147",
+        "theme": "condition",
+        "sentence": "On ne peut pas entrer, ___ connaître le code.",
+        "answer": "à moins de",
+        "distractors": [
+            "afin de",
+            "à force de",
+            "au lieu de"
+        ],
+        "explanation": "« À moins de » est suivi de l’infinitif. Il veut dire « sauf si l’on connaît le code ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
+    },
+    {
+        "code": "connector-148",
+        "theme": "condition",
+        "sentence": "Prends un parapluie ___ la pluie reviendrait.",
+        "answer": "au cas où",
+        "distractors": [
+            "bien que",
+            "pour que",
+            "à moins que"
+        ],
+        "explanation": "« Au cas où » se construit avec le conditionnel : « reviendrait ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0972"
+    },
+    {
+        "code": "connector-149",
+        "theme": "condition",
+        "sentence": "Laisse ton numéro, ___ nous aurions une question.",
+        "answer": "au cas où",
+        "distractors": [
+            "afin que",
+            "de peur que",
+            "pourvu que"
+        ],
+        "explanation": "« Au cas où » envisage une possibilité, au conditionnel : « aurions ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0972"
+    },
+    {
+        "code": "connector-150",
+        "theme": "condition",
+        "sentence": "___ tu fasses un effort, tu réussiras.",
+        "answer": "Pour peu que",
+        "distractors": [
+            "Puisque",
+            "Parce que",
+            "Étant donné que"
+        ],
+        "explanation": "« Pour peu que » veut dire qu’une petite condition suffit. Il demande le subjonctif : « fasses ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1860"
+    },
+    {
+        "code": "connector-151",
+        "theme": "condition",
+        "sentence": "Tu ne sortiras pas ___ ta chambre est en désordre.",
+        "answer": "tant que",
+        "distractors": [
+            "avant que",
+            "pour que",
+            "bien que"
+        ],
+        "explanation": "« Tant que » veut dire « aussi longtemps que ». Il se construit avec l’indicatif : « est ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0247"
+    },
+    {
+        "code": "connector-152",
+        "theme": "condition",
+        "sentence": "Nous partirons demain ___ le temps le permet.",
+        "answer": "si",
+        "distractors": [
+            "bien que",
+            "pour que",
+            "à condition que"
+        ],
+        "explanation": "« Si » se construit ici avec le présent : « permet ». « À condition que » demanderait « permette ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
+    },
+    {
+        "code": "connector-153",
+        "theme": "condition",
+        "sentence": "___ j’avais su, je ne serais pas venue.",
+        "answer": "Si",
+        "distractors": [
+            "Quand",
+            "Bien que",
+            "Pour que"
+        ],
+        "explanation": "Pour un regret, « si » est suivi du plus-que-parfait, et l’autre verbe se met au conditionnel passé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
+    },
+    {
+        "code": "connector-154",
+        "theme": "condition",
+        "sentence": "___ je sache, personne n’a réclamé ce colis.",
+        "answer": "Pour autant que",
+        "distractors": [
+            "Parce que",
+            "Puisque",
+            "Dès que"
+        ],
+        "explanation": "« Pour autant que je sache » limite ce qu’on affirme à ce qu’on sait. Le verbe est au subjonctif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
+    },
+    {
+        "code": "connector-155",
+        "theme": "time",
+        "sentence": "J’avais dix ans ___ nous avons quitté Lyon.",
+        "answer": "lorsque",
+        "distractors": [
+            "avant que",
+            "pour que",
+            "bien que"
+        ],
+        "explanation": "« Lorsque » a le sens de « quand », dans un registre plus soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1224"
+    },
+    {
+        "code": "connector-156",
+        "theme": "time",
+        "sentence": "Le public a applaudi ___ le rideau est tombé.",
+        "answer": "après que",
+        "distractors": [
+            "avant que",
+            "jusqu’à ce que",
+            "pour que"
+        ],
+        "explanation": "« Après que » se construit avec l’indicatif : « est tombé ». C’est « avant que » qui demande le subjonctif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2289"
+    },
+    {
+        "code": "connector-157",
+        "theme": "time",
+        "sentence": "Nous parlerons ___ vous aurez lu le rapport.",
+        "answer": "après que",
+        "distractors": [
+            "avant que",
+            "jusqu’à ce que",
+            "pourvu que"
+        ],
+        "explanation": "« Après que » se construit avec l’indicatif, ici au futur antérieur : « aurez lu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2289"
+    },
+    {
+        "code": "connector-158",
+        "theme": "time",
+        "sentence": "Range tout ___ ta mère revienne.",
+        "answer": "avant que",
+        "distractors": [
+            "dès que",
+            "lorsque",
+            "après que"
+        ],
+        "explanation": "« Avant que » demande le subjonctif, car l’action n’a pas encore eu lieu : « revienne ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
+    },
+    {
+        "code": "connector-159",
+        "theme": "time",
+        "sentence": "Fermez les volets ___ la tempête n’atteigne la côte.",
+        "answer": "avant que",
+        "distractors": [
+            "après que",
+            "lorsque",
+            "puisque"
+        ],
+        "explanation": "« Avant que » demande le subjonctif : « atteigne ». Le « ne » est facultatif.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
+    },
+    {
+        "code": "connector-160",
+        "theme": "time",
+        "sentence": "Relis ta copie ___ la rendre.",
+        "answer": "avant de",
+        "distractors": [
+            "faute de",
+            "à force de",
+            "sous prétexte de"
+        ],
+        "explanation": "On emploie « avant de » avec l’infinitif quand le sujet est le même.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
+    },
+    {
+        "code": "connector-161",
+        "theme": "time",
+        "sentence": "Remuez ___ le sucre soit fondu.",
+        "answer": "jusqu’à ce que",
+        "distractors": [
+            "dès que",
+            "après que",
+            "lorsque"
+        ],
+        "explanation": "« Jusqu’à ce que » fixe le moment où l’action s’arrête. Il demande ici le subjonctif : « soit ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9J0414"
+    },
+    {
+        "code": "connector-162",
+        "theme": "time",
+        "sentence": "Elle est restée au chevet de son fils ___ la fièvre ait disparu.",
+        "answer": "jusqu’à ce que",
+        "distractors": [
+            "dès que",
+            "après que",
+            "lorsque"
+        ],
+        "explanation": "« Jusqu’à ce que » se construit ici avec le subjonctif : « ait disparu ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9J0414"
+    },
+    {
+        "code": "connector-163",
+        "theme": "time",
+        "sentence": "___ le soleil a disparu, la température est tombée.",
+        "answer": "Dès que",
+        "distractors": [
+            "Avant que",
+            "Bien que",
+            "Pour que"
+        ],
+        "explanation": "« Dès que » marque que la seconde action suit aussitôt la première.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
+    },
+    {
+        "code": "connector-164",
+        "theme": "time",
+        "sentence": "Elle dort mieux ___ son voisin est parti.",
+        "answer": "depuis que",
+        "distractors": [
+            "pour que",
+            "avant que",
+            "bien que"
+        ],
+        "explanation": "« Depuis que » donne le point de départ d’une situation qui dure encore.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1606"
+    },
+    {
+        "code": "connector-165",
+        "theme": "time",
+        "sentence": "___ la ligne est ouverte, les commerces revivent.",
+        "answer": "Depuis que",
+        "distractors": [
+            "Avant que",
+            "Afin que",
+            "De peur que"
+        ],
+        "explanation": "« Depuis que » se construit avec l’indicatif : « est ». La situation dure toujours.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1606"
+    },
+    {
+        "code": "connector-166",
+        "theme": "time",
+        "sentence": "___ nous avançons dans l’année, les journées raccourcissent.",
+        "answer": "À mesure que",
+        "distractors": [
+            "Bien que",
+            "Pour que",
+            "Avant que"
+        ],
+        "explanation": "« À mesure que » relie deux évolutions parallèles, à l’indicatif : « avançons ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
+    },
+    {
+        "code": "connector-167",
+        "theme": "time",
+        "sentence": "Je range les dossiers ___ vous me les envoyez.",
+        "answer": "au fur et à mesure que",
+        "distractors": [
+            "pour que",
+            "bien que",
+            "avant que"
+        ],
+        "explanation": "« Au fur et à mesure que » veut dire que les deux actions avancent au même rythme.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1888"
+    },
+    {
+        "code": "connector-168",
+        "theme": "addition",
+        "sentence": "Ce logement est mal isolé. ___, le toit fuit.",
+        "answer": "En outre",
+        "distractors": [
+            "En revanche",
+            "Toutefois",
+            "Sinon"
+        ],
+        "explanation": "« En outre » ajoute un argument de même sens. Il est un peu plus soutenu que « de plus ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
+    },
+    {
+        "code": "connector-169",
+        "theme": "addition",
+        "sentence": "Cet hôtel est bruyant. ___, les chambres sont sales.",
+        "answer": "De plus",
+        "distractors": [
+            "En revanche",
+            "Pourtant",
+            "Toutefois"
+        ],
+        "explanation": "« De plus » ajoute un second reproche au premier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
+    },
+    {
+        "code": "connector-170",
+        "theme": "addition",
+        "sentence": "___ le français, elle parle couramment l’arabe et le grec.",
+        "answer": "Outre",
+        "distractors": [
+            "Malgré",
+            "Dès",
+            "Selon"
+        ],
+        "explanation": "« Outre » veut dire « en plus de » : elle parle trois langues.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
+    },
+    {
+        "code": "connector-171",
+        "theme": "addition",
+        "sentence": "Il est non seulement talentueux, ___ aussi très modeste.",
+        "answer": "mais",
+        "distractors": [
+            "car",
+            "donc",
+            "or"
+        ],
+        "explanation": "« Non seulement… mais aussi » ajoute une qualité en insistant sur la seconde.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
+    },
+    {
+        "code": "connector-172",
+        "theme": "addition",
+        "sentence": "Les travaux dureront des mois, ___ des années.",
+        "answer": "voire",
+        "distractors": [
+            "or",
+            "sauf",
+            "hormis"
+        ],
+        "explanation": "« Voire » renforce ce qui précède : des mois, et peut-être même des années.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
+    },
+    {
+        "code": "connector-173",
+        "theme": "addition",
+        "sentence": "Ce détail est secondaire, ___ inutile.",
+        "answer": "voire",
+        "distractors": [
+            "or",
+            "hormis",
+            "outre"
+        ],
+        "explanation": "« Voire » va plus loin que le premier mot : secondaire, et même inutile.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
+    },
+    {
+        "code": "connector-174",
+        "theme": "addition",
+        "sentence": "___ la suite du programme, vous la recevrez par courrier.",
+        "answer": "Quant à",
+        "distractors": [
+            "Faute de",
+            "Grâce à",
+            "En dépit de"
+        ],
+        "explanation": "« Quant à » veut dire « en ce qui concerne » et introduit un nouveau sujet.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
+    },
+    {
+        "code": "connector-175",
+        "theme": "addition",
+        "sentence": "Marc adore le jazz ; ___ sa sœur, elle n’écoute que du classique.",
+        "answer": "quant à",
+        "distractors": [
+            "grâce à",
+            "malgré",
+            "faute de"
+        ],
+        "explanation": "« Quant à » fait passer d’une personne à une autre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
+    },
+    {
+        "code": "connector-176",
+        "theme": "addition",
+        "sentence": "___ sa mère, elle est devenue médecin.",
+        "answer": "À l’instar de",
+        "distractors": [
+            "Faute de",
+            "À force de",
+            "Au lieu de"
+        ],
+        "explanation": "« À l’instar de » veut dire « à l’exemple de » : elle a suivi le même chemin.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1522"
+    },
+    {
+        "code": "connector-177",
+        "theme": "addition",
+        "sentence": "Il n’a répondu ni à ma lettre ___ à mon appel.",
+        "answer": "ni",
+        "distractors": [
+            "ou",
+            "et",
+            "mais"
+        ],
+        "explanation": "« Ni… ni » relie deux éléments dans une phrase négative.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0392"
+    },
+    {
+        "code": "connector-178",
+        "theme": "addition",
+        "sentence": "Tu viens ___ lundi, soit mardi.",
+        "answer": "soit",
+        "distractors": [
+            "ou",
+            "et",
+            "ni"
+        ],
+        "explanation": "« Soit… soit » présente deux possibilités, dont une seule se réalisera.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1951"
+    },
+    {
+        "code": "connector-179",
+        "theme": "addition",
+        "sentence": "Il dirige un orchestre ; il compose ___ pour le cinéma.",
+        "answer": "également",
+        "distractors": [
+            "voire",
+            "sinon",
+            "par conséquent"
+        ],
+        "explanation": "« Également » a ici le sens de « aussi » : il ajoute une seconde activité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0531"
+    },
+    {
+        "code": "connector-180",
+        "theme": "addition",
+        "sentence": "Je n’irai pas à ce dîner ; ___, personne ne m’a invitée.",
+        "answer": "d’ailleurs",
+        "distractors": [
+            "pourtant",
+            "par conséquent",
+            "en revanche"
+        ],
+        "explanation": "« D’ailleurs » ajoute une raison supplémentaire, un peu à part de la première.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1008"
+    }
+]

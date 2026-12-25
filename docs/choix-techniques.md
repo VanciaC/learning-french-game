@@ -302,6 +302,62 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 
 ## Les autres choix
 
+### Les phrases sont écrites à l'avance, sans IA
+
+On aurait pu demander à une IA d'inventer des phrases pendant le jeu. On ne l'a pas fait, pour trois raisons :
+
+- **une erreur serait apprise.** Une phrase fausse, ou avec deux bonnes réponses, est pire que pas de phrase. Écrites à l'avance, elles peuvent être relues et corrigées ;
+- **chaque explication a une source.** Le lien mène à la page exacte du [Dictionnaire de l'Académie française](https://www.dictionnaire-academie.fr/). La joueuse peut vérifier ;
+- **c'est gratuit et immédiat**, et le jeu marche sans dépendre d'un autre service.
+
+Le pont a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
+
+**Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : un seul trou, quatre choix différents, une explication, un thème et une source.
+
+### Une série commence par ce qu'on n'a jamais vu
+
+`ExercisePicker` range toute la réserve, puis prend les six premières phrases :
+
+| Rang | Phrases | Pourquoi |
+| --- | --- | --- |
+| 1 | Jamais vues | On découvre toute la réserve avant de répéter |
+| 2 | Ratées la dernière fois | Ce sont elles qu'il faut retravailler |
+| 3 | Réussies il y a longtemps | On les a peut-être oubliées |
+| 4 | Réussies récemment | Elles peuvent attendre |
+
+Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
+
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition, but… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **pas deux fois le même connecteur** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
+
+**L'ordre de ces règles compte.** Les connecteurs répétés sont repoussés à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que son connecteur était déjà pris. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
+
+Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `ExercisePicker` range, `ThemeAnalyzer` observe, `SeriesStarter` enregistre. Le tirage se teste donc sans base de données.
+
+### Combien rapporte une série
+
+Une série parfaite rapporte le gain de la quête : 20 sous au pont. Chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+
+```
+gain = arrondi(20 × parts gagnées / 6)
+```
+
+| Bonnes réponses, phrases nouvelles | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sous | 20 | 17 | 13 | 10 | 7 | 3 | 0 |
+
+Une phrase **déjà vue** vaut une demi-part : réviser reste utile, mais découvrir rapporte plus.
+
+**Trois révisions payées par jour et par lieu.** Une révision est une série qui contient au moins une phrase déjà vue. Sans limite, on pourrait gagner des sous toute la journée avec des réponses connues par cœur. Après la troisième, on peut continuer à s'entraîner, sans gagner de sous. Les phrases jamais vues, elles, sont toujours payées.
+
+Comme pour les clientes, **le nombre est calculé, jamais stocké** : `ReviewAllowance` compte les séries payées depuis minuit. Il n'y a donc aucun compteur à remettre à zéro. C'est minuit à Paris, sinon la journée changerait en pleine soirée ou en pleine nuit selon l'heure du serveur.
+
+### La solution n'est envoyée qu'après la réponse
+
+Tout ce qui arrive dans le navigateur peut être lu, même si React ne l'affiche pas. `SeriesExerciseResponse` laisse donc `solution`, `explanation` et `source` à `null` tant que la phrase n'a pas de réponse. Les choix sont aussi rangés par ordre alphabétique : si la bonne réponse était toujours la première, on le verrait vite.
+
+**Contre le double clic**, `AnswerRecorder` verrouille la joueuse **avant** de lire la phrase. La deuxième requête attend, voit la première réponse, et reçoit une 409. On ne peut donc ni changer d'avis après avoir lu la correction, ni être payée deux fois.
+
 ### Commencer un vêtement : tout ou rien
 
 Un vêtement en deux couleurs retire jusqu'à quatre lignes de stock : le tissu, la deuxième couleur, le fil et les boutons.
@@ -1227,6 +1283,23 @@ React donne la position d'arrivée et la durée, et une transition CSS fait le m
 
 Certaines personnes demandent à leur ordinateur de limiter les animations. Le CSS respecte ce réglage avec `prefers-reduced-motion` : l'héroïne passe d'un point à l'autre sans glisser.
 
+### Une bulle d'aide ouverte par le navigateur
+
+Les règles du pont prenaient de la place pendant l'exercice. `InfoBubble` les range derrière un bouton, avec l'attribut HTML [`popover`](https://developer.mozilla.org/fr/docs/Web/API/Popover_API) :
+
+```tsx
+<button popoverTarget={id}>…</button>
+<section id={id} popover="auto">…</section>
+```
+
+Le navigateur ouvre la bulle, la place au-dessus de tout, et la ferme avec Échap ou un clic à côté. Il n'y a donc ni `useState`, ni écouteur de clavier à écrire. `useId` donne un identifiant unique, pour relier le bouton à sa bulle.
+
+### Les pièces tombent en CSS
+
+`CoinPile` calcule seulement la place de chaque pièce dans le tas, puis la donne au CSS avec des variables (`--column`, `--row`, `--order`). Le CSS les fait tomber une par une, avec un délai qui dépend de `--order`. Au-delà de 22 sous, le tas ne grandit plus : la somme est écrite en dessous.
+
+L'animation ne se joue que si on vient de finir la série. `useSeries` le retient avec `hasPlayed`. En revenant plus tard sur la page, le tas est déjà posé. Si la joueuse a demandé moins d'animations dans son système (`prefers-reduced-motion`), rien ne bouge.
+
 ### Les fichiers d'un composant sont rangés ensemble
 
 C'est la **colocation** : le composant, son CSS et son test changent ensemble, donc ils sont dans le même dossier. On voit tout de suite s'il manque un test.
@@ -1237,7 +1310,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer` et `CreationSeller` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer`, `CreationSeller`, `ExercisePicker` et `AnswerRecorder` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 `MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
@@ -1255,24 +1328,28 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
-| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock, `GarmentPricer` que les prix, `Clientele` que les clientes |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock, `GarmentPricer` que les prix, `Clientele` que les clientes, `ThemeAnalyzer` que les thèmes ratés |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. De nouvelles phrases s'ajoutent dans un fichier JSON. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
 | **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
 Deux patterns sont **prévus, mais pas encore codés** :
 
-- **Strategy**, déjà utilisé pour les mini-jeux, servira aussi pour les exercices : chaque type d'exercice aura sa façon de corriger, derrière une même interface ;
+- **Strategy**, déjà utilisé pour les mini-jeux, pourra servir aussi pour les exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
 Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le navigateur pourrait jouer une note pour chaque geste du tricot, ou chaque coup de peigne, avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
 
 ## Limites connues
 
-- **Le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Les mini-jeux et la correction régleront ça.
+- **Hors du pont, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque source a été ouverte, mais elle explique le connecteur, pas la phrase.
+- **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
+- **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
+- **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Il y a très peu de sous à gagner.** Trois quêtes, faisables une seule fois, rapportent 290 sous en tout. Il ne vient donc que deux clientes, et une nouvelle joueuse ne peut pas encore s'offrir l'étagère, à 570 sous. Il faudra d'autres quêtes.
+- **Un seul lieu a des exercices.** Le pont rapporte jusqu'à 600 sous en trente séries nouvelles, puis 30 sous par jour en révisant. Les deux autres quêtes, faisables une seule fois, rapportent 270 sous.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1280,13 +1357,13 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** `CreationStepController` ne verrouille rien : deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Le vêtement n'avance que d'une étape, mais la note compte maintenant pour le prix. Il faudra ajouter le même verrou que pour la vente.
 - **Un vêtement commencé ne peut pas être annulé**, et ses matières ne sont pas rendues. Sans l'étagère et le panier, il faut donc le finir pour en commencer un autre.
-- **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » viendra avec la révision du jour.
+- **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » n'est pas codée.
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
-- **Refaire une quête ne rapporte rien.** La contrainte unique l'interdit pour l'instant, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
-- **Le code du parcours est écrit en dur** dans `VillagePage.tsx` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Refaire une quête sans exercices ne rapporte rien.** La contrainte unique l'interdit, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
+- **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
 - **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.
 - **Le token n'est pas renouvelé.** Il expire au bout d'une heure, et la joueuse doit alors se reconnecter.

@@ -1,0 +1,13 @@
+.bridge-rules {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border: 3px solid var(--paper-edge);
+  background: #fdf4dc;
+}
+
+.bridge-rules h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+}

@@ -14,10 +14,11 @@ final readonly class QuestResponse
         public string $place,
         public int $rewardCoins,
         public bool $completed,
+        public bool $hasExercises,
     ) {
     }
 
-    public static function fromQuest(Quest $quest, bool $completed): self
+    public static function fromQuest(Quest $quest, bool $completed, bool $hasExercises): self
     {
         return new self(
             $quest->getId(),
@@ -27,6 +28,7 @@ final readonly class QuestResponse
             $quest->getActivity()->getPlace()->value,
             $quest->getRewardCoins(),
             $completed,
+            $hasExercises,
         );
     }
 }

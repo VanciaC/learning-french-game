@@ -43,17 +43,18 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
+├── Service/        Les règles du jeu : inscrire, terminer une quête, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
-├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses.
+├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses, le contenu d'un exercice.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
+├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
+├── Command/        Les commandes à lancer dans le terminal : importer les exercices.
 └── DataFixtures/   Les données de départ.
 ```
 
-À côté : `backend/migrations/` contient l'historique des changements de la base, et `backend/tests/` les tests.
+À côté : `backend/migrations/` contient l'historique des changements de la base, `backend/data/exercises/` les phrases d'exercice, et `backend/tests/` les tests.
 
 ### Front : `frontend/src`
 
@@ -63,13 +64,13 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
-├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, la boutique, l'atelier, la couture, les sous.
+├── pages/          Les pages : le village, le pont, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
+├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les exercices, la boutique, l'atelier, la couture, les sous.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les onglets, ce qu'on voit sur l'étagère, les étapes de couture, le calcul des matières nécessaires et de leur prix.
 ├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et ce qu'ils partagent, et un dossier par jeu.
-├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, la mercerie, l'atelier, la couture.
+├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, les séries d'exercices, la mercerie, l'atelier, la couture.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
@@ -100,6 +101,11 @@ erDiagram
     COURSE ||--o{ ENROLLMENT : "est suivi par"
     USER ||--o{ QUEST_COMPLETION : "termine"
     QUEST ||--o{ QUEST_COMPLETION : "est terminée dans"
+    QUEST ||--o{ EXERCISE : "propose"
+    USER ||--o{ SERIES : "joue"
+    QUEST ||--o{ SERIES : "est travaillée dans"
+    SERIES ||--o{ SERIES_EXERCISE : "contient"
+    EXERCISE ||--o{ SERIES_EXERCISE : "est tiré dans"
     USER ||--o{ USER_ITEM : "possède"
     ITEM ||--o{ USER_ITEM : "est acheté dans"
     USER ||--o{ USER_MATERIAL : "a en stock"
@@ -140,6 +146,26 @@ erDiagram
     QUEST_COMPLETION {
         datetime completed_at
         int coins_earned
+    }
+    EXERCISE {
+        string code
+        string theme
+        text sentence
+        string answer
+        json distractors
+        text explanation
+        string source
+    }
+    SERIES {
+        datetime started_at
+        datetime finished_at
+        int coins_earned
+    }
+    SERIES_EXERCISE {
+        int position
+        bool is_new
+        string answer
+        bool correct
     }
     ITEM {
         string code
@@ -192,6 +218,9 @@ En mots :
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
+- un **exercice** (`Exercise`) est une phrase à trou : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
+- une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, avec ce qu'elle a rapporté ;
+- une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
 - un **objet acheté** (`UserItem`) relie une joueuse à un objet, avec la date, le prix payé, et `placed`, qui dit s'il est posé dans l'atelier. Pour un papier peint, c'est `User.wallpaper` qui compte ;
 - une **matière** (`Material`) est du fil, un tissu ou des boutons. Un outil peut la débloquer (l'étagère pour la soie) ou la rendre moitié moins chère (le rouet pour le mérinos) ;
@@ -204,7 +233,7 @@ Il y a deux compteurs, à ne pas confondre :
 - `User.coins` est le **porte-monnaie** : ce que la joueuse possède ;
 - `Enrollment.totalEarned` est le **total gagné** dans un parcours.
 
-Terminer une quête augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais. Vendre un vêtement augmente seulement le porte-monnaie : le total ne compte que le français, et c'est lui qui fait venir les clientes.
+Terminer une quête ou une série d'exercices augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais. Vendre un vêtement augmente seulement le porte-monnaie : le total ne compte que le français, et c'est lui qui fait venir les clientes.
 
 ## Le trajet d'un clic : choisir un lieu
 
@@ -236,13 +265,15 @@ sequenceDiagram
 3. **`findRoute`** calcule les points de passage : les rues, les allées et le pont.
 4. **`useWalk`** avance d'un point à l'autre. À chaque étape, il donne la prochaine position et le temps pour y arriver.
 5. **Le CSS** fait glisser l'héroïne jusqu'à cette position. React ne calcule pas les images intermédiaires.
-6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant la mercerie et l'atelier, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
+6. **`DialogBox`** affiche tout de suite la quête du lieu, ou un petit texte s'il n'y en a pas. Devant le pont, la mercerie et l'atelier, il affiche aussi le bouton « Entrer », actif seulement quand l'héroïne est arrivée.
 
 Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en cours, puis prend le nouveau chemin.
 
 Le détail du calcul et de la marche, avec un exemple complet, est dans [deplacement.md](deplacement.md).
 
 ## Le trajet d'une requête : terminer une quête
+
+Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celle du pont se termine en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases-à-compléter).
 
 ```mermaid
 sequenceDiagram
@@ -279,9 +310,80 @@ sequenceDiagram
 3. **La sécurité Symfony** vérifie le token. S'il est absent ou invalide, la réponse est 401 et le contrôleur n'est jamais appelé.
 4. **Symfony** charge la quête à partir de l'`id` de l'adresse. Si elle n'existe pas, la réponse est 404.
 5. **`QuestCompletionController`** appelle le service. Il ne contient aucune règle.
-6. **`QuestCompleter`** applique les règles dans une transaction : pas deux fois la même quête, et il faut suivre le parcours. Puis il ajoute les gains.
-7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée, 403 si la joueuse ne suit pas le parcours.
+6. **`QuestCompleter`** refuse d'abord une quête qui a des exercices. Il applique ensuite les règles dans une transaction : pas deux fois la même quête, et il faut suivre le parcours. **`RewardPayer`** ajoute les gains.
+7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée ou si elle a des exercices, 403 si la joueuse ne suit pas le parcours.
 8. **`useQuests`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
+
+## Le trajet d'une série : six phrases à compléter
+
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. On les joue par séries de six.
+
+### Où vivent les phrases
+
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+
+```json
+{
+    "code": "connector-035",
+    "theme": "time",
+    "sentence": "Téléphone-moi ___ tu seras arrivé.",
+    "answer": "dès que",
+    "distractors": ["avant que", "pour que", "bien que"],
+    "explanation": "« Dès que » se construit avec l’indicatif…",
+    "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
+}
+```
+
+La commande `app:exercises:import` les copie en base. Le `code` ne change jamais : c'est lui qui dit s'il faut créer la phrase ou la mettre à jour. On peut donc relancer la commande sans créer de doublon, et sans toucher à l'historique des joueuses.
+
+### Commencer, répondre, finir
+
+```mermaid
+sequenceDiagram
+    actor J as Joueuse
+    participant B as BridgePage
+    participant H as useSeries
+    participant C as SeriesController
+    participant T as SeriesStarter
+    participant K as ExercisePicker
+    participant R as AnswerRecorder
+    participant D as MySQL
+
+    B->>H: ouvre la page
+    H->>C: GET /api/quests/id/series
+    C-->>H: la dernière série, ou null
+    J->>B: clique sur « Commencer »
+    H->>C: POST /api/quests/id/series
+    C->>T: start(user, quest)
+    T->>D: ouvre la transaction, verrouille la joueuse
+    T->>K: pick(user, quest)
+    K->>D: les phrases, et les réponses passées
+    K-->>T: six phrases mélangées
+    T->>D: enregistre la série
+    C-->>H: 201, la série sans les réponses
+    loop pour chaque phrase
+        J->>B: choisit un connecteur
+        H->>C: POST /api/series/id/answers
+        C->>R: record(user, series, phrase, réponse)
+        R->>D: verrouille la joueuse, enregistre la réponse
+        C-->>H: 200, la correction de cette phrase
+    end
+    R->>D: à la dernière réponse, verse les sous
+    H-->>J: le résultat, les pièces qui tombent, le nouveau solde
+```
+
+Étape par étape :
+
+1. **`useSeries`** demande la dernière série. Si elle n'est pas finie, la joueuse la reprend où elle s'était arrêtée.
+2. **`SeriesStarter`** vérifie que la joueuse suit le parcours et qu'elle n'a pas déjà une série en cours. Sinon, la réponse est 403 ou 409.
+3. **`ExercisePicker`** choisit six phrases, selon ce que la joueuse a déjà vu et raté.
+4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication.
+5. **`AnswerRecorder`** verrouille la joueuse et enregistre la réponse. Une deuxième réponse à la même phrase est refusée avec une 409.
+6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche.
+7. Après la sixième réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
+8. **`useSeries`** transmet le nouveau solde, et **`SeriesResult`** montre le score, les sous et toutes les explications.
+
+L'ordre du tirage et le calcul des sous sont expliqués dans [choix-techniques.md](choix-techniques.md#une-série-commence-par-ce-quon-na-jamais-vu).
 
 ## L'authentification
 

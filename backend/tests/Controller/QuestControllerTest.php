@@ -42,6 +42,8 @@ class QuestControllerTest extends WebTestCase
         self::assertSame('bridge', $quests[0]['place']);
         self::assertArrayNotHasKey('activity', $quests[0]);
         self::assertFalse($quests[0]['completed']);
+        self::assertTrue($quests[0]['hasExercises']);
+        self::assertFalse($quests[1]['hasExercises']);
     }
 
     private function createToken(): string

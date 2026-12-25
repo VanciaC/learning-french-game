@@ -13,6 +13,7 @@ const QUEST = {
   place: 'gazette',
   rewardCoins: 150,
   completed: false,
+  hasExercises: false,
 }
 
 afterEach(() => {
@@ -106,4 +107,15 @@ it('ressort devant le lieu que l’héroïne vient de quitter', async () => {
   expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/mercerie')
   await screen.findByRole('button', { name: 'La gazette, quête du jour' })
+})
+
+it('fait entrer sur le pont au lieu de terminer la quête d’un clic', async () => {
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response(JSON.stringify([{ ...QUEST, title: 'Les connecteurs', place: 'bridge', hasExercises: true }])),
+  )
+  renderVillage()
+
+  expect(await screen.findByRole('heading', { name: 'Les connecteurs' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Terminer la quête' })).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/pont')
 })

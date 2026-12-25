@@ -1,0 +1,26 @@
+export type SeriesExercise = {
+  id: number
+  sentence: string
+  choices: string[]
+  isNew: boolean
+  answer: string | null
+  correct: boolean | null
+  solution: string | null
+  explanation: string | null
+  source: string | null
+}
+
+export type Series = {
+  id: number
+  finished: boolean
+  coinsEarned: number | null
+  exercises: SeriesExercise[]
+}
+
+export type SeriesProgress = {
+  series: Series | null
+  /** Combien de révisions rapportent encore des sous aujourd'hui, dans ce lieu. */
+  paidReviewsLeft: number
+}
+
+export type StartedSeries = SeriesProgress & { series: Series }

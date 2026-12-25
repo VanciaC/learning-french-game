@@ -29,9 +29,8 @@ function DialogBox({ place, quest, error, completing, arrived, onComplete }: Dia
       {quest && (
         <div className="dialog-actions">
           <Coins amount={quest.rewardCoins} />
-          {quest.completed ? (
-            <p>✓ Terminée</p>
-          ) : (
+          {quest.completed && <p>✓ Terminée</p>}
+          {!quest.completed && !quest.hasExercises && (
             <button type="button" className="main-button" disabled={completing} onClick={() => onComplete(quest.id)}>
               Terminer la quête
             </button>

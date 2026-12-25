@@ -46,10 +46,16 @@ docker compose exec php composer install
 docker compose exec php php bin/console doctrine:migrations:migrate
 ```
 
-Charger les données de départ (parcours, activités, quêtes, outils, décorations, papiers peints, matières et modèles de couture), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
+Charger les données de départ (parcours, activités, quêtes, outils, décorations, papiers peints, matières, modèles de couture et phrases d'exercice), nécessaires pour pouvoir s'inscrire. Attention : cette commande vide d'abord la base, comptes compris.
 
 ```bash
 docker compose exec php php bin/console doctrine:fixtures:load
+```
+
+Sur une base qui existe déjà, mettre à jour les phrases d'exercice après les migrations, sans rien effacer d'autre. À relancer chaque fois qu'un fichier de `backend/data/exercises/` change :
+
+```bash
+docker compose exec php php bin/console app:exercises:import
 ```
 
 Générer les clés JWT (non versionnées) :
@@ -121,6 +127,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Bocal à boutons, boutons comptés un par un, et achat en un clic de ce qui manque, `POST /api/patterns/{id}/supply`
 - [x] Décorations et papiers peints en vente à la mercerie
 - [x] Vente des vêtements à des clientes, avec un prix selon la qualité, et l'effet du mannequin, `POST /api/me/creations/{id}/sell`
+- [x] Pont des connecteurs : 180 phrases à compléter, tirées par séries de 6, avec une correction et sa source, `POST /api/quests/{id}/series` et `POST /api/series/{id}/answers`
+- [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
-- [ ] Correction des exercices par IA
+- [ ] Correction des textes écrits par IA
 - [ ] Déploiement

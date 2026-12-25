@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Tests\Data;
+
+use PHPUnit\Framework\TestCase;
+
+class ExerciseFilesTest extends TestCase
+{
+    public function testEveryExerciseIsPlayable(): void
+    {
+        $codes = [];
+
+        foreach (glob(dirname(__DIR__, 2).'/data/exercises/*/*.json') as $file) {
+            foreach (json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) as $row) {
+                $choices = [$row['answer'], ...$row['distractors']];
+
+                self::assertSame(1, substr_count($row['sentence'], '___'), $row['code'].' : il faut un seul trou');
+                self::assertCount(4, array_unique($choices), $row['code'].' : il faut 4 choix différents');
+                self::assertNotSame('', $row['explanation'], $row['code'].' : il faut une explication');
+
+                self::assertNotSame('', $row['theme'], $row['code'].' : il faut un thème');
+                self::assertStringStartsWith('https://', $row['source'], $row['code'].' : il faut une source');
+
+                $codes[] = $row['code'];
+            }
+        }
+
+        self::assertNotEmpty($codes);
+        self::assertSame($codes, array_unique($codes), 'Deux exercices ont le même code');
+    }
+}

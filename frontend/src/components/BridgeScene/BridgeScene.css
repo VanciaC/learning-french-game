@@ -1,0 +1,76 @@
+.bridge-scene {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--ink);
+  background: url('../../assets/bridge/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.bridge-span {
+  position: absolute;
+  top: 42.6%;
+  aspect-ratio: 32 / 38;
+  background: 0 0 / 100% 100% no-repeat;
+}
+
+.bridge-solid,
+.bridge-broken {
+  animation: bridge-lay 0.35s steps(4);
+}
+
+.bridge-solid {
+  background-image: url('../../assets/bridge/plank.png');
+}
+
+.bridge-broken {
+  background-image: url('../../assets/bridge/plank-broken.png');
+}
+
+.bridge-hero {
+  position: absolute;
+  top: 37.5%;
+  width: 7.5%;
+  aspect-ratio: 16 / 22;
+  background: url('../../assets/village/hero.png') 0 0 / 300% 100% no-repeat;
+  transform: translateX(-50%);
+  transition: left 0.8s linear 0.3s;
+}
+
+@keyframes bridge-lay {
+  from {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .bridge-scene {
+    align-self: center;
+    width: min(100%, 560px);
+    aspect-ratio: 320 / 130;
+    background-size: 100% auto;
+    background-position: 0 50%;
+  }
+
+  .bridge-span {
+    top: 34.6%;
+  }
+
+  .bridge-hero {
+    top: 24%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge-span {
+    animation: none;
+  }
+
+  .bridge-hero {
+    transition: none;
+  }
+}
