@@ -10,16 +10,16 @@ final readonly class SeriesPricer
 
     /**
      * Une bonne réponse vaut sa part de la récompense. Déjà vue, elle vaut la moitié, sauf au champ des
-     * révisions, ou rien si les révisions du jour ne sont plus payées.
+     * révisions. De nuit, quand le lieu est fermé, rien n'est payé.
      */
-    public function getPrice(Series $series, bool $paysReview): int
+    public function getPrice(Series $series, bool $isOpen): int
     {
-        $place = $series->getQuest()->getActivity()->getPlace();
-        $reviewShare = match (true) {
-            !$paysReview => 0,
-            $place->isMadeForReview() => 1,
-            default => self::REVIEW_SHARE,
-        };
+        if (!$isOpen) {
+            return 0;
+        }
+
+        $isMadeForReview = $series->getQuest()->getActivity()->getPlace()->isMadeForReview();
+        $reviewShare = $isMadeForReview ? 1 : self::REVIEW_SHARE;
         $exercises = $series->getExercises();
 
         $shares = 0;

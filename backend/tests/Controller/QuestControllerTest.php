@@ -42,6 +42,7 @@ class QuestControllerTest extends WebTestCase
         self::assertSame('bridge', $quests[0]['place']);
         self::assertArrayNotHasKey('activity', $quests[0]);
         self::assertFalse($quests[0]['completed']);
+        self::assertSame(3, $quests[0]['paidSeriesLeft']);
         self::assertSame('market', $quests[3]['place']);
         self::assertSame('cafe', $quests[4]['place']);
     }

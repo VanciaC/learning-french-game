@@ -42,7 +42,7 @@ class SeriesControllerTest extends WebTestCase
 
     public function testNoSeriesBeforeStarting(): void
     {
-        self::assertSame(['series' => null, 'paidReviewsLeft' => 3], $this->send('GET', $this->seriesUri));
+        self::assertSame(['series' => null, 'paidSeriesLeft' => 3], $this->send('GET', $this->seriesUri));
     }
 
     public function testStartGivesSixNewExercisesWithoutTheSolution(): void
@@ -147,6 +147,7 @@ class SeriesControllerTest extends WebTestCase
             $missedId ??= $ids[0];
             $this->play($series, $missedId);
         }
+        $this->sleepUntilTomorrow();
 
         $series = $this->start();
 
@@ -155,26 +156,32 @@ class SeriesControllerTest extends WebTestCase
         self::assertSame(10, $this->play($series)['series']['coinsEarned']);
     }
 
-    public function testOnlyThreeReviewsArePaidEachDay(): void
+    public function testThePlaceClosesAfterThreeSeriesUntilTomorrow(): void
     {
-        $this->markEveryExerciseAsSeen();
-
         $coins = $left = [];
         for ($i = 0; $i < 4; ++$i) {
             $response = $this->play($this->start());
             $coins[] = $response['series']['coinsEarned'];
-            $left[] = $response['paidReviewsLeft'];
+            $left[] = $response['paidSeriesLeft'];
         }
 
-        self::assertSame([10, 10, 10, 0], $coins);
+        self::assertSame([20, 20, 20, 0], $coins);
         self::assertSame([2, 1, 0, 0], $left);
 
-        // Le lendemain, les révisions rapportent à nouveau.
-        static::getContainer()->get(EntityManagerInterface::class)
-            ->createQuery('UPDATE '.Series::class.' s SET s.finishedAt = :yesterday')
-            ->execute(['yesterday' => new \DateTimeImmutable('-1 day')]);
+        // Seul ce lieu est fermé.
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        self::assertSame([0, 3], [$quests[0]['paidSeriesLeft'], $quests[1]['paidSeriesLeft']]);
 
-        self::assertSame(3, $this->send('GET', $this->seriesUri)['paidReviewsLeft']);
+        $this->sleepUntilTomorrow();
+
+        self::assertSame(3, $this->send('GET', $this->seriesUri)['paidSeriesLeft']);
+        self::assertSame(20, $this->play($this->start())['series']['coinsEarned']);
+    }
+
+    public function testReviewsArePaidHalf(): void
+    {
+        $this->markEveryExerciseAsSeen();
+
         self::assertSame(10, $this->play($this->start())['series']['coinsEarned']);
     }
 
@@ -251,6 +258,13 @@ class SeriesControllerTest extends WebTestCase
 
         $em->persist($series);
         $em->flush();
+    }
+
+    private function sleepUntilTomorrow(): void
+    {
+        static::getContainer()->get(EntityManagerInterface::class)
+            ->createQuery('UPDATE '.Series::class.' s SET s.finishedAt = :yesterday WHERE s.finishedAt IS NOT NULL')
+            ->execute(['yesterday' => new \DateTimeImmutable('-1 day')]);
     }
 
     private function createPlayer(string $email): string

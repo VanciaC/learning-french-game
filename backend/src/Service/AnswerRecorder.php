@@ -14,7 +14,7 @@ final readonly class AnswerRecorder
 {
     public function __construct(
         private SeriesPricer $pricer,
-        private ReviewAllowance $reviews,
+        private SeriesAllowance $allowance,
         private RewardPayer $payer,
         private QuestCompletionRepository $completions,
         private EntityManagerInterface $em,
@@ -39,7 +39,7 @@ final readonly class AnswerRecorder
     private function finish(User $user, Series $series): void
     {
         $quest = $series->getQuest();
-        $coins = $this->pricer->getPrice($series, $this->reviews->countLeft($user, $quest) > 0);
+        $coins = $this->pricer->getPrice($series, $this->allowance->countLeft($user, $quest) > 0);
 
         $this->payer->pay($user, $quest, $coins);
         $series->finish($coins);
