@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router'
 import RequireAuth from './auth/RequireAuth'
 import Topbar from './components/Topbar/Topbar'
 import LoginPage from './pages/LoginPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
 import LessonsPage from './pages/LessonsPage/LessonsPage'
@@ -35,6 +37,8 @@ function App() {
           </Route>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/mot-de-passe-oublie" element={<ForgotPasswordPage />} />
+          <Route path="/nouveau-mot-de-passe/:token" element={<ResetPasswordPage />} />
         </Routes>
       </main>
     </>

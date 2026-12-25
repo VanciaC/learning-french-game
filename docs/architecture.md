@@ -26,6 +26,7 @@ Ils sont décrits dans `docker-compose.yaml`.
 | `front` | Serveur de développement Vite, qui sert React | 5173 |
 | `nginx` | Serveur web : reçoit les requêtes HTTP et les passe à PHP | 8000 |
 | `php` | Exécute Symfony avec PHP-FPM | aucun |
+| `mailpit` | Attrape les mails envoyés par le jeu, pour les lire sans rien envoyer pour de vrai | 8025 |
 | `db` | Base MySQL. Ses données restent dans le volume `db_data` | 3306 |
 
 ### Le proxy Vite
@@ -43,18 +44,18 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
+├── Service/        Les règles du jeu : inscrire, changer un mot de passe oublié, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses, le contenu d'un exercice.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
-├── Exception/      Les refus prévus (email déjà pris, série pas finie, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
+├── Exception/      Les refus prévus (email déjà pris, lien périmé, série pas finie, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
 ├── Command/        Les commandes à lancer dans le terminal : importer les exercices.
 └── DataFixtures/   Les données de départ.
 ```
 
-À côté : `backend/migrations/` contient l'historique des changements de la base, `backend/data/exercises/` les phrases d'exercice, `backend/data/documents/` les textes à lire, et `backend/tests/` les tests.
+À côté : `backend/templates/emails/` contient le texte des mails, `backend/migrations/` contient l'historique des changements de la base, `backend/data/exercises/` les phrases d'exercice, `backend/data/documents/` les textes à lire, et `backend/tests/` les tests.
 
 ### Front : `frontend/src`
 
@@ -64,7 +65,7 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, les exercices, la mercerie, l'atelier, le mini-jeu, l'accueil, la connexion et l'inscription.
+├── pages/          Les pages : le village, les exercices, la mercerie, l'atelier, le mini-jeu, l'accueil, la connexion, l'inscription et le mot de passe oublié.
 ├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les exercices, la boutique, l'atelier, la couture, les sous.
 ├── exercises/      Ce qui change d'un lieu d'exercices à l'autre : l'habitant, l'histoire, les règles, le décor.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
@@ -99,6 +100,7 @@ Une différence compte plus que les autres. Avec Eloquent, l'objet s'enregistre 
 ```mermaid
 erDiagram
     USER |o--o| HERO : "incarne"
+    USER ||--o{ RESET_PASSWORD_REQUEST : "demande"
     COURSE ||--o{ ACTIVITY : "contient"
     ACTIVITY ||--o{ QUEST : "regroupe"
     USER ||--o{ ENROLLMENT : "suit"
@@ -127,6 +129,11 @@ erDiagram
         string password
         int coins
         string wallpaper
+    }
+    RESET_PASSWORD_REQUEST {
+        string selector
+        string hashedToken
+        datetime expiresAt
     }
     COURSE {
         string code
@@ -445,6 +452,34 @@ L'API est « stateless » : elle ne garde aucune session. La joueuse doit donc p
 
 `RegisterPage` demande le mot de passe deux fois. `NewPassword` compare les deux à chaque lettre, et le bouton reste grisé tant qu'ils sont différents. La confirmation ne part pas à l'API : elle sert seulement à repérer une faute de frappe, et l'API n'a rien à vérifier de plus. Une fois le compte créé, la page appelle `signIn()` tout de suite : la joueuse vient d'écrire son mot de passe deux fois, on ne le lui redemande pas.
 
+### Mot de passe oublié
+
+```mermaid
+sequenceDiagram
+    participant J as Joueuse
+    participant R as React
+    participant A as API
+    participant M as Mail
+    J->>R: « Mot de passe oublié ? », puis son email
+    R->>A: POST /api/password-resets
+    A->>A: garde l'empreinte d'un code, valable une heure
+    A->>M: le lien /nouveau-mot-de-passe/{code}
+    A-->>R: 202, que le compte existe ou non
+    J->>R: ouvre le lien, écrit deux fois son mot de passe
+    R->>A: PUT /api/password (code + mot de passe)
+    A->>A: vérifie le code, hache le mot de passe, efface la demande
+    A-->>R: 204, ou 410 si le lien ne marche plus
+```
+
+1. `PasswordController` reçoit la demande, et `PasswordResetter` cherche le compte. Pas de compte : il s'arrête là, sans le dire.
+2. Le bundle `symfonycasts/reset-password-bundle` fabrique le code et garde une ligne dans `reset_password_request`.
+3. `PasswordResetMailer` écrit le mail avec les deux modèles Twig de `backend/templates/emails/`, et le confie à Symfony Mailer.
+4. Le lien ouvre `ResetPasswordPage`, qui renvoie le code avec le nouveau mot de passe.
+
+En développement, le mail n'arrive dans aucune vraie boîte : il s'arrête dans Mailpit, sur http://localhost:8025. L'adresse du serveur de mail est dans la variable `MAILER_DSN`. En production, il suffira de la changer, sans toucher au code.
+
+Les raisons de ces choix sont dans [choix-techniques.md](choix-techniques.md#mot-de-passe-oublié--un-lien-pas-un-mot-de-passe).
+
 ### Utiliser le token
 
 Le front ajoute l'en-tête `Authorization: Bearer <token>`. Symfony vérifie la signature, lit l'email dans le token, puis charge la joueuse en base avec `app_user_provider`. Les contrôleurs la reçoivent avec `#[CurrentUser] User $user`.
@@ -455,11 +490,11 @@ Côté API, dans `backend/config/packages/security.yaml` :
 
 ```yaml
 access_control:
-    - { path: ^/api/(login|register|hello)$, roles: PUBLIC_ACCESS }
+    - { path: ^/api/(login|register|password|password-resets|hello)$, roles: PUBLIC_ACCESS }
     - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 ```
 
-Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf trois adresses. Une nouvelle route est protégée sans rien ajouter.
+Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf cinq adresses. Une nouvelle route est protégée sans rien ajouter.
 
 Côté React, `RequireAuth` montre la page d'accueil, `HomePage`, aux visiteuses, et ramène les autres adresses vers elle. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
 

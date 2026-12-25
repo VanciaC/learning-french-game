@@ -31,6 +31,11 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"
+
   front:
     image: node:24
     working_dir: /app

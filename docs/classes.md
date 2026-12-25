@@ -7,6 +7,8 @@
 | `GET /api/hello` | Public | 200 : un message de test | |
 | `POST /api/register` | Public | 201 : `id`, `email` | 409 email déjà utilisé, 422 données invalides |
 | `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe |
+| `POST /api/password-resets` | Public | 202, que le compte existe ou non : le lien part par mail | 422 email invalide, 503 le mail n'est pas parti |
+| `PUT /api/password` | Public, avec le code du lien | 204 : le mot de passe est changé | 410 lien périmé ou déjà utilisé, 422 mot de passe trop court |
 | `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` et `hero`, son personnage ou `null` | 401 |
 | `POST /api/me/hero` | Connectée | 201 : `name`, `gender` et `look` | 401, 409 personnage déjà créé, 422 prénom invalide, ou coiffure qui ne va pas avec le genre |
 | `PATCH /api/me/hero` | Connectée | 200 : comme à la création. Le genre ne change pas | 401, 404 pas encore de personnage, 422 comme à la création |
@@ -60,6 +62,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | --- | --- | --- |
 | `HelloController` | Vérifie que l'API répond | Personne dans le front, utile pour tester |
 | `RegisterController` | Reçoit une inscription et traduit le résultat en 201 ou 409 | `register()` dans `api/auth.ts` |
+| `PasswordController` | `ask()` envoie un lien (202 ou 503), `change()` enregistre le nouveau mot de passe (204, 410 ou 422) | `api/password.ts` |
 | `MeController` | Renvoie la joueuse connectée et son solde | `fetchMe()` dans `api/auth.ts` |
 | `HeroController` | `create()` crée le personnage du compte, `update()` change son prénom et son apparence ; répond 201, 200, 404, 409 ou 422 | `api/hero.ts` |
 | `QuestController` | Renvoie les quêtes d'un parcours, avec celles déjà terminées | `fetchQuests()` dans `api/quests.ts` |
@@ -87,6 +90,8 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `UserRegistration` | Crée le compte, hache le mot de passe et inscrit au parcours par défaut | `RegisterController` |
+| `PasswordResetter` | Les règles du mot de passe oublié : envoyer un lien sans dire si le compte existe, puis changer le mot de passe | `PasswordController` |
+| `PasswordResetMailer` | Écrit et envoie le mail avec le lien | `PasswordResetter` |
 | `RewardPayer` | Ajoute les sous au porte-monnaie et au total gagné en français. À appeler avec la joueuse verrouillée | `AnswerRecorder` |
 | `DocumentImporter` | Lit les fichiers de `data/documents/` ; crée les textes, ou met à jour ceux qui existent, et les renvoie rangés par code | `ExerciseImporter` |
 | `ExerciseImporter` | Fait importer les textes, puis lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `AppFixtures` |
@@ -140,6 +145,7 @@ Une entité correspond à une table de la base.
 | Classe | Rôle | À savoir |
 | --- | --- | --- |
 | `User` | Une joueuse : email, mot de passe haché, sous, papier peint | `earnCoins()` et `spendCoins()` sont les seules façons de changer le solde |
+| `ResetPasswordRequest` | Une demande de nouveau mot de passe : la joueuse, l'empreinte du code et la date de fin | Le bundle la crée et l'efface. Le code lui-même n'est jamais enregistré |
 | `Hero` | Le personnage d’un compte : prénom, genre, apparence | `changeLook()` refuse une coiffure qui ne va pas avec le genre ; aucune méthode ne change le genre |
 | `Look` | L’apparence : coiffure, cheveux, peau, vêtement, écharpe, lunettes | Un embeddable : ses colonnes sont dans la table `hero`. On le remplace, on ne le modifie pas |
 | `Course` | Un parcours : langue, niveau, examen | `DEFAULT_CODE` vaut `fr-c1` |
@@ -165,6 +171,7 @@ Un repository regroupe les requêtes d'une entité.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `UserRepository` | Cherche une joueuse, et met à jour le hachage du mot de passe si besoin | `UserRegistration`, sécurité Symfony |
+| `ResetPasswordRequestRepository` | Les demandes de nouveau mot de passe, avec les méthodes que le bundle attend | `symfonycasts/reset-password-bundle` |
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité ; `findOneByPlace()` : celle d'un lieu | `QuestController`, `ExerciseImporter`, `ExamPicker` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `AnswerRecorder` |
 | `ExerciseRepository` | Les méthodes de Doctrine suffisent : `findBy()` donne les exercices d'une quête, `findOneBy()` en retrouve un par son code | `ExerciseImporter`, `BankPicker`, `MistakePicker` |
@@ -185,6 +192,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
+| `ForgotPasswordRequest` | L'email de celle qui a oublié son mot de passe | `PasswordController` |
+| `NewPasswordRequest` | Le code du lien et le nouveau mot de passe, 8 caractères au moins | `PasswordController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `paidSeriesLeft` | `QuestController` |
 | `CreateHeroRequest` | Ce qu’on accepte pour créer un personnage : un prénom de 20 caractères au plus, un genre, une apparence | `HeroController` |
 | `UpdateHeroRequest` | La même chose, sans le genre | `HeroController` |
@@ -227,6 +236,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Veut dire | Devient |
 | --- | --- | --- |
 | `EmailAlreadyUsedException` | Un compte existe déjà avec cet email | 409 |
+| `ExpiredLinkException` | Le lien du mail a plus d'une heure, ou a déjà servi | 410 |
+| `MailNotSentException` | Le serveur de mail ne répond pas | 503 |
 | `HeroAlreadyCreatedException` | Le compte a déjà son personnage | 409 |
 | `HaircutMismatchException` | Cette coiffure ne va pas avec le genre du personnage | 422 |
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
@@ -283,6 +294,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
+| `password.ts` | `askNewPassword()`, `changePassword()` : demande le lien du mail, puis enregistre le nouveau mot de passe | `ForgotPasswordPage`, `ResetPasswordPage` |
 | `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts`, `tutorial.ts` |
 | `tutorial.ts` | `fetchTutorial()` | `useTutorial` |
 | `hero.ts` | Crée le personnage, ou change son prénom et son apparence | `WelcomePage`, `HeroDialog` |
@@ -487,9 +499,9 @@ Chaque composant a son dossier, avec son CSS.
 | `HeroPortrait/HeroPortrait.tsx` | Le visage du personnage, dessiné d’après son apparence | `HeroEditor` |
 | `OptionPicker/OptionPicker.tsx` | Une rangée de choix, avec une couleur ou un nom | `HeroEditor` |
 | `Entrance/Entrance.tsx` | L'entrée du village : le décor de jour ou de nuit, et le logo | `HomePage`, `EntranceForm` |
-| `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage` |
+| `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `ResetPasswordPage` |
 | `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
-| `NewPassword/NewPassword.tsx` | Un mot de passe à choisir et sa confirmation, comparés à chaque lettre | `RegisterPage` |
+| `NewPassword/NewPassword.tsx` | Un mot de passe à choisir et sa confirmation, comparés à chaque lettre | `RegisterPage`, `ResetPasswordPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
 | `PixelClock/PixelClock.tsx` | Les aiguilles d'une horloge, à l'heure de l'ordinateur | `VillageMap`, `AcademyScene` |
 | `DailyTickets/DailyTickets.tsx` | Un ticket par série payée du jour, gris s'il est utilisé | `DialogBox`, `ExercisePage`, `SeriesResult` |
@@ -577,6 +589,8 @@ Chaque composant a son dossier, avec son CSS.
 | `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
 | `HomePage/HomePage.tsx` | L'accueil : le logo, se connecter, s'inscrire, et le jeu en trois mots | `/` sans compte |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
+| `ForgotPasswordPage.tsx` | Demande l'email, puis dit que le lien est parti | `/mot-de-passe-oublie` |
+| `ResetPasswordPage.tsx` | Le nouveau mot de passe, écrit deux fois | `/nouveau-mot-de-passe/:token`, depuis le mail |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis entrée directe au village | `/register` |
 
 Les pages `/`, `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
@@ -603,6 +617,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | --- | --- |
 | `HelloControllerTest` | L'API répond |
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
+| `PasswordControllerTest` | Lien reçu et mot de passe changé, lien déjà utilisé ou périmé, même réponse pour un email inconnu, un seul mail à la fois |
+| `PasswordResetterTest` | Une demande est effacée quand le mail ne part pas |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
 | `HeroControllerTest` | Personnage créé, une seule fois, retrouvé dans `/api/me`, coiffure et prénom refusés, apparence changée sans toucher au genre |
 | `QuestControllerTest` | Liste des quêtes et séries encore payées, token obligatoire, parcours inconnu |

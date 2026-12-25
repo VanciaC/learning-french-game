@@ -802,6 +802,26 @@ Tout ce qui arrive dans le navigateur peut être lu, même si React ne l'affiche
 
 **Contre le double clic**, `AnswerRecorder` verrouille la joueuse **avant** de lire la phrase. La deuxième requête attend, voit la première réponse, et reçoit une 409. On ne peut donc ni changer d'avis après avoir lu la correction, ni être payée deux fois.
 
+### Mot de passe oublié : un lien, pas un mot de passe
+
+**Pourquoi ne pas envoyer l'ancien mot de passe ?** Parce que personne ne le connaît. La base ne garde qu'un hachage, qu'on ne peut pas relire à l'envers. On envoie donc un lien qui donne le droit d'en choisir un nouveau.
+
+**Pourquoi un bundle ?** Un code secret mal tiré ou mal rangé, et n'importe qui peut prendre un compte. [`symfonycasts/reset-password-bundle`](https://github.com/SymfonyCasts/reset-password-bundle) est relu et utilisé par beaucoup de monde. Il se charge du code, de sa durée et de son rangement. Il ne reste à écrire que ce qui est propre au jeu : le mail et les réponses de l'API.
+
+**Le code du lien n'est pas dans la base.** La table garde une moitié pour retrouver la demande, et seulement l'empreinte de l'autre. Quelqu'un qui volerait la base ne pourrait pas fabriquer un lien.
+
+**Un lien dure une heure et sert une fois.** Une fois le mot de passe changé, la demande est effacée. Un vieux mail oublié dans une boîte ne donne plus accès à rien. L'API répond alors 410, « Gone » : le lien a existé, il ne reviendra pas.
+
+**La réponse est toujours 202.** Si l'API disait « ce compte n'existe pas », on pourrait tester des emails un par un pour savoir qui joue. Elle dit donc la même chose dans tous les cas. L'inscription, elle, répond encore « cet email est déjà pris » : c'est plus clair pour la joueuse, et c'est une limite connue.
+
+**Un mail toutes les cinq minutes au plus** pour un même compte, sinon on pourrait remplir la boîte de quelqu'un. Si le mail ne part pas, `PasswordResetter` efface la demande : sans cela, la joueuse devrait attendre cinq minutes un lien qu'elle n'a jamais reçu.
+
+**Deux services, deux raisons de changer.** `PasswordResetter` connaît les règles, `PasswordResetMailer` connaît le mail. Changer le texte ou le dessin du mail ne touche pas aux règles. C'est le S de SOLID.
+
+**`MailerInterface` et non un service de mail précis.** Le code demande « envoie ce mail », sans savoir par qui. `MAILER_DSN` choisit : Mailpit en développement, rien du tout pendant les tests, un vrai service en production. C'est le D de SOLID : dépendre d'un contrat, pas d'un outil.
+
+**Une limite à connaître.** Un token de connexion déjà donné reste valable jusqu'à sa fin, même après un changement de mot de passe, car l'API ne garde aucune session.
+
 ### Commencer un vêtement : tout ou rien
 
 Un vêtement en deux couleurs retire jusqu'à quatre lignes de stock : le tissu, la deuxième couleur, le fil et les boutons.

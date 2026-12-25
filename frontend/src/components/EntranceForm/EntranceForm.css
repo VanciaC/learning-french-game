@@ -45,14 +45,24 @@
   margin: -4px -10px 0;
 }
 
-.entrance-links a {
+.entrance-links a,
+.entrance-form .entrance-link {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 0 10px;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: var(--brick-dark);
   font-size: 21px;
+  text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.entrance-form .entrance-forgot {
+  justify-self: end;
+  margin: -12px -10px -10px;
 }
 
 @media (max-width: 640px) {

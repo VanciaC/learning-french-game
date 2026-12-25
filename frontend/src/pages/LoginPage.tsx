@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import EntranceForm from '../components/EntranceForm/EntranceForm'
 import PasswordField from '../components/PasswordField/PasswordField'
@@ -9,6 +9,7 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const { signIn } = useAuth()
   const navigate = useNavigate()
+  const { state } = useLocation()
 
   async function handleSubmit() {
     await signIn(email, password)
@@ -18,7 +19,9 @@ function LoginPage() {
   return (
     <EntranceForm
       title="Te revoilà !"
-      talk="Ton atelier t’attend, et j’ai gardé tes bobines au chaud."
+      talk={state?.hasNewPassword
+        ? 'C’est fait ! Entre avec ton nouveau mot de passe.'
+        : 'Ton atelier t’attend, et j’ai gardé tes bobines au chaud.'}
       action="Se connecter"
       onSubmit={handleSubmit}
       links={
@@ -39,6 +42,7 @@ function LoginPage() {
         />
       </label>
       <PasswordField label="Mot de passe" value={password} autoComplete="current-password" onChange={setPassword} />
+      <Link className="entrance-link entrance-forgot" to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
     </EntranceForm>
   )
 }
