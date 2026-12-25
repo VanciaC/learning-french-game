@@ -9,7 +9,10 @@
 | `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe |
 | `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` | 401 |
 | `GET /api/courses/{code}/quests` | Connectée | 200 : liste de quêtes | 401, 404 parcours inconnu |
-| `POST /api/quests/{id}/complete` | Connectée | 201 : `coinsEarned`, `coins` | 401, 403 parcours non suivi, 404 quête inconnue, 409 déjà terminée |
+| `POST /api/quests/{id}/complete` | Connectée | 201 : `coinsEarned`, `coins` | 401, 403 parcours non suivi, 404 quête inconnue, 409 déjà terminée, ou quête à faire avec ses exercices |
+| `GET /api/quests/{id}/series` | Connectée | 200 : `series`, la dernière série de cette quête ou `null`, et `paidReviewsLeft` | 401, 404 quête inconnue |
+| `POST /api/quests/{id}/series` | Connectée | 201 : `series`, six nouvelles phrases, et `paidReviewsLeft` | 401, 403 parcours non suivi, 404 quête inconnue ou sans exercice, 409 série déjà en cours |
+| `POST /api/series/{id}/answers` | Connectée | 200 : `series`, `paidReviewsLeft` et `coins` | 401, 403 parcours non suivi, 404 série inconnue ou d'un autre compte, ou phrase qui n'est pas dedans, 409 déjà répondu, 422 réponse qui n'est pas proposée |
 | `GET /api/items` | Connectée | 200 : liste d'objets, du moins cher au plus cher. `?category=tool`, `decor` ou `wallpaper` pour filtrer | 401, 404 catégorie inconnue |
 | `PATCH /api/me/items/{id}` | Connectée | 200 : `placed` | 401, 404 objet inconnu ou pas encore acheté, 422 |
 | `GET /api/me/workshop` | Connectée | 200 : `wallpaper` | 401 |
@@ -26,7 +29,9 @@
 | `POST /api/me/creations/{id}/steps` | Connectée | 200 : le vêtement, avec son étape suivante | 401, 404 vêtement inconnu ou d'un autre compte, 409 ce n'est pas l'étape à faire, 422 étape inconnue ou note hors de 0 à 100 |
 | `POST /api/me/creations/{id}/sell` | Connectée | 200 : `price`, le prix de vente, `coins`, le nouveau solde, et `clients`, les clientes qui restent | 401, 404 vêtement inconnu ou d'un autre compte, 409 vêtement pas fini, déjà vendu, ou pas de cliente |
 
-Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins` et `completed`. `place` est le code du lieu, par exemple `gazette`.
+Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins`, `completed` et `hasExercises`. `place` est le code du lieu, par exemple `gazette`. `hasExercises` est vrai si la quête se termine en jouant une série.
+
+Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie) et `exercises`. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation` et `source`. Les cinq derniers valent `null` tant qu'on n'a pas répondu. `paidReviewsLeft` est le nombre de révisions qui rapportent encore des sous aujourd'hui dans ce lieu. Pour répondre, on envoie `exerciseId` et `answer`.
 
 Un objet est renvoyé avec `id`, `code`, `category` (`tool`, `decor` ou `wallpaper`), `name`, `effect`, `description`, `price`, `owned` et `placed`. `owned` vaut vrai si la joueuse l'a déjà acheté, `placed` s'il est posé dans son atelier.
 
@@ -53,6 +58,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `MeController` | Renvoie la joueuse connectée et son solde | `fetchMe()` dans `api/auth.ts` |
 | `QuestController` | Renvoie les quêtes d'un parcours, avec celles déjà terminées | `fetchQuests()` dans `api/quests.ts` |
 | `QuestCompletionController` | Reçoit « j'ai terminé cette quête » et répond 201, 403 ou 409 | `completeQuest()` dans `api/quests.ts` |
+| `SeriesController` | `latest()` renvoie la dernière série, `start()` en commence une, `answer()` reçoit une réponse ; traduit les refus en 403, 404, 409 ou 422 | `api/series.ts` |
 | `ItemController` | Renvoie les objets, tous ou d'une seule catégorie, avec ceux déjà achetés | `fetchItems()` dans `api/items.ts`, `fetchWorkshopItems()` dans `api/workshop.ts` |
 | `UserItemController` | Pose ou range un objet déjà acheté | `moveItem()` dans `api/workshop.ts` |
 | `WorkshopController` | Donne le papier peint de l'atelier, ou le change et répond 200 ou 409 | `fetchWorkshop()` et `changeWallpaper()` dans `api/workshop.ts` |
@@ -76,6 +82,14 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | --- | --- | --- |
 | `UserRegistration` | Crée le compte, hache le mot de passe et inscrit au parcours par défaut | `RegisterController` |
 | `QuestCompleter` | Vérifie les règles, verse les sous et garde une trace de la quête terminée | `QuestCompletionController` |
+| `RewardPayer` | Ajoute les sous au porte-monnaie et au total gagné en français. À appeler avec la joueuse verrouillée | `QuestCompleter`, `AnswerRecorder` |
+| `ExerciseImporter` | Lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `AppFixtures` |
+| `SeriesStarter` | Vérifie qu'aucune série n'est en cours, puis en crée une | `SeriesController` |
+| `ExercisePicker` | Choisit les six phrases : les jamais vues, puis les ratées, puis les réussies | `SeriesStarter` |
+| `ThemeAnalyzer` | Trouve le thème que la joueuse rate le plus, ou `null` | `ExercisePicker` |
+| `AnswerRecorder` | Enregistre une réponse. À la dernière, paie la série et termine la quête | `SeriesController` |
+| `SeriesPricer` | Le gain d'une série : une part par bonne réponse, la moitié ou rien pour une phrase déjà vue | `AnswerRecorder` |
+| `ReviewAllowance` | Combien de révisions sont encore payées aujourd'hui pour une quête | `SeriesController`, `AnswerRecorder` |
 | `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
 | `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController`, `GarmentSupplier` |
 | `MaterialStock` | `take()` retire une quantité du stock, et supprime la ligne arrivée à zéro | `CreationStarter`, `MaterialRemover` |
@@ -98,6 +112,9 @@ Un value object transporte des valeurs qui vont ensemble. Il n'est pas enregistr
 | `GarmentPlan` | Un vêtement prévu : modèle, tissu et couleurs. Refuse un modèle à boutons sans couleur de boutons, et oublie cette couleur si le modèle n'en a pas | `GarmentPlanner`, `CreationStarter`, `GarmentSupplier` |
 | `MaterialNeed` | Une ligne de la liste de courses : une matière, une couleur, une quantité. `getValue()` donne sa valeur au prix normal | `GarmentPlanner`, `CreationStarter` |
 
+| `ExerciseContent` | Tout ce qui est écrit pour un exercice : thème, phrase, réponse, mauvais choix, explication, source | `ExerciseImporter`, `Exercise` |
+| `PickedExercise` | Une phrase tirée, et si la joueuse la voit pour la première fois | `ExercisePicker`, `SeriesStarter` |
+
 ### Entity
 
 Une entité correspond à une table de la base.
@@ -110,6 +127,9 @@ Une entité correspond à une table de la base.
 | `Quest` | Une quête à faire | Sa compétence et son gain viennent de son activité |
 | `Enrollment` | L'inscription d'une joueuse à un parcours | `totalEarned` cumule les gains en français, et fait venir les clientes ; une seule inscription par parcours |
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
+| `Exercise` | Une phrase à trou : code, thème, phrase, réponse, mauvais choix, explication, source | `getChoices()` range les choix par ordre alphabétique, pour ne pas trahir la réponse ; `rewrite()` met le contenu à jour ; `code` est unique |
+| `Series` | Six phrases tirées pour une joueuse, avec les dates et le gain | `isFullyAnswered()` dit si tout est répondu ; `finish()` note le gain et la date ; supprimée avec le compte |
+| `SeriesExercise` | Une phrase dans une série : place, réponse donnée, juste ou non, première fois ou non | `answer()` corrige, et refuse une deuxième réponse ou un choix inconnu ; une phrase ne sert qu'une fois par série |
 | `Item` | Un outil, une décoration ou un papier peint : catégorie, nom, effet, description, prix | `code` est unique, et relie l'objet à son image côté React |
 | `UserItem` | Un objet acheté par une joueuse, avec la date et le prix payé | Un seul par joueuse et par objet ; `place()` et `store()` le posent ou le rangent ; supprimé avec le compte |
 | `Material` | Un fil, un tissu ou des boutons : type, nom, description, prix, bobines en plus | `getPrice()` donne le prix normal ; `getPriceWith()`, `getResalePriceWith()` et `isUnlockedWith()` répondent selon les outils de la joueuse |
@@ -124,12 +144,15 @@ Un repository regroupe les requêtes d'une entité.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `UserRepository` | Cherche une joueuse, et met à jour le hachage du mot de passe si besoin | `UserRegistration`, sécurité Symfony |
-| `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité | `QuestController` |
-| `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter` |
+| `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité ; `findOneByPlace()` : celle d'un lieu | `QuestController`, `ExerciseImporter` |
+| `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter`, `AnswerRecorder` |
+| `ExerciseRepository` | `findQuestIdsWithExercises()` : les quêtes d'un parcours qui ont des exercices | `QuestController`, `QuestCompleter`, `ExerciseImporter`, `ExercisePicker` |
+| `SeriesRepository` | `findLatest()` : la dernière série d'une joueuse ; `countPaidReviewsSince()` : ses révisions payées depuis une date | `SeriesController`, `SeriesStarter`, `ReviewAllowance` |
+| `SeriesExerciseRepository` | `findAnswers()` : toutes les réponses d'une joueuse à une quête, de la plus ancienne à la plus récente | `ExercisePicker` |
 | `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser`, `MaterialRemover`, `PatternController`, `CreationController`, `CreationStepController`, `CreationStarter`, `CreationSeller`, `Workbench`, `WallpaperChanger` |
 | `UserMaterialRepository` | `findStock()` : le stock par matière et par couleur ; `countStored()` : le total rangé pour un type ; `countOwned()` : ce qu'on a d'une matière dans une couleur | `MaterialController`, `MaterialPurchaser`, `MaterialStock`, `GarmentSupplier` |
 | `CreationRepository` | `findUnsoldByUser()` : les vêtements d'une joueuse pas encore vendus, avec leur modèle et leur tissu ; `countSoldBy()` : combien elle en a vendu | `CreationController`, `Workbench`, `Clientele` |
-| `EnrollmentRepository` | `sumEarnedBy()` : tout ce qu'une joueuse a gagné en français, même déjà dépensé | `Clientele` |
+| `EnrollmentRepository` | `sumEarnedBy()` : tout ce qu'une joueuse a gagné en français, même déjà dépensé ; `findFor()` : son inscription au parcours d'une quête | `Clientele`, `RewardPayer`, `SeriesStarter` |
 
 `Course`, `Activity`, `Item`, `Material` et `Pattern` n'ont pas de repository à elles : le repository générique de Doctrine suffit pour l'instant.
 
@@ -140,7 +163,10 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
-| `QuestResponse` | Ce qu'on renvoie pour une quête | `QuestController` |
+| `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `hasExercises` | `QuestController` |
+| `AnswerRequest` | Ce qu'on accepte pour répondre : une phrase et un choix | `SeriesController` |
+| `SeriesResponse` | Ce qu'on renvoie pour une série, avec ses phrases | `SeriesController` |
+| `SeriesExerciseResponse` | Ce qu'on renvoie pour une phrase. La solution, l'explication et la source seulement après la réponse | `SeriesResponse` |
 | `ItemResponse` | Ce qu'on renvoie pour un objet, avec `owned` et `placed` | `ItemController` |
 | `MoveItemRequest` | Ce qu'on accepte pour poser ou ranger un objet : `placed` | `UserItemController` |
 | `WorkshopRequest` | Ce qu'on accepte pour changer l'atelier : un papier peint connu | `WorkshopController` |
@@ -156,7 +182,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
-| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…) | `Activity`, `AppFixtures` |
+| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…) | `Activity`, `AppFixtures`, `ExerciseImporter`, `QuestRepository` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
 | `Color` | Les quatorze couleurs de fil, de tissu et de boutons | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `RemoveMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `MaterialRemover`, `MaterialStock`, `UserMaterialRepository`, `GarmentPlan`, `MaterialNeed` |
 | `ItemCategory` | Outil, décoration ou papier peint | `Item`, `ItemController`, `AppFixtures` |
@@ -171,6 +197,12 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `EmailAlreadyUsedException` | Un compte existe déjà avec cet email | 409 |
 | `QuestAlreadyCompletedException` | La quête est déjà terminée | 409 |
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
+| `QuestHasExercisesException` | Cette quête se termine en jouant ses exercices | 409 |
+| `NoExerciseException` | Il n'y a pas encore d'exercice ici | 404 |
+| `SeriesInProgressException` | La série précédente n'est pas finie | 409 |
+| `UnknownExerciseException` | Cette phrase n'est pas dans la série | 404 |
+| `ExerciseAlreadyAnsweredException` | On a déjà répondu à cette phrase | 409 |
+| `UnknownChoiceException` | La réponse n'est pas un des quatre choix | 422 |
 | `ItemAlreadyOwnedException` | L'outil est déjà acheté | 409 |
 | `NotEnoughCoinsException` | Le solde est plus petit que le prix | 409 |
 | `MaterialLockedException` | Il manque l'outil qui débloque cette matière | 409 |
@@ -186,11 +218,17 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `CreationAlreadySoldException` | Le vêtement est déjà vendu | 409 |
 | `NoClientException` | Aucune cliente n'attend | 409 |
 
+### Command
+
+| Classe | Rôle |
+| --- | --- |
+| `ImportExercisesCommand` | `app:exercises:import` : met à jour les phrases en base à partir des fichiers JSON, sans doublon et sans toucher aux comptes |
+
 ### DataFixtures
 
 | Classe | Rôle |
 | --- | --- |
-| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints en vente et les douze modèles de couture. **La charger vide toute la base**, comptes compris |
+| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, trois quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints en vente et les douze modèles de couture, puis importe les exercices. **La charger vide toute la base**, comptes compris |
 
 ## Front : `frontend/src`
 
@@ -208,8 +246,9 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
-| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts` |
-| `quests.ts` | `fetchQuests()`, `completeQuest()` | `useQuests` |
+| `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts` |
+| `quests.ts` | `fetchQuests()`, `completeQuest()` | `useQuests`, `useSeries` |
+| `series.ts` | `fetchSeries()`, `startSeries()`, `answerExercise()` | `useSeries` |
 | `items.ts` | `fetchItems()`, `buyItem()` | `useShop`, `useWorkshop`, `useCreation` |
 | `workshop.ts` | `fetchWorkshopItems()`, `fetchWorkshop()`, `moveItem()`, `changeWallpaper()` | `useWorkshop` |
 | `materials.ts` | `fetchMaterials()`, et `changeStock()` pour acheter, vendre ou jeter | `useMaterials`, `useSewing` |
@@ -219,7 +258,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `App`, `LoginPage`, `RequireAuth`, `VillagePage`, `ShopPage`, `WorkshopPage` |
+| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `App`, `LoginPage`, `RequireAuth`, `VillagePage`, `BridgePage`, `ShopPage`, `WorkshopPage` |
 | `AuthProvider.tsx` | Garde la joueuse connectée, et fournit `signIn`, `signOut` et `updateCoins` | `main.tsx` |
 | `RequireAuth.tsx` | Renvoie vers `/login` si personne n'est connecté | `App` |
 
@@ -228,6 +267,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `useQuests.ts` | Charge les quêtes d'un parcours, en termine une et garde le message d'erreur | `VillagePage` |
+| `useSeries.ts` | Charge la série d'un lieu, en commence une, envoie les réponses, et dit quelle phrase afficher. `hasPlayed` dit si on vient de jouer | `BridgePage` |
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
 | `useMaterials.ts` | Charge les matières et la place ; en achète, en vend ou en jette ; met le stock à jour. `reload()` le relit | `MaterialAisle`, `WorkshopPage` |
 | `useWorkshop.ts` | Charge l'atelier ; achète, pose ou range un objet ; change le papier peint. Donne les papiers peints à part des meubles | `WorkshopPage`, `DecorAisle` |
@@ -238,11 +278,12 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `places.ts` | Les douze lieux : nom, texte, position de la porte, zone cliquable et, si on peut y entrer, `path`, l'adresse de sa page | `VillagePage`, `VillageMap`, `DialogBox`, `RoomLayout`, `Quest.ts` |
+| `places.ts` | Les douze lieux : nom, texte, position de la porte, zone cliquable et, si on peut y entrer, `path`, l'adresse de sa page | `VillagePage`, `VillageMap`, `DialogBox`, `RoomLayout`, `useSeries`, `Quest.ts` |
+| `course.ts` | `COURSE_CODE` : le parcours joué, `fr-c1` | `VillagePage`, `useSeries` |
 | `findRoute.ts` | Calcule les points de passage entre deux portes | `useWalk` |
 | `useWalk.ts` | Fait avancer l'héroïne d'un point à l'autre | `VillagePage` |
 
-Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité. Ce sont les deux seuls lieux avec un `path`.
+Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité. On peut entrer dans les lieux qui ont un `path` : ces deux-là, et le pont.
 
 ### shop
 
@@ -312,8 +353,14 @@ Chaque composant a son dossier, avec son CSS.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les marqueurs de quête et l'héroïne | `VillagePage` |
-| `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête ». Pour la mercerie et l'atelier : « En chemin… », puis « Entrer » à l'arrivée | `VillagePage` |
-| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche, le panneau à droite, le retour au village et un raccourci facultatif | `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête », sauf si elle a des exercices. Pour le pont, la mercerie et l'atelier : « En chemin… », puis « Entrer » à l'arrivée | `VillagePage` |
+| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche, le panneau à droite, le retour au village, un raccourci facultatif et, avec `rules`, la bulle des règles | `BridgePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `InfoBubble/InfoBubble.tsx` | Le petit bouton « ? », et la boîte de dialogue qu'il ouvre, avec le portrait de l'héroïne | `RoomLayout` |
+| `BridgeScene/BridgeScene.tsx` | Le pont vu de côté : une planche solide par bonne réponse, une rafistolée par erreur, et l'héroïne qui avance | `BridgePage` |
+| `ExerciseCard/ExerciseCard.tsx` | Une phrase à trou et ses quatre choix, puis la correction et le bouton pour continuer | `BridgePage` |
+| `Explanation/Explanation.tsx` | L'explication d'une phrase, en vert si c'est juste et en orange sinon, avec le lien vers la source | `ExerciseCard`, `SeriesResult` |
+| `SeriesResult/SeriesResult.tsx` | La fin d'une série : score, sous gagnés, toutes les corrections et le bouton « Nouveaux exercices » | `BridgePage` |
+| `CoinPile/CoinPile.tsx` | Le tas de pièces gagnées. Elles tombent une par une si on vient de finir, et des étincelles brillent pour un sans-faute | `SeriesResult` |
 | `Tabs/Tabs.tsx` | Des onglets, quels que soient leurs noms, avec une image si on en donne une | `ShopPage`, `WorkshopPage`, `SewingPanel`, `StoragePanel` |
 | `WorkshopRoom/WorkshopRoom.tsx` | Affiche le papier peint et les meubles posés. L'étagère, le bocal et la machine à coudre ouvrent un onglet | `WorkshopPage` |
 | `ShelfStock/ShelfStock.tsx` | Dessine les tissus en stock sur l'étagère, avec leur couleur et leur matière | `WorkshopRoom` |
@@ -340,20 +387,21 @@ Chaque composant a son dossier, avec son CSS.
 | `MaterialIcon/MaterialIcon.tsx` | Affiche le dessin de la matière dans la couleur choisie | `MaterialAisle`, `StoragePanel` |
 | `ColorPicker/ColorPicker.tsx` | Affiche les couleurs, avec la quantité en stock. Avec `needed`, grise celles qu'on n'a pas en quantité suffisante | `MaterialAisle`, `SewingPanel` |
 | `QuantityPicker/QuantityPicker.tsx` | Les boutons − et +, entre 1 et un maximum, et « +10 » quand ce maximum dépasse 10 | `MaterialAisle`, `StoragePanel` |
-| `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `ItemDetails`, `MaterialAisle` |
+| `Coins/Coins.tsx` | Affiche la pièce et le montant, avec « sou » ou « sous » | `App`, `DialogBox`, `CoinPile`, `SeriesResult`, `ItemDetails`, `MaterialAisle` |
 
 ### pages
 
 | Fichier | Rôle | Adresse |
 | --- | --- | --- |
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
+| `BridgePage/BridgePage.tsx` | Le pont : relie la scène, la phrase en cours et le résultat. Les règles s'affichent en entier avant la première série, puis dans la bulle | `/pont` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
 | `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
-Les pages `/`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
+Les pages `/`, `/pont`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
 
 ### types
 
@@ -361,6 +409,7 @@ Les pages `/`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réserv�
 | --- | --- |
 | `User.ts` | La réponse de `/api/me` |
 | `Quest.ts` | Une quête renvoyée par l'API |
+| `Series.ts` | `Series`, une série ; `SeriesExercise`, une phrase et sa correction ; `SeriesProgress` et `StartedSeries`, les réponses de l'API, avec les révisions encore payées |
 | `Item.ts` | Un outil renvoyé par l'API |
 | `WorkshopItem.ts` | `Furnishing`, un outil ou une décoration ; `WallpaperItem`, un papier peint ; `WorkshopItem`, l'un ou l'autre |
 | `Material.ts` | Une matière, la réponse complète de `/api/materials`, et celle d'un achat ou d'une vente |
@@ -376,7 +425,12 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
 | `QuestControllerTest` | Liste des quêtes, token obligatoire, parcours inconnu |
-| `QuestCompletionControllerTest` | Le gain est versé, une seule fois ; le token et l'inscription au parcours sont obligatoires |
+| `QuestCompletionControllerTest` | Le gain est versé, une seule fois ; une quête avec des exercices ne se termine pas d'un clic ; le token et l'inscription au parcours sont obligatoires |
+| `SeriesControllerTest` | Six phrases nouvelles sans la solution, série reprise, une seule à la fois, solution après la réponse, première réponse gardée, choix inconnu, série d'une autre, gain et quête terminée, aucune phrase revue trop tôt, trois révisions payées par jour, import sans doublon |
+| `ExerciseFilesTest` | Chaque phrase des fichiers a un seul trou, quatre choix différents, une explication, un thème, une source et un code unique |
+| `ExercisePickerTest` | Sans base de données : le thème raté revient, pas deux fois le même connecteur, les jamais vues d'abord, les réussies récentes attendent |
+| `ThemeAnalyzerTest` | Sans base de données : quel thème est le plus raté, et quand il n'y en a pas |
+| `SeriesPricerTest` | Sans base de données : le gain selon les bonnes réponses, les phrases déjà vues et la limite du jour |
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
 | `WorkshopControllerTest` | Papier peint de départ, retenu, inconnu, à acheter d'abord ; décorations ; objet posé puis rangé ; objet pas encore acheté |
 | `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère, panier et bocal, soie débloquée, mérinos moitié prix, couleur inconnue ; vente à moitié prix, matière jetée, plus que le stock, quantité négative |
@@ -385,7 +439,9 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
 | `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
-| `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté |
+| `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont |
+| `BridgePage.test.tsx` | Série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, révisions plus payées, tas de pièces sans animation au retour, API en panne |
+| `CoinPile.test.tsx` | Une pièce par sou, vingt-deux au plus |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu ou pas encore acheté, étagère et machine cliquables, vieille machine remplacée, sortie de la couture |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
