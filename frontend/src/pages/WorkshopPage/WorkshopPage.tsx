@@ -14,6 +14,7 @@ import type { Garment } from '../../types/Sewing'
 import { CORNERS, type Corner } from '../../workshop/corners'
 import { FREE_WALLPAPERS } from '../../workshop/wallpapers'
 import { useSearchParams } from 'react-router'
+import { useMusic } from '../../sound/SoundContext'
 
 const FIRST_GARMENT: Garment = {
   pattern: 'scrunchie',
@@ -25,6 +26,7 @@ const FIRST_GARMENT: Garment = {
 }
 
 function WorkshopPage() {
+  useMusic('workshop')
   const { user, updateCoins } = useAuth()
   const { items, wallpapers, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
   const storage = useMaterials(updateCoins)
@@ -51,6 +53,7 @@ function WorkshopPage() {
   return (
     <RoomLayout
       title="Mon atelier"
+      placeId="workshop"
       room={
         isSewing ? (
           <SewingScene garment={garment} onBack={() => openCorner('decor')} />

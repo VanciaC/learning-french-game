@@ -1,13 +1,29 @@
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
+import { useSound } from '../../sound/SoundContext'
 import { getExits } from '../../village/exits'
 import Coins from '../Coins/Coins'
+import SettingsBubble from '../SettingsBubble/SettingsBubble'
 import './Topbar.css'
 
 /** La barre du haut. Dans un lieu, elle porte aussi les sorties : on les trouve toujours au même endroit. */
 function Topbar() {
   const { user, signOut } = useAuth()
   const { pathname } = useLocation()
+  const { playEffect } = useSound()
+  const coins = user?.coins
+  const previousCoins = useRef(coins)
+
+  // Toutes les pages passent par ici quand les sous changent : un seul endroit pour les faire tinter.
+  useEffect(() => {
+    const before = previousCoins.current
+    previousCoins.current = coins
+    if (before === undefined || coins === undefined || coins === before) return
+
+    playEffect(coins > before ? 'coins' : 'buy')
+  }, [coins, playEffect])
+
   const exits = user ? getExits(pathname) : []
 
   return (
@@ -26,7 +42,8 @@ function Topbar() {
         {user ? (
           <>
             <Coins amount={user.coins} />
-            <button type="button" onClick={signOut}>Déconnexion</button>
+            <SettingsBubble onSignOut={signOut} />
+            <button type="button" className="topbar-signout" onClick={signOut}>Déconnexion</button>
           </>
         ) : (
           <>

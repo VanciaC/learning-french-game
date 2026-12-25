@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchQuests } from '../api/quests'
 import { answerExercise, fetchSeries, startSeries } from '../api/series'
+import { useSound } from '../sound/SoundContext'
 import type { Quest } from '../types/Quest'
 import type { SeriesProgress } from '../types/Series'
 import { COURSE_CODE } from '../village/course'
@@ -14,6 +15,7 @@ type SeriesOptions = {
 }
 
 export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOptions) {
+  const { playEffect } = useSound()
   const [quest, setQuest] = useState<Quest | null>(null)
   const [{ series, paidSeriesLeft }, setProgress] = useState<SeriesProgress>({ series: null, paidSeriesLeft: 0 })
   /** La phrase dont on lit la correction, avant de passer à la suivante. */
@@ -82,7 +84,11 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
     return run(async () => {
       const result = await answerExercise(series.id, exerciseId, choice)
       setProgress(result)
-      if (showsCorrections) setCorrectedId(exerciseId)
+      if (showsCorrections) {
+        const isCorrect = result.series.exercises.find(({ id }) => id === exerciseId)?.correct
+        playEffect(isCorrect ? 'right' : 'wrong')
+        setCorrectedId(exerciseId)
+      }
       onCoinsChange(result.coins)
     })
   }

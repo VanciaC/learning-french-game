@@ -2,10 +2,13 @@ import { getColor } from '../../shop/colors'
 import type { Point } from '../MiniGame'
 import { createPixelPen, INK, shade, type PixelPen } from '../pixels'
 import type { Pedal } from './draft'
-import { ZONE, type WeavingGame } from './WeavingGame'
+import { COUNT_IN, type Gesture } from './song'
+import type { WeavingGame } from './WeavingGame'
 
 /** left : la place de la navette avant le premier rang. */
 const LEFT = 30
+/** Le trajet de la navette, en pixels. */
+const ZONE = 200
 const CLOTH = { x: 50, width: 160, bottom: 148 }
 const FELL_Y = 98
 const SHUTTLE_Y = 82
@@ -14,7 +17,15 @@ const ROW_HEIGHT = 7
 const VISIBLE_ROWS = 7
 const WARP_GAP = 8
 const WARP_COUNT = CLOTH.width / WARP_GAP
-const BOARD = { x: 266, y: 8, width: 48, height: 142 }
+/** La partition descend vers la ligne claire, dans le même ordre que les trois commandes. */
+const SHEET = { x: 262, y: 4, width: 56, height: 150, line: 134 }
+const LANES: Record<Gesture, number> = { left: 0, comb: 1, right: 2 }
+const COLORS: Record<Gesture, string> = { left: '#5b9aa0', comb: '#e0ac4a', right: '#c0694e' }
+/** De combien descend un geste en une seconde, et combien de temps sa réponse reste affichée. */
+const FALL_SPEED = 66
+const FLASH_SECONDS = 0.25
+/** Les chiffres du décompte, sur trois colonnes et cinq lignes. */
+const DIGITS = ['.#.##..#..#.###', '##...#.#.#..###', '##...#.#...###.', '#.##.####..#..#']
 const PANEL_Y = 156
 
 const GREEN = '#9ccc62'
@@ -39,13 +50,18 @@ export function drawWeaving(ctx: CanvasRenderingContext2D, game: WeavingGame) {
   drawHeddles(pen, game)
   drawReed(pen, game)
   pen.box(8, 147, 244, 7, WOOD)
-  drawDraft(pen, game)
+  drawSheet(pen, game)
   drawControls(pen, game)
+  drawCount(pen, game)
 }
 
 /** Un rang sur deux, la navette repart dans l'autre sens. */
-function getShuttleX({ rows, travelled }: WeavingGame): number {
-  return rows.length % 2 === 0 ? LEFT + travelled : LEFT + ZONE - travelled
+function getShuttleX({ row, flight }: WeavingGame): number {
+  return isGoingRight(row) ? LEFT + flight * ZONE : LEFT + (1 - flight) * ZONE
+}
+
+function isGoingRight(row: number): boolean {
+  return Math.max(0, row) % 2 === 0
 }
 
 function isRaised(column: number, pedal: Pedal | null): boolean {
@@ -63,9 +79,9 @@ function drawFrame(pen: PixelPen) {
 /** La zone verte, du côté où la navette arrive. */
 function drawZone(pen: PixelPen, game: WeavingGame) {
   if (game.score !== null) return
-  const x = game.rows.length % 2 === 0 ? LEFT + ZONE : LEFT
+  const x = isGoingRight(game.row) ? LEFT + ZONE : LEFT
 
-  pen.rect(x - game.tolerance, SHUTTLE_Y - 9, 2 * game.tolerance, 18, GREEN)
+  pen.rect(x - 9, SHUTTLE_Y - 9, 18, 18, GREEN)
 }
 
 /** Les fils levés passent devant la navette, les autres derrière : c'est la foule. */
@@ -148,7 +164,7 @@ function drawMistake(pen: PixelPen, side: Point, hex: string, gap: number, numbe
 function drawWeft(pen: PixelPen, game: WeavingGame) {
   if (!game.pedal) return
   const { hex } = getColor(game.garment.color)
-  const start = { x: game.rows.length % 2 === 0 ? CLOTH.x : CLOTH.x + CLOTH.width, y: FELL_Y - 2 }
+  const start = { x: isGoingRight(game.row) ? CLOTH.x : CLOTH.x + CLOTH.width, y: FELL_Y - 2 }
   const end = { x: getShuttleX(game), y: SHUTTLE_Y }
 
   pen.line(start, end, game.feel.thread + 2, INK)
@@ -184,44 +200,78 @@ function drawReed(pen: PixelPen, { beat }: WeavingGame) {
   for (let x = 38; x < 224; x += 4) pen.rect(x, y + 5, 1, 6, INK)
 }
 
-/** Le carton ne montre que deux rangs d'avance. La ligne jaune se vide quand on tarde à choisir. */
-function drawDraft(pen: PixelPen, { draft, rows, score, patience }: WeavingGame) {
-  pen.box(BOARD.x, BOARD.y, BOARD.width, BOARD.height, '#fdf4dc')
-  const current = rows.length
-  const first = current - 5
+/** Chaque geste descend, et se joue quand il touche la ligne. On peut donc jouer sans le son. */
+function drawSheet(pen: PixelPen, { song, answers, time, score, tolerance }: WeavingGame) {
+  pen.box(SHEET.x, SHEET.y, SHEET.width, SHEET.height, '#fdf4dc')
+  for (const lane of [1, 2]) pen.rect(getLaneX(lane) - 1, SHEET.y + 1, 1, SHEET.height - 2, '#e6d3a8')
 
-  draft.slice(Math.max(0, first), current + 3).forEach(({ pedal }, position) => {
-    const index = Math.max(0, first) + position
-    const y = BOARD.y + 5 + (index - first) * 17
-    const row = rows[index]
+  const margin = Math.round(tolerance * FALL_SPEED)
+  pen.rect(SHEET.x + 1, SHEET.line - margin, SHEET.width - 2, margin * 2 + 1, '#cfe3b4')
+  pen.rect(SHEET.x + 1, SHEET.line, SHEET.width - 2, 1, INK)
+  if (score !== null) return
 
-    if (index === current && score === null) pen.rect(BOARD.x + 2, y - 2, (BOARD.width - 4) * patience, 17, GOLD)
-    for (const side of ['left', 'right'] as const) {
-      const x = BOARD.x + (side === 'left' ? 8 : 26)
-      const color = !row ? '#43686a' : row.quality === 1 ? GREEN : row.quality > 0 ? GOLD : RED
+  song.cues.forEach(({ time: due, gesture }, index) => {
+    const answer = answers[index]
+    const x = getLaneX(LANES[gesture])
+    const y = SHEET.line - (due - time) * FALL_SPEED
 
-      pen.box(x, y, 14, 13, pedal === side ? color : '#f6e7c4')
+    if (answer) {
+      const isFresh = answer.played !== null ? time - due - answer.gap < FLASH_SECONDS : time - due < FLASH_SECONDS + answer.gap
+      const color = answer.quality === 1 ? GREEN : answer.quality > 0 ? GOLD : RED
+      if (isFresh) pen.box(x, SHEET.line - 8, 17, 17, color)
+      return
     }
+    if (y > SHEET.y + 6 && y < SHEET.y + SHEET.height - 6) drawCue(pen, gesture, { x: x + 1, y: y - 4 })
+  })
+}
+
+function getLaneX(lane: number): number {
+  return SHEET.x + 2 + lane * 18
+}
+
+/** Une flèche pour les pédales, des dents pour le peigne : on ne se fie pas qu'à la couleur. */
+function drawCue(pen: PixelPen, gesture: Gesture, { x, y }: Point) {
+  pen.box(x, y, 15, 9, COLORS[gesture])
+
+  if (gesture === 'comb') {
+    for (let tooth = 3; tooth < 13; tooth += 2) pen.rect(x + tooth, y + 2, 1, 5, INK)
+    return
+  }
+  for (let step = 0; step < 3; step++) {
+    const side = gesture === 'left' ? x + 5 + step : x + 9 - step
+    pen.rect(side, y + 4 - step, 1, step * 2 + 1, INK)
+  }
+}
+
+/** Un, deux, trois, quatre : de quoi prendre le rythme avant le premier rang. */
+function drawCount(pen: PixelPen, { time, song }: WeavingGame) {
+  const count = Math.floor(time / song.beat)
+  if (time === 0 || count >= COUNT_IN) return
+
+  pen.box(104, 48, 52, 68, '#fdf4dc')
+  DIGITS[count].split('').forEach((pixel, index) => {
+    if (pixel === '#') pen.rect(115 + (index % 3) * 10, 57 + Math.floor(index / 3) * 10, 10, 10, INK)
   })
 }
 
 function drawControls(pen: PixelPen, game: WeavingGame) {
-  drawPedal(pen, 4, game.pedal === 'left')
-  drawPedal(pen, 216, game.pedal === 'right')
+  drawPedal(pen, 4, 'left', game.pedal === 'left')
+  drawPedal(pen, 216, 'right', game.pedal === 'right')
 
-  const isDown = game.beat > 0.4
-  const isReady = game.pedal !== null && Math.abs(game.travelled - ZONE) <= game.tolerance
+  const isDown = game.beat > 0
   const top = PANEL_Y + (isDown ? 3 : 0)
-  pen.box(110, top, 100, 41 - (isDown ? 3 : 0), isReady ? GREEN : '#fdf4dc')
+  pen.box(110, top, 100, 41 - (isDown ? 3 : 0), isDown ? COLORS.comb : '#fdf4dc')
+  pen.rect(111, top + 1, 98, 4, COLORS.comb)
   pen.box(128, top + 9, 64, 5, DARK_WOOD)
   pen.box(128, top + 25, 64, 5, DARK_WOOD)
   for (let x = 132; x < 190; x += 5) pen.rect(x, top + 13, 2, 13, INK)
 }
 
-function drawPedal(pen: PixelPen, x: number, isDown: boolean) {
+function drawPedal(pen: PixelPen, x: number, side: Pedal, isDown: boolean) {
   const top = PANEL_Y + (isDown ? 5 : 0)
 
-  pen.box(x, top, 100, 41 - (isDown ? 5 : 0), isDown ? GOLD : '#fdf4dc')
-  pen.box(x + 34, top + 5, 32, 29 - (isDown ? 3 : 0), WOOD)
-  for (let y = top + 10; y < top + 28; y += 6) pen.rect(x + 38, y, 24, 2, DARK_WOOD)
+  pen.box(x, top, 100, 41 - (isDown ? 5 : 0), isDown ? COLORS[side] : '#fdf4dc')
+  pen.rect(x + 1, top + 1, 98, 4, COLORS[side])
+  pen.box(x + 34, top + 8, 32, 26 - (isDown ? 3 : 0), WOOD)
+  for (let y = top + 12; y < top + 28; y += 6) pen.rect(x + 38, y, 24, 2, DARK_WOOD)
 }

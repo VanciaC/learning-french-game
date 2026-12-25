@@ -9,6 +9,14 @@
   background: #5c3d30;
 }
 
+/* Le décor, et par-dessus ce qui bouge. */
+.room-scene {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  isolation: isolate;
+}
+
 .room-panel {
   flex: 1 1 320px;
   box-sizing: border-box;
@@ -40,13 +48,13 @@
   background: #2b2a45;
 }
 
-.room-layout-night > :first-child:not(.desk-layout),
-.room-layout-night > .desk-layout > :first-child {
+.room-layout-night .room-scene > :first-child:not(.desk-layout),
+.room-layout-night .desk-layout > :first-child {
   position: relative;
 }
 
-.room-layout-night > :first-child:not(.desk-layout)::after,
-.room-layout-night > .desk-layout > :first-child::after {
+.room-layout-night .room-scene > :first-child:not(.desk-layout)::after,
+.room-layout-night .desk-layout > :first-child::after {
   content: '';
   position: absolute;
   z-index: 2;
@@ -82,6 +90,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
+  }
+
+  .room-scene {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
   }
 
   .room-panel {

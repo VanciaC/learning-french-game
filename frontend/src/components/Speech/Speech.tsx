@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useTypewriter } from '../../hooks/useTypewriter'
+import { useSound } from '../../sound/SoundContext'
 import './Speech.css'
 
 type SpeechProps = {
@@ -8,9 +10,26 @@ type SpeechProps = {
   text: string
 }
 
+const LETTERS_PER_SYLLABLE = 6
+const VOICES = 13
+
+/** La hauteur de la voix se déduit du nom : la même personne garde toujours la même. */
+function getVoice(name: string): number {
+  const sum = [...name].reduce((total, letter) => total + letter.charCodeAt(0), 0)
+
+  return (sum % VOICES) - 8
+}
+
 /** Un personnage qui parle : son portrait s'anime tant que le texte s'écrit. Un clic affiche tout. */
 function Speech({ name, job, portrait, text }: SpeechProps) {
+  const { playEffect } = useSound()
   const { said, unsaid, isTalking, finish } = useTypewriter(text)
+
+  // Une syllabe de temps en temps, plus ou moins aiguë selon le personnage.
+  const syllable = Math.floor(said.length / LETTERS_PER_SYLLABLE)
+  useEffect(() => {
+    if (isTalking) playEffect('letter', getVoice(name) + (syllable % 3))
+  }, [syllable, isTalking, name, playEffect])
 
   return (
     <figure className={isTalking ? 'speech speech-talking' : 'speech'} onClick={finish}>

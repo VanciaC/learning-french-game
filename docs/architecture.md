@@ -60,7 +60,7 @@ backend/src/
 
 ```
 frontend/src/
-├── main.tsx        Point d'entrée : branche le routeur et l'authentification.
+├── main.tsx        Point d'entrée : branche le routeur, l'authentification et le son.
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
@@ -72,6 +72,8 @@ frontend/src/
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les onglets, ce qu'on voit sur l'étagère, les étapes de couture, le calcul des matières nécessaires et de leur prix.
 ├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et ce qu'ils partagent, et un dossier par jeu.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, les séries d'exercices, la mercerie, l'atelier, la couture.
+├── sound/          Le son : les airs, les bruitages, les volumes, et la boîte qui les joue.
+├── ambience/       Les petites animations du décor : pétales, reflets, lucioles.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```
@@ -691,7 +693,7 @@ sequenceDiagram
 Étape par étape :
 
 1. **`StepGame`** montre la difficulté, les règles et deux boutons. « M'entraîner d'abord » lance la même partie, mais sa note n'est pas envoyée.
-2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue. Avant chaque partie, il affiche un compte à rebours de trois secondes.
+2. **`MiniGameCanvas`** fait tourner le jeu. À chaque image, il donne le temps écoulé, demande le dessin et regarde si une note est arrivée. Il ne sait pas à quel jeu on joue. Avant chaque partie, il affiche un compte à rebours de trois secondes. Un jeu de rythme compte lui-même, en musique.
 3. **`CuttingGame`** contient les règles de la coupe : suivre le trait, dans le temps donné. Il ne connaît ni React ni l'API. Pour la piqûre, c'est `StitchingGame` qui prend sa place, pour le tricot `KnittingGame`, pour les boutons `ButtonsGame`, pour le repassage `IroningGame`, pour la broderie `EmbroideryGame`, pour le tissage `WeavingGame`, et rien d'autre ne change.
 4. **`CreationStepController`** vérifie que le vêtement est bien à la joueuse, sinon 404. `CompleteStepRequest` vérifie que l'étape existe et que la note est entre 0 et 100, sinon 422.
 5. **`Creation::completeStep()`** refuse une étape qui n'est pas celle à faire : 409. Sinon, elle ajoute la note.
