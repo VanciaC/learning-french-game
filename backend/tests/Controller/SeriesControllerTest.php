@@ -16,6 +16,7 @@ class SeriesControllerTest extends WebTestCase
 
     private KernelBrowser $client;
     private string $token;
+    private int $questId;
     private string $seriesUri;
 
     /** @var array<int, string> */
@@ -28,14 +29,15 @@ class SeriesControllerTest extends WebTestCase
 
         $em->createQuery('DELETE FROM '.User::class.' u')->execute();
 
-        foreach ($em->getRepository(Exercise::class)->findAll() as $exercise) {
-            $this->solutions[$exercise->getId()] = $exercise->getAnswer();
-        }
-
         $this->token = $this->createPlayer('joueuse@example.com');
 
-        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
-        $this->seriesUri = '/api/quests/'.$quests[0]['id'].'/series';
+        // La première quête est celle du pont.
+        $this->questId = $this->send('GET', '/api/courses/fr-c1/quests')[0]['id'];
+        $this->seriesUri = '/api/quests/'.$this->questId.'/series';
+
+        foreach ($this->findExercises() as $exercise) {
+            $this->solutions[$exercise->getId()] = $exercise->getAnswer();
+        }
     }
 
     public function testNoSeriesBeforeStarting(): void
@@ -179,18 +181,28 @@ class SeriesControllerTest extends WebTestCase
     public function testImportingTwiceDoesNotDuplicate(): void
     {
         $container = static::getContainer();
+        $repository = $container->get(EntityManagerInterface::class)->getRepository(Exercise::class);
+        $countBefore = $repository->count();
+
         $container->get(ExerciseImporter::class)->import();
 
-        self::assertSame(
-            count($this->solutions),
-            $container->get(EntityManagerInterface::class)->getRepository(Exercise::class)->count(),
-        );
+        self::assertSame($countBefore, $repository->count());
+    }
+
+    /**
+     * @return Exercise[]
+     */
+    private function findExercises(): array
+    {
+        return static::getContainer()->get(EntityManagerInterface::class)
+            ->getRepository(Exercise::class)
+            ->findBy(['quest' => $this->questId]);
     }
 
     private function markEveryExerciseAsSeen(): void
     {
         $em = static::getContainer()->get(EntityManagerInterface::class);
-        $exercises = $em->getRepository(Exercise::class)->findAll();
+        $exercises = $this->findExercises();
 
         $series = new Series($em->getRepository(User::class)->findOneBy([]), $exercises[0]->getQuest());
         foreach ($exercises as $exercise) {

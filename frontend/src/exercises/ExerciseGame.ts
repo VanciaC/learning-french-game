@@ -1,0 +1,29 @@
+import type { ComponentType } from 'react'
+import type { SeriesExercise } from '../types/Series'
+import type { PlaceId } from '../village/places'
+
+export type SceneProps = {
+  exercises: SeriesExercise[]
+  /** La phrase affichée, ou null avant le début et après la fin. */
+  current: SeriesExercise | null
+}
+
+/** L'habitant qui accueille la joueuse dans un lieu. */
+export type Host = {
+  name: string
+  job: string
+  portrait: string
+}
+
+/** Tout ce qui change d'un lieu à l'autre. Le reste (questions, corrections, sous) est commun. */
+export type ExerciseGame = {
+  placeId: PlaceId
+  title: string
+  host: Host
+  story: string
+  rules: string[]
+  comments: { perfect: string; good: string; hard: string }
+  /** La phrase est dite par quelqu'un : on l'affiche dans une bulle. */
+  isSpoken: boolean
+  Scene: ComponentType<SceneProps>
+}

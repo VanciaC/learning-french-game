@@ -5,6 +5,11 @@ type ExplanationProps = {
   exercise: SeriesExercise
 }
 
+/** Le dictionnaire de l'Académie d'abord. Certains mots familiers n'y sont pas : on les vérifie au CNRS. */
+function getSourceName(source: string): string {
+  return source.includes('cnrtl.fr') ? 'le Trésor de la langue française (CNRS)' : 'le dictionnaire de l’Académie française'
+}
+
 /** L'explication d'une phrase : verte si la réponse était juste, orange sinon. */
 function Explanation({ exercise }: ExplanationProps) {
   return (
@@ -12,7 +17,7 @@ function Explanation({ exercise }: ExplanationProps) {
       <p>{exercise.explanation}</p>
       {exercise.source && (
         <a href={exercise.source} target="_blank" rel="noreferrer">
-          Vérifier dans le dictionnaire de l’Académie française ↗
+          Vérifier dans {getSourceName(exercise.source)} ↗
         </a>
       )}
     </div>

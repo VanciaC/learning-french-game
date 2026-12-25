@@ -52,6 +52,7 @@ class AppFixtures extends Fixture
             [Place::Bridge, 'Les connecteurs logiques', 'Complète 6 phrases avec le bon connecteur.'],
             [Place::Gazette, 'Synthèse express', 'Rédige une synthèse de 220 à 240 mots.'],
             [Place::Stage, 'Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.'],
+            [Place::Market, 'Le mot juste', 'Trouve le mot qui manque à 6 clients du marché.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {

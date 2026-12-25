@@ -11,6 +11,7 @@ final readonly class SeriesExerciseResponse
      */
     public function __construct(
         public int $id,
+        public string $theme,
         public string $sentence,
         public array $choices,
         public bool $isNew,
@@ -29,6 +30,7 @@ final readonly class SeriesExerciseResponse
 
         return new self(
             $exercise->getId(),
+            $exercise->getTheme(),
             $exercise->getSentence(),
             $exercise->getChoices(),
             $item->isNew(),

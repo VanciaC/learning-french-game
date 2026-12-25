@@ -64,8 +64,9 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, le pont, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
+├── pages/          Les pages : le village, les exercices, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
 ├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les exercices, la boutique, l'atelier, la couture, les sous.
+├── exercises/      Ce qui change d'un lieu d'exercices à l'autre : l'habitant, l'histoire, les règles, le décor.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les onglets, ce qu'on voit sur l'étagère, les étapes de couture, le calcul des matières nécessaires et de leur prix.
@@ -273,7 +274,7 @@ Le détail du calcul et de la marche, avec un exemple complet, est dans [deplace
 
 ## Le trajet d'une requête : terminer une quête
 
-Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celle du pont se termine en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases-à-compléter).
+Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont et du marché se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases-à-compléter).
 
 ```mermaid
 sequenceDiagram
@@ -316,11 +317,13 @@ sequenceDiagram
 
 ## Le trajet d'une série : six phrases à compléter
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. On les joue par séries de six.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. On les joue par séries de six.
+
+**Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -341,7 +344,7 @@ La commande `app:exercises:import` les copie en base. Le `code` ne change jamais
 ```mermaid
 sequenceDiagram
     actor J as Joueuse
-    participant B as BridgePage
+    participant B as ExercisePage
     participant H as useSeries
     participant C as SeriesController
     participant T as SeriesStarter
@@ -362,7 +365,7 @@ sequenceDiagram
     T->>D: enregistre la série
     C-->>H: 201, la série sans les réponses
     loop pour chaque phrase
-        J->>B: choisit un connecteur
+        J->>B: choisit une réponse
         H->>C: POST /api/series/id/answers
         C->>R: record(user, series, phrase, réponse)
         R->>D: verrouille la joueuse, enregistre la réponse
@@ -377,7 +380,7 @@ sequenceDiagram
 1. **`useSeries`** demande la dernière série. Si elle n'est pas finie, la joueuse la reprend où elle s'était arrêtée.
 2. **`SeriesStarter`** vérifie que la joueuse suit le parcours et qu'elle n'a pas déjà une série en cours. Sinon, la réponse est 403 ou 409.
 3. **`ExercisePicker`** choisit six phrases, selon ce que la joueuse a déjà vu et raté.
-4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication.
+4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client.
 5. **`AnswerRecorder`** verrouille la joueuse et enregistre la réponse. Une deuxième réponse à la même phrase est refusée avec une 409.
 6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche.
 7. Après la sixième réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.

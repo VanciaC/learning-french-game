@@ -8,7 +8,9 @@ import VillagePage from './pages/VillagePage/VillagePage'
 import ShopPage from './pages/ShopPage/ShopPage'
 import WorkshopPage from './pages/WorkshopPage/WorkshopPage'
 import SewingGamePage from './pages/SewingGamePage'
-import BridgePage from './pages/BridgePage/BridgePage'
+import { BRIDGE } from './exercises/bridge'
+import { MARKET } from './exercises/market'
+import ExercisePage from './pages/ExercisePage/ExercisePage'
 
 function App() {
   const { user, signOut } = useAuth()
@@ -38,7 +40,8 @@ function App() {
             <Route path="/mercerie" element={<ShopPage />} />
             <Route path="/atelier" element={<WorkshopPage />} />
             <Route path="/atelier/creations/:id" element={<SewingGamePage />} />
-            <Route path="/pont" element={<BridgePage />} />
+            <Route path="/pont" element={<ExercisePage key="bridge" game={BRIDGE} />} />
+            <Route path="/marche" element={<ExercisePage key="market" game={MARKET} />} />
           </Route>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />

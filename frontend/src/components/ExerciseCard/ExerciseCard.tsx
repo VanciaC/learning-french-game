@@ -6,6 +6,7 @@ type ExerciseCardProps = {
   exercise: SeriesExercise
   position: number
   total: number
+  isSpoken: boolean
   busy: boolean
   onAnswer: (choice: string) => void
   onNext: () => void
@@ -18,7 +19,7 @@ function getChoiceClass(exercise: SeriesExercise, choice: string): string {
   return 'choice'
 }
 
-function ExerciseCard({ exercise, position, total, busy, onAnswer, onNext }: ExerciseCardProps) {
+function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onNext }: ExerciseCardProps) {
   const isAnswered = exercise.answer !== null
   const [before, after] = exercise.sentence.split('___')
 
@@ -26,13 +27,13 @@ function ExerciseCard({ exercise, position, total, busy, onAnswer, onNext }: Exe
     <section className="exercise">
       <p className="exercise-position">Phrase {position} sur {total}</p>
 
-      <p className="exercise-sentence">
+      <p className={isSpoken ? 'exercise-sentence exercise-spoken' : 'exercise-sentence'}>
         {before}
         {isAnswered ? <strong>{exercise.solution}</strong> : <span className="exercise-gap" role="img" aria-label="mot à trouver" />}
         {after}
       </p>
 
-      <div className="exercise-choices" role="group" aria-label="Connecteurs">
+      <div className="exercise-choices" role="group" aria-label="Réponses">
         {exercise.choices.map((choice) => (
           <button
             key={choice}

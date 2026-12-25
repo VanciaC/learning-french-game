@@ -288,6 +288,39 @@ cutting: {
 
 `GAMES` est de type `Record<SewingStep, GameInfo>` : il faut un jeu pour chaque étape. Tant qu'il en manquait, c'était un `Partial<Record<…>>`, et l'écran devait prévoir un message « arrive bientôt ». Les sept jeux existent, donc le `Partial` et le message ont disparu. Si on ajoute une étape sans écrire son jeu, TypeScript refuse de compiler.
 
+### Strategy, en version légère : un objet par lieu
+
+**Le problème.** Le pont et le marché se jouent pareil : six phrases, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+
+**L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
+
+**Comment ça marche ici.** Le contrat est le type `ExerciseGame` :
+
+```ts
+export type ExerciseGame = {
+  placeId: PlaceId
+  title: string
+  host: Host
+  story: string
+  rules: string[]
+  comments: { perfect: string; good: string; hard: string }
+  isSpoken: boolean
+  Scene: ComponentType<SceneProps>
+}
+```
+
+`BRIDGE` et `MARKET` remplissent ce contrat. La route donne le bon objet à la page :
+
+```tsx
+<Route path="/marche" element={<ExercisePage key="market" game={MARKET} />} />
+```
+
+`Scene` est la partie la plus proche d'un vrai Strategy : c'est un composant, rangé dans l'objet comme une valeur. `ExercisePage` affiche `<Scene … />` sans savoir si c'est un pont ou un marché. Les deux reçoivent les mêmes props, `SceneProps`.
+
+**Et la `key` ?** React garde l'état d'un composant quand il reste à la même place. La `key` lui dit que le pont et le marché sont deux pages différentes : en passant de l'une à l'autre, on repart de zéro.
+
+**Pour ajouter un lieu** : un fichier JSON pour les phrases, une quête dans une migration et dans les fixtures, un décor, un objet `ExerciseGame`, une route et un `path` dans `places.ts`. `ExercisePage`, `useSeries` et l'API ne changent pas. C'est le « O » de SOLID.
+
 ### Fonction pure
 
 **Le problème.** Un calcul mélangé à l'affichage est difficile à vérifier : il faut simuler un écran pour le tester.
@@ -307,12 +340,24 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 On aurait pu demander à une IA d'inventer des phrases pendant le jeu. On ne l'a pas fait, pour trois raisons :
 
 - **une erreur serait apprise.** Une phrase fausse, ou avec deux bonnes réponses, est pire que pas de phrase. Écrites à l'avance, elles peuvent être relues et corrigées ;
-- **chaque explication a une source.** Le lien mène à la page exacte du [Dictionnaire de l'Académie française](https://www.dictionnaire-academie.fr/). La joueuse peut vérifier ;
+- **chaque explication a une source.** Le lien mène à la page exacte du [Dictionnaire de l'Académie française](https://www.dictionnaire-academie.fr/), ou à celle du [Trésor de la langue française](https://www.cnrtl.fr/definition/), au CNRS. La joueuse peut vérifier ;
 - **c'est gratuit et immédiat**, et le jeu marche sans dépendre d'un autre service.
 
-Le pont a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
+Chaque lieu a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
 
 **Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : un seul trou, quatre choix différents, une explication, un thème et une source.
+
+### Deux étals au marché : l'examen et la vie de tous les jours
+
+Le marché a 180 mots : 120 sur les grands thèmes du DALF (travail, environnement, santé, médias…) et 60 du français qu'on parle entre amis (« flemme », « boulot », « poser un lapin »).
+
+**Pourquoi les séparer à l'écran ?** Un mot familier est utile dans une conversation, et maladroit dans une copie d'examen. L'étal bleu et l'étal orange montrent la différence **avant** même de répondre. Les explications le répètent, et donnent souvent le mot à écrire à l'examen.
+
+**Comment ça marche.** Les phrases familières ont le thème `everyday`. L'API renvoie le thème avec chaque phrase, et `MarketScene` envoie le client au bon étal.
+
+**D'où viennent les sources ?** On cherche d'abord dans le dictionnaire de l'Académie. Quelques mots familiers n'y sont pas, ou pas dans le bon sens : on utilise alors le Trésor de la langue française. On a vérifié le **sens**, pas seulement le mot, car « bide », « veine » ou « boîte » en ont plusieurs.
+
+L'argot très récent, comme « kiffer » ou « relou », n'est dans aucun des deux. Il est donc laissé de côté : on préfère un mot en moins à un mot sans source.
 
 ### Une série commence par ce qu'on n'a jamais vu
 
@@ -327,16 +372,16 @@ Le pont a 180 phrases, soit trente séries sans jamais revoir la même. Le tirag
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition, but… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
-- **pas deux fois le même connecteur** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
-**L'ordre de ces règles compte.** Les connecteurs répétés sont repoussés à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que son connecteur était déjà pris. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
+**L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
 
 Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `ExercisePicker` range, `ThemeAnalyzer` observe, `SeriesStarter` enregistre. Le tirage se teste donc sans base de données.
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont. Chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, 10 au marché, où l'activité est plus facile. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1285,7 +1330,7 @@ Certaines personnes demandent à leur ordinateur de limiter les animations. Le C
 
 ### Une bulle d'aide ouverte par le navigateur
 
-Les règles du pont prenaient de la place pendant l'exercice. `InfoBubble` les range derrière un bouton, avec l'attribut HTML [`popover`](https://developer.mozilla.org/fr/docs/Web/API/Popover_API) :
+Les règles prenaient de la place pendant l'exercice. `InfoBubble` les range derrière un bouton, avec l'attribut HTML [`popover`](https://developer.mozilla.org/fr/docs/Web/API/Popover_API) :
 
 ```tsx
 <button popoverTarget={id}>…</button>
@@ -1329,27 +1374,27 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock, `GarmentPricer` que les prix, `Clientele` que les clientes, `ThemeAnalyzer` que les thèmes ratés |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. De nouvelles phrases s'ajoutent dans un fichier JSON. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. De nouvelles phrases s'ajoutent dans un fichier JSON, et un nouveau lieu avec un objet `ExerciseGame`, sans modifier `ExercisePage`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
 | **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
 | **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
 
 Deux patterns sont **prévus, mais pas encore codés** :
 
-- **Strategy**, déjà utilisé pour les mini-jeux, pourra servir aussi pour les exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
+- **Strategy**, déjà utilisé pour les mini-jeux et pour l'écran des lieux, pourra servir aussi pour la **correction** des exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
 Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le navigateur pourrait jouer une note pour chaque geste du tricot, ou chaque coup de peigne, avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
 
 ## Limites connues
 
-- **Hors du pont, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
-- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque source a été ouverte, mais elle explique le connecteur, pas la phrase.
+- **Hors du pont et du marché, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque source a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Un seul lieu a des exercices.** Le pont rapporte jusqu'à 600 sous en trente séries nouvelles, puis 30 sous par jour en révisant. Les deux autres quêtes, faisables une seule fois, rapportent 270 sous.
+- **Deux lieux seulement ont des exercices.** En trente séries nouvelles, le pont rapporte jusqu'à 600 sous et le marché 300. Ensuite, réviser rapporte jusqu'à 30 et 15 sous par jour. Les deux autres quêtes, faisables une seule fois, rapportent 270 sous.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1361,7 +1406,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête sans exercices ne rapporte rien.** La contrainte unique l'interdit, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.

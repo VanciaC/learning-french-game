@@ -1,0 +1,2342 @@
+[
+    {
+        "code": "vocabulary-001",
+        "theme": "work",
+        "sentence": "L’hôpital fait face à une ___ d’infirmiers : quarante postes restent vides.",
+        "answer": "pénurie",
+        "distractors": [
+            "profusion",
+            "affluence",
+            "multitude"
+        ],
+        "explanation": "Une « pénurie » est un manque grave de ce dont on a besoin. On dit « faire face à une pénurie de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1420"
+    },
+    {
+        "code": "vocabulary-002",
+        "theme": "work",
+        "sentence": "Comptable pendant dix ans, il a choisi la ___ : il est devenu boulanger.",
+        "answer": "reconversion",
+        "distractors": [
+            "récession",
+            "restitution",
+            "rétrogradation"
+        ],
+        "explanation": "La « reconversion » professionnelle, c’est changer de métier après s’être formé à un autre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0961"
+    },
+    {
+        "code": "vocabulary-003",
+        "theme": "work",
+        "sentence": "Les contrats courts maintiennent les jeunes dans des emplois ___.",
+        "answer": "précaires",
+        "distractors": [
+            "pérennes",
+            "prestigieux",
+            "lucratifs"
+        ],
+        "explanation": "« Précaire » se dit de ce qui n’offre aucune garantie de durée. Le contraire est « stable » ou « pérenne ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3873"
+    },
+    {
+        "code": "vocabulary-004",
+        "theme": "work",
+        "sentence": "Le télétravail l’aide à ___ vie de famille et carrière.",
+        "answer": "concilier",
+        "distractors": [
+            "évincer",
+            "congédier",
+            "trancher"
+        ],
+        "explanation": "« Concilier » deux choses, c’est réussir à les faire aller ensemble.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3398"
+    },
+    {
+        "code": "vocabulary-005",
+        "theme": "work",
+        "sentence": "Elle a changé de métier pour ___ enfin dans ce qu’elle fait.",
+        "answer": "s’épanouir",
+        "distractors": [
+            "s’évanouir",
+            "s’estomper",
+            "s’apitoyer"
+        ],
+        "explanation": "« S’épanouir », c’est se sentir bien et développer ses qualités. On parle d’« épanouissement au travail ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2106"
+    },
+    {
+        "code": "vocabulary-006",
+        "theme": "work",
+        "sentence": "À force de travailler soixante heures par semaine, il souffre de ___.",
+        "answer": "surmenage",
+        "distractors": [
+            "désœuvrement",
+            "laxisme",
+            "favoritisme"
+        ],
+        "explanation": "Le « surmenage » est l’état de quelqu’un qui s’est trop fatigué, souvent par excès de travail.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3657"
+    },
+    {
+        "code": "vocabulary-007",
+        "theme": "work",
+        "sentence": "Les salariés réclament une ___ à la hauteur de leurs efforts.",
+        "answer": "rémunération",
+        "distractors": [
+            "réprimande",
+            "sanction",
+            "pénalité"
+        ],
+        "explanation": "La « rémunération » est l’argent reçu pour un travail. Attention à l’ordre des lettres : on écrit bien « rému- ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1658"
+    },
+    {
+        "code": "vocabulary-008",
+        "theme": "work",
+        "sentence": "L’usine ferme : l’entreprise va ___ deux cents personnes.",
+        "answer": "licencier",
+        "distractors": [
+            "recruter",
+            "promouvoir",
+            "héberger"
+        ],
+        "explanation": "« Licencier » quelqu’un, c’est mettre fin à son contrat de travail.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0755"
+    },
+    {
+        "code": "vocabulary-009",
+        "theme": "work",
+        "sentence": "Toujours à l’heure, jamais absent : c’est un employé ___.",
+        "answer": "assidu",
+        "distractors": [
+            "négligent",
+            "volage",
+            "oisif"
+        ],
+        "explanation": "« Assidu » se dit d’une personne régulière et appliquée. Le nom est « assiduité ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2838"
+    },
+    {
+        "code": "vocabulary-010",
+        "theme": "work",
+        "sentence": "Une formation lui a permis d’acquérir de nouvelles ___ en informatique.",
+        "answer": "compétences",
+        "distractors": [
+            "réticences",
+            "déficiences",
+            "échéances"
+        ],
+        "explanation": "On « acquiert des compétences » : c’est l’expression à retenir pour parler de formation.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3231"
+    },
+    {
+        "code": "vocabulary-011",
+        "theme": "work",
+        "sentence": "Épuisée, elle a préféré ___ plutôt que d’attendre un renvoi.",
+        "answer": "démissionner",
+        "distractors": [
+            "récidiver",
+            "triompher",
+            "emménager"
+        ],
+        "explanation": "« Démissionner », c’est quitter son poste de sa propre volonté. Si c’est l’employeur qui décide, c’est un licenciement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1243"
+    },
+    {
+        "code": "vocabulary-012",
+        "theme": "work",
+        "sentence": "Un bon responsable sait ___ certaines tâches à son équipe.",
+        "answer": "déléguer",
+        "distractors": [
+            "dérober",
+            "soustraire",
+            "reprocher"
+        ],
+        "explanation": "« Déléguer » une tâche, c’est la confier à quelqu’un d’autre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1023"
+    },
+    {
+        "code": "vocabulary-013",
+        "theme": "work",
+        "sentence": "Le dossier doit être rendu vendredi : l’___ approche.",
+        "answer": "échéance",
+        "distractors": [
+            "enseigne",
+            "ébauche",
+            "éclaircie"
+        ],
+        "explanation": "L’« échéance » est la date à laquelle quelque chose doit être fait ou payé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0174"
+    },
+    {
+        "code": "vocabulary-014",
+        "theme": "work",
+        "sentence": "De plus en plus d’entreprises l’adoptent : le télétravail est en plein ___.",
+        "answer": "essor",
+        "distractors": [
+            "déclin",
+            "échec",
+            "recul"
+        ],
+        "explanation": "« En plein essor » se dit de ce qui se développe vite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2680"
+    },
+    {
+        "code": "vocabulary-015",
+        "theme": "environment",
+        "sentence": "Notre consommation conduit à l’___ des ressources naturelles.",
+        "answer": "épuisement",
+        "distractors": [
+            "éclosion",
+            "apaisement",
+            "enrichissement"
+        ],
+        "explanation": "L’« épuisement » des ressources, c’est le moment où il n’en reste plus.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2365"
+    },
+    {
+        "code": "vocabulary-016",
+        "theme": "environment",
+        "sentence": "Il est urgent de ___ les forêts avant qu’il ne soit trop tard.",
+        "answer": "préserver",
+        "distractors": [
+            "piller",
+            "défricher",
+            "saccager"
+        ],
+        "explanation": "« Préserver », c’est protéger d’un dommage. On dit « préserver l’environnement ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4150"
+    },
+    {
+        "code": "vocabulary-017",
+        "theme": "environment",
+        "sentence": "Le soleil et le vent sont des énergies ___.",
+        "answer": "renouvelables",
+        "distractors": [
+            "épuisables",
+            "fossiles",
+            "périssables"
+        ],
+        "explanation": "Une énergie « renouvelable » ne s’épuise pas quand on l’utilise. Le pétrole, lui, est une énergie fossile.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1757"
+    },
+    {
+        "code": "vocabulary-018",
+        "theme": "environment",
+        "sentence": "Les pesticides ont des effets ___ sur les abeilles : elles meurent par milliers.",
+        "answer": "néfastes",
+        "distractors": [
+            "salutaires",
+            "bénéfiques",
+            "anodins"
+        ],
+        "explanation": "« Néfaste » veut dire « qui fait beaucoup de mal ». Le contraire est « bénéfique ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0214"
+    },
+    {
+        "code": "vocabulary-019",
+        "theme": "environment",
+        "sentence": "Il n’a pas plu depuis trois mois : la ___ menace les récoltes.",
+        "answer": "sécheresse",
+        "distractors": [
+            "crue",
+            "tempête",
+            "marée"
+        ],
+        "explanation": "La « sécheresse » est un long manque de pluie. On écrit aussi « sècheresse » depuis 1990.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0970"
+    },
+    {
+        "code": "vocabulary-020",
+        "theme": "environment",
+        "sentence": "Jeter un tiers de la nourriture produite, quel ___ !",
+        "answer": "gaspillage",
+        "distractors": [
+            "rendement",
+            "bénéfice",
+            "partage"
+        ],
+        "explanation": "Le « gaspillage », c’est dépenser ou jeter sans utilité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0304"
+    },
+    {
+        "code": "vocabulary-021",
+        "theme": "environment",
+        "sentence": "Pour ralentir le réchauffement, il faut réduire nos ___ de gaz à effet de serre.",
+        "answer": "émissions",
+        "distractors": [
+            "admissions",
+            "omissions",
+            "permissions"
+        ],
+        "explanation": "Les « émissions » sont ce qu’on rejette dans l’air. On les réduit, ou on les limite.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1047"
+    },
+    {
+        "code": "vocabulary-022",
+        "theme": "environment",
+        "sentence": "La destruction de leur habitat condamne de nombreuses ___ animales.",
+        "answer": "espèces",
+        "distractors": [
+            "espérances",
+            "épices",
+            "esquisses"
+        ],
+        "explanation": "Une « espèce » regroupe des êtres vivants semblables. On parle d’« espèces menacées ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2626"
+    },
+    {
+        "code": "vocabulary-023",
+        "theme": "environment",
+        "sentence": "Les rejets de cette usine sont ___ à la santé des riverains.",
+        "answer": "nuisibles",
+        "distractors": [
+            "propices",
+            "favorables",
+            "indispensables"
+        ],
+        "explanation": "« Nuisible à » veut dire « qui fait du tort à ». Le verbe est « nuire à ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0802"
+    },
+    {
+        "code": "vocabulary-024",
+        "theme": "environment",
+        "sentence": "Le gouvernement cherche à ___ la pollution de l’air dans les grandes villes.",
+        "answer": "endiguer",
+        "distractors": [
+            "attiser",
+            "aggraver",
+            "encourager"
+        ],
+        "explanation": "« Endiguer » veut dire « contenir », comme une digue arrête l’eau. On endigue une crise ou une épidémie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1444"
+    },
+    {
+        "code": "vocabulary-025",
+        "theme": "environment",
+        "sentence": "Le ___ des déchets commence dans la cuisine : le verre d’un côté, le papier de l’autre.",
+        "answer": "tri",
+        "distractors": [
+            "troc",
+            "trait",
+            "tir"
+        ],
+        "explanation": "Le « tri » consiste à séparer les choses par catégorie. Le verbe est « trier ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T2148"
+    },
+    {
+        "code": "vocabulary-026",
+        "theme": "environment",
+        "sentence": "Consommer moins et mieux : c’est tout le sens de la ___ énergétique.",
+        "answer": "sobriété",
+        "distractors": [
+            "voracité",
+            "satiété",
+            "notoriété"
+        ],
+        "explanation": "La « sobriété » est la qualité de celui qui se contente de peu. Le mot revient beaucoup dans les débats sur l’énergie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1871"
+    },
+    {
+        "code": "vocabulary-027",
+        "theme": "environment",
+        "sentence": "La fonte des glaces entraîne de profonds ___ dans toute la région.",
+        "answer": "bouleversements",
+        "distractors": [
+            "divertissements",
+            "remerciements",
+            "applaudissements"
+        ],
+        "explanation": "Un « bouleversement » est un changement brutal et profond.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1770"
+    },
+    {
+        "code": "vocabulary-028",
+        "theme": "environment",
+        "sentence": "Une fois l’espèce disparue, les dégâts sont ___ : on ne peut pas revenir en arrière.",
+        "answer": "irréversibles",
+        "distractors": [
+            "irréprochables",
+            "irrésistibles",
+            "éphémères"
+        ],
+        "explanation": "« Irréversible » se dit de ce qui ne peut pas revenir à son état d’avant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I2105"
+    },
+    {
+        "code": "vocabulary-029",
+        "theme": "education",
+        "sentence": "Il a manqué deux mois d’école et doit combler ses ___.",
+        "answer": "lacunes",
+        "distractors": [
+            "aptitudes",
+            "qualités",
+            "louanges"
+        ],
+        "explanation": "Une « lacune » est quelque chose qui manque dans ce qu’on sait. On « comble ses lacunes ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0086"
+    },
+    {
+        "code": "vocabulary-030",
+        "theme": "education",
+        "sentence": "Un élève sur dix manque les cours chaque semaine : l’___ inquiète les enseignants.",
+        "answer": "absentéisme",
+        "distractors": [
+            "assiduité",
+            "engouement",
+            "érudition"
+        ],
+        "explanation": "L’« absentéisme » est le fait d’être souvent absent, à l’école ou au travail.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0159"
+    },
+    {
+        "code": "vocabulary-031",
+        "theme": "education",
+        "sentence": "Les parents cherchent à ___ à leurs enfants le respect des autres.",
+        "answer": "inculquer",
+        "distractors": [
+            "extorquer",
+            "dissimuler",
+            "interdire"
+        ],
+        "explanation": "« Inculquer » une valeur à quelqu’un, c’est la faire entrer durablement dans son esprit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0823"
+    },
+    {
+        "code": "vocabulary-032",
+        "theme": "education",
+        "sentence": "L’école gratuite devait réduire les ___ entre riches et pauvres.",
+        "answer": "inégalités",
+        "distractors": [
+            "similitudes",
+            "affinités",
+            "équivalences"
+        ],
+        "explanation": "On « réduit » ou on « creuse » les inégalités : deux verbes utiles pour un essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1042"
+    },
+    {
+        "code": "vocabulary-033",
+        "theme": "education",
+        "sentence": "À dix ans, elle fait ses devoirs toute seule : elle est très ___.",
+        "answer": "autonome",
+        "distractors": [
+            "dépendante",
+            "capricieuse",
+            "influençable"
+        ],
+        "explanation": "« Autonome » se dit d’une personne qui se débrouille sans l’aide des autres.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3280"
+    },
+    {
+        "code": "vocabulary-034",
+        "theme": "education",
+        "sentence": "Ce professeur explique tout avec clarté : c’est un excellent ___.",
+        "answer": "pédagogue",
+        "distractors": [
+            "démagogue",
+            "cancre",
+            "détracteur"
+        ],
+        "explanation": "Un bon « pédagogue » sait enseigner. Un « démagogue », lui, flatte les gens pour leur plaire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1160"
+    },
+    {
+        "code": "vocabulary-035",
+        "theme": "education",
+        "sentence": "Le soutien des parents favorise la ___ scolaire.",
+        "answer": "réussite",
+        "distractors": [
+            "défaite",
+            "paresse",
+            "faillite"
+        ],
+        "explanation": "On dit « la réussite scolaire ». Son contraire est « l’échec scolaire ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2338"
+    },
+    {
+        "code": "vocabulary-036",
+        "theme": "education",
+        "sentence": "Il a lu des milliers d’ouvrages : c’est un véritable ___.",
+        "answer": "érudit",
+        "distractors": [
+            "ignorant",
+            "profane",
+            "illettré"
+        ],
+        "explanation": "Un « érudit » a des connaissances très approfondies. Le nom est « érudition ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2520"
+    },
+    {
+        "code": "vocabulary-037",
+        "theme": "education",
+        "sentence": "Elle a appris ce poème ___, sans oublier une virgule.",
+        "answer": "par cœur",
+        "distractors": [
+            "de justesse",
+            "en vain",
+            "à tort"
+        ],
+        "explanation": "Apprendre « par cœur », c’est pouvoir réciter de mémoire, mot pour mot.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2813"
+    },
+    {
+        "code": "vocabulary-038",
+        "theme": "education",
+        "sentence": "Travailler en groupe crée une saine ___ : chacun veut progresser.",
+        "answer": "émulation",
+        "distractors": [
+            "animosité",
+            "torpeur",
+            "indifférence"
+        ],
+        "explanation": "L’« émulation » donne envie de faire aussi bien que les autres, ou mieux, sans hostilité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1229"
+    },
+    {
+        "code": "vocabulary-039",
+        "theme": "education",
+        "sentence": "Enseigner, pour elle, c’est bien plus qu’un métier : c’est une ___.",
+        "answer": "vocation",
+        "distractors": [
+            "corvée",
+            "punition",
+            "supercherie"
+        ],
+        "explanation": "Une « vocation » est une attirance profonde pour un métier ou une activité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1066"
+    },
+    {
+        "code": "vocabulary-040",
+        "theme": "education",
+        "sentence": "Il faut du temps pour ___ autant de notions nouvelles.",
+        "answer": "assimiler",
+        "distractors": [
+            "dissiper",
+            "abroger",
+            "escamoter"
+        ],
+        "explanation": "« Assimiler » une notion, c’est la comprendre et la faire sienne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2856"
+    },
+    {
+        "code": "vocabulary-041",
+        "theme": "health",
+        "sentence": "Mieux vaut éviter la maladie que la soigner : tout est question de ___.",
+        "answer": "prévention",
+        "distractors": [
+            "rémission",
+            "contagion",
+            "guérison"
+        ],
+        "explanation": "La « prévention » regroupe tout ce qu’on fait pour empêcher un mal d’arriver.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4262"
+    },
+    {
+        "code": "vocabulary-042",
+        "theme": "health",
+        "sentence": "Cet examen permet de ___ la maladie avant les premiers symptômes.",
+        "answer": "dépister",
+        "distractors": [
+            "propager",
+            "contracter",
+            "transmettre"
+        ],
+        "explanation": "« Dépister » une maladie, c’est la chercher et la découvrir tôt. Le nom est « dépistage ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1498"
+    },
+    {
+        "code": "vocabulary-043",
+        "theme": "health",
+        "sentence": "Le sommeil est souvent le meilleur ___ contre la fatigue.",
+        "answer": "remède",
+        "distractors": [
+            "symptôme",
+            "poison",
+            "présage"
+        ],
+        "explanation": "Un « remède » soigne ou soulage. On dit « un remède contre » ou « un remède à ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1557"
+    },
+    {
+        "code": "vocabulary-044",
+        "theme": "health",
+        "sentence": "Assis toute la journée, il mène une vie trop ___.",
+        "answer": "sédentaire",
+        "distractors": [
+            "trépidante",
+            "sportive",
+            "nomade"
+        ],
+        "explanation": "« Sédentaire » se dit de quelqu’un qui bouge peu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1025"
+    },
+    {
+        "code": "vocabulary-045",
+        "theme": "health",
+        "sentence": "Il ne peut plus passer une heure sans téléphone : c’est une vraie ___.",
+        "answer": "dépendance",
+        "distractors": [
+            "délivrance",
+            "réticence",
+            "aisance"
+        ],
+        "explanation": "La « dépendance » est l’impossibilité de se passer de quelque chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1464"
+    },
+    {
+        "code": "vocabulary-046",
+        "theme": "health",
+        "sentence": "Après son opération, il lui a fallu un mois pour ___.",
+        "answer": "se rétablir",
+        "distractors": [
+            "se détériorer",
+            "se raviser",
+            "se blesser"
+        ],
+        "explanation": "« Se rétablir », c’est retrouver la santé. On souhaite à un malade « un prompt rétablissement ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2178"
+    },
+    {
+        "code": "vocabulary-047",
+        "theme": "health",
+        "sentence": "On ne compte plus les ___ de la marche : meilleur sommeil, moins de stress.",
+        "answer": "bienfaits",
+        "distractors": [
+            "méfaits",
+            "dégâts",
+            "forfaits"
+        ],
+        "explanation": "Les « bienfaits » sont les effets positifs. Les « méfaits » sont les effets nuisibles.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1043"
+    },
+    {
+        "code": "vocabulary-048",
+        "theme": "health",
+        "sentence": "On fait venir des remplaçants pour ___ le manque de médecins.",
+        "answer": "pallier",
+        "distractors": [
+            "aggraver",
+            "creuser",
+            "accroître"
+        ],
+        "explanation": "« Pallier » un problème, c’est lui trouver une solution provisoire. Il se construit sans « à » : « pallier un manque ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0188"
+    },
+    {
+        "code": "vocabulary-049",
+        "theme": "health",
+        "sentence": "La grippe est très ___ : toute la classe l’a attrapée.",
+        "answer": "contagieuse",
+        "distractors": [
+            "salutaire",
+            "innée",
+            "héréditaire"
+        ],
+        "explanation": "« Contagieux » se dit d’une maladie qui se transmet d’une personne à l’autre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3799"
+    },
+    {
+        "code": "vocabulary-050",
+        "theme": "health",
+        "sentence": "En un siècle, l’___ de vie a beaucoup augmenté.",
+        "answer": "espérance",
+        "distractors": [
+            "échéance",
+            "éloquence",
+            "inadvertance"
+        ],
+        "explanation": "L’« espérance de vie » est la durée moyenne de la vie dans une population.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2627"
+    },
+    {
+        "code": "vocabulary-051",
+        "theme": "health",
+        "sentence": "Ce médicament ne guérit pas, mais il peut ___ la douleur.",
+        "answer": "atténuer",
+        "distractors": [
+            "raviver",
+            "exacerber",
+            "infliger"
+        ],
+        "explanation": "« Atténuer », c’est rendre moins fort. « Exacerber » veut dire le contraire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3047"
+    },
+    {
+        "code": "vocabulary-052",
+        "theme": "health",
+        "sentence": "La voiture est détruite, mais la conductrice est sortie ___ de l’accident.",
+        "answer": "indemne",
+        "distractors": [
+            "meurtrie",
+            "inerte",
+            "coupable"
+        ],
+        "explanation": "« Indemne » veut dire « sans blessure ». On dit « sortir indemne d’un accident ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0869"
+    },
+    {
+        "code": "vocabulary-053",
+        "theme": "digital",
+        "sentence": "Avant de publier, un journaliste doit ___ ses informations auprès de plusieurs sources.",
+        "answer": "recouper",
+        "distractors": [
+            "camoufler",
+            "falsifier",
+            "ignorer"
+        ],
+        "explanation": "« Recouper » des informations, c’est les vérifier en les comparant à d’autres.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0975"
+    },
+    {
+        "code": "vocabulary-054",
+        "theme": "digital",
+        "sentence": "Personne n’a vérifié cette histoire : ce n’est qu’une ___.",
+        "answer": "rumeur",
+        "distractors": [
+            "preuve",
+            "certitude",
+            "évidence"
+        ],
+        "explanation": "Une « rumeur » est une nouvelle qui circule sans qu’on sache si elle est vraie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3209"
+    },
+    {
+        "code": "vocabulary-055",
+        "theme": "digital",
+        "sentence": "Ce site cite toutes ses sources : il est parfaitement ___.",
+        "answer": "fiable",
+        "distractors": [
+            "douteux",
+            "mensonger",
+            "trompeur"
+        ],
+        "explanation": "« Fiable » se dit de ce à quoi on peut faire confiance. Le nom est « fiabilité ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0636"
+    },
+    {
+        "code": "vocabulary-056",
+        "theme": "digital",
+        "sentence": "Sur les réseaux, une fausse nouvelle peut ___ en quelques minutes.",
+        "answer": "se propager",
+        "distractors": [
+            "se repentir",
+            "s’assagir",
+            "se recueillir"
+        ],
+        "explanation": "« Se propager », c’est se répandre, comme un feu ou une maladie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4602"
+    },
+    {
+        "code": "vocabulary-057",
+        "theme": "digital",
+        "sentence": "Au bout de trois ans, ce téléphone est déjà ___ : plus aucune application ne fonctionne.",
+        "answer": "obsolète",
+        "distractors": [
+            "inédit",
+            "performant",
+            "novateur"
+        ],
+        "explanation": "« Obsolète » se dit de ce qui est dépassé. On parle d’« obsolescence programmée ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0088"
+    },
+    {
+        "code": "vocabulary-058",
+        "theme": "digital",
+        "sentence": "Diffuser volontairement de fausses nouvelles, c’est de la ___.",
+        "answer": "désinformation",
+        "distractors": [
+            "vulgarisation",
+            "transparence",
+            "pédagogie"
+        ],
+        "explanation": "La « désinformation » cherche à tromper le public en déformant les faits.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1911"
+    },
+    {
+        "code": "vocabulary-059",
+        "theme": "digital",
+        "sentence": "Cette application lit tous vos messages : elle est vraiment ___.",
+        "answer": "indiscrète",
+        "distractors": [
+            "pudique",
+            "altruiste",
+            "courtoise"
+        ],
+        "explanation": "« Indiscret » se dit de celui qui cherche à savoir ce qui ne le regarde pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0944"
+    },
+    {
+        "code": "vocabulary-060",
+        "theme": "digital",
+        "sentence": "Caché derrière l’___ d’un pseudonyme, il insulte tout le monde.",
+        "answer": "anonymat",
+        "distractors": [
+            "honnêteté",
+            "innocence",
+            "amabilité"
+        ],
+        "explanation": "L’« anonymat » est l’état de quelqu’un dont on ignore le nom.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1866"
+    },
+    {
+        "code": "vocabulary-061",
+        "theme": "digital",
+        "sentence": "Le ___ se creuse entre ceux qui maîtrisent l’informatique et les autres.",
+        "answer": "fossé",
+        "distractors": [
+            "pont",
+            "lien",
+            "pacte"
+        ],
+        "explanation": "Au sens figuré, un « fossé » sépare deux groupes. « Le fossé se creuse » veut dire que l’écart grandit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1335"
+    },
+    {
+        "code": "vocabulary-062",
+        "theme": "digital",
+        "sentence": "Interdire ce livre à cause de ses idées, c’est de la ___.",
+        "answer": "censure",
+        "distractors": [
+            "clémence",
+            "tolérance",
+            "largesse"
+        ],
+        "explanation": "La « censure » interdit ou contrôle ce qui est publié.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1295"
+    },
+    {
+        "code": "vocabulary-063",
+        "theme": "digital",
+        "sentence": "Avec cent courriels par jour, nous sommes ___ d’informations.",
+        "answer": "submergés",
+        "distractors": [
+            "privés",
+            "dépourvus",
+            "sevrés"
+        ],
+        "explanation": "« Submergé » veut dire « recouvert d’eau », puis, au sens figuré, « dépassé par une trop grande quantité ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3157"
+    },
+    {
+        "code": "vocabulary-064",
+        "theme": "digital",
+        "sentence": "Cette émission sait ___ la science : même les enfants comprennent.",
+        "answer": "vulgariser",
+        "distractors": [
+            "obscurcir",
+            "embrouiller",
+            "discréditer"
+        ],
+        "explanation": "« Vulgariser », c’est rendre un savoir accessible à tous. Rien à voir avec la vulgarité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1290"
+    },
+    {
+        "code": "vocabulary-065",
+        "theme": "digital",
+        "sentence": "Ne crois pas tout ce que tu lis : garde ton esprit ___.",
+        "answer": "critique",
+        "distractors": [
+            "crédule",
+            "étroit",
+            "naïf"
+        ],
+        "explanation": "Avoir l’« esprit critique », c’est examiner une idée avant de l’accepter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5018"
+    },
+    {
+        "code": "vocabulary-066",
+        "theme": "digital",
+        "sentence": "Le site n’a pas le droit de ___ vos données personnelles.",
+        "answer": "divulguer",
+        "distractors": [
+            "protéger",
+            "chiffrer",
+            "sécuriser"
+        ],
+        "explanation": "« Divulguer », c’est rendre public ce qui devait rester secret.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2876"
+    },
+    {
+        "code": "vocabulary-067",
+        "theme": "society",
+        "sentence": "Les voisins gardent les enfants les uns des autres : c’est une belle preuve d’___.",
+        "answer": "entraide",
+        "distractors": [
+            "hostilité",
+            "indifférence",
+            "égoïsme"
+        ],
+        "explanation": "L’« entraide » est l’aide qu’on se donne les uns aux autres.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1904"
+    },
+    {
+        "code": "vocabulary-068",
+        "theme": "society",
+        "sentence": "Trois générations sous le même toit : la ___ n’est pas toujours facile.",
+        "answer": "cohabitation",
+        "distractors": [
+            "dispersion",
+            "solitude",
+            "rupture"
+        ],
+        "explanation": "La « cohabitation » est le fait de vivre dans le même logement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2842"
+    },
+    {
+        "code": "vocabulary-069",
+        "theme": "society",
+        "sentence": "Voyager aide à se débarrasser de ses ___ sur les autres.",
+        "answer": "préjugés",
+        "distractors": [
+            "certificats",
+            "horaires",
+            "bagages"
+        ],
+        "explanation": "Un « préjugé » est une opinion qu’on a avant de connaître. On « lutte contre les préjugés ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4028"
+    },
+    {
+        "code": "vocabulary-070",
+        "theme": "society",
+        "sentence": "Refuser un logement à quelqu’un à cause de son nom, c’est de la ___.",
+        "answer": "discrimination",
+        "distractors": [
+            "courtoisie",
+            "galanterie",
+            "bienveillance"
+        ],
+        "explanation": "La « discrimination » consiste à traiter moins bien une personne ou un groupe.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2674"
+    },
+    {
+        "code": "vocabulary-071",
+        "theme": "society",
+        "sentence": "Elle travaille sans être payée dans une association : elle est ___.",
+        "answer": "bénévole",
+        "distractors": [
+            "salariée",
+            "mercenaire",
+            "rentière"
+        ],
+        "explanation": "Un « bénévole » aide gratuitement. Le nom est « bénévolat ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0832"
+    },
+    {
+        "code": "vocabulary-072",
+        "theme": "society",
+        "sentence": "Beaucoup de personnes âgées souffrent de l’___ : elles ne parlent à personne.",
+        "answer": "isolement",
+        "distractors": [
+            "affluence",
+            "hospitalité",
+            "entente"
+        ],
+        "explanation": "L’« isolement » est l’état d’une personne coupée des autres.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I2174"
+    },
+    {
+        "code": "vocabulary-073",
+        "theme": "society",
+        "sentence": "Crier dans le train, jeter ses papiers par terre : ces ___ agacent tout le monde.",
+        "answer": "incivilités",
+        "distractors": [
+            "politesses",
+            "prévenances",
+            "cérémonies"
+        ],
+        "explanation": "Une « incivilité » est un manque de respect envers les autres dans la vie en société.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0677"
+    },
+    {
+        "code": "vocabulary-074",
+        "theme": "society",
+        "sentence": "Les manifestants continuent de ___ leurs droits.",
+        "answer": "revendiquer",
+        "distractors": [
+            "brader",
+            "bafouer",
+            "renier"
+        ],
+        "explanation": "« Revendiquer » un droit, c’est le réclamer avec force. Le nom est « revendication ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2373"
+    },
+    {
+        "code": "vocabulary-075",
+        "theme": "society",
+        "sentence": "Le droit de vote a marqué une étape dans l’___ des femmes.",
+        "answer": "émancipation",
+        "distractors": [
+            "exclusion",
+            "asservissement",
+            "effacement"
+        ],
+        "explanation": "L’« émancipation » est le fait de se libérer d’une autorité ou d’une domination.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0843"
+    },
+    {
+        "code": "vocabulary-076",
+        "theme": "society",
+        "sentence": "Autrefois, divorcer faisait scandale : les ___ ont bien changé.",
+        "answer": "mœurs",
+        "distractors": [
+            "meubles",
+            "monnaies",
+            "saisons"
+        ],
+        "explanation": "Les « mœurs » sont les habitudes de vie d’une société. Le mot est toujours au pluriel.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2484"
+    },
+    {
+        "code": "vocabulary-077",
+        "theme": "society",
+        "sentence": "Apprendre la langue aide à ___ dans un nouveau pays.",
+        "answer": "s’intégrer",
+        "distractors": [
+            "s’exclure",
+            "s’isoler",
+            "s’effacer"
+        ],
+        "explanation": "« S’intégrer », c’est trouver sa place dans un groupe ou dans un pays.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1596"
+    },
+    {
+        "code": "vocabulary-078",
+        "theme": "society",
+        "sentence": "Vivre ensemble demande de la ___ : chacun a ses habitudes.",
+        "answer": "tolérance",
+        "distractors": [
+            "rancune",
+            "méfiance",
+            "froideur"
+        ],
+        "explanation": "La « tolérance », c’est accepter que les autres pensent ou vivent autrement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1357"
+    },
+    {
+        "code": "vocabulary-079",
+        "theme": "society",
+        "sentence": "Cette aide est réservée aux familles ___, qui n’arrivent plus à payer leur loyer.",
+        "answer": "défavorisées",
+        "distractors": [
+            "aisées",
+            "fortunées",
+            "illustres"
+        ],
+        "explanation": "« Défavorisé » se dit de ceux qui ont moins de chances ou de moyens. C’est plus neutre que « pauvre ».",
+        "source": "https://www.cnrtl.fr/definition/d%C3%A9favoris%C3%A9"
+    },
+    {
+        "code": "vocabulary-080",
+        "theme": "society",
+        "sentence": "Près de la moitié des électeurs ne se sont pas déplacés pour le ___.",
+        "answer": "scrutin",
+        "distractors": [
+            "butin",
+            "festin",
+            "gratin"
+        ],
+        "explanation": "Un « scrutin » est un vote. Ne pas y aller, c’est s’abstenir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0928"
+    },
+    {
+        "code": "vocabulary-081",
+        "theme": "economy",
+        "sentence": "Les prix montent plus vite que les salaires : notre ___ baisse.",
+        "answer": "pouvoir d’achat",
+        "distractors": [
+            "état d’esprit",
+            "compte rendu",
+            "point de vue"
+        ],
+        "explanation": "Le « pouvoir d’achat » est ce qu’on peut acheter avec ce qu’on gagne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0370"
+    },
+    {
+        "code": "vocabulary-082",
+        "theme": "economy",
+        "sentence": "Le pain, l’essence, les loyers : l’___ touche tous les prix.",
+        "answer": "inflation",
+        "distractors": [
+            "épargne",
+            "aubaine",
+            "accalmie"
+        ],
+        "explanation": "L’« inflation » est une hausse générale des prix.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1195"
+    },
+    {
+        "code": "vocabulary-083",
+        "theme": "economy",
+        "sentence": "Il a dû ___ sur vingt ans pour acheter son appartement.",
+        "answer": "s’endetter",
+        "distractors": [
+            "s’enrichir",
+            "s’abstenir",
+            "s’esquiver"
+        ],
+        "explanation": "« S’endetter », c’est emprunter de l’argent qu’il faudra rendre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1437"
+    },
+    {
+        "code": "vocabulary-084",
+        "theme": "economy",
+        "sentence": "Sans la ___ de la mairie, le théâtre fermerait.",
+        "answer": "subvention",
+        "distractors": [
+            "facture",
+            "dette",
+            "amende"
+        ],
+        "explanation": "Une « subvention » est une aide en argent, versée souvent par l’État ou une collectivité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3221"
+    },
+    {
+        "code": "vocabulary-085",
+        "theme": "economy",
+        "sentence": "Le magasin perd de l’argent chaque mois : il n’est plus ___.",
+        "answer": "rentable",
+        "distractors": [
+            "déficitaire",
+            "endetté",
+            "redevable"
+        ],
+        "explanation": "« Rentable » se dit de ce qui rapporte plus que ce que cela coûte.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1768"
+    },
+    {
+        "code": "vocabulary-086",
+        "theme": "economy",
+        "sentence": "Incapable de payer ses fournisseurs, l’entreprise a fait ___.",
+        "answer": "faillite",
+        "distractors": [
+            "fortune",
+            "recette",
+            "fureur"
+        ],
+        "explanation": "« Faire faillite », c’est ne plus pouvoir payer ses dettes. « Faire fureur » veut dire avoir un énorme succès.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0106"
+    },
+    {
+        "code": "vocabulary-087",
+        "theme": "economy",
+        "sentence": "Un billet d’avion à trente euros, quelle ___ !",
+        "answer": "aubaine",
+        "distractors": [
+            "déconvenue",
+            "corvée",
+            "calamité"
+        ],
+        "explanation": "Une « aubaine » est un avantage qu’on n’attendait pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3096"
+    },
+    {
+        "code": "vocabulary-088",
+        "theme": "economy",
+        "sentence": "Elle met cinquante euros de côté chaque mois : elle aime ___.",
+        "answer": "épargner",
+        "distractors": [
+            "dilapider",
+            "gaspiller",
+            "prodiguer"
+        ],
+        "explanation": "« Épargner », c’est garder une partie de son argent. « Dilapider » veut dire tout dépenser follement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2112"
+    },
+    {
+        "code": "vocabulary-089",
+        "theme": "economy",
+        "sentence": "Il n’achète que le nécessaire et se passe du ___.",
+        "answer": "superflu",
+        "distractors": [
+            "primordial",
+            "vital",
+            "requis"
+        ],
+        "explanation": "Le « superflu » est ce dont on n’a pas vraiment besoin.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3414"
+    },
+    {
+        "code": "vocabulary-090",
+        "theme": "economy",
+        "sentence": "Deux boulangeries dans la même rue : la ___ est rude.",
+        "answer": "concurrence",
+        "distractors": [
+            "connivence",
+            "clémence",
+            "confidence"
+        ],
+        "explanation": "La « concurrence » est la rivalité entre des commerces ou des entreprises.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3434"
+    },
+    {
+        "code": "vocabulary-091",
+        "theme": "economy",
+        "sentence": "Une seule société vend ce produit : elle en a le ___.",
+        "answer": "monopole",
+        "distractors": [
+            "partage",
+            "manque",
+            "regret"
+        ],
+        "explanation": "Avoir le « monopole » d’une chose, c’est être le seul à pouvoir la vendre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2694"
+    },
+    {
+        "code": "vocabulary-092",
+        "theme": "economy",
+        "sentence": "Chacun reçoit selon ses besoins : ce partage est ___.",
+        "answer": "équitable",
+        "distractors": [
+            "arbitraire",
+            "partial",
+            "inique"
+        ],
+        "explanation": "« Équitable » veut dire « juste ». Le nom est « équité ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2427"
+    },
+    {
+        "code": "vocabulary-093",
+        "theme": "culture",
+        "sentence": "Ce château du Moyen Âge fait partie du ___ de la région.",
+        "answer": "patrimoine",
+        "distractors": [
+            "patronyme",
+            "parrainage",
+            "bétail"
+        ],
+        "explanation": "Le « patrimoine » est l’ensemble des biens hérités du passé.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1012"
+    },
+    {
+        "code": "vocabulary-094",
+        "theme": "culture",
+        "sentence": "En août, l’___ est telle qu’on ne voit plus le sable de la plage.",
+        "answer": "affluence",
+        "distractors": [
+            "absence",
+            "accalmie",
+            "austérité"
+        ],
+        "explanation": "L’« affluence » est un grand nombre de personnes au même endroit. On parle des « heures d’affluence ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0756"
+    },
+    {
+        "code": "vocabulary-095",
+        "theme": "culture",
+        "sentence": "Un mois loin de tout, sans parler la langue : quel ___ !",
+        "answer": "dépaysement",
+        "distractors": [
+            "enracinement",
+            "conformisme",
+            "confort"
+        ],
+        "explanation": "Le « dépaysement » est ce qu’on ressent quand on change complètement de décor.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1452"
+    },
+    {
+        "code": "vocabulary-096",
+        "theme": "culture",
+        "sentence": "On ne peut pas visiter Paris sans voir le Louvre : c’est un musée ___.",
+        "answer": "incontournable",
+        "distractors": [
+            "négligeable",
+            "insignifiant",
+            "quelconque"
+        ],
+        "explanation": "« Incontournable » se dit de ce qu’on ne peut pas éviter ou ignorer. Dans un texte soigné, l’Académie préfère « inévitable » ou « indispensable ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0775"
+    },
+    {
+        "code": "vocabulary-097",
+        "theme": "culture",
+        "sentence": "Cette série bat tous les records : l’___ du public est immense.",
+        "answer": "engouement",
+        "distractors": [
+            "aversion",
+            "ennui",
+            "embarras"
+        ],
+        "explanation": "Un « engouement » est un goût très vif et soudain. On dit « un engouement pour ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1620"
+    },
+    {
+        "code": "vocabulary-098",
+        "theme": "culture",
+        "sentence": "L’œuvre est dessinée sur le sable : elle est ___, la mer l’effacera ce soir.",
+        "answer": "éphémère",
+        "distractors": [
+            "éternelle",
+            "immuable",
+            "indélébile"
+        ],
+        "explanation": "« Éphémère » se dit de ce qui dure très peu de temps.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2163"
+    },
+    {
+        "code": "vocabulary-099",
+        "theme": "culture",
+        "sentence": "La mairie va ___ ce vieux quartier au lieu de le démolir.",
+        "answer": "rénover",
+        "distractors": [
+            "raser",
+            "dynamiter",
+            "abattre"
+        ],
+        "explanation": "« Rénover », c’est remettre à neuf.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1762"
+    },
+    {
+        "code": "vocabulary-100",
+        "theme": "culture",
+        "sentence": "Les loyers du centre sont trop chers, alors ils vivent en ___.",
+        "answer": "banlieue",
+        "distractors": [
+            "vitrine",
+            "coulisse",
+            "façade"
+        ],
+        "explanation": "La « banlieue » est l’ensemble des communes qui entourent une grande ville.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0323"
+    },
+    {
+        "code": "vocabulary-101",
+        "theme": "culture",
+        "sentence": "Le public pleure, les critiques applaudissent : ce film est un ___.",
+        "answer": "chef-d’œuvre",
+        "distractors": [
+            "brouillon",
+            "fiasco",
+            "affront"
+        ],
+        "explanation": "Un « chef-d’œuvre » est une œuvre parfaite. On ne prononce pas le « f » de « chef ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1849"
+    },
+    {
+        "code": "vocabulary-102",
+        "theme": "culture",
+        "sentence": "Elle va au bureau à vélo pour éviter les ___.",
+        "answer": "embouteillages",
+        "distractors": [
+            "raccourcis",
+            "pâturages",
+            "atterrissages"
+        ],
+        "explanation": "Un « embouteillage » bloque la circulation. Entre amis, on dit plutôt « des bouchons ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0946"
+    },
+    {
+        "code": "vocabulary-103",
+        "theme": "culture",
+        "sentence": "Des tables partagées, des rires : l’ambiance est très ___.",
+        "answer": "conviviale",
+        "distractors": [
+            "glaciale",
+            "tendue",
+            "morose"
+        ],
+        "explanation": "« Convivial » se dit d’un moment ou d’un lieu où l’on se sent bien ensemble.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4109"
+    },
+    {
+        "code": "vocabulary-104",
+        "theme": "culture",
+        "sentence": "Avec ses ruelles fleuries et ses maisons colorées, ce village est ___.",
+        "answer": "pittoresque",
+        "distractors": [
+            "hideux",
+            "sordide",
+            "banal"
+        ],
+        "explanation": "« Pittoresque » se dit de ce qui a du charme et de l’originalité, comme dans un tableau.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2603"
+    },
+    {
+        "code": "vocabulary-105",
+        "theme": "debate",
+        "sentence": "La protection de l’eau est un ___ majeur de notre siècle.",
+        "answer": "enjeu",
+        "distractors": [
+            "détail",
+            "loisir",
+            "caprice"
+        ],
+        "explanation": "Un « enjeu » est ce qu’on peut gagner ou perdre. C’est un mot clé pour une introduction d’essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1669"
+    },
+    {
+        "code": "vocabulary-106",
+        "theme": "debate",
+        "sentence": "Votre jugement est trop tranché : il faudrait le ___.",
+        "answer": "nuancer",
+        "distractors": [
+            "durcir",
+            "marteler",
+            "figer"
+        ],
+        "explanation": "« Nuancer » un propos, c’est le rendre moins absolu. C’est ce qu’on attend d’un bon essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0774"
+    },
+    {
+        "code": "vocabulary-107",
+        "theme": "debate",
+        "sentence": "Ce projet divise les experts : il suscite une vive ___.",
+        "answer": "controverse",
+        "distractors": [
+            "unanimité",
+            "concorde",
+            "apathie"
+        ],
+        "explanation": "Une « controverse » est un débat où les avis s’opposent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4062"
+    },
+    {
+        "code": "vocabulary-108",
+        "theme": "debate",
+        "sentence": "L’enquête met ___ un problème que personne ne voulait voir.",
+        "answer": "en lumière",
+        "distractors": [
+            "en bouteille",
+            "en vente",
+            "en péril"
+        ],
+        "explanation": "« Mettre en lumière », c’est montrer clairement. Très utile dans une synthèse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1339"
+    },
+    {
+        "code": "vocabulary-109",
+        "theme": "debate",
+        "sentence": "Les chiffres sont mauvais, et ce ___ doit nous faire réagir.",
+        "answer": "constat",
+        "distractors": [
+            "compliment",
+            "pari",
+            "caprice"
+        ],
+        "explanation": "Un « constat » est ce qu’on observe. On peut commencer un développement par « Le constat est clair ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3743"
+    },
+    {
+        "code": "vocabulary-110",
+        "theme": "debate",
+        "sentence": "De nouvelles études remettent ___ ce que l’on croyait savoir.",
+        "answer": "en cause",
+        "distractors": [
+            "en vente",
+            "en gage",
+            "en liberté"
+        ],
+        "explanation": "« Remettre en cause », c’est douter de quelque chose qu’on pensait acquis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
+    },
+    {
+        "code": "vocabulary-111",
+        "theme": "debate",
+        "sentence": "Elle apporte trois preuves pour ___ cette théorie, qu’elle juge fausse.",
+        "answer": "réfuter",
+        "distractors": [
+            "étoffer",
+            "confirmer",
+            "valider"
+        ],
+        "explanation": "« Réfuter », c’est prouver que quelque chose est faux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1277"
+    },
+    {
+        "code": "vocabulary-112",
+        "theme": "debate",
+        "sentence": "Pour convaincre le jury, tu dois ___ tes arguments par des exemples précis.",
+        "answer": "étayer",
+        "distractors": [
+            "affaiblir",
+            "esquiver",
+            "invalider"
+        ],
+        "explanation": "« Étayer » une idée, c’est la soutenir avec des preuves, comme on soutient un mur.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2840"
+    },
+    {
+        "code": "vocabulary-113",
+        "theme": "debate",
+        "sentence": "Les médecins tirent la ___ : l’hôpital manque de tout.",
+        "answer": "sonnette d’alarme",
+        "distractors": [
+            "chasse d’eau",
+            "langue de bois",
+            "courte paille"
+        ],
+        "explanation": "« Tirer la sonnette d’alarme », c’est prévenir d’un danger.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2126"
+    },
+    {
+        "code": "vocabulary-114",
+        "theme": "debate",
+        "sentence": "On croit souvent, ___, que le cerveau s’arrête la nuit : il reste en fait très actif.",
+        "answer": "à tort",
+        "distractors": [
+            "à raison",
+            "à juste titre",
+            "de bon droit"
+        ],
+        "explanation": "« À tort » veut dire « en se trompant ». Le contraire est « à raison ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1523"
+    },
+    {
+        "code": "vocabulary-115",
+        "theme": "debate",
+        "sentence": "Convaincu de ses bienfaits, ce médecin ne cesse de ___ la marche à pied.",
+        "answer": "prôner",
+        "distractors": [
+            "dénigrer",
+            "proscrire",
+            "railler"
+        ],
+        "explanation": "« Prôner », c’est recommander avec insistance. Attention à l’accent circonflexe.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4584"
+    },
+    {
+        "code": "vocabulary-116",
+        "theme": "debate",
+        "sentence": "Personne ne pourra l’empêcher : ce changement est ___.",
+        "answer": "inéluctable",
+        "distractors": [
+            "évitable",
+            "facultatif",
+            "improbable"
+        ],
+        "explanation": "« Inéluctable » se dit de ce qu’on ne peut pas empêcher.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1048"
+    },
+    {
+        "code": "vocabulary-117",
+        "theme": "debate",
+        "sentence": "L’école joue un rôle ___ dans la vie d’un enfant : rien ne compte davantage.",
+        "answer": "prépondérant",
+        "distractors": [
+            "mineur",
+            "accessoire",
+            "négligeable"
+        ],
+        "explanation": "« Prépondérant » veut dire « qui a le plus de poids ». On dit « jouer un rôle prépondérant ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4093"
+    },
+    {
+        "code": "vocabulary-118",
+        "theme": "debate",
+        "sentence": "Accepter ce poste ou rester près de sa famille : quel ___ !",
+        "answer": "dilemme",
+        "distractors": [
+            "diplôme",
+            "soulagement",
+            "refrain"
+        ],
+        "explanation": "Un « dilemme » oblige à choisir entre deux solutions difficiles. Il s’écrit avec deux « m », sans « n ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2513"
+    },
+    {
+        "code": "vocabulary-119",
+        "theme": "debate",
+        "sentence": "Cette réforme injuste risque de ___ la colère des agriculteurs.",
+        "answer": "susciter",
+        "distractors": [
+            "calmer",
+            "dissiper",
+            "désamorcer"
+        ],
+        "explanation": "« Susciter », c’est faire naître. On suscite un débat, l’intérêt ou l’inquiétude.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3759"
+    },
+    {
+        "code": "vocabulary-120",
+        "theme": "debate",
+        "sentence": "Votre remarque est très ___ : elle va droit au cœur du sujet.",
+        "answer": "pertinente",
+        "distractors": [
+            "déplacée",
+            "oiseuse",
+            "saugrenue"
+        ],
+        "explanation": "« Pertinent » se dit d’une remarque juste et bien choisie. Un exemple doit être pertinent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1731"
+    },
+    {
+        "code": "vocabulary-121",
+        "theme": "everyday",
+        "sentence": "Je reste sur le canapé ce soir, j’ai la ___ de sortir.",
+        "answer": "flemme",
+        "distractors": [
+            "fringale",
+            "bougeotte",
+            "frimousse"
+        ],
+        "explanation": "Familier. Avoir « la flemme », c’est ne pas avoir le courage de faire quelque chose.",
+        "source": "https://www.cnrtl.fr/definition/flemme"
+    },
+    {
+        "code": "vocabulary-122",
+        "theme": "everyday",
+        "sentence": "Je finis le ___ à dix-huit heures, on se retrouve après ?",
+        "answer": "boulot",
+        "distractors": [
+            "frigo",
+            "fric",
+            "placard"
+        ],
+        "explanation": "Familier. Le « boulot », c’est le travail. À l’examen, écris « travail » ou « emploi ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1789"
+    },
+    {
+        "code": "vocabulary-123",
+        "theme": "everyday",
+        "sentence": "Ma ___ est en panne, tu peux venir me chercher ?",
+        "answer": "bagnole",
+        "distractors": [
+            "bouffe",
+            "godasse",
+            "frimousse"
+        ],
+        "explanation": "Familier. Une « bagnole », c’est une voiture. À l’examen, écris « voiture » ou « véhicule ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0105"
+    },
+    {
+        "code": "vocabulary-124",
+        "theme": "everyday",
+        "sentence": "J’ai trop faim, on va ___ une pizza ?",
+        "answer": "bouffer",
+        "distractors": [
+            "bosser",
+            "piger",
+            "roupiller"
+        ],
+        "explanation": "Très familier. « Bouffer », c’est manger. Garde-le pour les amis proches.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1704"
+    },
+    {
+        "code": "vocabulary-125",
+        "theme": "everyday",
+        "sentence": "Il est génial, ce ___ : je l’ai lu en une nuit.",
+        "answer": "bouquin",
+        "distractors": [
+            "blouson",
+            "boulot",
+            "frigo"
+        ],
+        "explanation": "Familier. Un « bouquin », c’est un livre. À l’examen, écris « livre » ou « ouvrage ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1800"
+    },
+    {
+        "code": "vocabulary-126",
+        "theme": "everyday",
+        "sentence": "J’ai trop de ___ que je ne mets jamais, mon armoire déborde.",
+        "answer": "fringues",
+        "distractors": [
+            "pépins",
+            "corvées",
+            "copines"
+        ],
+        "explanation": "Familier. Les « fringues », ce sont les vêtements.",
+        "source": "https://www.cnrtl.fr/definition/fringue"
+    },
+    {
+        "code": "vocabulary-127",
+        "theme": "everyday",
+        "sentence": "Je ne peux pas partir en vacances, je n’ai plus de ___.",
+        "answer": "fric",
+        "distractors": [
+            "pif",
+            "trac",
+            "chagrin"
+        ],
+        "explanation": "Familier. Le « fric », c’est l’argent. À l’examen, écris « argent » ou « moyens ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1655"
+    },
+    {
+        "code": "vocabulary-128",
+        "theme": "everyday",
+        "sentence": "Tu peux m’inviter ? Je suis ___ jusqu’à la fin du mois.",
+        "answer": "fauché",
+        "distractors": [
+            "friqué",
+            "verni",
+            "repu"
+        ],
+        "explanation": "Familier. Être « fauché », c’est ne plus avoir d’argent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0305"
+    },
+    {
+        "code": "vocabulary-129",
+        "theme": "everyday",
+        "sentence": "Je ne peux pas venir, je dois ___ mon examen de demain.",
+        "answer": "bosser",
+        "distractors": [
+            "gober",
+            "siroter",
+            "roupiller"
+        ],
+        "explanation": "Familier. « Bosser », c’est travailler. À l’examen, écris « travailler » ou « préparer ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1622"
+    },
+    {
+        "code": "vocabulary-130",
+        "theme": "everyday",
+        "sentence": "C’est mon meilleur ___, on se connaît depuis la maternelle.",
+        "answer": "pote",
+        "distractors": [
+            "bouquin",
+            "proprio",
+            "patron"
+        ],
+        "explanation": "Familier. Un « pote », c’est un ami proche.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3665"
+    },
+    {
+        "code": "vocabulary-131",
+        "theme": "everyday",
+        "sentence": "Elle doit chercher ses ___ à l’école à seize heures.",
+        "answer": "gosses",
+        "distractors": [
+            "patrons",
+            "bagnoles",
+            "proprios"
+        ],
+        "explanation": "Familier. Les « gosses », ce sont les enfants.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1037"
+    },
+    {
+        "code": "vocabulary-132",
+        "theme": "everyday",
+        "sentence": "Trois cents euros pour un tee-shirt ? C’est ___ !",
+        "answer": "dingue",
+        "distractors": [
+            "banal",
+            "barbant",
+            "logique"
+        ],
+        "explanation": "Familier. « C’est dingue » veut dire « c’est incroyable ».",
+        "source": "https://www.cnrtl.fr/definition/dingue"
+    },
+    {
+        "code": "vocabulary-133",
+        "theme": "everyday",
+        "sentence": "Il est trop ___, il me fait pleurer de rire.",
+        "answer": "marrant",
+        "distractors": [
+            "rasoir",
+            "grognon",
+            "barbant"
+        ],
+        "explanation": "Familier. « Marrant » veut dire « drôle ». À l’examen, écris « amusant ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1200"
+    },
+    {
+        "code": "vocabulary-134",
+        "theme": "everyday",
+        "sentence": "Ne te vexe pas, c’était pour ___ !",
+        "answer": "rigoler",
+        "distractors": [
+            "roupiller",
+            "chialer",
+            "bouder"
+        ],
+        "explanation": "Familier. « Rigoler », c’est rire ou plaisanter. « Pour rigoler » veut dire « pour plaisanter ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2643"
+    },
+    {
+        "code": "vocabulary-135",
+        "theme": "everyday",
+        "sentence": "Elle ne veut pas de ce canapé marron, elle le trouve trop ___.",
+        "answer": "moche",
+        "distractors": [
+            "chouette",
+            "beau",
+            "génial"
+        ],
+        "explanation": "Familier. « Moche » veut dire « laid ». « C’est moche » peut aussi vouloir dire « c’est triste ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2426"
+    },
+    {
+        "code": "vocabulary-136",
+        "theme": "everyday",
+        "sentence": "Merci pour le cadeau, il est vraiment ___ !",
+        "answer": "chouette",
+        "distractors": [
+            "moche",
+            "nul",
+            "pénible"
+        ],
+        "explanation": "Familier et gentil. « Chouette » veut dire « très agréable, très beau ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2164"
+    },
+    {
+        "code": "vocabulary-137",
+        "theme": "everyday",
+        "sentence": "J’ai dormi trois heures, je suis ___.",
+        "answer": "crevé",
+        "distractors": [
+            "gonflé",
+            "verni",
+            "requinqué"
+        ],
+        "explanation": "Familier. « Crevé » veut dire « très fatigué ». À l’examen, écris « épuisé ».",
+        "source": "https://www.cnrtl.fr/definition/crev%C3%A9"
+    },
+    {
+        "code": "vocabulary-138",
+        "theme": "everyday",
+        "sentence": "Rien ne lui plaît jamais, il passe son temps à ___.",
+        "answer": "râler",
+        "distractors": [
+            "rigoler",
+            "remercier",
+            "applaudir"
+        ],
+        "explanation": "Familier. « Râler », c’est se plaindre sans arrêt. À l’examen, écris « protester » ou « se plaindre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0346"
+    },
+    {
+        "code": "vocabulary-139",
+        "theme": "everyday",
+        "sentence": "Je suis rentrée à trois heures du matin, je me suis fait ___ par mon père.",
+        "answer": "engueuler",
+        "distractors": [
+            "féliciter",
+            "chouchouter",
+            "bichonner"
+        ],
+        "explanation": "Très familier. « Engueuler », c’est gronder en criant. « Réprimander » est le mot soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1650"
+    },
+    {
+        "code": "vocabulary-140",
+        "theme": "everyday",
+        "sentence": "Tu peux répéter ? Je n’ai rien ___.",
+        "answer": "pigé",
+        "distractors": [
+            "bouffé",
+            "piqué",
+            "payé"
+        ],
+        "explanation": "Familier. « Piger », c’est comprendre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2359"
+    },
+    {
+        "code": "vocabulary-141",
+        "theme": "everyday",
+        "sentence": "Cette soirée est nulle, je ___.",
+        "answer": "me tire",
+        "distractors": [
+            "m’incruste",
+            "m’éclate",
+            "me régale"
+        ],
+        "explanation": "Très familier. « Se tirer », c’est partir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1270"
+    },
+    {
+        "code": "vocabulary-142",
+        "theme": "everyday",
+        "sentence": "Cent euros pour une photo floue, c’est de l’___ !",
+        "answer": "arnaque",
+        "distractors": [
+            "aubaine",
+            "amitié",
+            "épargne"
+        ],
+        "explanation": "Familier. Une « arnaque », c’est une tromperie sur l’argent. À l’examen, écris « escroquerie ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2556"
+    },
+    {
+        "code": "vocabulary-143",
+        "theme": "everyday",
+        "sentence": "N’écoute pas ce vendeur, c’est du ___ !",
+        "answer": "baratin",
+        "distractors": [
+            "gâteau",
+            "sérieux",
+            "concret"
+        ],
+        "explanation": "Familier. Le « baratin », ce sont de belles paroles pour convaincre ou tromper.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0369"
+    },
+    {
+        "code": "vocabulary-144",
+        "theme": "everyday",
+        "sentence": "Deux heures pour trouver une place de parking, quelle ___ !",
+        "answer": "galère",
+        "distractors": [
+            "veine",
+            "aubaine",
+            "chance"
+        ],
+        "explanation": "Familier. Une « galère », c’est une situation pénible. Le verbe « galérer » est très courant à l’oral.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0107"
+    },
+    {
+        "code": "vocabulary-145",
+        "theme": "everyday",
+        "sentence": "Encore du bruit à minuit ! J’en ai ___ de ces voisins.",
+        "answer": "ras le bol",
+        "distractors": [
+            "envie",
+            "besoin",
+            "confiance"
+        ],
+        "explanation": "Familier. « En avoir ras le bol », c’est ne plus supporter quelque chose. Le nom, lui, prend des traits d’union : « le ras-le-bol ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0527"
+    },
+    {
+        "code": "vocabulary-146",
+        "theme": "everyday",
+        "sentence": "J’ai raté mon bus et perdu mes clés : j’ai vraiment la ___ aujourd’hui.",
+        "answer": "poisse",
+        "distractors": [
+            "pêche",
+            "frite",
+            "classe"
+        ],
+        "explanation": "Familier. La « poisse », c’est la malchance. « Avoir la pêche », au contraire, c’est être en forme.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3120"
+    },
+    {
+        "code": "vocabulary-147",
+        "theme": "everyday",
+        "sentence": "Tu as gagné au loto ? Tu as de la ___ !",
+        "answer": "veine",
+        "distractors": [
+            "poisse",
+            "peine",
+            "fièvre"
+        ],
+        "explanation": "Familier. Avoir « de la veine », c’est avoir de la chance.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0296"
+    },
+    {
+        "code": "vocabulary-148",
+        "theme": "everyday",
+        "sentence": "Range ta chambre, quelle ___ !",
+        "answer": "pagaille",
+        "distractors": [
+            "merveille",
+            "élégance",
+            "propreté"
+        ],
+        "explanation": "Familier. La « pagaille », c’est un grand désordre.",
+        "source": "https://www.cnrtl.fr/definition/pagaille"
+    },
+    {
+        "code": "vocabulary-149",
+        "theme": "everyday",
+        "sentence": "Qui a laissé tout ce ___ sur la table ?",
+        "answer": "bazar",
+        "distractors": [
+            "calme",
+            "silence",
+            "soleil"
+        ],
+        "explanation": "Familier. Un « bazar », c’est un tas de choses en désordre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0691"
+    },
+    {
+        "code": "vocabulary-150",
+        "theme": "everyday",
+        "sentence": "Ce film d’horreur m’a fichu la ___ : j’ai dormi la lumière allumée.",
+        "answer": "frousse",
+        "distractors": [
+            "pêche",
+            "patate",
+            "banane"
+        ],
+        "explanation": "Familier. La « frousse », c’est la peur.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1783"
+    },
+    {
+        "code": "vocabulary-151",
+        "theme": "everyday",
+        "sentence": "Avant de monter sur scène, j’ai toujours le ___.",
+        "answer": "trac",
+        "distractors": [
+            "tact",
+            "troc",
+            "tic"
+        ],
+        "explanation": "Le « trac » est la peur qu’on ressent avant de parler ou de jouer en public. Utile avant l’oral du DALF !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1714"
+    },
+    {
+        "code": "vocabulary-152",
+        "theme": "everyday",
+        "sentence": "Il pleut, tu es loin, j’ai le ___.",
+        "answer": "cafard",
+        "distractors": [
+            "fou rire",
+            "déclic",
+            "monopole"
+        ],
+        "explanation": "Familier. « Avoir le cafard », c’est se sentir triste.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0142"
+    },
+    {
+        "code": "vocabulary-153",
+        "theme": "everyday",
+        "sentence": "Je ___ à l’examen : j’ai eu 4 sur 20.",
+        "answer": "me suis planté",
+        "distractors": [
+            "me suis éclaté",
+            "me suis régalé",
+            "me suis surpassé"
+        ],
+        "explanation": "Familier. « Se planter », c’est se tromper ou échouer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2749"
+    },
+    {
+        "code": "vocabulary-154",
+        "theme": "everyday",
+        "sentence": "J’ai attendu une heure au café, il m’a posé un ___ !",
+        "answer": "lapin",
+        "distractors": [
+            "râteau",
+            "canard",
+            "poireau"
+        ],
+        "explanation": "Familier. « Poser un lapin », c’est ne pas venir à un rendez-vous sans prévenir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0316"
+    },
+    {
+        "code": "vocabulary-155",
+        "theme": "everyday",
+        "sentence": "Pars tôt demain, il y aura des ___ sur l’autoroute.",
+        "answer": "bouchons",
+        "distractors": [
+            "bouchées",
+            "torchons",
+            "cornichons"
+        ],
+        "explanation": "Courant à l’oral. Un « bouchon », c’est un embouteillage.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1668"
+    },
+    {
+        "code": "vocabulary-156",
+        "theme": "everyday",
+        "sentence": "Alors, raconte-moi les derniers ___ du bureau !",
+        "answer": "potins",
+        "distractors": [
+            "biscuits",
+            "stylos",
+            "placards"
+        ],
+        "explanation": "Familier. Les « potins », ce sont les petites histoires qu’on raconte sur les gens.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3687"
+    },
+    {
+        "code": "vocabulary-157",
+        "theme": "everyday",
+        "sentence": "En cas de ___, appelle-moi : je viendrai t’aider.",
+        "answer": "pépin",
+        "distractors": [
+            "exploit",
+            "miracle",
+            "festin"
+        ],
+        "explanation": "Familier. Un « pépin », c’est un petit problème imprévu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1429"
+    },
+    {
+        "code": "vocabulary-158",
+        "theme": "everyday",
+        "sentence": "Il est midi et il est encore au lit : il ne fait que ___ !",
+        "answer": "roupiller",
+        "distractors": [
+            "bosser",
+            "trimer",
+            "cavaler"
+        ],
+        "explanation": "Familier. « Roupiller », c’est dormir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3098"
+    },
+    {
+        "code": "vocabulary-159",
+        "theme": "everyday",
+        "sentence": "Allez, ___, le train part dans cinq minutes !",
+        "answer": "grouille-toi",
+        "distractors": [
+            "repose-toi",
+            "installe-toi",
+            "recouche-toi"
+        ],
+        "explanation": "Familier. « Se grouiller », c’est se dépêcher.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1618"
+    },
+    {
+        "code": "vocabulary-160",
+        "theme": "everyday",
+        "sentence": "Il appelle dix fois par jour, qu’est-ce qu’il est ___ !",
+        "answer": "casse-pieds",
+        "distractors": [
+            "discret",
+            "effacé",
+            "distant"
+        ],
+        "explanation": "Familier. Un « casse-pieds » dérange tout le temps. À l’examen, écris « importun ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1025"
+    },
+    {
+        "code": "vocabulary-161",
+        "theme": "everyday",
+        "sentence": "Il ne paie jamais sa part au restaurant, il est trop ___.",
+        "answer": "radin",
+        "distractors": [
+            "généreux",
+            "dépensier",
+            "prodigue"
+        ],
+        "explanation": "Familier. « Radin » veut dire « avare ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0162"
+    },
+    {
+        "code": "vocabulary-162",
+        "theme": "everyday",
+        "sentence": "Il arrive en retard et en plus il râle ! Il est ___, lui !",
+        "answer": "culotté",
+        "distractors": [
+            "timide",
+            "effacé",
+            "ponctuel"
+        ],
+        "explanation": "Familier. « Culotté » veut dire « qui ose tout, sans gêne ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5271"
+    },
+    {
+        "code": "vocabulary-163",
+        "theme": "everyday",
+        "sentence": "Tu ne m’as pas gardé de gâteau ? C’est ___ !",
+        "answer": "vache",
+        "distractors": [
+            "sympa",
+            "tendre",
+            "généreux"
+        ],
+        "explanation": "Familier. « C’est vache » veut dire « c’est méchant ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0017"
+    },
+    {
+        "code": "vocabulary-164",
+        "theme": "everyday",
+        "sentence": "Ton excuse est complètement ___, personne ne va y croire.",
+        "answer": "bidon",
+        "distractors": [
+            "crédible",
+            "imparable",
+            "convaincante"
+        ],
+        "explanation": "Familier. « Bidon » veut dire « faux, inventé ». Il ne change jamais de forme.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1026"
+    },
+    {
+        "code": "vocabulary-165",
+        "theme": "everyday",
+        "sentence": "Ça fait dix ans que je travaille dans cette ___, j’en connais tous les chefs.",
+        "answer": "boîte",
+        "distractors": [
+            "case",
+            "caisse",
+            "bouteille"
+        ],
+        "explanation": "Familier. Une « boîte », ici, c’est une entreprise. « Aller en boîte », c’est aller danser.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1475"
+    },
+    {
+        "code": "vocabulary-166",
+        "theme": "everyday",
+        "sentence": "Passe-moi un ___ quand tu seras arrivée.",
+        "answer": "coup de fil",
+        "distractors": [
+            "coup de vent",
+            "coup de soleil",
+            "coup de tête"
+        ],
+        "explanation": "Familier. « Passer un coup de fil », c’est téléphoner. Le « coup de main », lui, se donne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "vocabulary-167",
+        "theme": "everyday",
+        "sentence": "Je déménage samedi, tu peux me donner un ___ ?",
+        "answer": "coup de main",
+        "distractors": [
+            "coup de barre",
+            "coup de foudre",
+            "coup de soleil"
+        ],
+        "explanation": "Familier. « Donner un coup de main », c’est aider.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4558"
+    },
+    {
+        "code": "vocabulary-168",
+        "theme": "everyday",
+        "sentence": "Après manger, j’ai toujours un ___ : je dors debout.",
+        "answer": "coup de barre",
+        "distractors": [
+            "coup de pouce",
+            "coup de maître",
+            "coup de théâtre"
+        ],
+        "explanation": "Familier. Un « coup de barre », c’est une grosse fatigue soudaine.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0478"
+    },
+    {
+        "code": "vocabulary-169",
+        "theme": "everyday",
+        "sentence": "J’en ai ___ de ce temps, il pleut depuis une semaine !",
+        "answer": "marre",
+        "distractors": [
+            "hâte",
+            "envie",
+            "besoin"
+        ],
+        "explanation": "Familier. « En avoir marre », c’est ne plus supporter. À l’examen, écris « être las de ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1201"
+    },
+    {
+        "code": "vocabulary-170",
+        "theme": "everyday",
+        "sentence": "Désolée, je ne peux pas discuter, je suis ___ !",
+        "answer": "à la bourre",
+        "distractors": [
+            "à la page",
+            "à la retraite",
+            "à la hauteur"
+        ],
+        "explanation": "Familier. « Être à la bourre », c’est être en retard.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1846"
+    },
+    {
+        "code": "vocabulary-171",
+        "theme": "everyday",
+        "sentence": "Ta sœur m’a raccompagnée chez moi, elle est vraiment ___.",
+        "answer": "sympa",
+        "distractors": [
+            "vache",
+            "odieuse",
+            "radine"
+        ],
+        "explanation": "Familier. « Sympa » est court pour « sympathique ».",
+        "source": "https://www.cnrtl.fr/definition/sympa"
+    },
+    {
+        "code": "vocabulary-172",
+        "theme": "everyday",
+        "sentence": "On s’est ennuyés pendant deux heures : ce film est ___.",
+        "answer": "nul",
+        "distractors": [
+            "chouette",
+            "génial",
+            "passionnant"
+        ],
+        "explanation": "Familier dans ce sens. « Nul » veut dire « très mauvais ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0806"
+    },
+    {
+        "code": "vocabulary-173",
+        "theme": "everyday",
+        "sentence": "Merci pour ce dîner, on s’est ___ !",
+        "answer": "régalés",
+        "distractors": [
+            "barbés",
+            "empoisonnés",
+            "disputés"
+        ],
+        "explanation": "« Se régaler », c’est prendre plaisir à manger. À dire à chaque fois qu’on est invité !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1289"
+    },
+    {
+        "code": "vocabulary-174",
+        "theme": "everyday",
+        "sentence": "Fais ___, la casserole est brûlante !",
+        "answer": "gaffe",
+        "distractors": [
+            "semblant",
+            "fortune",
+            "grève"
+        ],
+        "explanation": "Familier. « Faire gaffe », c’est faire attention. « Faire une gaffe », c’est commettre une maladresse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0032"
+    },
+    {
+        "code": "vocabulary-175",
+        "theme": "everyday",
+        "sentence": "J’ai trop mangé, j’ai mal au ___.",
+        "answer": "bide",
+        "distractors": [
+            "pif",
+            "coude",
+            "front"
+        ],
+        "explanation": "Familier. Le « bide », c’est le ventre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1022"
+    },
+    {
+        "code": "vocabulary-176",
+        "theme": "everyday",
+        "sentence": "On a passé l’après-midi à ___ autour d’un café.",
+        "answer": "papoter",
+        "distractors": [
+            "cavaler",
+            "roupiller",
+            "ronfler"
+        ],
+        "explanation": "Familier. « Papoter », c’est parler de tout et de rien.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0416"
+    },
+    {
+        "code": "vocabulary-177",
+        "theme": "everyday",
+        "sentence": "Je n’ai plus de sucre, tu peux me ___ ?",
+        "answer": "dépanner",
+        "distractors": [
+            "démoraliser",
+            "dénoncer",
+            "disputer"
+        ],
+        "explanation": "Familier dans ce sens. « Dépanner » quelqu’un, c’est lui rendre un petit service.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1427"
+    },
+    {
+        "code": "vocabulary-178",
+        "theme": "everyday",
+        "sentence": "Le dimanche, j’adore ___ en pyjama jusqu’à midi.",
+        "answer": "traîner",
+        "distractors": [
+            "trimer",
+            "grelotter",
+            "galoper"
+        ],
+        "explanation": "Courant à l’oral. « Traîner », c’est prendre son temps sans rien faire de précis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1796"
+    },
+    {
+        "code": "vocabulary-179",
+        "theme": "everyday",
+        "sentence": "Plus personne ne s’habille comme ça, c’est complètement ___.",
+        "answer": "ringard",
+        "distractors": [
+            "branché",
+            "avant-gardiste",
+            "tendance"
+        ],
+        "explanation": "Familier. « Ringard » veut dire « démodé ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2674"
+    },
+    {
+        "code": "vocabulary-180",
+        "theme": "everyday",
+        "sentence": "Tu as fait le ménage ? C’est ___ chez toi !",
+        "answer": "nickel",
+        "distractors": [
+            "dégoûtant",
+            "miteux",
+            "poussiéreux"
+        ],
+        "explanation": "Familier. « Nickel » veut dire « très propre », ou « parfait ».",
+        "source": "https://www.cnrtl.fr/definition/nickel"
+    }
+]
