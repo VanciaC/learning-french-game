@@ -44,6 +44,7 @@ final readonly class BankPicker implements ExercisePicker
 
     /**
      * Le premier exercice décide. S'il a un texte, la série est faite des questions de ce texte, dans l'ordre.
+     * S'il n'en a pas, les autres n'en ont pas non plus : une question sortie de son texte ne voudrait rien dire.
      * Un long texte a plusieurs séries de questions : on donne celle où se trouve le premier exercice.
      *
      * @param Exercise[] $sorted
@@ -55,7 +56,8 @@ final readonly class BankPicker implements ExercisePicker
         $document = ($sorted[0] ?? null)?->getDocument();
 
         if (null === $document) {
-            $picked = array_slice($sorted, 0, self::SERIES_SIZE);
+            $alone = array_filter($sorted, fn (Exercise $exercise) => null === $exercise->getDocument());
+            $picked = array_slice($alone, 0, self::SERIES_SIZE);
             shuffle($picked);
 
             return $picked;

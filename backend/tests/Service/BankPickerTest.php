@@ -81,6 +81,20 @@ class BankPickerTest extends TestCase
         self::assertSame(range(6, 11), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
     }
 
+    public function testAQuestionNeverComesWithoutItsText(): void
+    {
+        // Six questions sans texte, et six sur un texte déjà lu : la série ne mélange pas les deux.
+        $quest = $this->createStub(Quest::class);
+        $text = new Document('text-1', '', '', []);
+        $bank = array_map(fn (int $id) => $this->createExercise($quest, $id, $id < 6 ? $text : null), range(0, 11));
+
+        $picked = $this->pick(array_fill(0, 7, false), $bank);
+
+        foreach ($picked as $pick) {
+            self::assertNull($pick->exercise->getDocument());
+        }
+    }
+
     /**
      * @param array<int, bool> $results numéro de l'exercice => bonne réponse ?
      * @param Exercise[]|null  $bank

@@ -10,7 +10,7 @@ export const MARKET: ExerciseGame = {
     'Ah, tu tombes bien, {name} ! Un coup de vent a mélangé toutes mes ardoises, et je ne retrouve plus mes mots. Ici, on vient chercher le mot juste comme on vient chercher ses pommes. Tu veux bien servir mes clients pendant que je range ?',
   rules: [
     'Chaque client te dit une phrase, mais il lui manque un mot. Choisis la bonne ardoise.',
-    'À l’étal bleu, on parle des grands thèmes du DALF, dans un français soigné. À l’étal orange, on discute entre amis : ces mots-là, garde-les pour l’oral de tous les jours, pas pour l’examen.',
+    'À l’étal bleu, on parle des grands thèmes du DALF, dans un français soigné, et on trouve les mots pour écrire un essai : le verbe juste, le nom qui reprend une idée, la bonne formule. À l’étal orange, on discute entre amis : ces mots-là, garde-les pour l’oral de tous les jours, pas pour l’examen.',
     'Une bonne réponse remplit le panier. Une erreur fait tomber un fruit par terre, et tu lis pourquoi.',
   ],
   night: {

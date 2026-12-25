@@ -1,4 +1,5 @@
 .mill-scene {
+  position: relative;
   flex: none;
   align-self: flex-start;
   width: min(62vw, calc((100svh - 118px) * 320 / 270));
@@ -17,6 +18,23 @@
 .mill-ground span {
   position: absolute;
   background-repeat: no-repeat;
+}
+
+/* Le même paysage derrière, pour ne pas laisser de trou au bord quand le moulin glisse. */
+.mill-writing {
+  background: url('../../assets/mill/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* La feuille prend la droite du décor, et le moulin glisse pour rester visible à gauche. */
+.mill-writing .mill-ground {
+  transform: translateX(-23%);
+}
+
+.mill-writing .essay-sheet {
+  position: absolute;
+  inset: 2.5% 2% auto 42%;
+  max-height: 94%;
 }
 
 /* Quatre images font un quart de tour : comme les ailes sont pareilles, la boucle ne se voit pas. */
@@ -61,6 +79,24 @@
   .mill-scene {
     align-self: center;
     width: min(100%, 560px);
+  }
+
+  .mill-writing {
+    aspect-ratio: auto;
+    background: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .mill-writing .mill-ground {
+    box-shadow: 0 0 0 3px var(--ink);
+    transform: none;
+  }
+
+  .mill-writing .essay-sheet {
+    position: static;
+    max-height: none;
+    margin-top: 12px;
   }
 }
 

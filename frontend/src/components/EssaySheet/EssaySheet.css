@@ -1,0 +1,65 @@
+.essay-sheet {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 14px 18px 18px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 3px var(--paper-edge), 6px 6px 0 rgb(58 42 46 / 35%);
+  font-size: 20px;
+  line-height: 1.3;
+  scrollbar-color: var(--wood) transparent;
+  scrollbar-width: thin;
+}
+
+.essay-sheet h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.essay-sheet h4 {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 3px dashed var(--paper-edge);
+  color: var(--brick);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.essay-genre,
+.essay-step dt {
+  color: var(--teal-dark);
+}
+
+.essay-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.essay-step {
+  animation: essay-write 0.4s steps(4);
+}
+
+.essay-step dd {
+  margin: 0;
+}
+
+@keyframes essay-write {
+  from { transform: translateX(-12px); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .essay-sheet {
+    overflow-y: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .essay-step {
+    animation: none;
+  }
+}

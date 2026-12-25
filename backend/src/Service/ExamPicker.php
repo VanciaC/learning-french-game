@@ -37,7 +37,8 @@ final readonly class ExamPicker implements ExercisePicker
         $picked = [];
         foreach (self::QUESTIONS as $place => $count) {
             if (isset($questsByPlace[$place])) {
-                $picked = [...$picked, ...array_slice($this->bank->pick($user, $questsByPlace[$place]), 0, $count)];
+                // Les dernières questions d'une série sont les plus proches de l'examen : on y rédige.
+                $picked = [...$picked, ...array_slice($this->bank->pick($user, $questsByPlace[$place]), -$count)];
             }
         }
 

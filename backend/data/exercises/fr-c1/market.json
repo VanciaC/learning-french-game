@@ -2338,5 +2338,1565 @@
         ],
         "explanation": "Familier. « Nickel » veut dire « très propre », ou « parfait ».",
         "source": "https://www.cnrtl.fr/definition/nickel"
+    },
+    {
+        "code": "vocabulary-181",
+        "theme": "essay",
+        "sentence": "Cette mesure ___ un vrai problème aux petites communes.",
+        "answer": "pose",
+        "distractors": [
+            "met",
+            "donne",
+            "tient"
+        ],
+        "explanation": "« Poser un problème », et non « faire un problème ». C’est l’expression la plus sûre dans un essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3569"
+    },
+    {
+        "code": "vocabulary-182",
+        "theme": "essay",
+        "sentence": "Le développement des écrans ___ de nombreuses questions.",
+        "answer": "soulève",
+        "distractors": [
+            "élève",
+            "enlève",
+            "prélève"
+        ],
+        "explanation": "On « soulève » une question, un débat, une difficulté : on les fait apparaître.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2269"
+    },
+    {
+        "code": "vocabulary-183",
+        "theme": "essay",
+        "sentence": "Croire que la technique suffit, c’est ___ une erreur.",
+        "answer": "commettre",
+        "distractors": [
+            "remettre",
+            "admettre",
+            "promettre"
+        ],
+        "explanation": "On « commet » une erreur, une faute, un crime. « Faire une erreur » est correct, mais plus courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3129"
+    },
+    {
+        "code": "vocabulary-184",
+        "theme": "essay",
+        "sentence": "L’école ___ un rôle essentiel dans l’égalité des chances.",
+        "answer": "joue",
+        "distractors": [
+            "fait",
+            "lance",
+            "porte"
+        ],
+        "explanation": "« Jouer un rôle » : l’expression vient du théâtre. On évite « faire un rôle ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9J0277"
+    },
+    {
+        "code": "vocabulary-185",
+        "theme": "essay",
+        "sentence": "Pour ___ le défi climatique, il faudra changer nos habitudes.",
+        "answer": "relever",
+        "distractors": [
+            "soulever",
+            "élever",
+            "enlever"
+        ],
+        "explanation": "On « relève un défi » : on accepte de l’affronter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0778"
+    },
+    {
+        "code": "vocabulary-186",
+        "theme": "essay",
+        "sentence": "Les réseaux sociaux ___ une forte influence sur les jeunes.",
+        "answer": "exercent",
+        "distractors": [
+            "pratiquent",
+            "dirigent",
+            "utilisent"
+        ],
+        "explanation": "On « exerce » une influence, une pression, un pouvoir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3319"
+    },
+    {
+        "code": "vocabulary-187",
+        "theme": "essay",
+        "sentence": "Il est temps de ___ conscience de l’urgence.",
+        "answer": "prendre",
+        "distractors": [
+            "tenir",
+            "faire",
+            "mettre"
+        ],
+        "explanation": "« Prendre conscience de », c’est se rendre compte de quelque chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3663"
+    },
+    {
+        "code": "vocabulary-188",
+        "theme": "essay",
+        "sentence": "Le gouvernement doit ___ compte de l’avis des citoyens.",
+        "answer": "tenir",
+        "distractors": [
+            "prendre",
+            "faire",
+            "garder"
+        ],
+        "explanation": "« Tenir compte de », c’est prendre en considération.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3317"
+    },
+    {
+        "code": "vocabulary-189",
+        "theme": "essay",
+        "sentence": "Cette étude ___ en évidence les limites du système.",
+        "answer": "met",
+        "distractors": [
+            "pose",
+            "donne",
+            "tient"
+        ],
+        "explanation": "« Mettre en évidence », c’est montrer clairement. Idéal pour commenter une étude.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3159"
+    },
+    {
+        "code": "vocabulary-190",
+        "theme": "essay",
+        "sentence": "Certains chercheurs ___ en cause ces résultats.",
+        "answer": "remettent",
+        "distractors": [
+            "reposent",
+            "reprennent",
+            "retiennent"
+        ],
+        "explanation": "« Remettre en cause », c’est contester une chose que l’on croyait acquise.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
+    },
+    {
+        "code": "vocabulary-191",
+        "theme": "essay",
+        "sentence": "La gratuité ne saurait ___ une réponse suffisante.",
+        "answer": "apporter",
+        "distractors": [
+            "emporter",
+            "supporter",
+            "reporter"
+        ],
+        "explanation": "On « apporte » une réponse, une solution, une aide.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2238"
+    },
+    {
+        "code": "vocabulary-192",
+        "theme": "essay",
+        "sentence": "Ce projet a ___ de vives réactions.",
+        "answer": "suscité",
+        "distractors": [
+            "récité",
+            "imité",
+            "hésité"
+        ],
+        "explanation": "« Susciter », c’est faire naître : un débat, l’intérêt, l’inquiétude.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3759"
+    },
+    {
+        "code": "vocabulary-193",
+        "theme": "essay",
+        "sentence": "La fermeture de l’usine a ___ la perte de cent emplois.",
+        "answer": "entraîné",
+        "distractors": [
+            "entretenu",
+            "enseigné",
+            "entrepris"
+        ],
+        "explanation": "« Entraîner » a ici le sens de « causer ». Il évite de répéter « provoquer ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1912"
+    },
+    {
+        "code": "vocabulary-194",
+        "theme": "essay",
+        "sentence": "Les auteurs ___ l’importance de la prévention.",
+        "answer": "soulignent",
+        "distractors": [
+            "surlignent",
+            "alignent",
+            "soulagent"
+        ],
+        "explanation": "« Souligner » une idée, c’est insister dessus. Utile pour rapporter un document.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2272"
+    },
+    {
+        "code": "vocabulary-195",
+        "theme": "essay",
+        "sentence": "Il convient d’___ la question sous un autre angle.",
+        "answer": "aborder",
+        "distractors": [
+            "accoster",
+            "approuver",
+            "apprendre"
+        ],
+        "explanation": "« Aborder » une question, c’est commencer à en parler.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0104"
+    },
+    {
+        "code": "vocabulary-196",
+        "theme": "essay",
+        "sentence": "Beaucoup de foyers ont ___ de nouvelles habitudes.",
+        "answer": "adopté",
+        "distractors": [
+            "adapté",
+            "abordé",
+            "accordé"
+        ],
+        "explanation": "On « adopte » une habitude, une loi, une attitude. Ne pas confondre avec « adapter ».",
+        "source": "https://www.cnrtl.fr/definition/adopter"
+    },
+    {
+        "code": "vocabulary-197",
+        "theme": "essay",
+        "sentence": "Le débat ___ sur la place de l’intelligence artificielle.",
+        "answer": "porte",
+        "distractors": [
+            "pose",
+            "tourne",
+            "monte"
+        ],
+        "explanation": "« Porter sur » indique le sujet : un débat, une étude, une question porte sur quelque chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3531"
+    },
+    {
+        "code": "vocabulary-198",
+        "theme": "essay",
+        "sentence": "Le coût ___ le principal obstacle.",
+        "answer": "constitue",
+        "distractors": [
+            "institue",
+            "restitue",
+            "destitue"
+        ],
+        "explanation": "« Constituer » remplace avantageusement « être » dans un texte soigné.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3758"
+    },
+    {
+        "code": "vocabulary-199",
+        "theme": "essay",
+        "sentence": "Les transports gratuits ___ les déplacements des plus modestes.",
+        "answer": "favorisent",
+        "distractors": [
+            "préfèrent",
+            "fabriquent",
+            "fréquentent"
+        ],
+        "explanation": "« Favoriser » quelque chose, c’est l’aider à se développer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0364"
+    },
+    {
+        "code": "vocabulary-200",
+        "theme": "essay",
+        "sentence": "Sans moyens, la réforme n’___ pas ses objectifs.",
+        "answer": "atteindra",
+        "distractors": [
+            "attendra",
+            "éteindra",
+            "tendra"
+        ],
+        "explanation": "On « atteint » un objectif, un but, un niveau.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3024"
+    },
+    {
+        "code": "vocabulary-201",
+        "theme": "essay",
+        "sentence": "Cette loi ___ à un besoin réel.",
+        "answer": "répond",
+        "distractors": [
+            "renonce",
+            "réplique",
+            "rappelle"
+        ],
+        "explanation": "« Répondre à un besoin », c’est le satisfaire.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1899"
+    },
+    {
+        "code": "vocabulary-202",
+        "theme": "essay",
+        "sentence": "Les villes doivent ___ face à la hausse des températures.",
+        "answer": "faire",
+        "distractors": [
+            "donner",
+            "mettre",
+            "prendre"
+        ],
+        "explanation": "« Faire face à » une difficulté, c’est l’affronter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0021"
+    },
+    {
+        "code": "vocabulary-203",
+        "theme": "essay",
+        "sentence": "Il faut ___ contre toutes les formes d’isolement.",
+        "answer": "lutter",
+        "distractors": [
+            "résister",
+            "opposer",
+            "refuser"
+        ],
+        "explanation": "« Lutter » se construit avec « contre » quand on combat un danger, un abus ou une inégalité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1400"
+    },
+    {
+        "code": "vocabulary-204",
+        "theme": "essay",
+        "sentence": "Le manque de sommeil ___ à la concentration.",
+        "answer": "nuit",
+        "distractors": [
+            "blesse",
+            "abîme",
+            "détruit"
+        ],
+        "explanation": "« Nuire » se construit avec « à ». Les trois autres verbes se construisent sans préposition.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0800"
+    },
+    {
+        "code": "vocabulary-205",
+        "theme": "essay",
+        "sentence": "Le rapport ___ un bilan inquiétant de la situation.",
+        "answer": "dresse",
+        "distractors": [
+            "redresse",
+            "lève",
+            "monte"
+        ],
+        "explanation": "On « dresse » un bilan, une liste, un constat.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3251"
+    },
+    {
+        "code": "vocabulary-206",
+        "theme": "essay",
+        "sentence": "Quelles leçons peut-on ___ de cette crise ?",
+        "answer": "tirer",
+        "distractors": [
+            "pousser",
+            "sortir",
+            "ôter"
+        ],
+        "explanation": "On « tire » des leçons ou une conclusion de quelque chose.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1270"
+    },
+    {
+        "code": "vocabulary-207",
+        "theme": "essay",
+        "sentence": "Cette décision ___ la responsabilité de tous.",
+        "answer": "engage",
+        "distractors": [
+            "loue",
+            "embauche",
+            "charge"
+        ],
+        "explanation": "« Engager la responsabilité de quelqu’un », c’est le rendre responsable.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1593"
+    },
+    {
+        "code": "vocabulary-208",
+        "theme": "essay",
+        "sentence": "Il reste à ___ le retard des zones rurales.",
+        "answer": "combler",
+        "distractors": [
+            "remplir",
+            "boucher",
+            "fermer"
+        ],
+        "explanation": "On « comble » un retard, un manque, une lacune.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3068"
+    },
+    {
+        "code": "vocabulary-209",
+        "theme": "essay",
+        "sentence": "Difficile de ___ entre ces deux points de vue.",
+        "answer": "trancher",
+        "distractors": [
+            "découper",
+            "casser",
+            "séparer"
+        ],
+        "explanation": "« Trancher », c’est choisir nettement entre deux positions.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1835"
+    },
+    {
+        "code": "vocabulary-210",
+        "theme": "essay",
+        "sentence": "Il faut toutefois ___ cette affirmation.",
+        "answer": "nuancer",
+        "distractors": [
+            "colorer",
+            "mélanger",
+            "peindre"
+        ],
+        "explanation": "« Nuancer », c’est rendre une idée moins absolue. Le jury du DALF apprécie !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0774"
+    },
+    {
+        "code": "vocabulary-211",
+        "theme": "essay",
+        "sentence": "Les prix montent. Cette ___ inquiète les ménages.",
+        "answer": "hausse",
+        "distractors": [
+            "montagne",
+            "hauteur",
+            "montée en grade"
+        ],
+        "explanation": "« La hausse » des prix ou du chômage. Le contraire est « la baisse ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0253"
+    },
+    {
+        "code": "vocabulary-212",
+        "theme": "essay",
+        "sentence": "Le nombre de lecteurs diminue. Cette ___ préoccupe les éditeurs.",
+        "answer": "baisse",
+        "distractors": [
+            "bassesse",
+            "descente",
+            "minorité"
+        ],
+        "explanation": "« La baisse » reprend le verbe « baisser ». « La bassesse », c’est tout autre chose : un acte méprisable.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0152"
+    },
+    {
+        "code": "vocabulary-213",
+        "theme": "essay",
+        "sentence": "La mairie a supprimé la ligne de bus. Cette ___ pénalise les plus âgés.",
+        "answer": "suppression",
+        "distractors": [
+            "supposition",
+            "supérette",
+            "superposition"
+        ],
+        "explanation": "On reprend le verbe par un nom : « supprimer », « la suppression ». Le texte devient plus fluide.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3484"
+    },
+    {
+        "code": "vocabulary-214",
+        "theme": "essay",
+        "sentence": "Les villes grandissent. Leur ___ exige de nouveaux logements.",
+        "answer": "croissance",
+        "distractors": [
+            "croyance",
+            "croissant",
+            "créance"
+        ],
+        "explanation": "« Croissance » vient de « croître ». « Croyance » vient de « croire ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5052"
+    },
+    {
+        "code": "vocabulary-215",
+        "theme": "essay",
+        "sentence": "On utilise de plus en plus la vidéo. Le ___ à cet outil divise les enseignants.",
+        "answer": "recours",
+        "distractors": [
+            "retour",
+            "discours",
+            "secours"
+        ],
+        "explanation": "« Le recours à » veut dire l’utilisation de. Très utile dans une synthèse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0981"
+    },
+    {
+        "code": "vocabulary-216",
+        "theme": "essay",
+        "sentence": "Les énergies propres se développent. Leur ___ demande du temps.",
+        "answer": "développement",
+        "distractors": [
+            "enveloppement",
+            "dévouement",
+            "dérèglement"
+        ],
+        "explanation": "Beaucoup de noms d’action finissent en « -ment » : développer, le développement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2201"
+    },
+    {
+        "code": "vocabulary-217",
+        "theme": "essay",
+        "sentence": "Le vélo connaît un succès rapide. Cet ___ surprend les villes.",
+        "answer": "essor",
+        "distractors": [
+            "effort",
+            "essai",
+            "excès"
+        ],
+        "explanation": "« L’essor », c’est un développement rapide. Un mot très apprécié à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2680"
+    },
+    {
+        "code": "vocabulary-218",
+        "theme": "essay",
+        "sentence": "Certaines langues disparaissent peu à peu. Leur ___ n’est pas une fatalité.",
+        "answer": "déclin",
+        "distractors": [
+            "déclic",
+            "dessin",
+            "festin"
+        ],
+        "explanation": "« Le déclin » est la fin progressive d’une chose. Le contraire est « l’essor ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0508"
+    },
+    {
+        "code": "vocabulary-219",
+        "theme": "essay",
+        "sentence": "De nouveaux métiers sont apparus. Leur ___ bouleverse les formations.",
+        "answer": "apparition",
+        "distractors": [
+            "apparence",
+            "parution",
+            "comparaison"
+        ],
+        "explanation": "« Apparaître » donne « apparition ». « L’apparence », c’est l’aspect.",
+        "source": "https://www.cnrtl.fr/definition/apparition"
+    },
+    {
+        "code": "vocabulary-220",
+        "theme": "essay",
+        "sentence": "La réforme n’a pas réussi. Cet ___ s’explique par le manque de moyens.",
+        "answer": "échec",
+        "distractors": [
+            "échange",
+            "éclat",
+            "écho"
+        ],
+        "explanation": "« L’échec » est le contraire de la réussite ou du succès.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0177"
+    },
+    {
+        "code": "vocabulary-221",
+        "theme": "essay",
+        "sentence": "Le projet a réussi. Cette ___ tient à la participation des habitants.",
+        "answer": "réussite",
+        "distractors": [
+            "récitation",
+            "résolution",
+            "résistance"
+        ],
+        "explanation": "« Tenir à » veut dire ici « s’expliquer par ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2338"
+    },
+    {
+        "code": "vocabulary-222",
+        "theme": "essay",
+        "sentence": "Les habitants ont dit non. Leur ___ a surpris les élus.",
+        "answer": "refus",
+        "distractors": [
+            "reflet",
+            "refuge",
+            "reflux"
+        ],
+        "explanation": "« Refuser » donne « le refus ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1271"
+    },
+    {
+        "code": "vocabulary-223",
+        "theme": "essay",
+        "sentence": "On nous laisse choisir. Mais ce ___ est-il vraiment libre ?",
+        "answer": "choix",
+        "distractors": [
+            "choc",
+            "chœur",
+            "soi"
+        ],
+        "explanation": "« Choisir » donne « le choix », avec un x au singulier aussi.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2108"
+    },
+    {
+        "code": "vocabulary-224",
+        "theme": "essay",
+        "sentence": "Les médecins manquent dans les campagnes. Ce ___ fragilise les malades.",
+        "answer": "manque",
+        "distractors": [
+            "mensonge",
+            "masque",
+            "manche"
+        ],
+        "explanation": "« Le manque de » médecins, de temps, de moyens.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0572"
+    },
+    {
+        "code": "vocabulary-225",
+        "theme": "essay",
+        "sentence": "Il faut répartir l’eau équitablement. Ce ___ est source de conflits.",
+        "answer": "partage",
+        "distractors": [
+            "parcours",
+            "passage",
+            "parage"
+        ],
+        "explanation": "« Partager » donne « le partage ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0746"
+    },
+    {
+        "code": "vocabulary-226",
+        "theme": "essay",
+        "sentence": "Les citoyens ont compris l’urgence. Cette ___ est récente.",
+        "answer": "prise de conscience",
+        "distractors": [
+            "perte de conscience",
+            "crise de confiance",
+            "prise de parole"
+        ],
+        "explanation": "Attention : « perdre conscience », c’est s’évanouir !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3663"
+    },
+    {
+        "code": "vocabulary-227",
+        "theme": "essay",
+        "sentence": "Beaucoup ne croient plus les médias. Cette ___ menace le débat public.",
+        "answer": "méfiance",
+        "distractors": [
+            "confiance",
+            "méfait",
+            "médisance"
+        ],
+        "explanation": "« La méfiance » : le fait de ne pas faire confiance.",
+        "source": "https://www.cnrtl.fr/definition/m%C3%A9fiance"
+    },
+    {
+        "code": "vocabulary-228",
+        "theme": "essay",
+        "sentence": "On vit plus longtemps. L’___ de la vie change la place des aînés.",
+        "answer": "allongement",
+        "distractors": [
+            "éloignement",
+            "alignement",
+            "agrandissement"
+        ],
+        "explanation": "« L’allongement » de la durée de la vie, des études, du temps de travail.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1250"
+    },
+    {
+        "code": "vocabulary-229",
+        "theme": "essay",
+        "sentence": "La population vieillit. Ce ___ pose la question des soins.",
+        "answer": "vieillissement",
+        "distractors": [
+            "vieillard",
+            "vieillerie",
+            "veille"
+        ],
+        "explanation": "« Vieillir » donne « le vieillissement ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0783"
+    },
+    {
+        "code": "vocabulary-230",
+        "theme": "essay",
+        "sentence": "Une partie du public a rejeté l’œuvre. Ce ___ a étonné l’artiste.",
+        "answer": "rejet",
+        "distractors": [
+            "projet",
+            "regret",
+            "trajet"
+        ],
+        "explanation": "« Le rejet » : le fait de refuser, de repousser.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1436"
+    },
+    {
+        "code": "vocabulary-231",
+        "theme": "essay",
+        "sentence": "On a gardé les petites écoles. Leur ___ coûte cher, mais il est utile.",
+        "answer": "maintien",
+        "distractors": [
+            "lien",
+            "entrain",
+            "matin"
+        ],
+        "explanation": "« Maintenir » donne « le maintien ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0236"
+    },
+    {
+        "code": "vocabulary-232",
+        "theme": "essay",
+        "sentence": "Des milliers de fermes ont été abandonnées. Cet ___ transforme les paysages.",
+        "answer": "abandon",
+        "distractors": [
+            "abondance",
+            "abonnement",
+            "abattement"
+        ],
+        "explanation": "« L’abandon » vient de « abandonner ». « L’abondance », c’est une grande quantité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0012"
+    },
+    {
+        "code": "vocabulary-233",
+        "theme": "essay",
+        "sentence": "La crise nous oblige à tout repenser. Cette ___ est salutaire.",
+        "answer": "remise en question",
+        "distractors": [
+            "mise en scène",
+            "remise de prix",
+            "mise en vente"
+        ],
+        "explanation": "« Une remise en question » : le fait de réexaminer ses idées.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0192"
+    },
+    {
+        "code": "vocabulary-234",
+        "theme": "essay",
+        "sentence": "Les ressources s’épuisent. Leur ___ impose de nouveaux choix.",
+        "answer": "épuisement",
+        "distractors": [
+            "éblouissement",
+            "épanouissement",
+            "équipement"
+        ],
+        "explanation": "« L’épuisement » des ressources, mais aussi une très grande fatigue.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2365"
+    },
+    {
+        "code": "vocabulary-235",
+        "theme": "essay",
+        "sentence": "Tous ne peuvent pas entrer à l’université. L’___ aux études reste inégal.",
+        "answer": "accès",
+        "distractors": [
+            "excès",
+            "abcès",
+            "accent"
+        ],
+        "explanation": "« L’accès à » : à la culture, aux soins, au logement. À retenir pour l’essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0236"
+    },
+    {
+        "code": "vocabulary-236",
+        "theme": "essay",
+        "sentence": "Le mouvement ralentit. Cet ___ réjouit ses adversaires.",
+        "answer": "essoufflement",
+        "distractors": [
+            "soufflet",
+            "éternuement",
+            "enrichissement"
+        ],
+        "explanation": "Au sens figuré, un mouvement qui « s’essouffle » perd sa force.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2685"
+    },
+    {
+        "code": "vocabulary-237",
+        "theme": "essay",
+        "sentence": "Le tabac recule chez les jeunes. Ce ___ est encourageant.",
+        "answer": "recul",
+        "distractors": [
+            "calcul",
+            "refrain",
+            "relais"
+        ],
+        "explanation": "« Le recul » de quelque chose, c’est sa diminution. « Avec du recul » veut dire avec de la distance.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1049"
+    },
+    {
+        "code": "vocabulary-238",
+        "theme": "essay",
+        "sentence": "Les équipes changent. Leur ___ apporte des idées neuves.",
+        "answer": "renouvellement",
+        "distractors": [
+            "renoncement",
+            "renseignement",
+            "renversement"
+        ],
+        "explanation": "« Renouveler » donne « renouvellement », avec deux l.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1759"
+    },
+    {
+        "code": "vocabulary-239",
+        "theme": "essay",
+        "sentence": "Les inégalités durent. Leur ___ interroge nos politiques.",
+        "answer": "persistance",
+        "distractors": [
+            "présidence",
+            "assistance",
+            "prestance"
+        ],
+        "explanation": "« La persistance » : le fait de durer, malgré les efforts.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1701"
+    },
+    {
+        "code": "vocabulary-240",
+        "theme": "essay",
+        "sentence": "La sécheresse devient plus grave. Cette ___ touche d’abord les agriculteurs.",
+        "answer": "aggravation",
+        "distractors": [
+            "graduation",
+            "gravure",
+            "agression"
+        ],
+        "explanation": "« Aggraver » donne « l’aggravation », avec deux g.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0852"
+    },
+    {
+        "code": "vocabulary-241",
+        "theme": "essay",
+        "sentence": "Il ___ de rappeler que ce droit est récent.",
+        "answer": "convient",
+        "distractors": [
+            "advient",
+            "provient",
+            "devient"
+        ],
+        "explanation": "« Il convient de » : formule soignée pour dire « il faut ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4082"
+    },
+    {
+        "code": "vocabulary-242",
+        "theme": "essay",
+        "sentence": "Il ___ sans dire que chacun est concerné.",
+        "answer": "va",
+        "distractors": [
+            "vient",
+            "reste",
+            "court"
+        ],
+        "explanation": "« Il va sans dire que » veut dire « c’est évident ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2606"
+    },
+    {
+        "code": "vocabulary-243",
+        "theme": "essay",
+        "sentence": "Force est de constater que les inégalités ___.",
+        "answer": "demeurent",
+        "distractors": [
+            "déménagent",
+            "démarrent",
+            "dépensent"
+        ],
+        "explanation": "« Force est de constater que » : on est obligé de reconnaître. « Demeurer » veut dire rester.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
+    },
+    {
+        "code": "vocabulary-244",
+        "theme": "essay",
+        "sentence": "Avant d’entrer dans le vif du sujet, précisons notre ___.",
+        "answer": "propos",
+        "distractors": [
+            "proposition commerciale",
+            "prologue",
+            "profil"
+        ],
+        "explanation": "« Le propos » est ce dont on veut parler, l’intention du texte.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4631"
+    },
+    {
+        "code": "vocabulary-245",
+        "theme": "essay",
+        "sentence": "Il y a ___ de s’interroger sur cette évolution.",
+        "answer": "lieu",
+        "distractors": [
+            "place",
+            "endroit",
+            "cause"
+        ],
+        "explanation": "« Il y a lieu de » : il est justifié de.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
+    },
+    {
+        "code": "vocabulary-246",
+        "theme": "essay",
+        "sentence": "Nous verrons tout d’___ les avantages de cette solution.",
+        "answer": "abord",
+        "distractors": [
+            "accord",
+            "avance",
+            "ailleurs"
+        ],
+        "explanation": "« Tout d’abord » ouvre une énumération. Il est suivi de « ensuite » ou « puis ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0101"
+    },
+    {
+        "code": "vocabulary-247",
+        "theme": "essay",
+        "sentence": "D’une part, le coût est élevé ; d’autre ___, l’efficacité est douteuse.",
+        "answer": "part",
+        "distractors": [
+            "fois",
+            "côté",
+            "suite"
+        ],
+        "explanation": "« D’une part… d’autre part » : on ne sépare jamais les deux moitiés.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0744"
+    },
+    {
+        "code": "vocabulary-248",
+        "theme": "essay",
+        "sentence": "Laissons de ___ les questions techniques pour nous concentrer sur l’essentiel.",
+        "answer": "côté",
+        "distractors": [
+            "part",
+            "biais",
+            "bord"
+        ],
+        "explanation": "« Laisser de côté » : ne pas traiter, volontairement.",
+        "source": "https://www.cnrtl.fr/definition/c%C3%B4t%C3%A9"
+    },
+    {
+        "code": "vocabulary-249",
+        "theme": "essay",
+        "sentence": "En ___, tout dépend de l’usage que l’on en fait.",
+        "answer": "définitive",
+        "distractors": [
+            "finale",
+            "conclusion faite",
+            "terminaison"
+        ],
+        "explanation": "« En définitive » annonce la conclusion : finalement, tout bien réfléchi.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0805"
+    },
+    {
+        "code": "vocabulary-250",
+        "theme": "essay",
+        "sentence": "___ toute, le bilan est encourageant.",
+        "answer": "Somme",
+        "distractors": [
+            "Totale",
+            "Enfin",
+            "Addition"
+        ],
+        "explanation": "« Somme toute » : en résumé, tout compte fait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2069"
+    },
+    {
+        "code": "vocabulary-251",
+        "theme": "essay",
+        "sentence": "Tout ___ fait, les bénéfices l’emportent sur les risques.",
+        "answer": "compte",
+        "distractors": [
+            "conte",
+            "comte",
+            "total"
+        ],
+        "explanation": "Attention à l’orthographe : un « compte » (calcul), un « conte » (histoire), un « comte » (noble).",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C3317"
+    },
+    {
+        "code": "vocabulary-252",
+        "theme": "essay",
+        "sentence": "Les avantages l’___ largement sur les inconvénients.",
+        "answer": "emportent",
+        "distractors": [
+            "apportent",
+            "importent",
+            "reportent"
+        ],
+        "explanation": "« L’emporter sur » : être plus fort, plus important que.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1201"
+    },
+    {
+        "code": "vocabulary-253",
+        "theme": "essay",
+        "sentence": "L’écrit rassure ; l’oral, en ___, inquiète souvent les candidats.",
+        "answer": "revanche",
+        "distractors": [
+            "vengeance",
+            "retard",
+            "réplique"
+        ],
+        "explanation": "« En revanche » oppose deux faits. Plus soigné que « par contre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
+    },
+    {
+        "code": "vocabulary-254",
+        "theme": "essay",
+        "sentence": "On ne peut ___ que la situation s’est améliorée.",
+        "answer": "nier",
+        "distractors": [
+            "dénigrer",
+            "noyer",
+            "plier"
+        ],
+        "explanation": "« On ne peut nier que » : formule de concession très utile avant un « mais ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0435"
+    },
+    {
+        "code": "vocabulary-255",
+        "theme": "essay",
+        "sentence": "___, le projet est coûteux, mais il est nécessaire.",
+        "answer": "Certes",
+        "distractors": [
+            "Malgré",
+            "Afin",
+            "Sauf"
+        ],
+        "explanation": "« Certes… mais » : on accorde un point avant de défendre son idée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1407"
+    },
+    {
+        "code": "vocabulary-256",
+        "theme": "essay",
+        "sentence": "Prenons l’___ des cantines scolaires.",
+        "answer": "exemple",
+        "distractors": [
+            "exercice",
+            "exemplaire",
+            "extrait"
+        ],
+        "explanation": "« Prenons l’exemple de » introduit une illustration concrète.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3312"
+    },
+    {
+        "code": "vocabulary-257",
+        "theme": "essay",
+        "sentence": "En ___ le succès des librairies de quartier.",
+        "answer": "témoigne",
+        "distractors": [
+            "explique",
+            "raconte",
+            "dépose"
+        ],
+        "explanation": "« En témoigne… » : le verbe passe devant le nom. Très élégant pour donner une preuve.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0632"
+    },
+    {
+        "code": "vocabulary-258",
+        "theme": "essay",
+        "sentence": "___ dit, la liberté suppose des règles.",
+        "answer": "Autrement",
+        "distractors": [
+            "Différemment",
+            "Contrairement",
+            "Inversement"
+        ],
+        "explanation": "« Autrement dit » : on reformule son idée en plus clair.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A3315"
+    },
+    {
+        "code": "vocabulary-259",
+        "theme": "essay",
+        "sentence": "À cet ___, le témoignage de l’infirmière est éclairant.",
+        "answer": "égard",
+        "distractors": [
+            "regard",
+            "écart",
+            "gare"
+        ],
+        "explanation": "« À cet égard » : sur ce point.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0542"
+    },
+    {
+        "code": "vocabulary-260",
+        "theme": "essay",
+        "sentence": "Dans une certaine ___, les deux camps ont raison.",
+        "answer": "mesure",
+        "distractors": [
+            "manière",
+            "taille",
+            "quantité"
+        ],
+        "explanation": "« Dans une certaine mesure » : en partie. Une bonne façon de nuancer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
+    },
+    {
+        "code": "vocabulary-261",
+        "theme": "essay",
+        "sentence": "Envisageons le problème sous un autre ___.",
+        "answer": "angle",
+        "distractors": [
+            "coin",
+            "bord",
+            "bout"
+        ],
+        "explanation": "« Sous un autre angle » : d’un autre point de vue.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1757"
+    },
+    {
+        "code": "vocabulary-262",
+        "theme": "essay",
+        "sentence": "À titre de ___, citons cette enquête menée auprès des élèves.",
+        "answer": "preuve",
+        "distractors": [
+            "épreuve",
+            "prouesse",
+            "prune"
+        ],
+        "explanation": "« À titre de » veut dire « comme » : à titre de preuve, à titre d’exemple.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1308"
+    },
+    {
+        "code": "vocabulary-263",
+        "theme": "essay",
+        "sentence": "À en ___ les auteurs, le phénomène va s’amplifier.",
+        "answer": "croire",
+        "distractors": [
+            "entendre dire",
+            "penser",
+            "savoir"
+        ],
+        "explanation": "« À en croire » quelqu’un : si l’on croit ce qu’il dit. On garde une distance.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5041"
+    },
+    {
+        "code": "vocabulary-264",
+        "theme": "essay",
+        "sentence": "Il n’en ___ pas moins que le problème est réel.",
+        "answer": "reste",
+        "distractors": [
+            "manque",
+            "laisse",
+            "tombe"
+        ],
+        "explanation": "« Il n’en reste pas moins que » : malgré tout, c’est vrai. À apprendre par cœur !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2157"
+    },
+    {
+        "code": "vocabulary-265",
+        "theme": "essay",
+        "sentence": "À proprement ___, il ne s’agit pas d’une loi.",
+        "answer": "parler",
+        "distractors": [
+            "dire",
+            "penser",
+            "écrire"
+        ],
+        "explanation": "« À proprement parler » : au sens exact du mot.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4638"
+    },
+    {
+        "code": "vocabulary-266",
+        "theme": "essay",
+        "sentence": "Il n’est pas ___ que cette tendance s’inverse.",
+        "answer": "exclu",
+        "distractors": [
+            "inclus",
+            "conclu",
+            "reclus"
+        ],
+        "explanation": "« Il n’est pas exclu que » suivi du subjonctif : c’est possible.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3265"
+    },
+    {
+        "code": "vocabulary-267",
+        "theme": "essay",
+        "sentence": "Reste à ___ si les citoyens suivront.",
+        "answer": "savoir",
+        "distractors": [
+            "connaître",
+            "croire",
+            "répondre"
+        ],
+        "explanation": "« Reste à savoir si » ouvre une dernière question. Parfait en fin d’essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0657"
+    },
+    {
+        "code": "vocabulary-268",
+        "theme": "essay",
+        "sentence": "La ___ se pose dès lors de savoir qui doit payer.",
+        "answer": "question",
+        "distractors": [
+            "réponse",
+            "demande",
+            "parole"
+        ],
+        "explanation": "« La question se pose de savoir » annonce une problématique.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3569"
+    },
+    {
+        "code": "vocabulary-269",
+        "theme": "essay",
+        "sentence": "Il n’___ à personne que le sujet est sensible.",
+        "answer": "échappe",
+        "distractors": [
+            "arrive",
+            "manque",
+            "oublie"
+        ],
+        "explanation": "« Il n’échappe à personne que » : tout le monde le voit bien.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0150"
+    },
+    {
+        "code": "vocabulary-270",
+        "theme": "essay",
+        "sentence": "On ne saurait trop ___ sur l’importance de la prévention.",
+        "answer": "insister",
+        "distractors": [
+            "résister",
+            "assister",
+            "consister"
+        ],
+        "explanation": "« On ne saurait trop » : on ne pourra jamais assez. Tour très soigné.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T2480"
+    },
+    {
+        "code": "vocabulary-271",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Ce phénomène mérite d’être étudié de près.",
+        "distractors": [
+            "C’est un truc qui mérite d’être étudié.",
+            "Ce truc-là, faut l’étudier de près.",
+            "Y a un truc à étudier là-dedans."
+        ],
+        "explanation": "« Truc » est familier. Dans un essai, on nomme la chose : un phénomène, une mesure, un objet.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T2558"
+    },
+    {
+        "code": "vocabulary-272",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Trouver un emploi stable reste difficile.",
+        "distractors": [
+            "Trouver un boulot stable reste difficile.",
+            "C’est galère de trouver un emploi stable.",
+            "Un taf stable, ça reste dur à trouver."
+        ],
+        "explanation": "« Boulot », « taf » et « galère » appartiennent à la conversation entre amis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1788"
+    },
+    {
+        "code": "vocabulary-273",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Les enfants passent trop de temps assis.",
+        "distractors": [
+            "Les gosses passent trop de temps assis.",
+            "Les gamins sont trop souvent assis.",
+            "Les mômes, ils sont tout le temps assis."
+        ],
+        "explanation": "« Gosse », « gamin » et « môme » sont familiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1037"
+    },
+    {
+        "code": "vocabulary-274",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Les moyens financiers manquent.",
+        "distractors": [
+            "Le fric manque cruellement.",
+            "On n’a pas un rond pour le faire.",
+            "Il n’y a pas assez de sous pour ça."
+        ],
+        "explanation": "« Fric », « rond » et « sous » sont familiers dans ce sens. On écrit « moyens financiers ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1655"
+    },
+    {
+        "code": "vocabulary-275",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Cela suppose un effort collectif.",
+        "distractors": [
+            "Ça suppose un effort collectif.",
+            "Ça, ça suppose un effort collectif.",
+            "C’est que ça suppose un effort, hein."
+        ],
+        "explanation": "À l’écrit soigné, « ça » devient « cela ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0002"
+    },
+    {
+        "code": "vocabulary-276",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Cette idée a longtemps fait sourire.",
+        "distractors": [
+            "Cette idée a longtemps fait marrer.",
+            "Tout le monde se marrait avec cette idée.",
+            "On rigolait bien avec cette idée."
+        ],
+        "explanation": "« Se marrer » et « rigoler » sont familiers. On écrit « rire » ou « sourire ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1202"
+    },
+    {
+        "code": "vocabulary-277",
+        "theme": "essay",
+        "sentence": "Quelle phrase évite l’exagération de l’oral ?",
+        "answer": "Les conséquences sont considérables.",
+        "distractors": [
+            "Les conséquences sont super grandes.",
+            "Les conséquences sont hyper lourdes.",
+            "Les conséquences sont trop énormes."
+        ],
+        "explanation": "« Super », « hyper » et « trop » (au sens de « très ») restent à l’oral.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3387"
+    },
+    {
+        "code": "vocabulary-278",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Nous consommons trop de produits transformés.",
+        "distractors": [
+            "On bouffe trop de produits transformés.",
+            "On s’enfile trop de produits transformés.",
+            "Nous, on mange plein de trucs transformés."
+        ],
+        "explanation": "« Bouffer » est très familier. « Consommer » convient parfaitement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1704"
+    },
+    {
+        "code": "vocabulary-279",
+        "theme": "essay",
+        "sentence": "Quelle phrase critique sans devenir familière ?",
+        "answer": "Cet argument est peu convaincant.",
+        "distractors": [
+            "Cet argument est complètement nul.",
+            "Cet argument, c’est du n’importe quoi.",
+            "Cet argument craint vraiment."
+        ],
+        "explanation": "On critique une idée avec mesure : « peu convaincant », « discutable », « fragile ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0806"
+    },
+    {
+        "code": "vocabulary-280",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Ces promesses se révèlent trompeuses.",
+        "distractors": [
+            "Ces promesses, c’est de l’arnaque.",
+            "Ces promesses, c’est du pipeau.",
+            "Avec ces promesses, on se fait avoir."
+        ],
+        "explanation": "« Trompeur » est neutre et précis. Les trois autres versions sont familières.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2556"
+    },
+    {
+        "code": "vocabulary-281",
+        "theme": "essay",
+        "sentence": "Quelle phrase est correcte à l’écrit ?",
+        "answer": "Personne ne connaît la réponse.",
+        "distractors": [
+            "Personne connaît la réponse.",
+            "Y a personne qui connaît la réponse.",
+            "Personne connaît pas la réponse."
+        ],
+        "explanation": "À l’oral, le « ne » disparaît souvent. À l’écrit, il est obligatoire, et « personne » ne prend jamais « pas ».",
+        "source": "https://www.academie-francaise.fr/hesitez-pas-utiliser-une-negation-complete"
+    },
+    {
+        "code": "vocabulary-282",
+        "theme": "essay",
+        "sentence": "Quelle question convient à une introduction ?",
+        "answer": "Peut-on concilier liberté et sécurité ?",
+        "distractors": [
+            "On peut concilier liberté et sécurité ?",
+            "C’est possible, liberté et sécurité ?",
+            "Liberté et sécurité, ça marche ensemble ?"
+        ],
+        "explanation": "L’inversion du sujet (« peut-on ») est la forme la plus soignée de la question.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I1935"
+    },
+    {
+        "code": "vocabulary-283",
+        "theme": "essay",
+        "sentence": "Quelle phrase est la plus précise ?",
+        "answer": "Cette mesure accroît les inégalités.",
+        "distractors": [
+            "Cette mesure fait des problèmes.",
+            "Cette mesure n’est pas bien.",
+            "Cette mesure crée des choses négatives."
+        ],
+        "explanation": "Un essai convainc par sa précision : quel problème, exactement ?",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3911"
+    },
+    {
+        "code": "vocabulary-284",
+        "theme": "essay",
+        "sentence": "Quelle phrase rapporte le mieux un point de vue ?",
+        "answer": "L’auteur soutient que la gratuité est possible.",
+        "distractors": [
+            "L’auteur dit que c’est possible, la gratuité.",
+            "L’auteur, il dit que la gratuité est possible.",
+            "L’auteur parle comme quoi c’est possible."
+        ],
+        "explanation": "« Soutenir que », « affirmer que », « estimer que » : à préférer à « dire ». « Comme quoi » est à éviter.",
+        "source": "https://www.cnrtl.fr/definition/soutenir"
+    },
+    {
+        "code": "vocabulary-285",
+        "theme": "essay",
+        "sentence": "Comment donner ton avis avec mesure ?",
+        "answer": "Il me semble que cette solution est fragile.",
+        "distractors": [
+            "Franchement, cette solution est fragile.",
+            "Moi, je dis que cette solution est fragile.",
+            "Pour être honnête, ça tient pas debout."
+        ],
+        "explanation": "« Il me semble que », « j’estime que », « à mon sens » sont des formules soignées.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1126"
+    },
+    {
+        "code": "vocabulary-286",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à une conclusion ?",
+        "answer": "Nous pouvons donc retenir deux idées.",
+        "distractors": [
+            "Bon, ben on retient deux idées.",
+            "Du coup, on retient deux idées.",
+            "Voilà, deux idées à retenir, quoi."
+        ],
+        "explanation": "« Bon », « du coup », « voilà » et « quoi » sont des mots de l’oral.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0421"
+    },
+    {
+        "code": "vocabulary-287",
+        "theme": "essay",
+        "sentence": "Quel mot de liaison convient à un essai ?",
+        "answer": "Les prix ont augmenté. Par conséquent, on achète moins.",
+        "distractors": [
+            "Les prix ont augmenté, du coup, on achète moins.",
+            "Les prix ont augmenté, alors du coup, on achète moins.",
+            "Les prix ont augmenté, résultat, on achète moins."
+        ],
+        "explanation": "« Du coup » est partout à l’oral. À l’écrit : « par conséquent », « c’est pourquoi », « donc ».",
+        "source": "https://www.academie-francaise.fr/du-coup-au-sens-de-de-ce-fait"
+    },
+    {
+        "code": "vocabulary-288",
+        "theme": "essay",
+        "sentence": "Quelle phrase est la plus soignée ?",
+        "answer": "Bien que le projet soit utile, il divise.",
+        "distractors": [
+            "Malgré que le projet soit utile, il divise.",
+            "Même si que le projet est utile, il divise.",
+            "Malgré le projet est utile, il divise."
+        ],
+        "explanation": "« Bien que » suivi du subjonctif. « Malgré que » est critiqué, et « malgré » seul demande un nom.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
+    },
+    {
+        "code": "vocabulary-289",
+        "theme": "essay",
+        "sentence": "Quelle phrase est la plus soignée ?",
+        "answer": "À la suite de cette enquête, la loi a changé.",
+        "distractors": [
+            "Suite cette enquête, la loi a changé.",
+            "Rapport à cette enquête, la loi a changé.",
+            "Cause de cette enquête, la loi a changé."
+        ],
+        "explanation": "« À la suite de » est la forme complète et soignée. Les autres versions sont incorrectes ou familières.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S3337"
+    },
+    {
+        "code": "vocabulary-290",
+        "theme": "essay",
+        "sentence": "Quelle phrase est correcte ?",
+        "answer": "Il faut pallier ce manque.",
+        "distractors": [
+            "Il faut pallier contre ce manque.",
+            "Il faut pallier de ce manque.",
+            "Il faut se pallier ce manque."
+        ],
+        "explanation": "« Pallier » se construit sans préposition : pallier un manque, une difficulté.",
+        "source": "https://www.academie-francaise.fr/pallier"
+    },
+    {
+        "code": "vocabulary-291",
+        "theme": "essay",
+        "sentence": "Quelle phrase est correcte dans un texte soigné ?",
+        "answer": "On se rappelle cette époque avec émotion.",
+        "distractors": [
+            "On se rappelle de cette époque avec émotion.",
+            "On se souvient cette époque avec émotion.",
+            "On rappelle de cette époque avec émotion."
+        ],
+        "explanation": "On « se rappelle quelque chose », mais on « se souvient de quelque chose ».",
+        "source": "https://www.academie-francaise.fr/se-rappeler-quelque-chose-se-souvenir-de-quelque-chose"
+    },
+    {
+        "code": "vocabulary-292",
+        "theme": "essay",
+        "sentence": "Quelle phrase suit la règle ?",
+        "answer": "Après que la loi a été votée, tout a changé.",
+        "distractors": [
+            "Après que la loi ait été votée, tout a changé.",
+            "Après que la loi soit votée, tout a changé.",
+            "Après la loi a été votée, tout a changé."
+        ],
+        "explanation": "« Après que » demande l’indicatif : le fait a eu lieu. « Avant que » demande le subjonctif.",
+        "source": "https://www.academie-francaise.fr/apres-que"
+    },
+    {
+        "code": "vocabulary-293",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "De nombreux citoyens partagent cette crainte.",
+        "distractors": [
+            "Pas mal de citoyens ont cette crainte.",
+            "Plein de citoyens ont cette crainte.",
+            "Un tas de citoyens ont cette crainte."
+        ],
+        "explanation": "« De nombreux » est neutre. « Pas mal de », « plein de » et « un tas de » sont familiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0278"
+    },
+    {
+        "code": "vocabulary-294",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "La situation est particulièrement délicate.",
+        "distractors": [
+            "La situation est vachement délicate.",
+            "La situation est grave délicate.",
+            "La situation est carrément délicate."
+        ],
+        "explanation": "« Particulièrement », « extrêmement », « fort » : voilà des adverbes pour l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0018"
+    },
+    {
+        "code": "vocabulary-295",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Les experts se sont trompés.",
+        "distractors": [
+            "Les experts se sont plantés.",
+            "Les experts sont tombés à côté de la plaque.",
+            "Les experts ont tout faux, clairement."
+        ],
+        "explanation": "« Se planter » et « à côté de la plaque » sont familiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2749"
+    },
+    {
+        "code": "vocabulary-296",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Il est aisé de comprendre cette réaction.",
+        "distractors": [
+            "Il est facile de piger cette réaction.",
+            "On capte facilement cette réaction.",
+            "Cette réaction, ça se comprend, quoi."
+        ],
+        "explanation": "« Aisé » est un synonyme soutenu de « facile ». « Piger » et « capter » restent entre amis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2359"
+    },
+    {
+        "code": "vocabulary-297",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Les habitants expriment leur lassitude.",
+        "distractors": [
+            "Les habitants en ont ras le bol.",
+            "Les habitants en ont marre.",
+            "Les habitants pètent les plombs."
+        ],
+        "explanation": "« La lassitude », « l’exaspération » : un nom précis remplace l’expression familière.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0527"
+    },
+    {
+        "code": "vocabulary-298",
+        "theme": "essay",
+        "sentence": "Quelle phrase convient à un essai ?",
+        "answer": "Les étudiants travaillent souvent le soir.",
+        "distractors": [
+            "Les étudiants bossent souvent le soir.",
+            "Les étudiants triment souvent le soir.",
+            "Les étudiants, ils bossent le soir."
+        ],
+        "explanation": "« Bosser » et « trimer » sont familiers. On évite aussi de doubler le sujet (« les étudiants, ils »).",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1622"
+    },
+    {
+        "code": "vocabulary-299",
+        "theme": "essay",
+        "sentence": "Quelle phrase introduit bien un exemple ?",
+        "answer": "Certaines villes, comme Lyon, ont réagi.",
+        "distractors": [
+            "Certaines villes, genre Lyon, ont réagi.",
+            "Y a des villes, style Lyon, qui ont réagi.",
+            "Des villes, disons Lyon et tout, ont réagi."
+        ],
+        "explanation": "« Comme », « telles que », « par exemple » : à préférer à « genre » et « style ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E3312"
+    },
+    {
+        "code": "vocabulary-300",
+        "theme": "essay",
+        "sentence": "Comment terminer une liste dans un essai ?",
+        "answer": "Le bruit, la pollution et la fatigue pèsent sur tous.",
+        "distractors": [
+            "Le bruit, la pollution, tout ça, pèsent sur tous.",
+            "Le bruit, la pollution et tout pèsent sur tous.",
+            "Le bruit, la pollution, machin, pèsent sur tous."
+        ],
+        "explanation": "On choisit ses exemples et on ferme la liste avec « et ». « Machin » et « et tout » sont familiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2841"
     }
 ]
