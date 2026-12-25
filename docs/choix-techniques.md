@@ -1450,7 +1450,8 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 ## Limites connues
 
 - **Hors du pont, du marché, du café et de la bibliothèque, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
-- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque source a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase. À la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase. À la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
+- **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
