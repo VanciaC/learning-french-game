@@ -3,6 +3,7 @@
 namespace App\Tests\Data;
 
 use App\Service\ExercisePicker;
+use App\ValueObject\Rubric;
 use PHPUnit\Framework\TestCase;
 
 class ExerciseFilesTest extends TestCase
@@ -16,15 +17,21 @@ class ExerciseFilesTest extends TestCase
             self::assertGreaterThanOrEqual(180, count($rows), basename($file).' : il faut 30 séries de 6');
 
             foreach ($rows as $row) {
-                $choices = [$row['answer'], ...$row['distractors']];
-
                 // Un trou, une expression entre étoiles, ou une simple question.
                 self::assertMatchesRegularExpression(
                     '/^[^*_]*(___|\*[^*_]+\*)?[^*_]*$/u',
                     $row['sentence'],
                     $row['code'].' : il faut au plus un trou ou une expression entre étoiles',
                 );
-                self::assertCount(4, array_unique($choices), $row['code'].' : il faut 4 choix différents');
+                if (isset($row['rubric'])) {
+                    self::assertTrue(
+                        Rubric::fromArray($row['rubric'])->isMetBy($row['answer']),
+                        $row['code'].' : la réponse modèle doit contenir les idées attendues',
+                    );
+                } else {
+                    $choices = [$row['answer'], ...$row['distractors']];
+                    self::assertCount(4, array_unique($choices), $row['code'].' : il faut 4 choix différents');
+                }
                 self::assertNotSame('', $row['explanation'], $row['code'].' : il faut une explication');
 
                 self::assertNotSame('', $row['theme'], $row['code'].' : il faut un thème');

@@ -2518,5 +2518,2716 @@
         ],
         "explanation": "Tout le monde trouve normal qu’un vin dépende de son sol et de son climat. Il part de ce que l’auditeur accepte pour lui faire admettre le reste. C’est une stratégie : aller du connu vers le nouveau.",
         "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-181",
+        "document": "show-31",
+        "theme": "topic",
+        "sentence": "De quoi parlent les invités pendant l’essentiel de l’extrait ?",
+        "answer": "De ce que vaut un livre pour enfants",
+        "distractors": [
+            "De la vie d’une mathématicienne célèbre",
+            "De la place des femmes à l’université",
+            "D’un cours de programmation pour adultes"
+        ],
+        "explanation": "Ada Lovelace et la place des femmes dans l’informatique ouvrent l’échange, mais on passe vite au « livre illustré » : chacun dit ce qu’il en pense, puis on discute deux critiques.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-182",
+        "document": "show-31",
+        "theme": "detail",
+        "sentence": "Citez deux qualités que Florence Chabanois trouve à ce livre.",
+        "answer": "L’héroïne est une fille, et le livre explique bien le logiciel libre aux enfants.",
+        "distractors": [],
+        "explanation": "Elle dit : « J’ai bien aimé que l’héroïne soit une fille », puis « je trouve que c’est plutôt réussi » à propos de l’explication aux enfants. Elle apprécie aussi l’idée qu’« on n’est pas obligé de subir », et le rappel sur ce qui est gratuit.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le personnage principal est une fille",
+                    "clues": [
+                        "heroine",
+                        "fille"
+                    ]
+                },
+                {
+                    "label": "il explique bien le logiciel libre aux enfants",
+                    "clues": [
+                        "explique",
+                        "enfant",
+                        "logiciel libre",
+                        "comprendre"
+                    ]
+                },
+                {
+                    "label": "il montre qu’on n’est pas obligé de subir les décisions des autres",
+                    "clues": [
+                        "subir",
+                        "pouvoir",
+                        "oblige",
+                        "influence",
+                        "decision"
+                    ]
+                },
+                {
+                    "label": "il rappelle que « quand c’est gratuit, c’est vous le produit »",
+                    "clues": [
+                        "gratuit",
+                        "produit"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-183",
+        "document": "show-31",
+        "theme": "opinion",
+        "sentence": "Pour Isabelle Collet, qu’est-ce qui distingue cette histoire des autres récits du même genre ?",
+        "answer": "L’héroïne avance avec un groupe d’amis",
+        "distractors": [
+            "L’héroïne réussit seule contre tous",
+            "L’héroïne finit par choisir son métier",
+            "L’héroïne n’aime pas la technique"
+        ],
+        "explanation": "« Pour une fois, on n’a pas une fille seule contre tous », mais « une fille bien entourée ». C’est donc le contraire de la deuxième proposition. Et l’avis précise que ce n’est pas une histoire « d’orientation scolaire ou professionnelle ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-184",
+        "document": "show-31",
+        "theme": "reason",
+        "sentence": "Qu’est-ce que Stéphane Bortzmeyer reproche au livre ? Donnez un exemple.",
+        "answer": "Les enfants occupent l’espace public sans tenir compte des autres : leurs planches à roulettes prennent le trottoir et peuvent renverser des personnes âgées.",
+        "distractors": [],
+        "explanation": "Il regrette que les logiciels servent à « occuper l’espace public sans tenir compte des autres ». Ses deux exemples sont les planches à roulettes sur le trottoir et les enceintes qui cassent les oreilles.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on y occupe l’espace public sans penser aux autres",
+                    "clues": [
+                        "espace public",
+                        "sans tenir compte",
+                        "autres",
+                        "partag",
+                        "collecti"
+                    ]
+                },
+                {
+                    "label": "un exemple : les planches qui prennent le trottoir et renversent les gens, ou le bruit des enceintes",
+                    "clues": [
+                        "planche",
+                        "trottoir",
+                        "renvers",
+                        "enceinte",
+                        "bruit",
+                        "sonore",
+                        "pieton",
+                        "agees",
+                        "handicap"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-185",
+        "document": "show-31",
+        "theme": "tone",
+        "sentence": "Comment les invitées accueillent-elles cette critique ?",
+        "answer": "Elles l’approuvent, sans condamner le livre",
+        "distractors": [
+            "Elles la rejettent, en défendant l’auteur",
+            "Elles s’en moquent, avec un peu de gêne",
+            "Elles l’ignorent, et changent de sujet"
+        ],
+        "explanation": "« Je partagerais ça en effet », dit Isabelle Carrère, qui ajoute : « il est déjà là ». Florence Chabanois aime « beaucoup son commentaire ». Le livre reste pour elles un bon début.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-186",
+        "document": "show-31",
+        "theme": "hint",
+        "sentence": "Pourquoi, selon Florence Chabanois, le côté « coquin » du livre plaira-t-il aux enfants ?",
+        "answer": "Parce que, chez les enfants, embêter les autres est mieux vu que d’être sage.",
+        "distractors": [],
+        "explanation": "Elle explique que « c’est plus prestigieux d’embêter les autres que d’être juste sages ». Elle le constate, « malheureusement peut-être » : elle ne s’en réjouit pas.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "embêter les autres est plus valorisé que d’être sage",
+                    "clues": [
+                        "embet",
+                        "bouscul",
+                        "sage",
+                        "prestig",
+                        "virilis",
+                        "marrant",
+                        "drole",
+                        "betise"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-187",
+        "document": "show-32",
+        "theme": "topic",
+        "sentence": "Quel droit les invités expliquent-ils ?",
+        "answer": "Obtenir un document d’une administration",
+        "distractors": [
+            "Refuser de répondre à une administration",
+            "Corriger une erreur dans son dossier médical",
+            "Garder ses courriers privés pendant deux mois"
+        ],
+        "explanation": "Il s’agit du « droit d’accès aux documents administratifs » : on peut demander à une mairie ou à un ministère un document qu’ils détiennent. Les deux mois sont le délai d’une commission, pas une durée de conservation.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-188",
+        "document": "show-32",
+        "theme": "detail",
+        "sentence": "Citez deux raisons pour lesquelles un document peut ne pas être communiqué.",
+        "answer": "La protection de la vie privée et la sécurité nationale.",
+        "distractors": [],
+        "explanation": "Pascal Romain les énumère : « la protection de la vie privée, du secret des affaires ou d’autres droits comme le droit d’auteur, la sécurité nationale ». Des noms dans un document ne suffisent pas, en revanche : on peut les effacer.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la protection de la vie privée",
+                    "clues": [
+                        "vie privee",
+                        "prive",
+                        "personnel"
+                    ]
+                },
+                {
+                    "label": "le secret des affaires",
+                    "clues": [
+                        "secret",
+                        "affaires",
+                        "entreprise"
+                    ]
+                },
+                {
+                    "label": "le droit d’auteur",
+                    "clues": [
+                        "auteur"
+                    ]
+                },
+                {
+                    "label": "la sécurité nationale",
+                    "clues": [
+                        "securite",
+                        "national",
+                        "defense"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-189",
+        "document": "show-32",
+        "theme": "detail",
+        "sentence": "De combien de temps l’administration dispose-t-elle pour répondre ?",
+        "answer": "D’un mois",
+        "distractors": [
+            "D’une semaine",
+            "De deux mois",
+            "De six mois"
+        ],
+        "explanation": "L’autorité publique « a un mois pour répondre ». Les deux mois concernent la commission que l’on saisit ensuite : c’est le piège de la question.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-190",
+        "document": "show-32",
+        "theme": "reason",
+        "sentence": "Quelle est la faiblesse de l’avis rendu par la CADA ?",
+        "answer": "Il n’est que consultatif : l’administration n’est pas obligée de le suivre.",
+        "distractors": [],
+        "explanation": "« Le seul souci c’est que cet avis de la CADA n’est pas contraignant. » Même favorable, il ne force pas la publication. Il reste alors le tribunal administratif.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "il n’oblige pas l’administration à obéir",
+                    "clues": [
+                        "contraign",
+                        "obligat",
+                        "oblige",
+                        "consultatif",
+                        "forc"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-191",
+        "document": "show-32",
+        "theme": "tone",
+        "sentence": "Que veut montrer Laurent Savaëte en parlant de la longueur de la réponse de Pascal ?",
+        "answer": "Que la loi est difficile à suivre",
+        "distractors": [
+            "Que Pascal ne connaît pas le sujet",
+            "Que l’émission manque de temps",
+            "Que la question était mal posée"
+        ],
+        "explanation": "La complexité de la réponse donne « 80 % de la réponse » : si l’explication est aussi longue, c’est que « la loi est compliquée ». Il plaisante, sans critiquer Pascal.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-192",
+        "document": "show-32",
+        "theme": "detail",
+        "sentence": "Donnez deux services que le site Ma Dada rend aux gens.",
+        "answer": "Il fournit un modèle de demande presque rempli et il envoie des rappels quand le délai se termine.",
+        "distractors": [],
+        "explanation": "Le site fournit « un modèle de demande qui est pratiquement rempli », trouve « la bonne adresse mail », « envoie des mails de rappel » et oriente vers « les différentes options ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il aide à trouver la bonne administration et la bonne adresse",
+                    "clues": [
+                        "bonne personne",
+                        "bonne adresse",
+                        "destinataire",
+                        "quelle autorite",
+                        "quelle administration",
+                        "adresse"
+                    ]
+                },
+                {
+                    "label": "il fournit une demande presque prête",
+                    "clues": [
+                        "modele",
+                        "rempli",
+                        "pret",
+                        "deux phrases",
+                        "lettre"
+                    ]
+                },
+                {
+                    "label": "il envoie des rappels quand un délai se termine",
+                    "clues": [
+                        "rappel",
+                        "delai",
+                        "avert",
+                        "previen"
+                    ]
+                },
+                {
+                    "label": "il indique les démarches possibles ensuite",
+                    "clues": [
+                        "option",
+                        "aiguill",
+                        "demarche",
+                        "etape",
+                        "orient"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-193",
+        "document": "show-33",
+        "theme": "topic",
+        "sentence": "Quelle question les invités se posent-ils surtout ?",
+        "answer": "Pourquoi garde-t-on tant de données ?",
+        "distractors": [
+            "Comment choisir un bon mot de passe ?",
+            "Qui a inventé le réseau privé virtuel ?",
+            "Faut-il interdire les achats sur Internet ?"
+        ],
+        "explanation": "On part des fuites de données et de leurs conséquences, puis Gee pose le vrai problème : « déjà la collecte ! ». Les achats en ligne servent d’exemple, personne ne veut les interdire.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-194",
+        "document": "show-33",
+        "theme": "detail",
+        "sentence": "Quelle conséquence inattendue une fuite de données a-t-elle eue chez Free ?",
+        "answer": "L’entreprise a mis fin au télétravail.",
+        "distractors": [],
+        "explanation": "« On enlève le télétravail parce que le VPN, c’est dangereux. » C’est cette conséquence, sans lien évident avec la fuite, qui surprend Florence Chabanois.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "la fin du télétravail",
+                    "clues": [
+                        "teletravail",
+                        "distance",
+                        "maison"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-195",
+        "document": "show-33",
+        "theme": "hint",
+        "sentence": "Que laisse entendre Florence Chabanois à propos de cette décision ?",
+        "answer": "L’entreprise profite de l’occasion",
+        "distractors": [
+            "L’entreprise protège ses salariés",
+            "L’entreprise n’avait pas le choix",
+            "L’entreprise a réagi trop lentement"
+        ],
+        "explanation": "Elle dit qu’« on en profite pour attaquer des acquis sociaux ». La sécurité servirait donc de prétexte pour reprendre un avantage aux salariés.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-196",
+        "document": "show-33",
+        "theme": "phrase",
+        "sentence": "Expliquez l’image des « entrepôts sans cadenas ».",
+        "answer": "Les entreprises gardent beaucoup de données sans les protéger, comme si elles laissaient une réserve ouverte.",
+        "distractors": [],
+        "explanation": "Pour Gee, personne ne laisserait un entrepôt sans cadenas. Pourtant, beaucoup d’entreprises n’investissent pas « dans la sécurité » de leurs sites, alors qu’ils sont remplis de données.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "les entreprises stockent des données, comme des marchandises",
+                    "clues": [
+                        "donnee",
+                        "site",
+                        "information",
+                        "entreprise"
+                    ]
+                },
+                {
+                    "label": "elles les protègent très mal",
+                    "clues": [
+                        "protege",
+                        "securi",
+                        "surveill",
+                        "ferm",
+                        "invest"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-197",
+        "document": "show-33",
+        "theme": "opinion",
+        "sentence": "Pourquoi Gee parle-t-il de son café associatif ?",
+        "answer": "Pour montrer que même un petit lieu demande trop",
+        "distractors": [
+            "Pour montrer que les petits lieux sont mieux protégés",
+            "Pour expliquer comment on calcule une statistique",
+            "Pour inviter les auditeurs à venir y adhérer"
+        ],
+        "explanation": "Le café demandait « plein d’infos », comme l’âge, « juste pour venir boire des coups ». L’exemple prouve que l’habitude de tout demander touche tout le monde, et pas seulement les grandes entreprises.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-198",
+        "document": "show-33",
+        "theme": "reason",
+        "sentence": "Que dit la règle rappelée par Pierre Beyssac ?",
+        "answer": "On ne doit collecter que les données dont on a vraiment besoin.",
+        "distractors": [],
+        "explanation": "« On n’est pas censé collecter des données dont on n’a pas l’usage. » Il parle du RGPD, le règlement européen sur la protection des données, et de « minimisation ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "on ne collecte que les données dont on a besoin",
+                    "clues": [
+                        "usage",
+                        "necessaire",
+                        "besoin",
+                        "utile",
+                        "minimis"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-199",
+        "document": "show-34",
+        "theme": "topic",
+        "sentence": "Sur quoi porte principalement l’extrait ?",
+        "answer": "Sur la façon de travailler de journalistes d’enquête",
+        "distractors": [
+            "Sur la vie privée d’une journaliste célèbre",
+            "Sur les dangers du métier dans certains pays",
+            "Sur la fermeture d’un journal en ligne"
+        ],
+        "explanation": "On y explique l’enquête « en source ouverte », puis une base de données et ceux qui s’en servent. Il n’est question ni de vie privée, ni de danger physique.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-200",
+        "document": "show-34",
+        "theme": "phrase",
+        "sentence": "Qu’est-ce qu’une enquête « en source ouverte » ?",
+        "answer": "C’est une enquête menée avec des informations que tout le monde peut trouver, le plus souvent sur Internet.",
+        "distractors": [],
+        "explanation": "Caroline Desprat parle d’« informations qui sont disponibles, en général sur le Web ». Elle l’oppose à une enquête fondée sur « une fuite de données ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "une enquête qui part d’informations accessibles à tous",
+                    "clues": [
+                        "accessible",
+                        "disponible",
+                        "public",
+                        "ouvert",
+                        "tout le monde",
+                        "web",
+                        "internet",
+                        "trouv"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-201",
+        "document": "show-34",
+        "theme": "detail",
+        "sentence": "Quel était le sujet de l’enquête de 2023 ?",
+        "answer": "Des certificats douteux sur le bois",
+        "distractors": [
+            "Des comptes cachés à l’étranger",
+            "Des incendies de forêt au Canada",
+            "Des salaires impayés en Indonésie"
+        ],
+        "explanation": "L’enquête « Deforestation Inc » porte sur « les systèmes de certification sur les productions en bois ». L’argent caché à l’étranger est le sujet de l’autre base de données, et les pays cités ne sont que des exemples.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-202",
+        "document": "show-34",
+        "theme": "detail",
+        "sentence": "Comment les journalistes vérifiaient-ils les faits ? Citez une méthode.",
+        "answer": "Ils analysaient des images satellites pour voir si une forêt avait été coupée sans autorisation.",
+        "distractors": [],
+        "explanation": "Deux méthodes sont citées : « l’analyse d’images satellites », et la collecte de « tous les certificats » pour voir s’ils sont vérifiables et mérités.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "en analysant des images satellites, ou en récupérant et en contrôlant les certificats",
+                    "clues": [
+                        "satellit",
+                        "image",
+                        "photo",
+                        "certificat",
+                        "autorisation",
+                        "critere",
+                        "aspir"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-203",
+        "document": "show-34",
+        "theme": "reason",
+        "sentence": "À quelle condition un problème local fait-il l’objet d’une publication ?",
+        "answer": "S’il révèle un problème présent dans plusieurs pays",
+        "distractors": [
+            "S’il touche une entreprise française",
+            "S’il a déjà été jugé par un tribunal",
+            "S’il n’a jamais été filmé auparavant"
+        ],
+        "explanation": "« On ne publie pas tout », dit-elle. L’enquête repose sur « un problème local, mais c’est un problème systémique qui va avoir un impact global ». Les mêmes méthodes se retrouvent d’un pays à l’autre.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-204",
+        "document": "show-34",
+        "theme": "detail",
+        "sentence": "Citez deux types de personnes qui consultent la base de données.",
+        "answer": "Des gens qui travaillent aux impôts et des banques qui vérifient leurs clients.",
+        "distractors": [],
+        "explanation": "Elle cite « des gens qui travaillent aux impôts », « des banques » qui regardent « si leurs clients apparaissent », et « d’autres journalistes ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des agents des impôts",
+                    "clues": [
+                        "impot",
+                        "fisc"
+                    ]
+                },
+                {
+                    "label": "des employés de banque",
+                    "clues": [
+                        "banque",
+                        "banqu"
+                    ]
+                },
+                {
+                    "label": "d’autres journalistes",
+                    "clues": [
+                        "journalis",
+                        "reporter"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-205",
+        "document": "show-35",
+        "theme": "topic",
+        "sentence": "Qui est l’invitée de cette émission ?",
+        "answer": "Une comédienne qui enregistre des textes",
+        "distractors": [
+            "Une informaticienne qui change de métier",
+            "Une journaliste qui présente les nouvelles",
+            "Une chanteuse qui prépare un spectacle"
+        ],
+        "explanation": "Son métier tourne autour de sa voix, et elle parle de son « expérience de comédienne ». Elle se dit « assez novice en ce qui concerne l’informatique » : la deuxième réponse est donc le contraire de la vérité.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-206",
+        "document": "show-35",
+        "theme": "detail",
+        "sentence": "Comment Laure-Élise Déniel est-elle entrée dans l’équipe ?",
+        "answer": "Grâce à sa sœur Élodie, qui participe au montage de l’émission.",
+        "distractors": [],
+        "explanation": "« J’ai rejoint votre superbe équipe grâce à Élodie, ma sœur. » Elle a proposé sa voix, sa sœur « a fait passer le message », et on l’a appelée.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "grâce à sa sœur, qui travaillait déjà pour l’émission",
+                    "clues": [
+                        "soeur",
+                        "elodie"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-207",
+        "document": "show-35",
+        "theme": "phrase",
+        "sentence": "Quel mélange fallait-il faire entendre dans les jingles ?",
+        "answer": "Du sérieux et un petit air rebelle",
+        "distractors": [
+            "De la joie et une pointe de tristesse",
+            "De la douceur et beaucoup de mystère",
+            "De l’humour et un ton de publicité"
+        ],
+        "explanation": "Il fallait une « émission sérieuse, mais avec un côté un peu radio pirate, un peu rebelle ». La publicité n’est qu’une comparaison : elle montre que le ton change selon le produit.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-208",
+        "document": "show-35",
+        "theme": "reason",
+        "sentence": "Pourquoi un texte très court demande-t-il plus d’énergie ?",
+        "answer": "Parce qu’il faut faire passer toute l’intention en quelques mots seulement.",
+        "distractors": [],
+        "explanation": "Pour un texte court, « il faut vraiment que l’intention, l’intensité soit à 200 % ». Elle ajoute qu’il faut « investir beaucoup plus la phrase pour que l’énergie ressorte ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "il faut que l’intention passe tout de suite, en peu de mots",
+                    "clues": [
+                        "intention",
+                        "intensite",
+                        "energie",
+                        "ressort",
+                        "invest",
+                        "vite",
+                        "peu de temps",
+                        "emotion"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-209",
+        "document": "show-35",
+        "theme": "opinion",
+        "sentence": "À quoi compare-t-elle la lecture d’une chronique ?",
+        "answer": "À un reportage",
+        "distractors": [
+            "À une pièce de théâtre",
+            "À une conversation",
+            "À une chanson"
+        ],
+        "explanation": "« J’aborde ça plus comme un reportage », car il s’agit de « partager du savoir ». La conversation lui sert de comparaison pour les jingles, pas pour les chroniques.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-210",
+        "document": "show-35",
+        "theme": "detail",
+        "sentence": "Que fait-elle avant d’enregistrer une chronique ?",
+        "answer": "Elle lit d’abord la transcription d’origine pour bien comprendre les idées du texte.",
+        "distractors": [],
+        "explanation": "« Je commence par lire la transcription qui se prête à la chronique pour bien comprendre les enjeux et les idées. » Ensuite seulement, la comédienne prend le relais.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "elle lit la transcription d’origine pour bien comprendre les idées",
+                    "clues": [
+                        "lit",
+                        "lire",
+                        "lis",
+                        "transcription",
+                        "compren",
+                        "reflech",
+                        "sens"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-211",
+        "document": "show-36",
+        "theme": "topic",
+        "sentence": "De quoi parlent ces deux élus de petites communes ?",
+        "answer": "De la façon dont l’informatique aide leur mairie",
+        "distractors": [
+            "De la fermeture des commerces de leur village",
+            "Des élections qui se préparent dans leur région",
+            "De l’arrivée de nouveaux habitants à la campagne"
+        ],
+        "explanation": "Ils racontent comment ils ont communiqué avec les habitants pendant la pandémie, puis comment les élus et la secrétaire partagent leurs fichiers. Les élections n’expliquent qu’un retard.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-212",
+        "document": "show-36",
+        "theme": "reason",
+        "sentence": "Pourquoi la mairie de Pascal Baratoux n’a-t-elle rien décidé tout de suite, pendant la pandémie ?",
+        "answer": "Parce que le nouveau maire n’était pas encore en place et que l’ancien ne voulait plus rien décider.",
+        "distractors": [],
+        "explanation": "« Tant que le maire n’était pas en place il ne voulait prendre de décision, l’ancien maire ne voulait rien prendre. » Le blocage vient donc du changement d’équipe.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "le nouveau maire n’était pas encore en place",
+                    "clues": [
+                        "maire",
+                        "election",
+                        "elu",
+                        "equipe",
+                        "place"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-213",
+        "document": "show-36",
+        "theme": "opinion",
+        "sentence": "Selon Pascal Baratoux, pourquoi les petits villages agissent-ils peu ?",
+        "answer": "Ils croient que tout est très compliqué",
+        "distractors": [
+            "Ils n’ont pas le droit de le faire",
+            "Ils préfèrent attendre l’aide de l’État",
+            "Ils n’ont aucun habitant connecté"
+        ],
+        "explanation": "« Souvent, dans les petits villages, on ne fait rien parce que ça semble très compliqué. Je leur montre que ce n’est pas compliqué. » Le frein est une idée fausse, pas une règle.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-214",
+        "document": "show-36",
+        "theme": "detail",
+        "sentence": "Quel problème pratique le maire rencontrait-il avec ses fichiers ?",
+        "answer": "Il devait demander à la secrétaire de les lui envoyer par mail.",
+        "distractors": [],
+        "explanation": "« Je suis obligé de lui demander, elle me l’envoie pas mail. » D’où le choix d’un système de partage de fichiers, que chacun ouvre de n’importe quel poste.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "il ne pouvait pas y accéder sans passer par la secrétaire",
+                    "clues": [
+                        "secretaire",
+                        "demander",
+                        "acces",
+                        "mail",
+                        "envoy"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-215",
+        "document": "show-36",
+        "theme": "reason",
+        "sentence": "Pourquoi n’a-t-il pas installé lui-même un serveur ?",
+        "answer": "Parce que, s’il quitte la commune un jour, personne n’aura les compétences pour continuer.",
+        "distractors": [],
+        "explanation": "« Je pense toujours un petit peu à plus tard, je peux quitter la commune. » Il aurait pu le faire, mais il ne veut pas que tout repose sur lui.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "s’il quitte la commune, personne ne saura s’en occuper",
+                    "clues": [
+                        "quitt",
+                        "part",
+                        "plus tard",
+                        "competence",
+                        "suite",
+                        "personne",
+                        "remplac",
+                        "avenir"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-216",
+        "document": "show-36",
+        "theme": "hint",
+        "sentence": "Que montre l’exemple des parents de Cyril Cotonat ?",
+        "answer": "Des personnes âgées s’adaptent sans difficulté",
+        "distractors": [
+            "Des personnes âgées refusent tout changement",
+            "Un ordinateur neuf est toujours préférable",
+            "Les enfants devraient demander avant d’agir"
+        ],
+        "explanation": "Ses parents, qui ont entre 70 et 80 ans, « s’en servent tous les jours, aucun souci et ils n’ont pas vu la différence ». Il reconnaît ne pas leur avoir laissé le choix, mais le résultat le rassure.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-fevrier-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-217",
+        "document": "show-37",
+        "theme": "topic",
+        "sentence": "Que cherche surtout à démontrer Lionel Jeannerat ?",
+        "answer": "Un éditeur fait bien plus qu’imprimer",
+        "distractors": [
+            "Un auteur gagne mieux sa vie tout seul",
+            "Les grands éditeurs méprisent les auteurs",
+            "Les livres coûtent trop cher en librairie"
+        ],
+        "explanation": "« Le travail d’éditeur va bien plus loin que ça » : il accompagne, corrige, imprime, fait connaître. Il refuse d’ailleurs d’attaquer les grands éditeurs : « Je vais défendre Gallimard ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-218",
+        "document": "show-37",
+        "theme": "detail",
+        "sentence": "Citez trois tâches d’un éditeur.",
+        "answer": "Améliorer le texte avec l’auteur, faire imprimer le livre et le faire connaître aux libraires.",
+        "distractors": [],
+        "explanation": "Il décrit tout le parcours : un « parti pris graphique », « travailler avec les auteurs pour améliorer les textes », l’impression, « le travail de promotion », les salons, les subventions.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "aider l’auteur à améliorer son texte",
+                    "clues": [
+                        "amelior",
+                        "corrig",
+                        "relire",
+                        "texte",
+                        "regard",
+                        "conseil"
+                    ]
+                },
+                {
+                    "label": "soigner l’apparence du livre ou de la collection",
+                    "clues": [
+                        "graphi",
+                        "couverture",
+                        "apparence",
+                        "identite",
+                        "beau"
+                    ]
+                },
+                {
+                    "label": "faire imprimer le livre",
+                    "clues": [
+                        "imprim"
+                    ]
+                },
+                {
+                    "label": "faire connaître le livre aux médias et aux libraires",
+                    "clues": [
+                        "promo",
+                        "media",
+                        "publicite",
+                        "connaitre",
+                        "librair",
+                        "diffus"
+                    ]
+                },
+                {
+                    "label": "présenter le livre dans des salons, chercher des adaptations ou des aides",
+                    "clues": [
+                        "salon",
+                        "adapt",
+                        "cinema",
+                        "subvention",
+                        "aide",
+                        "contrat"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-219",
+        "document": "show-37",
+        "theme": "phrase",
+        "sentence": "Que veut dire « s’engouffrer dans la brèche », à propos d’Amazon ?",
+        "answer": "Profiter vite d’une occasion",
+        "distractors": [
+            "Tomber dans un piège",
+            "Réparer une erreur ancienne",
+            "Prendre un risque inutile"
+        ],
+        "explanation": "Une brèche est une ouverture dans un mur. Beaucoup de gens veulent publier et n’y arrivent pas : ces entreprises ont vu l’ouverture et s’y sont précipitées.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-220",
+        "document": "show-37",
+        "theme": "reason",
+        "sentence": "Que reproche-t-il à l’impression à la demande ?",
+        "answer": "Elle coûte très cher et ne laisse rien au libraire, au diffuseur ni à l’éditeur.",
+        "distractors": [],
+        "explanation": "« C’est ultra-cher et c’est Lulu ou Amazon qui prennent toutes les marges. » Or ces marges permettent « au libraire de vivre, au diffuseur, à l’éditeur ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "elle coûte cher et prend l’argent qui fait vivre les libraires et les éditeurs",
+                    "clues": [
+                        "cher",
+                        "marge",
+                        "prix",
+                        "libraire",
+                        "cout",
+                        "argent",
+                        "vivre"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-221",
+        "document": "show-37",
+        "theme": "opinion",
+        "sentence": "Quelle nuance Aquilegia Nox apporte-t-elle ensuite ?",
+        "answer": "Certaines petites structures sont honnêtes",
+        "distractors": [
+            "Certains auteurs refusent d’être corrigés",
+            "Les grands éditeurs publient trop peu",
+            "Les libraires choisissent mal leurs livres"
+        ],
+        "explanation": "Elle défend de « petites structures » qui impriment à la demande « sans chercher du tout à leur mentir ». Elle ne contredit pas l’éditeur, elle évite de tout mettre dans le même sac.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-222",
+        "document": "show-37",
+        "theme": "hint",
+        "sentence": "Selon elle, être publié garantit-il le succès ? Justifiez.",
+        "answer": "Non : certains éditeurs publient plus de cent auteurs par an, qui vendent très peu de livres chacun.",
+        "distractors": [],
+        "explanation": "« Ce n’est pas parce qu’on est édité par un éditeur qu’il va se passer quoi que ce soit. » Certains misent sur « très peu de livres vendus par beaucoup d’auteurs ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "non",
+                    "clues": [
+                        "non",
+                        "pas",
+                        "aucun",
+                        "garanti"
+                    ]
+                },
+                {
+                    "label": "certains éditeurs publient beaucoup d’auteurs qui vendent très peu",
+                    "clues": [
+                        "vend",
+                        "vente",
+                        "dix",
+                        "beaucoup",
+                        "centaine",
+                        "exemplaire"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-223",
+        "document": "show-38",
+        "theme": "topic",
+        "sentence": "Que raconte surtout Sarah Trichet-Allaire ?",
+        "answer": "Comment elle est devenue libraire",
+        "distractors": [
+            "Comment elle a écrit son premier livre",
+            "Pourquoi elle a quitté sa ville natale",
+            "Pourquoi elle a toujours détesté l’informatique"
+        ],
+        "explanation": "Le récit va de son emploi dans une association à la création d’une librairie. L’informatique ne lui déplaît pas du tout, puisqu’elle y revient à la fin.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-224",
+        "document": "show-38",
+        "theme": "reason",
+        "sentence": "Pourquoi a-t-elle refusé une thèse dans une grande entreprise ?",
+        "answer": "Parce que son travail n’aurait pas été libre, ce qui allait contre ses valeurs.",
+        "distractors": [],
+        "explanation": "« Je ne voulais pas travailler dans quelque chose qui irait contre mes valeurs. » Ses collègues « ne comprenaient pas », mais pour elle, c’était « une évidence ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "ce travail allait contre ses valeurs",
+                    "clues": [
+                        "valeur",
+                        "licence",
+                        "proprietaire",
+                        "proprio",
+                        "conviction",
+                        "principe",
+                        "ideal"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-225",
+        "document": "show-38",
+        "theme": "detail",
+        "sentence": "Quel événement a mis fin à son emploi dans l’association ?",
+        "answer": "La suppression de contrats aidés",
+        "distractors": [
+            "La fermeture de l’association",
+            "Une dispute avec ses collègues",
+            "Un déménagement à l’étranger"
+        ],
+        "explanation": "« Au bout des cinq ans, les contrats aidés ont été supprimés. » L’État ne finançait plus une partie de son salaire : il fallait trouver l’argent, ou changer de métier.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-226",
+        "document": "show-38",
+        "theme": "reason",
+        "sentence": "Qu’est-ce qui lui a donné l’idée d’ouvrir une librairie ?",
+        "answer": "La dernière librairie indépendante de Saint-Nazaire venait de fermer.",
+        "distractors": [],
+        "explanation": "« La dernière librairie indépendante venait de fermer » : elle trouvait cela « dommage ». Elle a d’abord interrogé les habitants, avant de se lancer.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "la dernière librairie indépendante de Saint-Nazaire venait de fermer",
+                    "clues": [
+                        "ferm",
+                        "derniere",
+                        "plus de librairie",
+                        "disparu",
+                        "aucune"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-227",
+        "document": "show-38",
+        "theme": "phrase",
+        "sentence": "Pourquoi cite-t-on la phrase « Ils ne savaient pas que c’était impossible, alors, ils l’ont fait ! » ?",
+        "answer": "Si elle avait connu la difficulté, elle aurait renoncé",
+        "distractors": [
+            "Si elle avait été aidée, elle aurait mieux réussi",
+            "Elle savait depuis toujours qu’elle réussirait",
+            "Elle regrette de ne pas avoir commencé plus tôt"
+        ],
+        "explanation": "Elle avoue : si elle avait su, « je ne me serais pas lancée ». Ignorer la difficulté lui a donc permis d’oser.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-228",
+        "document": "show-38",
+        "theme": "detail",
+        "sentence": "Comment voulait-elle que sa librairie traite les lecteurs ?",
+        "answer": "Elle voulait rester proche des gens, sans les prendre de haut.",
+        "distractors": [],
+        "explanation": "Elle parle d’« être proches des gens », de « ne pas prendre les gens de haut » et de refuser l’« élitisme littéraire », elle qui vient d’études scientifiques.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "avec simplicité, sans les regarder de haut",
+                    "clues": [
+                        "haut",
+                        "proche",
+                        "elit",
+                        "simpl",
+                        "snob",
+                        "mepris",
+                        "juger",
+                        "accueil"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-229",
+        "document": "show-39",
+        "theme": "topic",
+        "sentence": "Que présentent les deux invités ?",
+        "answer": "Des associations où l’on répare des objets",
+        "distractors": [
+            "Des magasins qui vendent des objets anciens",
+            "Des écoles qui forment de futurs réparateurs",
+            "Des usines qui recyclent des appareils"
+        ],
+        "explanation": "Tiphaine Breton et Koffi Hukportie décrivent leur association et ses « repair cafés » : on y vient avec un objet en panne, et des bénévoles aident à le réparer.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-230",
+        "document": "show-39",
+        "theme": "detail",
+        "sentence": "Que font « le jardinier » et « le tuteur » dans l’association de Tiphaine Breton ?",
+        "answer": "Le jardinier porte un projet, et le tuteur, membre du Cercle d’animation, le suit.",
+        "distractors": [],
+        "explanation": "Ces noms prolongent l’image des « graines de pois », c’est-à-dire des projets. Le jardinier est « la personne qui porte le projet », le tuteur « fait partie de ce qu’on appelle le Cercle d’animation ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le jardinier porte le projet",
+                    "clues": [
+                        "jardinier",
+                        "porte",
+                        "projet",
+                        "respons",
+                        "dirig",
+                        "mene"
+                    ]
+                },
+                {
+                    "label": "le tuteur appartient au groupe qui anime l’association et suit le projet",
+                    "clues": [
+                        "tuteur",
+                        "cercle",
+                        "animation",
+                        "suit",
+                        "suiv",
+                        "accompagn"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-231",
+        "document": "show-39",
+        "theme": "detail",
+        "sentence": "Quelle particularité cette association présente-t-elle ?",
+        "answer": "Elle n’a pas de président",
+        "distractors": [
+            "Elle n’a que des réparateurs",
+            "Elle refuse les nouveaux membres",
+            "Elle fait payer ses réparations"
+        ],
+        "explanation": "« Nous n’avons pas de présidence, mais nous avons un Cercle d’animation d’une dizaine de personnes. » Les décisions sont donc partagées.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-232",
+        "document": "show-39",
+        "theme": "reason",
+        "sentence": "Pourquoi le maire de Vauréal a-t-il soutenu le projet ? Donnez une raison.",
+        "answer": "Parce que réparer aide la ville à réduire ses déchets.",
+        "distractors": [],
+        "explanation": "La ville a « chaque année, un plan pour réduire les déchets », et le maire a vu dans la réparation « une action d’initiative citoyenne ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "il aide la ville à réduire ses déchets, et c’est une initiative de citoyens",
+                    "clues": [
+                        "dechet",
+                        "citoyen",
+                        "reduire",
+                        "initiative"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-233",
+        "document": "show-39",
+        "theme": "hint",
+        "sentence": "Pourquoi l’équipe a-t-elle cessé d’aider les autres communes ?",
+        "answer": "Elle était trop fatiguée",
+        "distractors": [
+            "Elle n’avait plus d’argent",
+            "Elle s’était fâchée avec les maires",
+            "Elle ne trouvait plus d’objets"
+        ],
+        "explanation": "« Nous l’avons fait pendant cinq années, ça nous a épuisés, nous avons arrêté. » La cause est la fatigue des bénévoles. L’argent n’est pas évoqué.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-234",
+        "document": "show-39",
+        "theme": "reason",
+        "sentence": "Pourquoi les nouveaux ordinateurs n’ont-ils pas eu de succès à Vauréal ?",
+        "answer": "Parce que les gens, habitués à Windows, se sentaient perdus.",
+        "distractors": [],
+        "explanation": "« Les gens sont habitués à Windows, les gens se sentaient perdus. » Le matériel n’est pas en cause : c’est l’habitude qui bloque.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "les gens étaient habitués à Windows et se sentaient perdus",
+                    "clues": [
+                        "habitu",
+                        "perdu",
+                        "windows",
+                        "connaiss",
+                        "different",
+                        "repere"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-235",
+        "document": "show-40",
+        "theme": "topic",
+        "sentence": "De quel aspect du téléphone portable parle-t-on ici ?",
+        "answer": "De ce qu’il coûte à la planète et aux gens",
+        "distractors": [
+            "De ses effets sur la santé des adolescents",
+            "De la meilleure façon de le protéger du vol",
+            "De son prix de vente dans les magasins"
+        ],
+        "explanation": "L’invitée parle des mines, du travail des enfants, de la pollution, puis de la durée de vie des appareils. Il s’agit de conséquences pour l’environnement et la société.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-236",
+        "document": "show-40",
+        "theme": "detail",
+        "sentence": "Citez deux problèmes sociaux liés à l’extraction des métaux.",
+        "answer": "Des enfants travaillent dans les mines, et l’argent des métaux finance des conflits armés.",
+        "distractors": [],
+        "explanation": "« On retrouve beaucoup d’enfants dans les mines et beaucoup de financements des conflits armés. » Plus loin, elle ajoute les « gouvernements corrompus » et le « marché noir ». La pollution, elle, est un problème environnemental.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le travail des enfants",
+                    "clues": [
+                        "enfant"
+                    ]
+                },
+                {
+                    "label": "le financement de conflits armés",
+                    "clues": [
+                        "conflit",
+                        "guerre",
+                        "arme"
+                    ]
+                },
+                {
+                    "label": "la corruption ou le marché noir",
+                    "clues": [
+                        "corrompu",
+                        "corruption",
+                        "marche noir"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-237",
+        "document": "show-40",
+        "theme": "opinion",
+        "sentence": "Que pense-t-elle de l’arrivée de grandes marques de voitures dans l’alliance ?",
+        "answer": "C’est utile, car elles achètent beaucoup",
+        "distractors": [
+            "C’est dangereux, car elles décident de tout",
+            "C’est inutile, car elles ne changent rien",
+            "C’est choquant, car elles sont concurrentes"
+        ],
+        "explanation": "Elle admet que cela « ne fait pas rêver » tout le monde, mais répond : « heureusement qu’il y a des boîtes automobiles ». Elles achètent « dix fois plus de cobalt que Fairphone ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-238",
+        "document": "show-40",
+        "theme": "phrase",
+        "sentence": "Que signifie « le nerf de la guerre » dans cet extrait ?",
+        "answer": "Ce qui compte le plus pour réussir",
+        "distractors": [
+            "Ce qui provoque les conflits armés",
+            "Ce qui énerve le plus les entreprises",
+            "Ce qui coûte le moins cher au départ"
+        ],
+        "explanation": "L’expression désigne ce sans quoi rien n’est possible, souvent l’argent. Ici, c’est d’abord « le volume », la quantité achetée, puis la durée de vie des téléphones. Elle n’a pas de rapport avec les vraies guerres citées avant.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-239",
+        "document": "show-40",
+        "theme": "detail",
+        "sentence": "Dans 20 % des cas, pourquoi change-t-on un téléphone qui marche encore ?",
+        "answer": "À cause d’un problème de logiciel : une application ne fonctionne plus, par exemple.",
+        "distractors": [],
+        "explanation": "« Matériellement, leur appareil est absolument parfait », mais une application « ne tourne plus ». C’est le logiciel qui vieillit, pas l’objet.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "à cause d’un problème de logiciel",
+                    "clues": [
+                        "logiciel",
+                        "software",
+                        "application",
+                        "app",
+                        "mise a jour",
+                        "programme"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-240",
+        "document": "show-40",
+        "theme": "hint",
+        "sentence": "À quelles deux conditions un téléphone peut-il durer ?",
+        "answer": "Il doit être réparable, et son logiciel doit être suivi pendant longtemps.",
+        "distractors": [],
+        "explanation": "« Il faut qu’il soit et réparable et qu’il ait un support logiciel long terme. » L’une des conditions concerne l’objet, l’autre le programme.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on doit pouvoir le réparer",
+                    "clues": [
+                        "repar"
+                    ]
+                },
+                {
+                    "label": "son logiciel doit être suivi longtemps",
+                    "clues": [
+                        "logiciel",
+                        "mise a jour",
+                        "support",
+                        "suivi",
+                        "long terme",
+                        "software"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-241",
+        "document": "show-41",
+        "theme": "topic",
+        "sentence": "Sur quoi les invités ne sont-ils pas d’accord ?",
+        "answer": "Sur la quantité d’énergie que demandera l’IA",
+        "distractors": [
+            "Sur la date de construction d’une centrale",
+            "Sur le prix de l’électricité pour les familles",
+            "Sur l’utilité d’apprendre l’informatique"
+        ],
+        "explanation": "Ils discutent de la consommation des centres de données, d’ici à cinq ans. Certains s’inquiètent, Pierre Beyssac trouve les prévisions exagérées.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-242",
+        "document": "show-41",
+        "theme": "reason",
+        "sentence": "Selon Pierre Beyssac, pourquoi les entreprises annoncent-elles des chiffres énormes ?",
+        "answer": "Pour faire plaisir à leurs actionnaires, en montrant qu’elles seront les plus fortes.",
+        "distractors": [],
+        "explanation": "« C’est du marketing, c’est de la com’. Tu veux faire plaisir à tes actionnaires donc tu expliques que tu vas être le plus grand, le plus fort. »",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "pour plaire à leurs actionnaires, faire de la publicité",
+                    "clues": [
+                        "actionnaire",
+                        "marketing",
+                        "com",
+                        "publicit",
+                        "plaire",
+                        "plaisir",
+                        "grand",
+                        "fort",
+                        "impression",
+                        "argent"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-243",
+        "document": "show-41",
+        "theme": "opinion",
+        "sentence": "Que pense-t-il d’une consommation multipliée par trois en cinq ans ?",
+        "answer": "Il n’y croit guère",
+        "distractors": [
+            "Il en est certain",
+            "Il s’en réjouit",
+            "Il n’a pas d’avis"
+        ],
+        "explanation": "« Il paraît assez peu probable qu’en cinq ans, on triple. » Selon lui, « il y a des limites dans tous les sens, physiques et autres ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-244",
+        "document": "show-41",
+        "theme": "detail",
+        "sentence": "Pour Vincent Calame, quand un appareil consomme-t-il le plus d’énergie ?",
+        "answer": "Au moment de sa fabrication, et non quand on l’utilise.",
+        "distractors": [],
+        "explanation": "« La consommation d’un téléphone est très faible. Le problème, c’est toute l’énergie grise et tout ce qui est consommé dans la production de l’appareil. » L’énergie grise est celle qu’on ne voit pas.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "pendant sa fabrication",
+                    "clues": [
+                        "fabri",
+                        "product",
+                        "produi",
+                        "concept",
+                        "construi"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-245",
+        "document": "show-41",
+        "theme": "phrase",
+        "sentence": "Que veut dire « on ne peut pas planquer la facture sous le tapis » ?",
+        "answer": "Il faudra bien finir par payer",
+        "distractors": [
+            "Il faut garder toutes ses factures",
+            "Il est interdit de tricher aux impôts",
+            "Il vaut mieux payer en plusieurs fois"
+        ],
+        "explanation": "« Planquer » veut dire « cacher », en familier. Même les géants de l’IA devront payer leur électricité : ils ont donc intérêt à consommer moins.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-246",
+        "document": "show-41",
+        "theme": "reason",
+        "sentence": "Pourquoi l’usage des appareils pollue-t-il moins en France qu’aux États-Unis ?",
+        "answer": "Parce que l’électricité française produit très peu de carbone.",
+        "distractors": [],
+        "explanation": "« On a de l’électricité très décarbonée », alors que celle des États-Unis produit plus de carbone. En France, c’est donc surtout la fabrication du matériel qui pèse.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "l’électricité française produit peu de carbone",
+                    "clues": [
+                        "electricite",
+                        "carbone",
+                        "decarbon",
+                        "co2",
+                        "nucleaire",
+                        "propre"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-247",
+        "document": "show-42",
+        "theme": "topic",
+        "sentence": "Quel métier les invités exercent-ils ?",
+        "answer": "Ils aident les gens à se servir du numérique",
+        "distractors": [
+            "Ils soignent des personnes très âgées",
+            "Ils vendent des ordinateurs d’occasion",
+            "Ils construisent des bâtiments publics"
+        ],
+        "explanation": "Ils parlent d’« ateliers d’initiation ou d’accompagnement au numérique ». Les personnes âgées, les futures mères et les bâtiments ne sont que des exemples de publics ou de lieux.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-248",
+        "document": "show-42",
+        "theme": "detail",
+        "sentence": "Citez deux lieux où l’on peut apprendre à se servir du numérique.",
+        "answer": "Dans une bibliothèque ou dans un centre social.",
+        "distractors": [],
+        "explanation": "Julie Brillet énumère « les écoles, les bibliothèques, les centres sociaux, les maisons de quartier, des associations ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "l’école",
+                    "clues": [
+                        "ecole"
+                    ]
+                },
+                {
+                    "label": "la bibliothèque",
+                    "clues": [
+                        "bibliotheque",
+                        "mediatheque"
+                    ]
+                },
+                {
+                    "label": "le centre social ou la maison de quartier",
+                    "clues": [
+                        "centre social",
+                        "centres sociaux",
+                        "maison de quartier",
+                        "maisons de quartier",
+                        "quartier"
+                    ]
+                },
+                {
+                    "label": "une association",
+                    "clues": [
+                        "association"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-249",
+        "document": "show-42",
+        "theme": "opinion",
+        "sentence": "Que reproche Julie Brillet au terme « inclusion numérique » ?",
+        "answer": "On le réduit souvent aux démarches administratives",
+        "distractors": [
+            "On ne l’emploie que pour les personnes âgées",
+            "On l’a traduit trop vite de l’anglais",
+            "On le trouve trop difficile à prononcer"
+        ],
+        "explanation": "Parfois, ce terme « restreint cette problématique-là à l’accès au droit et à l’accompagnement aux démarches administratives ». Or, dit-elle, « ce n’est pas que ça » : il s’agit aussi de comprendre les enjeux.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-250",
+        "document": "show-42",
+        "theme": "reason",
+        "sentence": "Pourquoi Loïc Gervais dit-il que tout le monde est concerné ?",
+        "answer": "Parce que nous allons tous vieillir, et que nous aurons peut-être besoin d’aide plus tard.",
+        "distractors": [],
+        "explanation": "« Si on n’est pas concerné aujourd’hui, on peut être concerné demain. » Il rappelle que tous les trois, dans le studio, sont « destinés à vieillir », eux compris.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "nous allons tous vieillir et nous aurons peut-être besoin d’aide un jour",
+                    "clues": [
+                        "vieill",
+                        "age",
+                        "demain",
+                        "futur",
+                        "avenir",
+                        "plus tard",
+                        "jour"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-251",
+        "document": "show-42",
+        "theme": "detail",
+        "sentence": "Quelle différence souligne-t-il entre les bâtiments et les sites publics ?",
+        "answer": "Les bâtiments sont mieux adaptés au handicap",
+        "distractors": [
+            "Les bâtiments coûtent plus cher à entretenir",
+            "Les sites reçoivent beaucoup plus de visites",
+            "Les sites sont ouverts à toute heure du jour"
+        ],
+        "explanation": "Pour un bâtiment, « tout le monde sait faire ». Mais « sur la version numérique on a pris beaucoup plus de retard » : il pense que 95 % des sites publics ne sont pas accessibles.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-252",
+        "document": "show-42",
+        "theme": "hint",
+        "sentence": "Pour lui, l’accessibilité est-elle d’abord une question technique ? Expliquez.",
+        "answer": "Non, c’est d’abord une question de considération pour les personnes handicapées dans la société.",
+        "distractors": [],
+        "explanation": "Il préfère y voir « une question de la considération des personnes en situation de handicap dans la société ». Le code informatique n’est que le moyen.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "non",
+                    "clues": [
+                        "non",
+                        "pas",
+                        "plutot",
+                        "avant tout",
+                        "d'abord"
+                    ]
+                },
+                {
+                    "label": "c’est une question de place des personnes handicapées dans la société",
+                    "clues": [
+                        "societe",
+                        "consider",
+                        "respect",
+                        "handicap",
+                        "integration",
+                        "place",
+                        "humain"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-253",
+        "document": "show-43",
+        "theme": "topic",
+        "sentence": "Quelle question centrale l’animateur pose-t-il ?",
+        "answer": "Pourquoi apprendre aux enfants à programmer ?",
+        "distractors": [
+            "Faut-il interdire les écrans aux enfants ?",
+            "Comment choisir un ordinateur pour l’école ?",
+            "À quel âge peut-on créer une entreprise ?"
+        ],
+        "explanation": "Après les présentations, il demande : « Quel est l’intérêt d’apprendre la programmation aux enfants ? » Tout l’extrait y mène.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019"
+    },
+    {
+        "code": "listening-254",
+        "document": "show-43",
+        "theme": "detail",
+        "sentence": "Quel lien unit Raphaël et Ludine Pierquin ?",
+        "answer": "Raphaël est le père de Ludine.",
+        "distractors": [],
+        "explanation": "Elle se présente en plaisantant : « Enfant de Raphaël. » Plus loin, elle dit « mon père, Raphaël ». Le nom de famille était aussi un indice.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "Raphaël est le père de Ludine",
+                    "clues": [
+                        "pere",
+                        "fille",
+                        "parent",
+                        "enfant",
+                        "papa",
+                        "famille"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-255",
+        "document": "show-43",
+        "theme": "opinion",
+        "sentence": "Quelle est la première raison donnée par Raphaël Pierquin ?",
+        "answer": "Nous vivons entourés d’objets programmés",
+        "distractors": [
+            "Les entreprises manquent de programmeurs",
+            "Les enfants s’ennuient le dimanche matin",
+            "L’école ne parle jamais d’informatique"
+        ],
+        "explanation": "« On est entouré d’objets avec lesquels on interagit en permanence et qui sont programmés » : voiture, frigo, télévision. Il faut donc comprendre ceux qui les ont conçus.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019"
+    },
+    {
+        "code": "listening-256",
+        "document": "show-43",
+        "theme": "reason",
+        "sentence": "Quelle raison plus personnelle l’a poussé à montrer cela à ses enfants ?",
+        "answer": "Parce que programmer est très amusant.",
+        "distractors": [],
+        "explanation": "« La raison qui m’a poussé à montrer ça à mes enfants c’est parce que c’est très amusant. » Il ajoute que c’est « un moyen d’expression ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "c’est très amusant, et cela permet de s’exprimer",
+                    "clues": [
+                        "amus",
+                        "plaisir",
+                        "drole",
+                        "expression",
+                        "exprim",
+                        "jeu",
+                        "creer"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-257",
+        "document": "show-43",
+        "theme": "detail",
+        "sentence": "Qu’a compris Ludine quand elle était petite ?",
+        "answer": "Que la télévision n’avait rien de magique",
+        "distractors": [
+            "Que son père passait trop de temps au travail",
+            "Que les autres enfants savaient déjà coder",
+            "Que l’ordinateur décidait de tout à sa place"
+        ],
+        "explanation": "Elle a commencé à comprendre « que ce n’était pas juste magique d’appuyer comme ça sur un bouton ». Et l’ordinateur fait ce qu’elle veut, pas l’inverse.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019"
+    },
+    {
+        "code": "listening-258",
+        "document": "show-43",
+        "theme": "hint",
+        "sentence": "Pourquoi l’animateur compare-t-il l’informatique à la physique et à la biologie ?",
+        "answer": "Pour montrer qu’on doit apprendre à l’école ce qui aide à comprendre le monde de son époque.",
+        "distractors": [],
+        "explanation": "Sa génération a étudié la physique et la biologie parce que « c’était une base pour comprendre ce monde ». Le monde devenant informatique, « il paraît naturel d’apprendre l’informatique ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "chaque époque apprend aux enfants ce qui permet de comprendre leur monde",
+                    "clues": [
+                        "compren",
+                        "monde",
+                        "epoque",
+                        "generation",
+                        "base",
+                        "aujourd"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-259",
+        "document": "show-44",
+        "theme": "topic",
+        "sentence": "De quoi parle-t-on principalement ?",
+        "answer": "De l’information donnée sur les aliments",
+        "distractors": [
+            "De la meilleure recette de plat préparé",
+            "Du prix des fruits dans les magasins",
+            "Des dangers du chocolat pour la santé"
+        ],
+        "explanation": "L’application explique la qualité d’un produit, ses ingrédients et son effet sur l’environnement. Les lasagnes et le chocolat ne sont que des exemples.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+    },
+    {
+        "code": "listening-260",
+        "document": "show-44",
+        "theme": "reason",
+        "sentence": "Pourquoi l’équipe ne donne-t-elle pas une seule note à chaque produit ?",
+        "answer": "Parce qu’un produit peut être bon pour la santé et mauvais pour la planète : chacun doit pouvoir choisir.",
+        "distractors": [],
+        "explanation": "« Des produits qui sont bons pour vous vont parfois être mauvais pour la planète. » L’équipe veut « mettre aux gens les cartes en main », pas décider à leur place.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "un produit peut être bon sur un point et mauvais sur un autre, et chacun doit choisir",
+                    "clues": [
+                        "planete",
+                        "environnement",
+                        "bon",
+                        "mauvais",
+                        "choix",
+                        "choisir",
+                        "critique",
+                        "contradic",
+                        "paradox",
+                        "melang"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-261",
+        "document": "show-44",
+        "theme": "opinion",
+        "sentence": "Selon Anca Luca, que veut dire un Nutri-Score E ?",
+        "answer": "On peut en manger, mais pas tout le temps",
+        "distractors": [
+            "On ne doit jamais en manger",
+            "On doit en manger un peu chaque jour",
+            "On peut en manger autant qu’on veut"
+        ],
+        "explanation": "« Ça veut juste dire : ne mangeons pas que ça et ne mangeons pas ça toute la journée. » L’interdiction totale est justement l’erreur qu’elle corrige.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+    },
+    {
+        "code": "listening-262",
+        "document": "show-44",
+        "theme": "detail",
+        "sentence": "Quelles informations manquent parfois sur l’emballage pour calculer la note ?",
+        "answer": "Le taux de fruits et légumes et le taux de fibres.",
+        "distractors": [],
+        "explanation": "La loi n’oblige pas les fabricants à indiquer « le taux de fruits et légumes et le taux de fibres ». Sans ces données, la note peut passer de B à C.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la quantité de fruits et légumes",
+                    "clues": [
+                        "fruit",
+                        "legume"
+                    ]
+                },
+                {
+                    "label": "la quantité de fibres",
+                    "clues": [
+                        "fibre"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-263",
+        "document": "show-44",
+        "theme": "tone",
+        "sentence": "Quelle est la position d’Anca Luca sur une note obligatoire ?",
+        "answer": "Plutôt favorable, sans être catégorique",
+        "distractors": [
+            "Fermement opposée, et en colère",
+            "Totalement convaincue, et enthousiaste",
+            "Indifférente, car le sujet l’ennuie"
+        ],
+        "explanation": "« Je n’ai pas d’avis arrêté là-dessus », dit-elle, puis : « je pense que ça serait plutôt bénéfique ». C’est une approbation prudente.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+    },
+    {
+        "code": "listening-264",
+        "document": "show-44",
+        "theme": "hint",
+        "sentence": "Pourquoi Pierre Slamich dit-il que, dans un monde parfait, son application n’existerait pas ?",
+        "answer": "Parce que toutes les informations seraient déjà affichées sur les emballages.",
+        "distractors": [],
+        "explanation": "Il compare son application à une « béquille » : utile seulement parce qu’il manque quelque chose. Il aimerait comparer les produits « d’un seul coup d’œil ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "l’information serait déjà visible sur tous les emballages",
+                    "clues": [
+                        "emballage",
+                        "obligatoire",
+                        "affich",
+                        "visible",
+                        "deja",
+                        "produit",
+                        "rayon",
+                        "scanner",
+                        "information"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-265",
+        "document": "show-45",
+        "theme": "topic",
+        "sentence": "Que comparent les deux invitées ?",
+        "answer": "Le public et les activités de leurs deux lieux",
+        "distractors": [
+            "Le salaire des bibliothécaires dans deux villes",
+            "La qualité des livres dans deux bibliothèques",
+            "L’histoire de deux monuments très connus"
+        ],
+        "explanation": "L’une travaille à la bibliothèque de Limoges, l’autre à la Cité des sciences, à Paris. L’animateur leur demande « quel type de public accueillez-vous ? », puis comment on s’inscrit.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019"
+    },
+    {
+        "code": "listening-266",
+        "document": "show-45",
+        "theme": "detail",
+        "sentence": "Citez deux publics qui viennent apprendre les bases à Limoges.",
+        "answer": "Des personnes âgées et des migrants qui viennent d’arriver.",
+        "distractors": [],
+        "explanation": "Manuela Geirnaert cite « beaucoup de personnes âgées », des « migrants primo-arrivants » et des gens « qui ont quitté le système scolaire assez tôt ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des personnes âgées",
+                    "clues": [
+                        "agee",
+                        "senior",
+                        "retrait",
+                        "vieux",
+                        "vieille"
+                    ]
+                },
+                {
+                    "label": "des migrants arrivés depuis peu",
+                    "clues": [
+                        "migrant",
+                        "etranger",
+                        "arriv",
+                        "immigr"
+                    ]
+                },
+                {
+                    "label": "des gens qui ont quitté l’école tôt, sans formation",
+                    "clues": [
+                        "ecole",
+                        "formation",
+                        "scolaire",
+                        "diplome",
+                        "travail"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-267",
+        "document": "show-45",
+        "theme": "detail",
+        "sentence": "À quelle condition un enfant de six ans peut-il venir à la bibliothèque ?",
+        "answer": "S’il est accompagné d’un adulte",
+        "distractors": [
+            "S’il possède son propre ordinateur",
+            "S’il vient avec toute sa classe",
+            "S’il s’est inscrit un mois avant"
+        ],
+        "explanation": "« Il faut que les enfants en dessous de sept ans soient accompagnés par un adulte. » Il n’y a pas d’âge minimal.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019"
+    },
+    {
+        "code": "listening-268",
+        "document": "show-45",
+        "theme": "reason",
+        "sentence": "Pourquoi l’atelier de fabrication est-il réservé aux plus de 15 ans, quand on vient seul ?",
+        "answer": "Parce qu’on y trouve des machines et des outils qui demandent d’être responsable.",
+        "distractors": [],
+        "explanation": "« On a des machines, il y a des outils, c’est un espace où il y a besoin d’être un peu responsabilisé. » Les plus jeunes viennent avec un adulte.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "on y utilise des machines et des outils, il faut être responsable",
+                    "clues": [
+                        "machine",
+                        "outil",
+                        "responsab",
+                        "danger",
+                        "bless",
+                        "securite"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-269",
+        "document": "show-45",
+        "theme": "reason",
+        "sentence": "Pourquoi la Cité des sciences évite-t-elle les réservations pendant les vacances ?",
+        "answer": "Les visiteurs se décident au dernier moment",
+        "distractors": [
+            "Les visiteurs oublient toujours leur billet",
+            "Les ateliers ne sont jamais complets",
+            "Le téléphone ne fonctionne pas bien"
+        ],
+        "explanation": "On vient aux ateliers des vacances sur un coup de tête : on passe devant, on a envie, on entre. Une réservation découragerait ce public.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019"
+    },
+    {
+        "code": "listening-270",
+        "document": "show-45",
+        "theme": "detail",
+        "sentence": "Quel point commun les deux lieux ont-ils pour les prix ?",
+        "answer": "Toutes les activités sont gratuites.",
+        "distractors": [],
+        "explanation": "« Tout est gratuit dans les activités qu’on propose », dit l’une. « Effectivement tout est gratuit aussi », confirme l’autre. La différence porte sur l’inscription.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "tout est gratuit",
+                    "clues": [
+                        "gratuit",
+                        "payer",
+                        "rien",
+                        "aucun"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-271",
+        "document": "show-46",
+        "theme": "topic",
+        "sentence": "Que veut faire comprendre cette émission ?",
+        "answer": "Les règles de base de Wikipédia",
+        "distractors": [
+            "Les erreurs célèbres de Wikipédia",
+            "La façon de gagner de l’argent sur Wikipédia",
+            "La fin prochaine de Wikipédia"
+        ],
+        "explanation": "Après les présentations, l’animateur annonce les « cinq principes fondamentaux », et on explique les deux premiers.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019"
+    },
+    {
+        "code": "listening-272",
+        "document": "show-46",
+        "theme": "reason",
+        "sentence": "Pourquoi Nadine Le Lirzin a-t-elle rejoint l’association ?",
+        "answer": "Pour trouver des arguments et défendre un projet mal vu dans son milieu.",
+        "distractors": [],
+        "explanation": "À l’université, ces projets « étaient mal perçus ». Elle aimait déjà l’encyclopédie, mais il lui manquait « des mots pour le défendre ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "pour mieux défendre un projet mal vu autour d’elle",
+                    "clues": [
+                        "defend",
+                        "mal percu",
+                        "mal vu",
+                        "argument",
+                        "mots",
+                        "universit",
+                        "soutenir"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-273",
+        "document": "show-46",
+        "theme": "detail",
+        "sentence": "Que photographie surtout Pierre-Yves Beaudouin ?",
+        "answer": "Le sport et les cimetières",
+        "distractors": [
+            "Les monuments et les musées",
+            "Les animaux et les jardins",
+            "Les hommes politiques"
+        ],
+        "explanation": "« De la photo de sport principalement et de cimetières, plus original. » L’animateur en profite pour apprendre un mot rare : « taphophiles », ceux qui aiment les cimetières.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019"
+    },
+    {
+        "code": "listening-274",
+        "document": "show-46",
+        "theme": "detail",
+        "sentence": "Citez deux choses que Wikipédia n’est pas.",
+        "answer": "Wikipédia n’est ni un réseau social ni un journal intime.",
+        "distractors": [],
+        "explanation": "L’un cite le « dictionnaire » et le « réseau social », l’autre la « tribune » et le « journal intime ». Le premier principe sert donc aussi à dire ce qui n’a pas sa place.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "un dictionnaire",
+                    "clues": [
+                        "dictionnaire"
+                    ]
+                },
+                {
+                    "label": "un réseau social",
+                    "clues": [
+                        "reseau"
+                    ]
+                },
+                {
+                    "label": "une tribune, où l’on défend ses idées",
+                    "clues": [
+                        "tribune",
+                        "opinion",
+                        "avis"
+                    ]
+                },
+                {
+                    "label": "un journal intime",
+                    "clues": [
+                        "journal",
+                        "intime"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-275",
+        "document": "show-46",
+        "theme": "phrase",
+        "sentence": "En quoi consiste la « neutralité de point de vue » ?",
+        "answer": "L’auteur ne montre pas ce qu’il pense",
+        "distractors": [
+            "L’auteur ne parle que de sujets faciles",
+            "L’auteur signe toujours de son vrai nom",
+            "L’auteur choisit l’avis de la majorité"
+        ],
+        "explanation": "Les rédacteurs « ne doivent pas donner leur avis ». Leur travail est de « synthétiser le savoir », c’est-à-dire de résumer ce que d’autres ont établi.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019"
+    },
+    {
+        "code": "listening-276",
+        "document": "show-46",
+        "theme": "hint",
+        "sentence": "D’où viennent souvent les problèmes, d’après Nadine Le Lirzin ?",
+        "answer": "De personnes qui n’écrivent que sur un seul sujet et qui sont persuadées d’avoir raison.",
+        "distractors": [],
+        "explanation": "Les problèmes viennent « de personnes qui ne viennent contribuer que sur un seul sujet, qui ne sont pas souples, qui sont persuadées de détenir une vérité ». Les habitués, eux, sont « de bonne foi ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "de personnes qui n’écrivent que sur un seul sujet et croient avoir raison",
+                    "clues": [
+                        "seul sujet",
+                        "exterieur",
+                        "souple",
+                        "verite",
+                        "raison",
+                        "persuad",
+                        "convain",
+                        "autorite",
+                        "meme sujet"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-277",
+        "document": "show-47",
+        "theme": "topic",
+        "sentence": "Quelle idée les deux scientifiques défendent-ils ?",
+        "answer": "L’informatique ne se réduit pas aux ordinateurs",
+        "distractors": [
+            "L’informatique est née avec le téléphone",
+            "L’informatique est trop difficile pour l’école",
+            "L’informatique remplacera bientôt l’astronomie"
+        ],
+        "explanation": "Ils parlent d’algorithmes, de langages, de démarche scientifique. L’astronomie ne sert qu’à une comparaison, et la chercheuse apporte même des ordinateurs dans les petites classes.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020"
+    },
+    {
+        "code": "listening-278",
+        "document": "show-47",
+        "theme": "detail",
+        "sentence": "Que cherche-t-on à savoir quand on étudie un algorithme ? Donnez deux réponses.",
+        "answer": "S’il est correct et combien de temps il met pour répondre.",
+        "distractors": [],
+        "explanation": "Il faut prouver « que l’algorithme est correct », « qu’il termine », et mesurer sa « complexité », c’est-à-dire « le temps qu’il va mettre pour répondre à un problème ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "s’il est correct, s’il fait bien ce qu’on attend",
+                    "clues": [
+                        "correct",
+                        "juste",
+                        "bien",
+                        "exact",
+                        "fait ce",
+                        "marche",
+                        "fonctionne"
+                    ]
+                },
+                {
+                    "label": "s’il se termine, s’il finit par répondre",
+                    "clues": [
+                        "termin",
+                        "fini",
+                        "repon",
+                        "arret"
+                    ]
+                },
+                {
+                    "label": "combien de temps il met",
+                    "clues": [
+                        "temps",
+                        "complex",
+                        "vite",
+                        "rapid",
+                        "duree"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-279",
+        "document": "show-47",
+        "theme": "hint",
+        "sentence": "Pourquoi la chercheuse parle-t-elle des gammes au piano ?",
+        "answer": "Trier est un exercice de base en informatique",
+        "distractors": [
+            "Trier demande une oreille de musicien",
+            "Trier est ennuyeux et ne sert à rien",
+            "Trier est réservé aux meilleurs élèves"
+        ],
+        "explanation": "« Quand on apprend le piano on fait des gammes, quand on apprend l’informatique on fait des gammes. » Les algorithmes de tri sont donc ce qu’on répète au début, pour apprendre.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020"
+    },
+    {
+        "code": "listening-280",
+        "document": "show-47",
+        "theme": "phrase",
+        "sentence": "Expliquez la comparaison entre l’ordinateur et le télescope.",
+        "answer": "Le télescope n’est qu’un outil pour l’astronome, et l’ordinateur n’est qu’un outil pour l’informaticien.",
+        "distractors": [],
+        "explanation": "« L’informatique n’est pas plus la science des ordinateurs que l’astronomie n’est celle des télescopes. » On ne doit pas confondre une science et l’objet qui lui sert.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "ce n’est qu’un outil, la science est derrière",
+                    "clues": [
+                        "outil",
+                        "instrument",
+                        "moyen",
+                        "science",
+                        "machine",
+                        "sert",
+                        "aide"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-281",
+        "document": "show-47",
+        "theme": "detail",
+        "sentence": "Que montre l’exemple de la machine de Pascal ?",
+        "answer": "On veut automatiser les calculs depuis longtemps",
+        "distractors": [
+            "On calculait mieux à la main au 17e siècle",
+            "On a inventé l’ordinateur au 17e siècle",
+            "On apprenait déjà l’informatique à l’école"
+        ],
+        "explanation": "La Pascaline date du 17e siècle et marque « le début des calculs automatisés ». Ce n’est pas un ordinateur, mais le même désir : faire faire à une machine un travail « pénible ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020"
+    },
+    {
+        "code": "listening-282",
+        "document": "show-47",
+        "theme": "reason",
+        "sentence": "Quel point commun la machine à tisser a-t-elle avec l’ordinateur ?",
+        "answer": "C’est une machine programmable : si on change une pièce, elle fait autre chose.",
+        "distractors": [],
+        "explanation": "Ce sont « des exemples de machines programmables » : on change « un petit bout à l’intérieur et ça va totalement changer la sortie ». Un joli lien avec le tissage de ton atelier !",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "on peut la programmer",
+                    "clues": [
+                        "programm",
+                        "chang",
+                        "consigne",
+                        "instruction",
+                        "regl"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-283",
+        "document": "show-48",
+        "theme": "topic",
+        "sentence": "Que décrit surtout Samuel Le Goff ?",
+        "answer": "Le chemin d’un texte avant d’être voté",
+        "distractors": [
+            "La journée d’un ministre très occupé",
+            "Les règles pour devenir député",
+            "Les raisons de changer la Constitution"
+        ],
+        "explanation": "Il explique le travail en commission, les amendements, la négociation, puis l’étude d’impact. Le ministre n’apparaît que comme celui qui s’engage.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-284",
+        "document": "show-48",
+        "theme": "detail",
+        "sentence": "Quelle est la différence entre un projet et une proposition de loi ?",
+        "answer": "La proposition de loi vient d’un député, le projet de loi vient du gouvernement.",
+        "distractors": [],
+        "explanation": "« La proposition de loi vient d’un député, le projet de loi vient d’un gouvernement. » C’est une confusion fréquente, et une nuance utile dans un essai.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la proposition vient d’un député",
+                    "clues": [
+                        "depute",
+                        "parlement",
+                        "senat",
+                        "assemblee"
+                    ]
+                },
+                {
+                    "label": "le projet vient du gouvernement",
+                    "clues": [
+                        "gouvernement",
+                        "ministre"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-285",
+        "document": "show-48",
+        "theme": "detail",
+        "sentence": "En quoi la commission diffère-t-elle de la séance publique ?",
+        "answer": "Le travail y est plus technique",
+        "distractors": [
+            "Les débats y sont plus bruyants",
+            "Les députés n’y votent jamais",
+            "Les journalistes y sont plus nombreux"
+        ],
+        "explanation": "En commission, « il n’y a pas le décor, il n’y a pas la solennité et c’est beaucoup plus un travail technique ». On y vote aussi, et le bruit est plutôt pour la séance.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-286",
+        "document": "show-48",
+        "theme": "phrase",
+        "sentence": "Que veut dire « lancer un ballon d’essai » ?",
+        "answer": "Proposer une idée pour voir les réactions",
+        "distractors": [
+            "Reporter une discussion trop difficile",
+            "Critiquer un adversaire sans le nommer",
+            "Voter un texte sans l’avoir lu"
+        ],
+        "explanation": "« On lance des ballons d’essai, on voit ce que ça donne. » Comme un ballon qui indique le sens du vent, la proposition sert à « tâter le terrain ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-287",
+        "document": "show-48",
+        "theme": "reason",
+        "sentence": "Pourquoi faut-il des juristes pour écrire la loi ?",
+        "answer": "Parce que chaque mot a un sens précis en droit et ne peut pas être remplacé par un autre.",
+        "distractors": [],
+        "explanation": "« Un mot ne remplace pas un autre » : « les mots ont une portée juridique ». Il donne l’exemple de « délit » et de « crime », et rappelle que la loi « dispose », alors qu’on dit souvent « stipule ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "chaque mot a un sens juridique précis",
+                    "clues": [
+                        "mot",
+                        "sens",
+                        "precis",
+                        "technique",
+                        "portee",
+                        "vocabulaire",
+                        "terme"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-288",
+        "document": "show-48",
+        "theme": "hint",
+        "sentence": "Comment l’étude d’impact a-t-elle été détournée ?",
+        "answer": "On écrit d’abord la loi, puis on se sert de l’étude pour la justifier.",
+        "distractors": [],
+        "explanation": "L’étude devait servir à savoir si une loi est « vraiment nécessaire ». Mais « on commence par écrire la loi et ensuite on utilise l’étude d’impact pour justifier la loi » : l’ordre est inversé.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "on l’écrit après la loi, pour la justifier",
+                    "clues": [
+                        "apres",
+                        "justif",
+                        "ensuite",
+                        "deja",
+                        "commence par",
+                        "envers"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-289",
+        "document": "show-49",
+        "theme": "topic",
+        "sentence": "De quoi parle Jean-Luc Cazaillon ?",
+        "answer": "D’un mouvement et de son idée de l’éducation",
+        "distractors": [
+            "D’une école privée et de ses résultats",
+            "D’une réforme décidée par un ministre",
+            "D’un livre sur l’enfance de Rousseau"
+        ],
+        "explanation": "Il présente les CEMEA, un réseau d’associations, et leur principe : « l’éducation nouvelle ». Rousseau n’est cité que parmi d’autres inspirations.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-290",
+        "document": "show-49",
+        "theme": "detail",
+        "sentence": "Qui étaient les premiers membres du mouvement ?",
+        "answer": "Des enseignants.",
+        "distractors": [],
+        "explanation": "« Les premiers militants et premières militantes des CEMEA ce sont des enseignants. » Ils venaient se former pour encadrer des colonies de vacances.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "des enseignants",
+                    "clues": [
+                        "enseignant",
+                        "professeur",
+                        "instituteur",
+                        "maitre",
+                        "prof"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-291",
+        "document": "show-49",
+        "theme": "reason",
+        "sentence": "Pourquoi cette éducation reste-t-elle « nouvelle » aujourd’hui encore ?",
+        "answer": "Parce que les éducateurs remettent sans cesse leurs pratiques en question.",
+        "distractors": [],
+        "explanation": "« L’éducation nouvelle c’est l’éducation constamment renouvelée. » Le mot ne désigne pas une date, mais une façon de travailler.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "parce qu’elle change et se remet en question sans cesse",
+                    "clues": [
+                        "renouvel",
+                        "chang",
+                        "remet",
+                        "question",
+                        "adapt",
+                        "constam",
+                        "cesse",
+                        "evolu"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-292",
+        "document": "show-49",
+        "theme": "opinion",
+        "sentence": "Que reproche-t-il à un programme identique pour tous ?",
+        "answer": "Il ne convient pas à tout le monde",
+        "distractors": [
+            "Il coûte trop cher aux familles",
+            "Il fatigue trop les enseignants",
+            "Il change beaucoup trop souvent"
+        ],
+        "explanation": "« Un programme préétabli correspond à certains mais pas à tous. » Il préfère que chacun trouve « les moyens de répondre à ses propres besoins ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-293",
+        "document": "show-49",
+        "theme": "phrase",
+        "sentence": "Que signifie « je suis acteur de ma propre éducation » ?",
+        "answer": "Je participe activement à ce que j’apprends",
+        "distractors": [
+            "Je joue dans les pièces de mon école",
+            "Je fais semblant de suivre les cours",
+            "Je choisis moi-même mes professeurs"
+        ],
+        "explanation": "Un « acteur » est ici quelqu’un qui agit, et non un comédien. L’éducation doit être « active » : chacun porte sa « propre dynamique d’éducation ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+    },
+    {
+        "code": "listening-294",
+        "document": "show-49",
+        "theme": "detail",
+        "sentence": "Comment le réseau est-il organisé ?",
+        "answer": "Des associations régionales autonomes, coordonnées par une association nationale.",
+        "distractors": [],
+        "explanation": "Les CEMEA sont « structurés en associations régionales », animées « par une association nationale ». Il y a « une forme d’autonomie », mais « l’appartenance à un même mouvement ».",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des associations régionales, autonomes",
+                    "clues": [
+                        "region",
+                        "autonom",
+                        "territo",
+                        "local"
+                    ]
+                },
+                {
+                    "label": "une association nationale qui les coordonne",
+                    "clues": [
+                        "national",
+                        "coordon",
+                        "tete",
+                        "anime"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-295",
+        "document": "show-50",
+        "theme": "topic",
+        "sentence": "De quoi parlent les invités ?",
+        "answer": "Des seniors face à Internet",
+        "distractors": [
+            "Des dangers d’Internet pour les enfants",
+            "De la mémoire des personnes malades",
+            "Des vacances des jeunes retraités"
+        ],
+        "explanation": "Alain Casier anime des ateliers pour les seniors, et Claude Guedj y apprend l’informatique. On parle de leurs besoins, de leurs craintes et de leur envie de comprendre.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+    },
+    {
+        "code": "listening-296",
+        "document": "show-50",
+        "theme": "detail",
+        "sentence": "Selon Alain Casier, quels sont les deux besoins principaux de ce public ?",
+        "answer": "Chercher des informations et communiquer.",
+        "distractors": [],
+        "explanation": "« Les besoins qu’ils ont c’est rechercher de l’information, c’est communiquer. » Il ajoute que « les besoins sont très simples » : ces points en couvrent presque la totalité.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "chercher des informations",
+                    "clues": [
+                        "inform",
+                        "recherch",
+                        "chercher"
+                    ]
+                },
+                {
+                    "label": "communiquer",
+                    "clues": [
+                        "communi",
+                        "mail",
+                        "message",
+                        "ecrire",
+                        "contact"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-297",
+        "document": "show-50",
+        "theme": "opinion",
+        "sentence": "Que pense-t-il de la méfiance des seniors ?",
+        "answer": "Elle est en partie justifiée",
+        "distractors": [
+            "Elle est tout à fait ridicule",
+            "Elle est née de leur âge",
+            "Elle est en train de disparaître"
+        ],
+        "explanation": "Cette méfiance « n’est pas complètement infondée », dit-il. Deux négations valent une affirmation prudente : elle est donc en partie fondée.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+    },
+    {
+        "code": "listening-298",
+        "document": "show-50",
+        "theme": "detail",
+        "sentence": "De quoi les seniors ont-ils peur ? Donnez deux exemples.",
+        "answer": "Ils ont peur d’être surveillés et piratés.",
+        "distractors": [],
+        "explanation": "Il cite « la confidentialité de leurs données », « la surveillance en ligne » et le « risque d’être piraté ». Même la déclaration d’impôt en ligne les inquiète.",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "que leurs données personnelles ne restent pas secrètes",
+                    "clues": [
+                        "donnee",
+                        "confidenti",
+                        "personnel",
+                        "secret",
+                        "prive"
+                    ]
+                },
+                {
+                    "label": "d’être surveillés",
+                    "clues": [
+                        "surveill",
+                        "espion"
+                    ]
+                },
+                {
+                    "label": "d’être piratés",
+                    "clues": [
+                        "pirat",
+                        "vol",
+                        "hack"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-299",
+        "document": "show-50",
+        "theme": "reason",
+        "sentence": "Quelle erreur beaucoup de gens font-ils à propos de leurs photos ?",
+        "answer": "Ils croient que leurs photos sont chez eux, alors qu’elles sont sur un serveur éloigné.",
+        "distractors": [],
+        "explanation": "Les gens voient leurs données sur leur écran et « ils ont l’impression que c’est chez eux ». Or « c’est dans un serveur, on ne sait pas où il est ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "ils les croient chez eux, alors qu’elles sont stockées ailleurs",
+                    "clues": [
+                        "chez eux",
+                        "serveur",
+                        "ailleurs",
+                        "stock",
+                        "telephone",
+                        "ordinateur",
+                        "appareil"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "listening-300",
+        "document": "show-50",
+        "theme": "tone",
+        "sentence": "Comment Claude Guedj parle-t-il de ses propres difficultés ?",
+        "answer": "Avec franchise et un peu d’humour",
+        "distractors": [
+            "Avec colère et beaucoup de mépris",
+            "Avec honte et un long silence",
+            "Avec fierté et assurance"
+        ],
+        "explanation": "« Je ne les traite pas parce que je ne sais pas l’utiliser », avoue-t-il. Puis il plaisante : « il faut que je me soigne sérieusement ».",
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
     }
 ]

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Dto\AnswerRequest;
+use App\Dto\ClaimRequest;
 use App\Dto\SeriesResponse;
 use App\Entity\Quest;
 use App\Entity\Series;
@@ -10,10 +11,12 @@ use App\Entity\User;
 use App\Exception\ExerciseAlreadyAnsweredException;
 use App\Exception\NoExerciseException;
 use App\Exception\NotEnrolledException;
+use App\Exception\NothingToClaimException;
 use App\Exception\SeriesInProgressException;
 use App\Exception\UnknownChoiceException;
 use App\Exception\UnknownExerciseException;
 use App\Repository\SeriesRepository;
+use App\Service\AnswerClaimer;
 use App\Service\AnswerRecorder;
 use App\Service\SeriesAllowance;
 use App\Service\SeriesStarter;
@@ -60,6 +63,30 @@ final class SeriesController extends AbstractController
         ], Response::HTTP_CREATED);
     }
 
+    #[Route('/api/series/{id:series}/claims', name: 'api_series_claim', methods: ['POST'])]
+    public function claim(
+        Series $series,
+        #[MapRequestPayload] ClaimRequest $request,
+        #[CurrentUser] User $user,
+        AnswerClaimer $claimer,
+    ): JsonResponse {
+        if ($series->getUser() !== $user) {
+            throw $this->createNotFoundException();
+        }
+
+        try {
+            $claimer->claim($user, $series, $request->exerciseId);
+        } catch (UnknownExerciseException) {
+            throw $this->createNotFoundException();
+        } catch (NothingToClaimException) {
+            return $this->json(['error' => 'Cette réponse ne se corrige pas'], Response::HTTP_CONFLICT);
+        } catch (NotEnrolledException) {
+            return $this->json(['error' => 'Tu ne suis pas ce parcours'], Response::HTTP_FORBIDDEN);
+        }
+
+        return $this->progress($series, $user);
+    }
+
     #[Route('/api/series/{id:series}/answers', name: 'api_series_answer', methods: ['POST'])]
     public function answer(
         Series $series,
@@ -83,6 +110,11 @@ final class SeriesController extends AbstractController
             return $this->json(['error' => 'Tu ne suis pas ce parcours'], Response::HTTP_FORBIDDEN);
         }
 
+        return $this->progress($series, $user);
+    }
+
+    private function progress(Series $series, User $user): JsonResponse
+    {
         return $this->json([
             'series' => SeriesResponse::fromSeries($series),
             'paidSeriesLeft' => $this->allowance->countLeft($user, $series->getQuest()),

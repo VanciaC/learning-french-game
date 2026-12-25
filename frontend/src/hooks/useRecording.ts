@@ -11,6 +11,8 @@ export function useRecording(file?: string | null) {
   const [hasFailed, setHasFailed] = useState(false)
   const [position, setPosition] = useState(0)
   const [duration, setDuration] = useState(0)
+  /** Combien de fois l'enregistrement est allé jusqu'au bout. */
+  const [timesHeard, setTimesHeard] = useState(0)
 
   useEffect(() => {
     if (!file) return
@@ -24,6 +26,7 @@ export function useRecording(file?: string | null) {
     player.onpause = () => setIsPlaying(false)
     player.ontimeupdate = () => setPosition(player.currentTime)
     player.onloadedmetadata = () => setDuration(player.duration)
+    player.onended = () => setTimesHeard((times) => times + 1)
     player.onerror = () => setHasFailed(true)
 
     return () => {
@@ -33,7 +36,7 @@ export function useRecording(file?: string | null) {
     }
   }, [file])
 
-  function play(rate: number) {
+  function play(rate = 1) {
     const player = audio.current
     if (!player) return
 
@@ -49,5 +52,5 @@ export function useRecording(file?: string | null) {
     setPosition(audio.current.currentTime)
   }
 
-  return { isPlaying, canPlay: Boolean(file) && !hasFailed, position, duration, play, pause: () => audio.current?.pause(), moveTo }
+  return { isPlaying, canPlay: Boolean(file) && !hasFailed, position, duration, timesHeard, play, pause: () => audio.current?.pause(), moveTo }
 }

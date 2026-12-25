@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import type { SceneProps } from '../../exercises/ExerciseGame'
+import { getQuestions } from '../../exercises/listening'
 import { useRecording } from '../../hooks/useRecording'
 import { useSound } from '../../sound/SoundContext'
 import DeskLayout from '../DeskLayout/DeskLayout'
@@ -44,7 +45,7 @@ function RadioScene({ exercises, document }: SceneProps) {
 
   return (
     <DeskLayout wall={studio} hint="Commence, et je lance la première bande.">
-      {document && <RadioShow document={document} player={player} isOver={answered === exercises.length} />}
+      {document && <RadioShow document={document} player={player} questions={getQuestions(exercises, document)} isOver={answered === exercises.length} />}
     </DeskLayout>
   )
 }

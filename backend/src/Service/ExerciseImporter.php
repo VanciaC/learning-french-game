@@ -7,6 +7,7 @@ use App\Enum\Place;
 use App\Repository\ExerciseRepository;
 use App\Repository\QuestRepository;
 use App\ValueObject\ExerciseContent;
+use App\ValueObject\Rubric;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -53,6 +54,7 @@ final readonly class ExerciseImporter
                     $row['explanation'],
                     $row['source'],
                     isset($row['document']) ? $documents[$row['document']] : null,
+                    isset($row['rubric']) ? Rubric::fromArray($row['rubric']) : null,
                 );
                 $exercise = $this->exercises->findOneBy(['code' => $row['code']]);
 

@@ -116,3 +116,15 @@
   font-size: 30px;
   font-weight: 400;
 }
+
+/* La réponse rédigée, relue à côté de la grille. */
+.exercise-written {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border-left: 6px solid var(--teal);
+  background: #fdf4dc;
+}
+
+.exercise-correction .exercise-claim {
+  background: var(--teal);
+}

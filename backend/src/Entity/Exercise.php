@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ExerciseRepository;
 use App\ValueObject\ExerciseContent;
+use App\ValueObject\Rubric;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -35,6 +36,14 @@ class Exercise
     #[ORM\Column(length: 255)]
     private string $source;
 
+    /**
+     * Ce qu'on attend d'une réponse rédigée. Vide quand il suffit de choisir.
+     *
+     * @var array{needed: int, ideas: list<array{label: string, clues: list<string>}>}|null
+     */
+    #[ORM\Column(nullable: true)]
+    private ?array $rubric = null;
+
     /** Le texte à lire avant de répondre, s'il y en a un. */
     #[ORM\ManyToOne]
     private ?Document $document = null;
@@ -59,19 +68,40 @@ class Exercise
         $this->explanation = $content->explanation;
         $this->source = $content->source;
         $this->document = $content->document;
+        $this->rubric = $content->rubric ? get_object_vars($content->rubric) : null;
     }
 
     /**
      * Rangés par ordre alphabétique : la place d'un choix ne trahit jamais la réponse.
+     * Une question à réponse rédigée n'en propose aucun.
      *
      * @return string[]
      */
     public function getChoices(): array
     {
+        if ($this->rubric) {
+            return [];
+        }
+
         $choices = [$this->answer, ...$this->distractors];
         sort($choices);
 
         return $choices;
+    }
+
+    public function isAcceptable(string $answer): bool
+    {
+        return null !== $this->rubric || in_array($answer, $this->getChoices(), true);
+    }
+
+    public function isSolvedBy(string $answer): bool
+    {
+        return $this->getRubric()?->isMetBy($answer) ?? $answer === $this->answer;
+    }
+
+    public function getRubric(): ?Rubric
+    {
+        return $this->rubric ? Rubric::fromArray($this->rubric) : null;
     }
 
     public function getId(): ?int

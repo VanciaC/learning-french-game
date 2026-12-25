@@ -1,6 +1,7 @@
 import { getCorrectedSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import Explanation from '../Explanation/Explanation'
+import IdeaList from '../IdeaList/IdeaList'
 import './CorrectionCard.css'
 
 type CorrectionCardProps = {
@@ -8,9 +9,15 @@ type CorrectionCardProps = {
   position: number
 }
 
+function getExpectedLabel({ correct, ideas }: SeriesExercise): string {
+  if (ideas) return 'Une réponse possible'
+
+  return correct ? 'Ta réponse' : 'La bonne réponse'
+}
+
 /** Une question corrigée. Tout ce qui la concerne tient dans son cadre. */
 function CorrectionCard({ exercise, position }: CorrectionCardProps) {
-  const { sentence, answer, solution, correct } = exercise
+  const { sentence, answer, solution, correct, ideas, ideasNeeded } = exercise
   const isGap = sentence.includes('___')
 
   return (
@@ -21,17 +28,18 @@ function CorrectionCard({ exercise, position }: CorrectionCardProps) {
       </h4>
       <p>{isGap ? getCorrectedSentence(sentence, solution ?? '') : sentence.replaceAll('*', '')}</p>
       <dl>
-        {!correct && (
-          <div className="correction-given">
+        {(!correct || ideas) && (
+          <div className={ideas ? undefined : 'correction-given'}>
             <dt>Ta réponse</dt>
             <dd>{answer}</dd>
           </div>
         )}
         <div className="correction-expected">
-          <dt>{correct ? 'Ta réponse' : 'La bonne réponse'}</dt>
+          <dt>{getExpectedLabel(exercise)}</dt>
           <dd>{solution}</dd>
         </div>
       </dl>
+      {ideas && ideasNeeded !== null && <IdeaList ideas={ideas} needed={ideasNeeded} />}
       <Explanation exercise={exercise} />
     </li>
   )

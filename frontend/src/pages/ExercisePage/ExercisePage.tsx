@@ -31,7 +31,7 @@ function Rules({ game, rewardCoins }: RulesProps) {
 function ExercisePage({ game }: { game: ExerciseGame }) {
   const { placeId, title, host, night, isSpoken, Scene } = game
   const { updateCoins } = useAuth()
-  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, next } =
+  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, claim, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
   useMusic(isNight ? 'night' : placeId)
@@ -89,6 +89,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
           showsPlace={shown.place !== placeId}
           busy={busy}
           onAnswer={(choice) => answer(shown.id, choice)}
+          onClaim={() => claim(shown.id)}
           onNext={next}
         />
       )}

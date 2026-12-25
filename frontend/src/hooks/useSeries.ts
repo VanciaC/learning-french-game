@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchQuests } from '../api/quests'
-import { answerExercise, fetchSeries, startSeries } from '../api/series'
+import { answerExercise, claimAnswer, fetchSeries, startSeries } from '../api/series'
 import { useSound } from '../sound/SoundContext'
 import type { Quest } from '../types/Quest'
 import type { SeriesProgress } from '../types/Series'
@@ -93,6 +93,17 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
     })
   }
 
+  function claim(exerciseId: number) {
+    if (!series) return
+
+    return run(async () => {
+      const result = await claimAnswer(series.id, exerciseId)
+      setProgress(result)
+      playEffect('right')
+      onCoinsChange(result.coins)
+    })
+  }
+
   const current =
     series?.exercises.find(({ id }) => id === correctedId) ??
     series?.exercises.find((exercise) => exercise.answer === null) ??
@@ -110,6 +121,7 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
     busy,
     start,
     answer,
+    claim,
     next: () => setCorrectedId(null),
   }
 }

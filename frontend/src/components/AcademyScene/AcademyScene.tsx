@@ -3,6 +3,7 @@ import { EXAM_PARTS, getPartExercises } from '../../exercises/exam'
 import type { SceneProps } from '../../exercises/ExerciseGame'
 import type { SeriesExercise } from '../../types/Series'
 import DeskLayout from '../DeskLayout/DeskLayout'
+import { getQuestions } from '../../exercises/listening'
 import ExerciseDocument from '../ExerciseDocument/ExerciseDocument'
 import PixelClock from '../PixelClock/PixelClock'
 import './AcademyScene.css'
@@ -38,7 +39,7 @@ function AcademyScene({ exercises, current, document }: SceneProps) {
 
   return (
     <DeskLayout wall={hall} hint={isOver && exercises.length > 0 ? 'Pose ton stylo. Tes notes sont là !' : hint}>
-      {current && document && <ExerciseDocument place={current.place} document={document} isKnown={false} />}
+      {current && document && <ExerciseDocument place={current.place} document={document} questions={getQuestions(exercises, document)} isKnown={false} />}
     </DeskLayout>
   )
 }

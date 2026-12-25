@@ -20,6 +20,15 @@ export async function startSeries(questId: number): Promise<StartedSeries | null
   return res.json()
 }
 
+/** « J'avais écrit cette idée, avec d'autres mots. » */
+export async function claimAnswer(seriesId: number, exerciseId: number): Promise<StartedSeries & { coins: number }> {
+  const res = await authFetch(`/api/series/${seriesId}/claims`, 'POST', { exerciseId })
+
+  if (!res.ok) throw new Error('Impossible de corriger la réponse')
+
+  return res.json()
+}
+
 export async function answerExercise(
   seriesId: number,
   exerciseId: number,

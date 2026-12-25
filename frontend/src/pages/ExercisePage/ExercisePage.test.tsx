@@ -16,6 +16,7 @@ import { MARKET } from '../../exercises/market'
 import { MILL } from '../../exercises/mill'
 import { RADIO } from '../../exercises/radio'
 import { STAGE } from '../../exercises/stage'
+import { formatTime } from '../../exercises/time'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import ExercisePage from './ExercisePage'
 
@@ -43,6 +44,8 @@ const EXERCISE: SeriesExercise = {
   source: null,
   place: 'bridge',
   document: null,
+  ideasNeeded: null,
+  ideas: null,
 }
 
 const ANSWERED: SeriesExercise = {
@@ -59,6 +62,7 @@ const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [AN
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
@@ -273,8 +277,11 @@ class FakeAudio {
   src: string
   playbackRate = 1
   currentTime = 0
+  duration = 60
+  onloadedmetadata?: () => void
   onplay?: () => void
   onpause?: (() => void) | null
+  onended?: () => void
   onerror?: (() => void) | null
 
   constructor(src: string) {
@@ -298,11 +305,77 @@ it('fait écouter une vraie voix sans montrer le texte, et cite sa source', () =
   expect(screen.queryByText('La photo est vraie.')).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'La radio libre' })).toHaveAttribute('href', 'https://radio.test/girafe')
 
+  fireEvent.click(screen.getByRole('button', { name: 'Écouter à mon rythme, sans chrono' }))
   fireEvent.click(screen.getByRole('button', { name: 'Plus lentement' }))
   expect(FakeAudio.last).toMatchObject({ src: '/recordings/girafe.mp3', playbackRate: 0.8 })
 
   fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
   expect(screen.getByRole('button', { name: 'Écouter' })).toBeInTheDocument()
+})
+
+it.each([
+  { duration: 60, reading: 50, plays: 1 },
+  { duration: 360, reading: 180, plays: 2 },
+])('fait écouter $plays fois un document de $duration secondes, après $reading secondes de lecture', ({ duration, reading, plays }) => {
+  vi.useFakeTimers()
+  vi.stubGlobal('Audio', FakeAudio)
+  const exercise = { ...EXERCISE, document: SHOW, sentence: 'De quoi parle-t-on ?' }
+  render(<RADIO.Scene exercises={[exercise]} current={exercise} document={SHOW} />)
+  act(() => {
+    FakeAudio.last.duration = duration
+    FakeAudio.last.onloadedmetadata?.()
+  })
+
+  expect(screen.getByText('De quoi parle-t-on ?')).toBeInTheDocument()
+  expect(screen.getByRole('timer')).toHaveTextContent(formatTime(reading))
+
+  act(() => vi.advanceTimersByTime(reading * 1000))
+  expect(screen.getByRole('progressbar', { name: 'Avancée de l’écoute' })).toBeInTheDocument()
+
+  for (let left = plays - 1; left > 0; left--) {
+    act(() => FakeAudio.last.onended?.())
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer la deuxième écoute' }))
+  }
+  act(() => FakeAudio.last.onended?.())
+
+  expect(screen.queryByRole('button', { name: /Lancer/ })).not.toBeInTheDocument()
+  expect(screen.getByText(/Termine tes réponses/)).toBeInTheDocument()
+})
+
+it('corrige une réponse rédigée avec la grille, et accepte une idée dite autrement', async () => {
+  const open = { ...EXERCISE, sentence: 'Pourquoi réparer ?', choices: [], ideasNeeded: 1 }
+  const missed = {
+    ...open,
+    answer: 'On jette moins.',
+    correct: false,
+    solution: 'Pour réduire les déchets.',
+    explanation: 'Le maire en parle.',
+    source: 'https://radio.test',
+    ideas: [{ label: 'réduire les déchets', found: false }],
+  }
+  const series = { ...STARTED, exercises: [open] }
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([QUEST]))
+    const exercises = String(url).endsWith('/claims') ? [{ ...missed, correct: true }] : [missed]
+    const answered = String(url).includes('/api/series/') ? { ...series, finished: true, exercises } : series
+
+    return new Response(JSON.stringify({ series: answered, coins: 0, paidSeriesLeft: 3 }))
+  })
+  renderPage(BRIDGE)
+  await enter('Reprendre ma série')
+
+  const button = await screen.findByRole('button', { name: 'Valider ma réponse' })
+  expect(button).toBeDisabled()
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'On jette moins.' } })
+  fireEvent.click(button)
+
+  expect(await screen.findByText('Il manque quelque chose')).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'absente' })).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Si, je l’ai dit avec d’autres mots' }))
+
+  expect(await screen.findByText('Bien vu !')).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith('/api/series/5/claims', expect.objectContaining({ method: 'POST' }))
 })
 
 it('montre une vidéo sans la copier, et garde le texte pour la fin', () => {
@@ -318,6 +391,7 @@ it('revient en arrière pour réentendre une phrase', () => {
   vi.stubGlobal('Audio', FakeAudio)
   render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
 
+  fireEvent.click(screen.getByRole('button', { name: 'Écouter à mon rythme, sans chrono' }))
   fireEvent.change(screen.getByRole('slider', { name: 'Position dans l’émission' }), { target: { value: 1 } })
   fireEvent.click(screen.getByRole('button', { name: 'Reculer de 5 s' }))
 

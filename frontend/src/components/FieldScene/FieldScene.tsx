@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { SceneProps } from '../../exercises/ExerciseGame'
 import type { SeriesExercise } from '../../types/Series'
+import { getQuestions } from '../../exercises/listening'
 import ExerciseDocument from '../ExerciseDocument/ExerciseDocument'
 import './FieldScene.css'
 
@@ -30,7 +31,7 @@ function FieldScene({ exercises, current, document }: SceneProps) {
 
       {current && document && (
         <div className="field-document">
-          <ExerciseDocument place={current.place} document={document} isKnown />
+          <ExerciseDocument place={current.place} document={document} questions={getQuestions(exercises, document)} isKnown />
         </div>
       )}
     </div>

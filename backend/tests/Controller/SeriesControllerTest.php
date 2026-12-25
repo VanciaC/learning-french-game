@@ -6,6 +6,8 @@ use App\Entity\Exercise;
 use App\Entity\Series;
 use App\Entity\User;
 use App\Service\ExerciseImporter;
+use App\ValueObject\ExerciseContent;
+use App\ValueObject\Rubric;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -223,6 +225,46 @@ class SeriesControllerTest extends WebTestCase
         self::assertCount(1, array_unique(array_column(array_slice($exercises, 0, 6), 'document'), \SORT_REGULAR));
     }
 
+    public function testAWrittenAnswerIsCheckedThenClaimed(): void
+    {
+        $exercise = $this->turnIntoAnOpenQuestion($this->start()['exercises'][0]['id']);
+        $series = $this->send('GET', $this->seriesUri)['series'];
+
+        self::assertSame([], $series['exercises'][0]['choices']);
+        self::assertSame(1, $series['exercises'][0]['ideasNeeded']);
+        self::assertNull($series['exercises'][0]['ideas']);
+
+        foreach ($series['exercises'] as $item) {
+            $answer = $item['id'] === $exercise->getId() ? 'La ville jette moins.' : $this->solutions[$item['id']];
+            $response = $this->answer($series, $item['id'], $answer);
+        }
+
+        $answered = $response['series']['exercises'][0];
+        self::assertFalse($answered['correct']);
+        self::assertSame([['label' => 'réduire les déchets', 'found' => false]], $answered['ideas']);
+        self::assertSame(17, $response['series']['coinsEarned']);
+
+        $claim = ['exerciseId' => $exercise->getId()];
+        $response = $this->send('POST', '/api/series/'.$series['id'].'/claims', $claim);
+
+        self::assertTrue($response['series']['exercises'][0]['correct']);
+        self::assertSame(20, $response['series']['coinsEarned']);
+        self::assertSame(20, $response['coins']);
+
+        $this->send('POST', '/api/series/'.$series['id'].'/claims', $claim);
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testAChoiceCannotBeClaimed(): void
+    {
+        $series = $this->start();
+        $this->answer($series, $series['exercises'][0]['id'], $this->wrongAnswer($series['exercises'][0]));
+
+        $this->send('POST', '/api/series/'.$series['id'].'/claims', ['exerciseId' => $series['exercises'][0]['id']]);
+
+        self::assertResponseStatusCodeSame(409);
+    }
+
     public function testImportingTwiceDoesNotDuplicate(): void
     {
         $container = static::getContainer();
@@ -242,6 +284,20 @@ class SeriesControllerTest extends WebTestCase
         return static::getContainer()->get(EntityManagerInterface::class)
             ->getRepository(Exercise::class)
             ->findBy(['quest' => $this->questId]);
+    }
+
+    private function turnIntoAnOpenQuestion(int $id): Exercise
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $exercise = $em->find(Exercise::class, $id);
+        $rubric = new Rubric(1, [['label' => 'réduire les déchets', 'clues' => ['dechet']]]);
+
+        $exercise->rewrite(new ExerciseContent(
+            $exercise->getTheme(), 'Pourquoi réparer ?', 'Pour réduire les déchets.', [], 'Le maire le dit.', 'https://exemple.fr', null, $rubric,
+        ));
+        $em->flush();
+
+        return $exercise;
     }
 
     private function markEveryExerciseAsSeen(): void

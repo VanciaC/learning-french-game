@@ -1,5 +1,11 @@
 import type { PlaceId } from '../village/places'
 
+/** Une idée attendue dans une réponse rédigée. */
+export type Idea = {
+  label: string
+  found: boolean
+}
+
 export type SeriesExercise = {
   id: number
   theme: string
@@ -14,6 +20,10 @@ export type SeriesExercise = {
   /** Le lieu d'où vient l'exercice. Au champ et à l'académie, une série en mélange plusieurs. */
   place: PlaceId
   document: SeriesDocument | null
+  /** Le nombre d'idées à donner dans une réponse rédigée. Vide quand il suffit de choisir. */
+  ideasNeeded: number | null
+  /** La grille du correcteur, une fois la réponse donnée. */
+  ideas: Idea[] | null
 }
 
 /** Une vraie émission, et ce qu'il faut citer pour avoir le droit de la diffuser. */
