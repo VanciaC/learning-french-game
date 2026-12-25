@@ -1,0 +1,137 @@
+.cafe-scene {
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.cafe-room {
+  position: relative;
+  aspect-ratio: 320 / 270;
+  background: url('../../assets/cafe/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.cafe-room span {
+  position: absolute;
+  display: block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.cafe-owner {
+  top: 25.5%;
+  left: 46.6%;
+  width: 6.875%;
+  aspect-ratio: 1;
+  background-image: url('../../assets/cafe/owner.png');
+}
+
+/* Une table et ses deux chaises : 60 x 62 pixels du décor. */
+.cafe-table {
+  position: absolute;
+  width: 18.75%;
+  aspect-ratio: 60 / 62;
+}
+
+.cafe-table-0 { top: 58.5%; left: 10%; }
+.cafe-table-1 { top: 68.1%; left: 40.6%; }
+.cafe-table-2 { top: 58.5%; left: 71.25%; }
+
+.cafe-room .regular {
+  top: 0;
+  width: 36.7%;
+  aspect-ratio: 22 / 36;
+  background-image: url('../../assets/cafe/regulars.png');
+  background-size: 600% 100%;
+}
+
+.regular-0 { left: 0; }
+.regular-1 { left: 63.3%; }
+
+.regular-talk {
+  bottom: 104%;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 19 / 15;
+  background-image: url('../../assets/talk.png');
+  animation: talk-bob 1s steps(2) infinite alternate;
+}
+
+.cafe-tabletop {
+  top: 45.2%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 60 / 34;
+  background-image: url('../../assets/cafe/table.png');
+}
+
+.cafe-cup {
+  top: 43.5%;
+  width: 21.7%;
+  aspect-ratio: 13 / 15;
+  background-image: url('../../assets/cafe/cup.png');
+  animation: cup-land 0.35s steps(4);
+}
+
+.cafe-spill {
+  top: 52%;
+  width: 30%;
+  aspect-ratio: 18 / 10;
+  background-image: url('../../assets/cafe/spill.png');
+  animation: cup-land 0.35s steps(4);
+}
+
+.cafe-drink-0 { left: 11%; }
+.cafe-drink-1 { left: 63%; }
+
+.cafe-hero {
+  width: 7.5%;
+  aspect-ratio: 16 / 22;
+  background-image: url('../../assets/village/hero.png');
+  transition: left 0.7s steps(14), top 0.7s steps(14);
+}
+
+.cafe-room .cafe-hero {
+  background-size: 300% auto;
+}
+
+.cafe-hero-counter { top: 47%; left: 46.3%; }
+.cafe-hero-0 { top: 63%; left: 29.5%; }
+.cafe-hero-1 { top: 73%; left: 60%; }
+.cafe-hero-2 { top: 63%; left: 63%; }
+
+@keyframes talk-bob {
+  to { transform: translateY(-14%); }
+}
+
+@keyframes cup-land {
+  from { transform: translateY(-90%); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .cafe-scene {
+    align-self: center;
+    width: min(100%, 560px);
+    aspect-ratio: 320 / 204;
+  }
+
+  /* Sur mobile, on cache le haut du mur : ce sont les tables qui comptent. */
+  .cafe-room {
+    margin-top: -20.6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-hero {
+    transition: none;
+  }
+
+  .regular-talk,
+  .cafe-cup,
+  .cafe-spill {
+    animation: none;
+  }
+}

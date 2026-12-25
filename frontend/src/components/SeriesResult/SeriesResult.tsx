@@ -1,4 +1,5 @@
 import type { ExerciseGame, Host } from '../../exercises/ExerciseGame'
+import { getCorrectedSentence } from '../../exercises/sentence'
 import type { Series } from '../../types/Series'
 import CoinPile from '../CoinPile/CoinPile'
 import Coins from '../Coins/Coins'
@@ -51,7 +52,7 @@ function SeriesResult({ series, host, comments, paidReviewsLeft, justFinished, b
       <ul className="series-recap" aria-label="Corrections">
         {exercises.map((exercise) => (
           <li key={exercise.id}>
-            <p>{exercise.correct ? '✓' : '✗'} {exercise.sentence.replace('___', exercise.solution ?? '')}</p>
+            <p>{exercise.correct ? '✓' : '✗'} {getCorrectedSentence(exercise.sentence, exercise.solution ?? '')}</p>
             <Explanation exercise={exercise} />
           </li>
         ))}
