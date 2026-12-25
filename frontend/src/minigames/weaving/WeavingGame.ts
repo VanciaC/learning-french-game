@@ -18,7 +18,7 @@ const FALL_OFF = 0.09
 /** Un geste au milieu de nulle part coûte la moitié d'un geste réussi. */
 const STRAY_COST = 0.5
 const COMB_SECONDS = 0.2
-const MISS: Note[] = [{ pitch: 46, start: 0, duration: 0.12, volume: 0.5, wave: 'triangle' }]
+const MISS: Note[] = [{ pitch: 46, start: 0, duration: 0.12, volume: 0.5, instrument: 'musicBox' }]
 
 /** gap : négatif si le peigne est tombé trop tôt, positif s'il est tombé trop tard ou jamais. */
 type Row = { pedal: Pedal; quality: number; gap: number }
