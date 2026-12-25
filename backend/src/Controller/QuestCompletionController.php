@@ -6,6 +6,7 @@ use App\Entity\Quest;
 use App\Entity\User;
 use App\Exception\NotEnrolledException;
 use App\Exception\QuestAlreadyCompletedException;
+use App\Exception\QuestHasExercisesException;
 use App\Service\QuestCompleter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -25,6 +26,8 @@ final class QuestCompletionController extends AbstractController
             $completion = $completer->complete($user, $quest);
         } catch (QuestAlreadyCompletedException) {
             return $this->json(['error' => 'Quête déjà terminée'], Response::HTTP_CONFLICT);
+        } catch (QuestHasExercisesException) {
+            return $this->json(['error' => 'Cette quête se termine en faisant ses exercices'], Response::HTTP_CONFLICT);
         } catch (NotEnrolledException) {
             return $this->json(['error' => 'Tu ne suis pas ce parcours'], Response::HTTP_FORBIDDEN);
         }

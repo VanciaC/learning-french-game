@@ -1,0 +1,258 @@
+<?php
+
+namespace App\Tests\Controller;
+
+use App\Entity\Exercise;
+use App\Entity\Series;
+use App\Entity\User;
+use App\Service\ExerciseImporter;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class SeriesControllerTest extends WebTestCase
+{
+    private const int SERIES_SIZE = 6;
+
+    private KernelBrowser $client;
+    private string $token;
+    private string $seriesUri;
+
+    /** @var array<int, string> */
+    private array $solutions = [];
+
+    protected function setUp(): void
+    {
+        $this->client = static::createClient();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+
+        $em->createQuery('DELETE FROM '.User::class.' u')->execute();
+
+        foreach ($em->getRepository(Exercise::class)->findAll() as $exercise) {
+            $this->solutions[$exercise->getId()] = $exercise->getAnswer();
+        }
+
+        $this->token = $this->createPlayer('joueuse@example.com');
+
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        $this->seriesUri = '/api/quests/'.$quests[0]['id'].'/series';
+    }
+
+    public function testNoSeriesBeforeStarting(): void
+    {
+        self::assertSame(['series' => null, 'paidReviewsLeft' => 3], $this->send('GET', $this->seriesUri));
+    }
+
+    public function testStartGivesSixNewExercisesWithoutTheSolution(): void
+    {
+        $series = $this->start();
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertFalse($series['finished']);
+        self::assertCount(6, $series['exercises']);
+
+        foreach ($series['exercises'] as $exercise) {
+            self::assertTrue($exercise['isNew']);
+            self::assertCount(4, $exercise['choices']);
+            self::assertNull($exercise['solution']);
+            self::assertNull($exercise['explanation']);
+            self::assertNull($exercise['source']);
+        }
+    }
+
+    public function testStartedSeriesCanBeResumed(): void
+    {
+        $series = $this->start();
+
+        self::assertSame($series, $this->send('GET', $this->seriesUri)['series']);
+    }
+
+    public function testCannotStartAnotherSeriesBeforeTheEnd(): void
+    {
+        $this->start();
+        $this->start();
+
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testAnswerRevealsTheSolution(): void
+    {
+        $series = $this->start();
+        $id = $series['exercises'][0]['id'];
+
+        $exercise = $this->answer($series, $id, $this->wrongAnswer($series['exercises'][0]))['series']['exercises'][0];
+
+        self::assertResponseIsSuccessful();
+        self::assertFalse($exercise['correct']);
+        self::assertSame($this->solutions[$id], $exercise['solution']);
+        self::assertNotEmpty($exercise['explanation']);
+        self::assertStringStartsWith('https://', $exercise['source']);
+    }
+
+    public function testOnlyTheFirstAnswerCounts(): void
+    {
+        $series = $this->start();
+        $id = $series['exercises'][0]['id'];
+
+        $this->answer($series, $id, $this->wrongAnswer($series['exercises'][0]));
+        $this->answer($series, $id, $this->solutions[$id]);
+
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testAnswerMustBeOneOfTheChoices(): void
+    {
+        $series = $this->start();
+
+        $this->answer($series, $series['exercises'][0]['id'], 'n’importe quoi');
+
+        self::assertResponseStatusCodeSame(422);
+    }
+
+    public function testCannotAnswerTheSeriesOfSomeoneElse(): void
+    {
+        $series = $this->start();
+        $id = $series['exercises'][0]['id'];
+        $this->token = $this->createPlayer('autre@example.com');
+
+        $this->answer($series, $id, $this->solutions[$id]);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testFinishedSeriesPaysAndCompletesTheQuest(): void
+    {
+        $response = $this->play($this->start());
+
+        self::assertTrue($response['series']['finished']);
+        self::assertSame(20, $response['series']['coinsEarned']);
+        self::assertSame(20, $response['coins']);
+        self::assertTrue($this->send('GET', '/api/courses/fr-c1/quests')[0]['completed']);
+    }
+
+    public function testMissedExercisesComeBackOnceTheBankIsEmpty(): void
+    {
+        $seen = [];
+        $missedId = null;
+
+        for ($i = 0; $i < intdiv(count($this->solutions), self::SERIES_SIZE); ++$i) {
+            $series = $this->start();
+            $ids = array_column($series['exercises'], 'id');
+
+            self::assertSame([], array_intersect($seen, $ids), 'Un exercice est revenu trop tôt');
+            $seen = [...$seen, ...$ids];
+
+            $missedId ??= $ids[0];
+            $this->play($series, $missedId);
+        }
+
+        $series = $this->start();
+
+        self::assertContains($missedId, array_column($series['exercises'], 'id'));
+        self::assertNotContains(true, array_column($series['exercises'], 'isNew'));
+        self::assertSame(10, $this->play($series)['series']['coinsEarned']);
+    }
+
+    public function testOnlyThreeReviewsArePaidEachDay(): void
+    {
+        $this->markEveryExerciseAsSeen();
+
+        $coins = $left = [];
+        for ($i = 0; $i < 4; ++$i) {
+            $response = $this->play($this->start());
+            $coins[] = $response['series']['coinsEarned'];
+            $left[] = $response['paidReviewsLeft'];
+        }
+
+        self::assertSame([10, 10, 10, 0], $coins);
+        self::assertSame([2, 1, 0, 0], $left);
+
+        // Le lendemain, les révisions rapportent à nouveau.
+        static::getContainer()->get(EntityManagerInterface::class)
+            ->createQuery('UPDATE '.Series::class.' s SET s.finishedAt = :yesterday')
+            ->execute(['yesterday' => new \DateTimeImmutable('-1 day')]);
+
+        self::assertSame(3, $this->send('GET', $this->seriesUri)['paidReviewsLeft']);
+        self::assertSame(10, $this->play($this->start())['series']['coinsEarned']);
+    }
+
+    public function testImportingTwiceDoesNotDuplicate(): void
+    {
+        $container = static::getContainer();
+        $container->get(ExerciseImporter::class)->import();
+
+        self::assertSame(
+            count($this->solutions),
+            $container->get(EntityManagerInterface::class)->getRepository(Exercise::class)->count(),
+        );
+    }
+
+    private function markEveryExerciseAsSeen(): void
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $exercises = $em->getRepository(Exercise::class)->findAll();
+
+        $series = new Series($em->getRepository(User::class)->findOneBy([]), $exercises[0]->getQuest());
+        foreach ($exercises as $exercise) {
+            $series->add($exercise, true);
+            $series->find($exercise->getId())->answer($exercise->getAnswer());
+        }
+        $series->finish(0);
+
+        $em->persist($series);
+        $em->flush();
+    }
+
+    private function createPlayer(string $email): string
+    {
+        $credentials = ['email' => $email, 'password' => 'motdepasse123'];
+        $this->client->jsonRequest('POST', '/api/register', $credentials);
+        $this->client->jsonRequest('POST', '/api/login', $credentials);
+
+        return $this->responseData()['token'];
+    }
+
+    private function start(): array
+    {
+        return $this->send('POST', $this->seriesUri)['series'] ?? [];
+    }
+
+    private function answer(array $series, int $exerciseId, string $answer): array
+    {
+        return $this->send('POST', '/api/series/'.$series['id'].'/answers', [
+            'exerciseId' => $exerciseId,
+            'answer' => $answer,
+        ]);
+    }
+
+    private function play(array $series, ?int $missedId = null): array
+    {
+        $response = [];
+        foreach ($series['exercises'] as $exercise) {
+            $answer = $exercise['id'] === $missedId ? $this->wrongAnswer($exercise) : $this->solutions[$exercise['id']];
+            $response = $this->answer($series, $exercise['id'], $answer);
+        }
+
+        return $response;
+    }
+
+    private function wrongAnswer(array $exercise): string
+    {
+        return array_find(
+            $exercise['choices'],
+            fn (string $choice) => $choice !== $this->solutions[$exercise['id']],
+        );
+    }
+
+    private function send(string $method, string $uri, array $body = []): array
+    {
+        $this->client->jsonRequest($method, $uri, $body, ['HTTP_AUTHORIZATION' => 'Bearer '.$this->token]);
+
+        return $this->responseData();
+    }
+
+    private function responseData(): array
+    {
+        return json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+    }
+}
