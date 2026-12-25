@@ -42,11 +42,15 @@ function renderApp(path: string) {
   )
 }
 
-function submitForm(buttonName: string) {
-  fireEvent.change(screen.getByLabelText('Email'), { target: { value: USER.email } })
+function fillPasswords() {
   for (const field of document.querySelectorAll('input[type=password]')) {
     fireEvent.change(field, { target: { value: 'motdepasse123' } })
   }
+}
+
+function submitForm(buttonName: string) {
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: USER.email } })
+  fillPasswords()
   fireEvent.click(screen.getByRole('button', { name: buttonName }))
 }
 
@@ -114,6 +118,44 @@ it('déconnecte la joueuse et supprime le token', async () => {
 
   expect(screen.getByRole('link', { name: 'Se connecter' })).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBeNull()
+})
+
+it('envoie un lien pour un mot de passe oublié', async () => {
+  mockApi({ '/api/password-resets': { status: 202, body: null } })
+  renderApp('/login')
+
+  fireEvent.click(screen.getByRole('link', { name: 'Mot de passe oublié ?' }))
+  submitForm('Recevoir le lien')
+
+  expect(await screen.findByText(/le lien arrive dans quelques minutes/)).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Revenir à la connexion' }))
+  expect(await screen.findByRole('heading', { name: 'Te revoilà !' })).toBeInTheDocument()
+})
+
+it('enregistre le nouveau mot de passe, puis ramène à la connexion', async () => {
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }))
+  renderApp('/nouveau-mot-de-passe/un-lien')
+
+  fillPasswords()
+  fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+  expect(await screen.findByText(/Entre avec ton nouveau mot de passe/)).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith('/api/password', expect.objectContaining({
+    method: 'PUT',
+    body: JSON.stringify({ token: 'un-lien', password: 'motdepasse123' }),
+  }))
+})
+
+it('explique pourquoi un vieux lien ne marche plus', async () => {
+  mockApi({ '/api/password': { status: 410, body: {} } })
+  renderApp('/nouveau-mot-de-passe/un-vieux-lien')
+
+  fillPasswords()
+  fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Ce lien ne marche plus')
+  expect(screen.getByRole('link', { name: 'Demander un autre lien' })).toBeInTheDocument()
 })
 
 it.each(['/', '/atelier'])('montre l’accueil à une visiteuse sur %s', async (path) => {

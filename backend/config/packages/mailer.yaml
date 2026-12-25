@@ -1,0 +1,6 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        # L'expéditeur de tous les mails du jeu.
+        headers:
+            From: '%env(MAILER_FROM)%'

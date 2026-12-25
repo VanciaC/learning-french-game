@@ -36,7 +36,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/api/(login|register|hello)$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/(login|register|password|password-resets|hello)$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

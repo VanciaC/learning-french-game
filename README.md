@@ -11,7 +11,7 @@ Documentation technique : [docs/](docs/README.md) (architecture, rôle de chaque
 - **Back** : Symfony 7.4 LTS (API), PHP 8.4, Doctrine ORM
 - **Front** : React + TypeScript, Vite, police [Jersey 20](https://fontsource.org/fonts/jersey-20) (licence OFL)
 - **Base de données** : MySQL 8.4
-- **Environnement** : Docker (Nginx + PHP-FPM, MySQL, Node)
+- **Environnement** : Docker (Nginx + PHP-FPM, MySQL, Node, Mailpit)
 - **Tests** : PHPUnit, Vitest + React Testing Library
 
 ## Structure
@@ -66,6 +66,7 @@ docker compose exec php php bin/console lexik:jwt:generate-keypair
 
 - Front : http://localhost:5173
 - API : http://localhost:8000/api/hello
+- Mails envoyés par le jeu : http://localhost:8025 (Mailpit, rien ne part pour de vrai)
 
 ## Remplir le stock pour tester la couture
 
@@ -155,6 +156,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Habitants qui appellent la joueuse par son prénom, avec le bon accord
 - [x] Carte : une étiquette par lieu, avec les séries qui restent
 - [x] Page d'accueil « De fil en mots », de jour ou de nuit, et inscription avec confirmation du mot de passe
+- [x] Mot de passe oublié : un lien par mail, valable une heure, `POST /api/password-resets` et `PUT /api/password`
 - [x] Un portrait de nuit pour chaque habitant, selon son lieu
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement
