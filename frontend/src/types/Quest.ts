@@ -8,4 +8,5 @@ export type Quest = {
   place: PlaceId
   rewardCoins: number
   completed: boolean
+  hasExercises: boolean
 }

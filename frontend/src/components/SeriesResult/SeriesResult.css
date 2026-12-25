@@ -1,0 +1,37 @@
+.series-result {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border: 3px solid var(--paper-edge);
+  background: #fdf4dc;
+  text-align: center;
+}
+
+.series-result h3 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.series-result .coins {
+  font-size: 32px;
+}
+
+.series-result .main-button {
+  width: 100%;
+}
+
+.series-recap {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-recap li {
+  display: grid;
+  gap: 6px;
+}

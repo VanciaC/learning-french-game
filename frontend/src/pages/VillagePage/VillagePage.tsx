@@ -6,8 +6,8 @@ import { useQuests } from '../../hooks/useQuests'
 import { getPlace, type PlaceId } from '../../village/places'
 import { useWalk } from '../../village/useWalk'
 import { useLocation } from 'react-router'
+import { COURSE_CODE } from '../../village/course'
 
-const COURSE_CODE = 'fr-c1'
 const START: PlaceId = 'bridge'
 
 function VillagePage() {
