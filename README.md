@@ -104,7 +104,7 @@ docker compose exec front npm run lint      # vérifie React
 - [ ] Générer les types front depuis OpenAPI
 - [x] Monnaie du jeu : les pelotes deviennent des sous
 - [x] Parcours : entités Course, Activity et Enrollment + route `GET /api/courses/{code}/quests`
-- [x] Terminer une quête et gagner ses sous : `POST /api/quests/{id}/complete`
+- [x] Terminer une quête et gagner ses sous, en jouant une série d'exercices
 - [x] Village : carte cliquable, héroïne qui se déplace et quête de chaque lieu
 - [x] Mercerie : acheter des outils avec ses sous, `GET /api/items` et `POST /api/items/{id}/buy`
 - [x] Fils et tissus : quatorze couleurs, stock limité, `GET /api/materials` et `POST /api/materials/{id}/buy`
@@ -133,6 +133,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Bibliothèque : 30 textes à lire, avec 6 questions chacun, comme à l'épreuve écrite du DALF
 - [x] Gazette : 30 dossiers de deux documents à croiser, en suivant les étapes d'une synthèse
 - [x] Moulin à idées : 180 questions pour préparer l'essai, du verbe juste au raisonnement qui ne tient pas
+- [x] Estrade : 180 questions pour préparer l'exposé et le débat, des formules aux fautes qui s'entendent
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
