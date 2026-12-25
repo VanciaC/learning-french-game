@@ -290,7 +290,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont, le marché, le café, la bibliothèque et la gazette se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette et le moulin se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -309,10 +309,10 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY` et `GAZETTE` remplissent ce contrat. `exercises/games.ts` en fait une liste :
+`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE` et `MILL` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
 ```ts
-export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE]
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL]
 ```
 
 `App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
@@ -359,7 +359,9 @@ On aurait pu demander à une IA d'inventer des phrases pendant le jeu. On ne l'a
 
 Chaque lieu a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
 
-**Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : un seul trou ou une seule expression entre étoiles, quatre choix différents, une explication, un thème et une source. Une question sur un texte n'a ni trou ni étoiles, et chaque texte doit avoir exactement six questions.
+**Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : au plus un trou ou une expression entre étoiles, quatre choix différents, une explication, un thème et une source. Une simple question n'a ni trou ni étoiles, et chaque texte doit avoir exactement six questions.
+
+Le test vérifie aussi que chaque fichier a **au moins 180 exercices**. Sans cette règle, un fichier vide passait : il n'y avait aucune phrase à contrôler, donc aucune erreur.
 
 ### Deux étals au marché : l'examen et la vie de tous les jours
 
@@ -406,7 +408,7 @@ Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis 
 
 **Un lien pour aller plus loin, pas une preuve.** Les textes sont inventés pour le jeu : aucune page ne peut les « prouver ». `Explanation` choisit donc son texte selon l'adresse :
 
-- pour un mot en contexte, « Vérifier dans le dictionnaire… » ;
+- pour un mot en contexte, « Voir le mot dans le dictionnaire… » ;
 - pour les autres questions, « En savoir plus sur ce thème », avec un lien vers un site public, le plus souvent du gouvernement. La page parle du même sujet, elle ne confirme pas ce que dit le texte. L'explication, elle, renvoie au passage qui donne la réponse.
 
 ### La gazette : une synthèse, étape par étape
@@ -430,6 +432,29 @@ Il y a 30 dossiers, chacun avec deux témoignages inventés de 40 à 60 mots.
 
 **À l'écran**, `GazetteScene` montre la une en haut et les deux témoignages en bas, côte à côte quand il y a la place. Une bonne réponse imprime un article, une erreur fait une tache d'encre. Solange, la rédactrice en chef, accueille la joueuse.
 
+### Le moulin : préparer un essai
+
+L'essai du DALF demande de défendre un point de vue par écrit. Le moulin a 180 exercices, en six familles de 30 :
+
+| Famille | Exemple |
+| --- | --- |
+| Le verbe juste | « L'école **joue** un rôle essentiel » |
+| Le nom qui reprend une idée | « Les prix montent. Cette **hausse** inquiète les ménages. » |
+| Les formules | « Force est de constater que… » |
+| Le ton soigné | « du coup » devient « par conséquent » |
+| Le rôle de chaque phrase | thèse, argument, exemple, concession… |
+| Les raisonnements qui ne tiennent pas | « On a toujours fait ainsi, donc c'est la meilleure façon. » |
+
+Les trois premières sont des phrases à trou, les trois autres de simples questions.
+
+**Ouvert/fermé, en pratique.** Le moulin n'a demandé aucun nouveau service ni aucun changement dans l'API. Il a fallu un fichier JSON, un objet `ExerciseGame`, un décor, un `path`, et une quête créée par une migration. C'est ce que promet le « O » de SOLID : pour ajouter, on n'a presque rien modifié.
+
+**« Voir le mot », et pas « vérifier ».** Une page de dictionnaire définit un mot. Elle ne prouve pas un conseil comme « un paragraphe par idée ». Le lien dit donc « Voir le mot dans le dictionnaire… » : il aide à comprendre le mot principal de la question. « Ouverture » et « accroche » n'ont pas de définition pour un essai : leurs questions renvoient vers « conclusion » et « introduction ».
+
+**À l'écran**, `MillScene` montre six sacs. Une bonne réponse fait tourner les ailes et remplit un sac. Une erreur arrête le moulin et perce le sac. Quatre images suffisent pour les ailes : elles font un quart de tour, et comme les quatre ailes sont pareilles, la boucle ne se voit pas. Firmin, le meunier, accueille la joueuse.
+
+**La limite.** On choisit des réponses, on n'écrit pas encore d'essai.
+
 ### Factoriser au deuxième usage : `DeskLayout`
 
 **Le problème.** La bibliothèque et la gazette ont la même pièce : un mur avec un décor, un bureau avec ce qu'on lit, et une phrase tant qu'il n'y a rien à lire. Copier ce CSS et ce HTML obligerait à corriger chaque défaut deux fois.
@@ -448,7 +473,7 @@ Il y a 30 dossiers, chacun avec deux témoignages inventés de 40 à 60 mots.
 
 ### Un seul fichier connaît le format des phrases
 
-**Le problème.** Une phrase a un trou (`___`), une expression entre étoiles (`*rire jaune*`), ou rien de tout ça si c'est une question sur un texte. Deux composants doivent le savoir : `ExerciseCard`, qui affiche la phrase, et `SeriesResult`, qui affiche les corrections. Si chacun découpe le texte de son côté, un changement de format en casse un sur deux.
+**Le problème.** Une phrase a un trou (`___`), une expression entre étoiles (`*rire jaune*`), ou rien de tout ça si c'est une simple question. Deux composants doivent le savoir : `ExerciseCard`, qui affiche la phrase, et `SeriesResult`, qui affiche les corrections. Si chacun découpe le texte de son côté, un changement de format en casse un sur deux.
 
 **L'intérêt.** `exercises/sentence.ts` est le seul endroit qui connaît `___` et `*`. Il contient deux fonctions pures, testées sans écran :
 
@@ -470,7 +495,7 @@ Il y a 30 dossiers, chacun avec deux témoignages inventés de 40 à 60 mots.
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
 - **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
@@ -479,7 +504,7 @@ Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `Exercise
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque et à la gazette, où il faut d'abord lire. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes et la synthèse pour 75, mais lire et répondre à six questions prend environ 15 minutes. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, et 150 à la gazette. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont et au moulin, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque et à la gazette, où il faut d'abord lire. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1487,13 +1512,13 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 ## Limites connues
 
 - **À l'estrade, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
-- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase. À la bibliothèque et à la gazette, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque et à la gazette, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Cinq lieux seulement ont des exercices.** En trente séries nouvelles, la bibliothèque et la gazette rapportent jusqu'à 900 sous chacune, le pont 600, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les deux premières, 30 au pont, et 15 dans les deux autres. La quête de l'estrade, faisable une seule fois, rapporte 120 sous.
+- **Six lieux ont des exercices.** En trente séries nouvelles, la bibliothèque et la gazette rapportent jusqu'à 900 sous chacune, le pont et le moulin 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les deux premières, 30 au pont et au moulin, et 15 dans les deux autres. La quête de l'estrade, faisable une seule fois, rapporte 120 sous.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1505,7 +1530,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête sans exercices ne rapporte rien.** La contrainte unique l'interdit, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
