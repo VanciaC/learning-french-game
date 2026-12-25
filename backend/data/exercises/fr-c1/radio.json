@@ -2576,15 +2576,40 @@
         "code": "listening-183",
         "document": "show-31",
         "theme": "reason",
-        "sentence": "À qui l’espace public devrait-il appartenir, selon Stéphane Bortzmeyer ?",
-        "answer": "À tous, par des règles décidées ensemble",
-        "distractors": [
-            "À ceux qui savent le transformer",
-            "Aux enfants, qui en ont le plus besoin",
-            "Aux commerces, qui le font vivre"
-        ],
-        "explanation": "C’est « un commun qui devrait être géré de manière collective et pas approprié par les valides qui maîtrisent la programmation ». Le deuxième choix est justement ce qu’il dénonce.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+        "sentence": "Selon Stéphane Bortzmeyer, comment faudrait-il gérer l’espace public ?",
+        "answer": "Tout le monde devrait décider ensemble des règles, et pas seulement ceux qui savent programmer.",
+        "distractors": [],
+        "explanation": "C’est « un commun qui devrait être géré de manière collective et pas approprié par les valides qui maîtrisent la programmation ». Un « commun », c’est un bien qui appartient à tous. Il dénonce donc ceux qui décident seuls parce qu’ils savent programmer.",
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "ensemble, de manière collective",
+                    "clues": [
+                        "ensemble",
+                        "collecti",
+                        "tous",
+                        "tout le monde",
+                        "commun",
+                        "partag"
+                    ]
+                },
+                {
+                    "label": "sans le laisser à quelques-uns, ceux qui savent programmer ou qui sont valides",
+                    "clues": [
+                        "quelques",
+                        "ceux qui",
+                        "program",
+                        "valide",
+                        "maitris",
+                        "seul",
+                        "appropri",
+                        "minorite"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-184",
@@ -2785,15 +2810,36 @@
         "code": "listening-195",
         "document": "show-33",
         "theme": "detail",
-        "sentence": "Que propose-t-on parfois à la place d’un compte client ?",
-        "answer": "Un accès temporaire, pour une seule commande",
-        "distractors": [
-            "Un paiement en magasin, sans donner son nom",
-            "Un code envoyé par courrier, valable un an",
-            "Une carte de fidélité, commune à plusieurs sites"
-        ],
+        "sentence": "Que propose-t-on parfois au client qui ne veut pas créer de compte ? Précisez à quoi cela sert.",
+        "answer": "Un accès temporaire, ou compte invité, qui permet de passer une seule commande.",
+        "distractors": [],
         "explanation": "« On nous fait une espèce d’accès temporaire pour la commande et ça se passe très bien. » Isabella Vanni donne le nom exact : « un compte invité ».",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "un accès temporaire, un « compte invité »",
+                    "clues": [
+                        "temporaire",
+                        "invite",
+                        "provisoire",
+                        "sans compte",
+                        "sans creer"
+                    ]
+                },
+                {
+                    "label": "pour faire sa commande",
+                    "clues": [
+                        "commande",
+                        "achat",
+                        "acheter",
+                        "achete",
+                        "seule fois"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-196",
@@ -2999,15 +3045,39 @@
         "code": "listening-207",
         "document": "show-35",
         "theme": "opinion",
-        "sentence": "Pour Étienne Gonnu, pourquoi soigner la voix de l’émission ?",
-        "answer": "Des amateurs veulent aussi faire un travail de qualité",
-        "distractors": [
-            "Des professionnels leur font une forte concurrence",
-            "Des auditeurs se plaignent souvent du son",
-            "Des chroniqueurs refusent de parler au micro"
-        ],
+        "sentence": "Pourquoi l’équipe a-t-elle soigné la voix de l’émission, alors qu’elle est faite par des amateurs ?",
+        "answer": "Ils ne sont pas professionnels, mais ils veulent que l’émission soit agréable et bien faite.",
+        "distractors": [],
         "explanation": "L’émission est « quand même amateur » : l’animation, « ce n’est pas leur métier ». Il veut pourtant qu’elle soit « aussi agréable, aussi professionnelle que possible », et la voix « fait partie de tout ça ».",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "ils sont amateurs, ce n’est pas leur métier",
+                    "clues": [
+                        "amateur",
+                        "metier",
+                        "benevol",
+                        "pas professionnel",
+                        "pas des professionnel",
+                        "meme si"
+                    ]
+                },
+                {
+                    "label": "ils veulent une émission agréable et de qualité",
+                    "clues": [
+                        "agreable",
+                        "qualite",
+                        "professionnelle que",
+                        "bien fait",
+                        "serieu",
+                        "mieux",
+                        "soign"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-208",
@@ -3142,15 +3212,37 @@
         "code": "listening-215",
         "document": "show-36",
         "theme": "opinion",
-        "sentence": "Quel est, pour lui, le « seul souci » de l’avis de la CADA ?",
-        "answer": "L’administration n’est pas obligée de le suivre",
-        "distractors": [
-            "L’administration ne le reçoit pas toujours",
-            "Il est écrit dans une langue trop difficile",
-            "Il coûte trop cher au citoyen"
-        ],
+        "sentence": "Quel est le « seul souci » de l’avis donné par la CADA ? Expliquez.",
+        "answer": "Cet avis n’oblige à rien : l’administration peut décider de ne pas le suivre.",
+        "distractors": [],
         "explanation": "« Cet avis de la CADA n’est pas contraignant. » Contraindre, c’est obliger : la commission donne son opinion, et l’administration garde le dernier mot.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "il n’est pas obligatoire",
+                    "clues": [
+                        "oblig",
+                        "contraign",
+                        "contrain",
+                        "forc",
+                        "impos"
+                    ]
+                },
+                {
+                    "label": "l’administration peut ne pas le suivre",
+                    "clues": [
+                        "suivre",
+                        "suit",
+                        "ignor",
+                        "refus",
+                        "dernier mot",
+                        "ne pas"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-216",
@@ -3248,15 +3340,38 @@
         "code": "listening-219",
         "document": "show-37",
         "theme": "reason",
-        "sentence": "Pourquoi tient-il à l’unité graphique de sa collection ?",
-        "answer": "Pour que ses livres trouvent leur place en librairie",
-        "distractors": [
-            "Pour que ses livres coûtent moins cher à imprimer",
-            "Pour que ses auteurs dessinent eux-mêmes la couverture",
-            "Pour que ses lecteurs les achètent en ligne"
-        ],
+        "sentence": "Pourquoi l’éditeur tient-il à ce que ses livres se ressemblent ?",
+        "answer": "Une collection avec une identité forte est mieux mise en valeur et trouve sa place en librairie.",
+        "distractors": [],
         "explanation": "« Avoir une identité forte, c’est aussi la seule manière de pouvoir être en librairie. » Le but est que les livres soient « mis en valeur ».",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "pour avoir une identité forte, reconnaissable",
+                    "clues": [
+                        "identite",
+                        "reconn",
+                        "image",
+                        "style",
+                        "unite",
+                        "collection",
+                        "visible"
+                    ]
+                },
+                {
+                    "label": "pour entrer en librairie et y être mis en valeur",
+                    "clues": [
+                        "librair",
+                        "valeur",
+                        "vend",
+                        "vente",
+                        "place"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-220",
@@ -3468,15 +3583,27 @@
         "code": "listening-234",
         "document": "show-39",
         "theme": "reason",
-        "sentence": "Pourquoi l’équipe a-t-elle cessé d’aller dans les autres communes ?",
-        "answer": "Elle était trop fatiguée",
-        "distractors": [
-            "Elle n’avait plus d’argent",
-            "Elle s’était fâchée avec les maires",
-            "Elle ne trouvait plus d’objets"
-        ],
+        "sentence": "Pourquoi l’équipe a-t-elle arrêté de se déplacer dans les autres communes ?",
+        "answer": "Les bénévoles étaient épuisés, alors ils ont choisi de se concentrer sur leur ville.",
+        "distractors": [],
         "explanation": "« Ça nous a épuisés, nous avons arrêté. » La fatigue des bénévoles est la seule cause donnée. L’argent n’est pas évoqué, et le maire de Vauréal, lui, les soutenait. L’équipe s’est alors concentrée sur sa ville.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "l’équipe était trop fatiguée",
+                    "clues": [
+                        "fatigu",
+                        "epuis",
+                        "trop de travail",
+                        "trop lourd",
+                        "n'en pouvai",
+                        "force"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-235",
@@ -3553,15 +3680,41 @@
         "code": "listening-239",
         "document": "show-40",
         "theme": "opinion",
-        "sentence": "Que pense-t-elle de l’arrivée de grandes marques de voitures dans l’alliance ?",
-        "answer": "C’est utile, car elles achètent beaucoup",
-        "distractors": [
-            "C’est dangereux, car elles décident de tout",
-            "C’est inutile, car elles ne changent rien",
-            "C’est choquant, car elles sont concurrentes"
-        ],
+        "sentence": "Que répond-elle à ceux que l’arrivée des marques de voitures « ne fait pas rêver » ?",
+        "answer": "Elle dit que c’est une chance, parce que ces entreprises achètent beaucoup plus de cobalt et ont donc plus de poids.",
+        "distractors": [],
         "explanation": "Elle admet que cela « ne fait pas rêver » tout le monde, mais répond : « heureusement qu’il y a des boîtes automobiles ». Elles achètent « dix fois plus de cobalt que Fairphone ».",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "leur présence est utile, heureusement qu’elles sont là",
+                    "clues": [
+                        "utile",
+                        "heureusement",
+                        "chance",
+                        "positi",
+                        "necessaire",
+                        "import",
+                        "bonne"
+                    ]
+                },
+                {
+                    "label": "elles achètent de très grandes quantités",
+                    "clues": [
+                        "achet",
+                        "achat",
+                        "cobalt",
+                        "quantite",
+                        "dix fois",
+                        "plus gros",
+                        "poids",
+                        "beaucoup"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-240",
@@ -3606,15 +3759,39 @@
         "code": "listening-242",
         "document": "show-41",
         "theme": "reason",
-        "sentence": "Quel « scandale » Vincent Calame dénonce-t-il ?",
-        "answer": "On pousse les gens à racheter un ordinateur",
-        "distractors": [
-            "On augmente chaque année le prix de l’énergie",
-            "On vend des téléphones qui chauffent trop",
-            "On interdit de réparer les vieux appareils"
-        ],
+        "sentence": "Quel « scandale » Vincent Calame dénonce-t-il, et pourquoi est-ce grave ?",
+        "answer": "On oblige les gens à racheter un ordinateur, alors que c’est la fabrication qui pollue le plus.",
+        "distractors": [],
         "explanation": "« Le scandale, le problème c’est qu’on va être obligé de racheter de nouveaux ordinateurs. » Puisque la fabrication pollue plus que l’usage, un achat forcé est la pire des solutions.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on pousse les gens à racheter un ordinateur",
+                    "clues": [
+                        "rachet",
+                        "achet",
+                        "nouveau",
+                        "neuf",
+                        "remplac",
+                        "chang"
+                    ]
+                },
+                {
+                    "label": "fabriquer un ordinateur pollue beaucoup",
+                    "clues": [
+                        "pollu",
+                        "fabric",
+                        "environnement",
+                        "ecolog",
+                        "planete",
+                        "dechet",
+                        "produ"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-243",
@@ -3704,15 +3881,38 @@
         "code": "listening-249",
         "document": "show-42",
         "theme": "detail",
-        "sentence": "Quelle différence souligne-t-il entre les bâtiments et les sites publics ?",
-        "answer": "Les bâtiments sont mieux adaptés au handicap",
-        "distractors": [
-            "Les bâtiments coûtent plus cher à entretenir",
-            "Les sites reçoivent beaucoup plus de visites",
-            "Les sites sont ouverts à toute heure du jour"
-        ],
+        "sentence": "Quelle différence souligne-t-il entre les bâtiments publics et les sites publics ?",
+        "answer": "Les bâtiments sont en général adaptés aux personnes handicapées, mais les sites ont beaucoup de retard.",
+        "distractors": [],
         "explanation": "Pour un bâtiment, « tout le monde sait faire ». Mais « sur la version numérique on a pris beaucoup plus de retard » : il pense que 95 % des sites publics ne sont pas accessibles.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "pour les bâtiments, on sait faire",
+                    "clues": [
+                        "batiment",
+                        "rampe",
+                        "on sait",
+                        "sait faire",
+                        "adapte",
+                        "acces"
+                    ]
+                },
+                {
+                    "label": "les sites Internet sont en retard",
+                    "clues": [
+                        "site",
+                        "retard",
+                        "numerique",
+                        "internet",
+                        "pas accessible",
+                        "inaccessible"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-250",
@@ -3811,15 +4011,38 @@
         "code": "listening-255",
         "document": "show-43",
         "theme": "reason",
-        "sentence": "Pourquoi ne peut-on pas compter sur les adultes pour expliquer tout cela ?",
-        "answer": "La plupart ne le comprennent pas eux-mêmes",
-        "distractors": [
-            "La plupart n’ont pas le temps de le faire",
-            "La plupart jugent cela dangereux",
-            "La plupart préfèrent laisser faire l’école"
-        ],
+        "sentence": "Pourquoi ne peut-on pas compter sur les adultes pour expliquer l’informatique aux enfants ?",
+        "answer": "La plupart ne savent pas eux-mêmes comment ça marche, donc ils ne peuvent pas le transmettre.",
+        "distractors": [],
         "explanation": "« La plupart des adultes ne savent pas de quoi il s’agit, donc ils ne sont pas capables de transmettre. » Ce n’est ni le temps ni l’envie qui manque, c’est le savoir.",
-        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019"
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "ils ne comprennent pas eux-mêmes",
+                    "clues": [
+                        "comprenn",
+                        "savent pas",
+                        "ne sait",
+                        "connaiss",
+                        "ignor",
+                        "eux-memes",
+                        "maitris"
+                    ]
+                },
+                {
+                    "label": "ils ne peuvent donc pas l’expliquer",
+                    "clues": [
+                        "transme",
+                        "expliqu",
+                        "enseign",
+                        "apprendre",
+                        "montrer"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-256",
@@ -3880,15 +4103,38 @@
         "code": "listening-259",
         "document": "show-44",
         "theme": "reason",
-        "sentence": "Pourquoi est-il difficile de dire qu’un aliment est « bon » ?",
-        "answer": "Chacun a ses propres critères",
-        "distractors": [
-            "Les goûts changent avec l’âge",
-            "Les étiquettes sont trop petites",
-            "Les fabricants cachent les prix"
-        ],
+        "sentence": "Pourquoi est-il si difficile de dire qu’un aliment est « bon » ? Donnez deux raisons.",
+        "answer": "Un aliment peut être bon pour la santé et mauvais pour la planète, et chacun a ses propres critères.",
+        "distractors": [],
         "explanation": "« Ce qui est bon pour soi peut être mauvais pour la planète », et « chacun fait ses choix en fonction de ses paramètres ». Bon pour la santé, pour l’environnement ou pour le plaisir : la réponse n’est pas la même.",
-        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "« bon » a plusieurs sens : la santé, la planète, le goût",
+                    "clues": [
+                        "sante",
+                        "planete",
+                        "environnement",
+                        "gout",
+                        "plaisir",
+                        "ecolog"
+                    ]
+                },
+                {
+                    "label": "chacun choisit selon ses critères",
+                    "clues": [
+                        "chacun",
+                        "criter",
+                        "depend",
+                        "parametr",
+                        "propre",
+                        "different"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-260",
@@ -4050,15 +4296,27 @@
         "code": "listening-268",
         "document": "show-45",
         "theme": "detail",
-        "sentence": "À quelle condition un enfant de six ans peut-il venir à la bibliothèque ?",
-        "answer": "S’il est accompagné d’un adulte",
-        "distractors": [
-            "S’il possède son propre ordinateur",
-            "S’il vient avec toute sa classe",
-            "S’il s’est inscrit un mois avant"
-        ],
+        "sentence": "À quelle condition un enfant de six ans peut-il venir à la bibliothèque ? Expliquez la règle.",
+        "answer": "Il doit être accompagné par un adulte, car il a moins de sept ans.",
+        "distractors": [],
         "explanation": "« Il faut que les enfants en dessous de sept ans soient accompagnés par un adulte. » Il n’y a pas d’âge minimal.",
-        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019"
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "avec un adulte",
+                    "clues": [
+                        "accompagn",
+                        "adulte",
+                        "parent",
+                        "grande personne",
+                        "mere",
+                        "pere"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-269",
@@ -4246,15 +4504,36 @@
         "code": "listening-278",
         "document": "show-47",
         "theme": "opinion",
-        "sentence": "Que veut-il changer dans l’esprit du public ?",
-        "answer": "L’idée que l’informatique se résume à une machine",
-        "distractors": [
-            "L’idée que l’informatique est réservée aux adultes",
-            "L’idée que l’astronomie est une science plus noble",
-            "L’idée que les savants travaillent toujours seuls"
-        ],
+        "sentence": "Quelle idée du public veut-il corriger au sujet de l’informatique ?",
+        "answer": "Les gens pensent que l’informatique, c’est seulement un ordinateur, alors que c’est une science.",
+        "distractors": [],
         "explanation": "Il veut « décorréler », c’est-à-dire séparer, l’informatique « de l’objet machine », et « comprendre que derrière il y a une démarche scientifique ».",
-        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020"
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on la confond avec la machine",
+                    "clues": [
+                        "machine",
+                        "ordinateur",
+                        "objet",
+                        "appareil"
+                    ]
+                },
+                {
+                    "label": "c’est une démarche scientifique",
+                    "clues": [
+                        "scien",
+                        "demarche",
+                        "methode",
+                        "raisonn",
+                        "pensee",
+                        "discipline"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-279",
@@ -4316,15 +4595,35 @@
         "code": "listening-283",
         "document": "show-48",
         "theme": "detail",
-        "sentence": "À quelle question l’étude d’impact devait-elle répondre ?",
-        "answer": "La loi est-elle nécessaire ?",
-        "distractors": [
-            "La loi est-elle populaire ?",
-            "La loi est-elle bien écrite ?",
-            "La loi est-elle trop longue ?"
-        ],
+        "sentence": "À quoi l’étude d’impact devait-elle servir, avant l’écriture d’une loi ?",
+        "answer": "Elle devait permettre de vérifier si la loi est vraiment nécessaire, ou si d’autres textes suffisent déjà.",
+        "distractors": [],
         "explanation": "« Avant de commencer à écrire une loi, on se pose la question : est-elle vraiment nécessaire ? » Peut-être existe-t-il déjà un décret, ou une règle européenne, qui suffit.",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "vérifier que la loi est nécessaire",
+                    "clues": [
+                        "necess",
+                        "utile",
+                        "besoin",
+                        "utilite"
+                    ]
+                },
+                {
+                    "label": "voir s’il existe déjà une autre règle",
+                    "clues": [
+                        "existe",
+                        "deja",
+                        "decret",
+                        "europe",
+                        "suffi"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-284",
@@ -4482,15 +4781,38 @@
         "code": "listening-293",
         "document": "show-49",
         "theme": "opinion",
-        "sentence": "Que reproche-t-il à un programme identique pour tous ?",
-        "answer": "Il ne convient pas à tout le monde",
-        "distractors": [
-            "Il coûte trop cher aux familles",
-            "Il fatigue trop les enseignants",
-            "Il change beaucoup trop souvent"
-        ],
+        "sentence": "Que reproche-t-il à un programme décidé à l’avance et identique pour tous ?",
+        "answer": "Il convient à certaines personnes, mais pas à toutes, car chacun a ses propres besoins.",
+        "distractors": [],
         "explanation": "« Un programme préétabli correspond à certains mais pas à tous. » Il préfère que chacun trouve « les moyens de répondre à ses propres besoins ».",
-        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+        "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il ne convient pas à tout le monde",
+                    "clues": [
+                        "convien",
+                        "certains",
+                        "pas a tous",
+                        "tout le monde",
+                        "pas tous",
+                        "adapt"
+                    ]
+                },
+                {
+                    "label": "chacun a ses propres besoins",
+                    "clues": [
+                        "besoin",
+                        "chacun",
+                        "propre",
+                        "personnel",
+                        "different",
+                        "rythme"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-294",
@@ -4578,15 +4900,39 @@
         "code": "listening-298",
         "document": "show-50",
         "theme": "opinion",
-        "sentence": "Comment répond-il à ces craintes ?",
-        "answer": "Il rassure, sans promettre que tout est sans danger",
-        "distractors": [
-            "Il conseille d’arrêter d’utiliser Internet",
-            "Il affirme que ces risques n’existent pas",
-            "Il laisse les participants en discuter entre eux"
-        ],
+        "sentence": "Comment répond-il aux craintes des seniors ? Montrez que sa position est équilibrée.",
+        "answer": "Il les rassure en leur montrant ce qu’ils peuvent faire, mais il dit aussi qu’il y a des limites.",
+        "distractors": [],
         "explanation": "Il veut « essayer de les rassurer et de leur dire qu’on peut faire certaines choses mais qu’on ne peut pas tout faire ». C’est une position équilibrée.",
-        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+        "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il les rassure",
+                    "clues": [
+                        "rassur",
+                        "calm",
+                        "confiance",
+                        "peuvent faire",
+                        "peut faire",
+                        "encourag"
+                    ]
+                },
+                {
+                    "label": "il ne promet pas que tout est possible ou sans danger",
+                    "clues": [
+                        "limite",
+                        "pas tout",
+                        "danger",
+                        "risque",
+                        "prud",
+                        "attention",
+                        "mefi"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "listening-299",

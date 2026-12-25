@@ -31,15 +31,41 @@
         "code": "reading-003",
         "document": "text-01",
         "theme": "implicit",
-        "sentence": "Que sous-entend l’ordinateur « que l’on ne ferme pas » ?",
-        "answer": "Le travail déborde sur la vie privée",
-        "distractors": [
-            "Les salariés oublient d’économiser l’énergie",
-            "Le matériel est trop compliqué",
-            "Les salariés jouent le soir"
-        ],
+        "sentence": "Que veut dire l’auteur quand il parle d’un ordinateur « que l’on ne ferme pas » ? Expliquez avec vos mots.",
+        "answer": "Le travail continue à la maison : il n’y a plus de vraie séparation avec le temps de repos.",
+        "distractors": [],
         "explanation": "C’est la frontière « entre le travail et le repos » qui disparaît : on continue de travailler le soir. L’image ne parle pas de panne ni d’électricité : l’ordinateur ouvert, c’est le bureau qui reste à la maison.",
-        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le travail continue, il déborde",
+                    "clues": [
+                        "travail",
+                        "boulot",
+                        "bureau",
+                        "profession",
+                        "messages",
+                        "deborde",
+                        "continue"
+                    ]
+                },
+                {
+                    "label": "il prend sur la vie privée ou le repos",
+                    "clues": [
+                        "prive",
+                        "repos",
+                        "maison",
+                        "famille",
+                        "personnel",
+                        "soir",
+                        "temps libre",
+                        "chez"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-004",
@@ -115,15 +141,39 @@
         "code": "reading-009",
         "document": "text-02",
         "theme": "implicit",
-        "sentence": "Que suggère la phrase « La salade oubliée devient presque une bonne action » ?",
-        "answer": "Nous nous trouvons des excuses",
-        "distractors": [
-            "Le compost remplace les engrais",
-            "Les salades se conservent mal",
-            "Il faut donner ses restes"
-        ],
+        "sentence": "Expliquez l’ironie de la phrase : « La salade oubliée devient presque une bonne action. »",
+        "answer": "Nous avons gaspillé de la nourriture, mais nous nous trouvons une excuse parce qu’elle part au compost.",
+        "distractors": [],
         "explanation": "Le mot « presque » est ironique : l’auteur se moque de notre façon de nous justifier. Il ne s’agit pas d’un conseil de jardinage : une salade jetée reste une salade perdue.",
-        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on a gaspillé, c’est une faute",
+                    "clues": [
+                        "gaspill",
+                        "jet",
+                        "gach",
+                        "perd",
+                        "oubli",
+                        "faute"
+                    ]
+                },
+                {
+                    "label": "on se donne une excuse ou bonne conscience",
+                    "clues": [
+                        "excuse",
+                        "conscience",
+                        "console",
+                        "justifi",
+                        "fier",
+                        "compost",
+                        "rassur"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-010",
@@ -199,15 +249,43 @@
         "code": "reading-015",
         "document": "text-03",
         "theme": "implicit",
-        "sentence": "Que veut dire « autant interdire la pluie » ?",
-        "answer": "L’interdiction serait impossible à faire respecter",
-        "distractors": [
-            "L’outil est aussi utile que l’eau",
-            "L’interdiction viendra naturellement, il suffit d’attendre un peu",
-            "Le problème finira par passer seul"
-        ],
+        "sentence": "Expliquez avec vos mots : « autant interdire la pluie ».",
+        "answer": "Une interdiction ne servirait à rien, car personne ne pourrait empêcher les élèves d’utiliser ces outils.",
+        "distractors": [],
         "explanation": "On ne peut pas empêcher la pluie : la comparaison montre que l’interdiction est vaine. Le problème ne va donc pas « passer seul » : la pluie revient toujours. La professeure s’adapte au lieu de lutter.",
-        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "interdire ne marcherait pas",
+                    "clues": [
+                        "impossible",
+                        "inutile",
+                        "ne sert",
+                        "servirait",
+                        "rien",
+                        "vain",
+                        "irrealis",
+                        "ne marche",
+                        "efficace"
+                    ]
+                },
+                {
+                    "label": "parce que ces outils sont déjà partout, qu’on ne peut pas empêcher les élèves",
+                    "clues": [
+                        "eleve",
+                        "outil",
+                        "machine",
+                        "utilis",
+                        "empech",
+                        "partout",
+                        "respect",
+                        "controle"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-016",
@@ -283,15 +361,43 @@
         "code": "reading-021",
         "document": "text-04",
         "theme": "implicit",
-        "sentence": "Pourquoi l’auteur précise-t-il « C’est commode » ?",
-        "answer": "Pour dire que cette accusation évite le vrai problème",
-        "distractors": [
-            "Pour féliciter les jeunes acheteuses",
-            "Pour vanter le confort du tee-shirt",
-            "Pour approuver cette critique"
-        ],
+        "sentence": "Pourquoi l’auteur écrit-il « C’est commode » à propos de ceux qui accusent les jeunes acheteuses ?",
+        "answer": "C’est une solution facile : accuser les clientes évite de parler de la responsabilité des marques et de la publicité.",
+        "distractors": [],
         "explanation": "« Commode » est ironique : accuser les clientes permet de ne pas parler des marques. Il n’approuve donc pas cette critique. « C’est commode » veut dire ici « c’est trop facile ».",
-        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "c’est une accusation facile",
+                    "clues": [
+                        "facile",
+                        "simple",
+                        "pratique",
+                        "arrange",
+                        "evite",
+                        "eviter",
+                        "oubli",
+                        "detourn",
+                        "excuse"
+                    ]
+                },
+                {
+                    "label": "les vrais responsables sont les marques et la publicité",
+                    "clues": [
+                        "marque",
+                        "publicite",
+                        "entreprise",
+                        "vendeur",
+                        "fabricant",
+                        "industrie",
+                        "responsab",
+                        "vrai"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-022",
@@ -367,15 +473,40 @@
         "code": "reading-027",
         "document": "text-05",
         "theme": "implicit",
-        "sentence": "Que révèle la phrase « Chacun déteste les touristes, à commencer par les touristes » ?",
-        "answer": "Nous critiquons un comportement que nous partageons",
-        "distractors": [
-            "Les touristes sont mal accueillis partout",
-            "Les voyageurs se disputent souvent",
-            "Les habitants ne voyagent jamais"
-        ],
+        "sentence": "Expliquez le paradoxe : « Chacun déteste les touristes, à commencer par les touristes. »",
+        "answer": "Nous critiquons la foule des touristes, alors que nous en faisons partie quand nous voyageons.",
+        "distractors": [],
         "explanation": "L’auteur montre notre contradiction : on se plaint de la foule « comme si nous n’en faisions pas partie ». La phrase ne parle pas des habitants, mais de nous, dès que nous partons en vacances.",
-        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on critique les touristes",
+                    "clues": [
+                        "critiqu",
+                        "plaign",
+                        "plain",
+                        "detest",
+                        "reproch",
+                        "aime pas",
+                        "n'aime"
+                    ]
+                },
+                {
+                    "label": "on en est un soi-même",
+                    "clues": [
+                        "partie",
+                        "nous-meme",
+                        "soi-meme",
+                        "eux-meme",
+                        "aussi",
+                        "alors que",
+                        "meme chose"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-028",
@@ -451,15 +582,38 @@
         "code": "reading-033",
         "document": "text-06",
         "theme": "implicit",
-        "sentence": "Pourquoi l’auteur parle-t-il de « paradoxe » ?",
-        "answer": "Les plus méfiants se laissent souvent tromper",
-        "distractors": [
-            "Les journaux ne se vendent plus",
-            "Les naïfs disent la vérité",
-            "Les vidéos remplacent les livres"
-        ],
+        "sentence": "Pourquoi l’auteur parle-t-il d’un « paradoxe » à propos de son voisin ?",
+        "answer": "Il se méfie de tous les journaux, mais il croit une vidéo anonyme que personne n’a vérifiée.",
+        "distractors": [],
         "explanation": "On attend des victimes naïves, « ce sont souvent des méfiants ». Un paradoxe, c’est une vérité qui surprend. Les naïfs, eux, seraient des victimes attendues.",
-        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il se méfie de tout, il ne croit plus les journaux",
+                    "clues": [
+                        "mefi",
+                        "croit plus",
+                        "ne croit",
+                        "journa",
+                        "doute",
+                        "soupcon"
+                    ]
+                },
+                {
+                    "label": "il croit pourtant une vidéo sans auteur",
+                    "clues": [
+                        "video",
+                        "anonyme",
+                        "inconnu",
+                        "verifi",
+                        "sans source",
+                        "sans auteur"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-034",
@@ -535,15 +689,39 @@
         "code": "reading-039",
         "document": "text-07",
         "theme": "implicit",
-        "sentence": "Que veut dire le docteur Rey par « Ce qui se réglait en dix minutes finit à l’hôpital » ?",
-        "answer": "Des soins trop tardifs aggravent les maladies",
-        "distractors": [
-            "L’hôpital est plus rapide",
-            "L’hôpital soigne mieux les patients que les médecins de village",
-            "Les patients préfèrent l’hôpital"
-        ],
+        "sentence": "« Ce qui se réglait en dix minutes finit à l’hôpital. » Expliquez pourquoi, d’après le reportage.",
+        "answer": "Comme il n’y a plus de médecin près de chez eux, les malades attendent, et leur état s’aggrave.",
+        "distractors": [],
         "explanation": "Sans médecin proche, on attend, et un petit problème devient grave. Elle ne vante pas l’hôpital. Elle regrette qu’on y arrive pour une chose qu’elle aurait soignée sur place.",
-        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "les gens n’ont plus de médecin proche",
+                    "clues": [
+                        "medecin",
+                        "docteur",
+                        "cabinet",
+                        "loin",
+                        "proche",
+                        "pres"
+                    ]
+                },
+                {
+                    "label": "ils attendent trop et leur maladie s’aggrave",
+                    "clues": [
+                        "attend",
+                        "tard",
+                        "aggrav",
+                        "grave",
+                        "traine",
+                        "pire",
+                        "laiss"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-040",
@@ -619,15 +797,38 @@
         "code": "reading-045",
         "document": "text-08",
         "theme": "implicit",
-        "sentence": "Que suggère la précision « en six minutes » ?",
-        "answer": "On n’a pas réfléchi aux conséquences",
-        "distractors": [
-            "Le vote était très bien organisé",
-            "Tout le monde était pressé de rentrer",
-            "La réunion a été annulée"
-        ],
+        "sentence": "Pourquoi l’auteur précise-t-il que le vote a duré « six minutes » ?",
+        "answer": "Pour montrer qu’on a décidé trop vite, sans penser aux personnes qui avaient besoin du banc.",
+        "distractors": [],
         "explanation": "Le temps très court montre que personne n’a pensé à celle qui utilisait le banc. L’auteur ne félicite pas l’organisation. Un détail précis, sans commentaire, suffit à faire passer sa critique.",
-        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la décision a été rapide",
+                    "clues": [
+                        "vite",
+                        "rapid",
+                        "peu de temps",
+                        "hate",
+                        "court"
+                    ]
+                },
+                {
+                    "label": "on n’a pas réfléchi aux conséquences",
+                    "clues": [
+                        "reflech",
+                        "consequen",
+                        "pense",
+                        "penser",
+                        "discut",
+                        "madame lopes",
+                        "solitude"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-046",
@@ -703,15 +904,35 @@
         "code": "reading-051",
         "document": "text-09",
         "theme": "implicit",
-        "sentence": "Quel est « l’avantage discret » des questions habituelles ?",
-        "answer": "Elles évitent aux adultes de se remettre en cause",
-        "distractors": [
-            "Elles sont faciles à comprendre",
-            "Elles rassurent les enfants",
-            "Elles intéressent les médecins"
-        ],
+        "sentence": "Selon l’auteur, quel « avantage discret » offrent les questions habituelles sur les écrans ?",
+        "answer": "Elles parlent seulement des enfants, donc les adultes n’ont pas à regarder leur propre comportement.",
+        "distractors": [],
         "explanation": "Elles parlent « des enfants, jamais de nous » : c’est confortable pour les parents. L’avantage est « discret » parce que personne n’en parle. L’auteur ne dit pas que ces questions sont mauvaises : elles sont « légitimes ».",
-        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "elles ne concernent que les enfants",
+                    "clues": [
+                        "enfant",
+                        "jeune",
+                        "petit"
+                    ]
+                },
+                {
+                    "label": "les adultes évitent de se remettre en question",
+                    "clues": [
+                        "adulte",
+                        "parent",
+                        "remettre",
+                        "evit",
+                        "exemple",
+                        "propre"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-052",
@@ -787,15 +1008,38 @@
         "code": "reading-057",
         "document": "text-10",
         "theme": "implicit",
-        "sentence": "Que veut dire « un Breton sans breton » ?",
-        "answer": "Quelqu’un de la région qui n’en parle pas la langue",
-        "distractors": [
-            "Quelqu’un qui a quitté sa région",
-            "Quelqu’un qui refuse de parler français",
-            "Quelqu’un qui vit seul"
-        ],
+        "sentence": "L’auteur se décrit comme « un Breton sans breton ». Expliquez cette expression et sa cause.",
+        "answer": "Il est de Bretagne mais il ne parle pas la langue, parce que sa grand-mère ne la lui a pas transmise.",
+        "distractors": [],
         "explanation": "Avec une majuscule, c’est la personne ; sans majuscule, c’est la langue. Le français reste sa langue, et il n’a pas quitté sa région : seule la langue de sa grand-mère lui manque.",
-        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il ne parle pas la langue de sa région",
+                    "clues": [
+                        "parle pas",
+                        "parler",
+                        "ne sait pas",
+                        "langue",
+                        "connait pas"
+                    ]
+                },
+                {
+                    "label": "sa grand-mère ne l’a pas transmise, à cause de la honte ou de la punition",
+                    "clues": [
+                        "grand-mere",
+                        "transmi",
+                        "honte",
+                        "puni",
+                        "ecole",
+                        "proteg",
+                        "appris"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-058",
@@ -871,15 +1115,40 @@
         "code": "reading-063",
         "document": "text-11",
         "theme": "implicit",
-        "sentence": "Que veut dire « penser au trajet avant de penser au trottoir » ?",
-        "answer": "Prévoir des transports avant de fermer la rue",
-        "distractors": [
-            "Élargir les trottoirs pour accueillir davantage de promeneurs",
-            "Interdire la marche en ville",
-            "Demander l’avis des touristes"
-        ],
+        "sentence": "Expliquez la phrase : « Tant que l’on n’aura pas pensé au trajet avant de penser au trottoir… »",
+        "answer": "Avant de fermer la rue aux voitures, il faut prévoir des transports pour ceux qui habitent loin.",
+        "distractors": [],
         "explanation": "Sans autobus, fermer la rue aux voitures revient à la fermer aux villageois. Il ne s’agit ni de la largeur des trottoirs, ni des touristes. Le trajet, c’est venir ; le trottoir, c’est se promener une fois arrivé.",
-        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il faut d’abord prévoir des transports",
+                    "clues": [
+                        "transport",
+                        "bus",
+                        "autobus",
+                        "venir",
+                        "deplac",
+                        "trajet",
+                        "acces"
+                    ]
+                },
+                {
+                    "label": "pour ceux qui n’habitent pas au centre",
+                    "clues": [
+                        "loin",
+                        "village",
+                        "centre",
+                        "campagne",
+                        "exterieur",
+                        "tout le monde",
+                        "habit"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-064",
@@ -956,14 +1225,39 @@
         "document": "text-12",
         "theme": "implicit",
         "sentence": "Pourquoi l’auteur compare-t-il la lecture aux légumes ?",
-        "answer": "Parce qu’on en vante les bienfaits, pas le goût",
-        "distractors": [
-            "Parce qu’elle coûte peu cher",
-            "Parce qu’il n’aime pas lire",
-            "Parce qu’elle fait grandir"
-        ],
+        "answer": "On la recommande parce qu’elle est bonne pour la santé, mais on oublie d’en montrer le plaisir.",
+        "distractors": [],
         "explanation": "On dit « c’est bon pour toi », jamais « c’est bon ». La dernière phrase reprend cette image. Ce n’est pas lui qui n’aime pas lire : il se moque d’un discours qui oublie le plaisir.",
-        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on la présente comme utile, bonne pour soi",
+                    "clues": [
+                        "utile",
+                        "bon pour",
+                        "bonne pour",
+                        "sante",
+                        "bienfait",
+                        "recommand",
+                        "oblig",
+                        "devoir"
+                    ]
+                },
+                {
+                    "label": "on oublie le plaisir, et cela décourage",
+                    "clues": [
+                        "plaisir",
+                        "gout",
+                        "envie",
+                        "decourag",
+                        "aime",
+                        "detourn"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-070",
@@ -1039,15 +1333,41 @@
         "code": "reading-075",
         "document": "text-13",
         "theme": "implicit",
-        "sentence": "Que suggère l’expression « passe pour de la délicatesse » ?",
-        "answer": "Ce n’en est pas vraiment",
-        "distractors": [
-            "C’est une qualité rare",
-            "Tout le monde l’admire avec raison",
-            "C’est une vieille habitude disparue"
-        ],
+        "sentence": "« Cette pudeur passe pour de la délicatesse. » L’auteur est-il d’accord ? Justifiez.",
+        "answer": "Non. Pour lui, ce silence sur les salaires protège surtout l’injustice, car les femmes moins payées ne le savent pas.",
+        "distractors": [],
         "explanation": "« Passer pour » veut dire « être considéré comme », souvent à tort. L’auteur garde donc ses distances. S’il était d’accord, il écrirait « c’est de la délicatesse ».",
-        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il n’est pas d’accord",
+                    "clues": [
+                        "non",
+                        "pas d'accord",
+                        "desaccord",
+                        "critiqu",
+                        "faux",
+                        "semblant",
+                        "en realite",
+                        "apparence"
+                    ]
+                },
+                {
+                    "label": "le silence protège les inégalités de salaire",
+                    "clues": [
+                        "inegal",
+                        "injust",
+                        "moins pay",
+                        "ecart",
+                        "femme",
+                        "ignor",
+                        "difference"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-076",
@@ -1123,15 +1443,41 @@
         "code": "reading-081",
         "document": "text-14",
         "theme": "implicit",
-        "sentence": "Que veut dire « Karim, lui, promet jeudi » ?",
-        "answer": "Il s’engage pour une action précise et proche",
-        "distractors": [
-            "Il préfère remettre le travail à plus tard",
-            "Il oublie souvent de venir aux réunions qu’il a promises",
-            "Il refuse de venir"
-        ],
+        "sentence": "Expliquez la différence : les associations cherchent « trois ans de réunions », « Karim, lui, promet jeudi ».",
+        "answer": "Les associations veulent un engagement long, alors que Karim préfère une action concrète et immédiate.",
+        "distractors": [],
         "explanation": "L’opposition avec « trois ans de réunions » montre un engagement court, mais réel. Il ne remet rien à plus tard et il vient : il sert des repas chaque jeudi.",
-        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "les associations demandent un engagement long",
+                    "clues": [
+                        "long",
+                        "duree",
+                        "durable",
+                        "annees",
+                        "ans",
+                        "reunion"
+                    ]
+                },
+                {
+                    "label": "Karim s’engage pour une action précise, au jour le jour",
+                    "clues": [
+                        "concret",
+                        "action",
+                        "precis",
+                        "court",
+                        "immediat",
+                        "ponctuel",
+                        "jour",
+                        "jeudi",
+                        "souple"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-082",
@@ -1207,15 +1553,39 @@
         "code": "reading-087",
         "document": "text-15",
         "theme": "implicit",
-        "sentence": "Que laisse entendre le conseil du vendeur, « plus simple » ?",
-        "answer": "Vendre du neuf l’arrange davantage",
-        "distractors": [
-            "Le grille-pain était devenu dangereux pour sa propriétaire",
-            "La réparation est interdite",
-            "La cliente est maladroite"
-        ],
+        "sentence": "Le vendeur conseillait un appareil neuf, « plus simple ». Que laisse entendre l’auteur ?",
+        "answer": "Le vendeur pense à son propre intérêt : il préfère vendre un appareil neuf plutôt que faire réparer l’ancien.",
+        "distractors": [],
         "explanation": "Les guillemets montrent la distance : c’est surtout plus simple, et plus rentable, pour le vendeur. Un fil à deux sous suffisait. Le grille-pain n’était donc ni dangereux, ni irréparable.",
-        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "le vendeur y trouve son intérêt",
+                    "clues": [
+                        "interet",
+                        "argent",
+                        "gagn",
+                        "arrange",
+                        "profit",
+                        "vendre",
+                        "commerc"
+                    ]
+                },
+                {
+                    "label": "la réparation était possible, et facile",
+                    "clues": [
+                        "repar",
+                        "fil",
+                        "facile",
+                        "possible",
+                        "ancien",
+                        "rien de grave"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-088",
@@ -1291,15 +1661,38 @@
         "code": "reading-093",
         "document": "text-16",
         "theme": "implicit",
-        "sentence": "Que signifie « voilà une journée gâchée » ?",
-        "answer": "On laisse un chiffre décider de son humeur",
-        "distractors": [
-            "On découvre trop tard que la montre s’est trompée",
-            "Il a plu toute la journée",
-            "On a trop de travail ce jour-là"
-        ],
+        "sentence": "« Soixante-douze sur cent : voilà une journée gâchée. » Quelle attitude l’auteur critique-t-il ?",
+        "answer": "On croit un chiffre plutôt que ce que l’on ressent, et l’on veut être performant même en dormant.",
+        "distractors": [],
         "explanation": "On se croit fatigué à cause de la note, sans même écouter son corps. On n’a pas mal dormi : on lit qu’on a mal dormi. La nuance fait tout le sel du texte.",
-        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "on fait plus confiance au chiffre qu’à ses sensations",
+                    "clues": [
+                        "chiffre",
+                        "note",
+                        "score",
+                        "montre",
+                        "ressent",
+                        "sensation",
+                        "sent"
+                    ]
+                },
+                {
+                    "label": "on transforme le sommeil en performance",
+                    "clues": [
+                        "performan",
+                        "reussi",
+                        "mesur",
+                        "competit",
+                        "examen"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-094",
@@ -1375,15 +1768,38 @@
         "code": "reading-099",
         "document": "text-17",
         "theme": "implicit",
-        "sentence": "Pourquoi l’auteur oppose-t-il Nadia et Paul ?",
-        "answer": "Pour montrer que tout dépend de la situation de chacun",
-        "distractors": [
-            "Pour prouver que les salariés sans enfant travaillent davantage",
-            "Pour raconter une dispute",
-            "Pour critiquer les parents"
-        ],
+        "sentence": "Pourquoi l’auteur présente-t-il à la fois Nadia et Paul ?",
+        "answer": "Pour montrer que la même mesure a des effets différents selon la vie de chacun : Nadia a des enfants, Paul n’en a pas.",
+        "distractors": [],
         "explanation": "La même mesure aide l’un et complique la vie de l’autre. Il n’y a pas de dispute entre eux, et aucun n’est critiqué : l’opposition sert à poser la question « pour qui ? ».",
-        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la même mesure n’a pas le même effet",
+                    "clues": [
+                        "differen",
+                        "pas la meme",
+                        "pas les memes",
+                        "depend",
+                        "selon",
+                        "oppos",
+                        "contrair"
+                    ]
+                },
+                {
+                    "label": "leurs situations familiales ne sont pas les mêmes",
+                    "clues": [
+                        "enfant",
+                        "famille",
+                        "fils",
+                        "seul",
+                        "situation"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-100",
@@ -1459,15 +1875,38 @@
         "code": "reading-105",
         "document": "text-18",
         "theme": "implicit",
-        "sentence": "Que sous-entend « Les mots changent, la réunion reste longue » ?",
-        "answer": "Ce vocabulaire n’améliore rien",
-        "distractors": [
-            "Les réunions sont mieux organisées",
-            "L’anglais est une langue lente",
-            "Personne ne parle pendant la réunion"
-        ],
+        "sentence": "« Les mots changent, la réunion reste longue. » Que veut dire l’auteur ?",
+        "answer": "Utiliser des mots anglais donne un air moderne, mais cela ne rend pas le travail plus efficace.",
+        "distractors": [],
         "explanation": "Le mot moderne donne une impression de nouveauté, mais la réalité est la même. La réunion n’est ni plus courte, ni mieux organisée. Seule l’étiquette a changé.",
-        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on change seulement le vocabulaire, l’apparence",
+                    "clues": [
+                        "mot",
+                        "vocabulaire",
+                        "anglais",
+                        "apparence",
+                        "moderne",
+                        "facon"
+                    ]
+                },
+                {
+                    "label": "le travail, lui, ne s’améliore pas",
+                    "clues": [
+                        "amelior",
+                        "efficac",
+                        "rien",
+                        "pareil",
+                        "change pas",
+                        "aussi long"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-106",
@@ -1543,15 +1982,38 @@
         "code": "reading-111",
         "document": "text-19",
         "theme": "implicit",
-        "sentence": "Pourquoi Marthe éteint-elle désormais la radio la nuit ?",
-        "answer": "Elle se sent moins seule",
-        "distractors": [
-            "Elle entend mal",
-            "Sa radio est cassée",
-            "Elle veut laisser Lina réviser ses examens au calme"
-        ],
+        "sentence": "Marthe n’allume plus la radio la nuit et dit que « c’est pour l’électricité ». Quelle est la vraie raison ?",
+        "answer": "Elle se sent moins seule depuis que Lina habite avec elle, mais elle n’ose pas le dire.",
+        "distractors": [],
         "explanation": "« Elle dit que c’est pour l’électricité » : on comprend que la vraie raison est ailleurs. La radio marche très bien, et l’électricité est une excuse. Le bruit remplaçait une présence.",
-        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "elle se sent moins seule",
+                    "clues": [
+                        "seul",
+                        "solitude",
+                        "compagnie",
+                        "presence",
+                        "isol",
+                        "rassur"
+                    ]
+                },
+                {
+                    "label": "grâce à Lina",
+                    "clues": [
+                        "lina",
+                        "etudiante",
+                        "jeune fille",
+                        "quelqu",
+                        "cohabit",
+                        "avec elle"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-112",
@@ -1627,15 +2089,40 @@
         "code": "reading-117",
         "document": "text-20",
         "theme": "implicit",
-        "sentence": "Que propose l’auteur, sans le dire directement ?",
-        "answer": "Se sentir libre de voir peu, mais bien",
-        "distractors": [
-            "Interdire les téléphones",
-            "Fermer les musées aux enfants",
-            "Visiter plus vite"
-        ],
+        "sentence": "Quel conseil l’auteur donne-t-il aux visiteurs, sans le dire directement ?",
+        "answer": "On peut se contenter d’un seul tableau, prendre le temps de le regarder, et partir sans avoir tout vu.",
+        "distractors": [],
         "explanation": "Il regrette qu’on ait « oublié de nous dire » qu’un seul tableau peut suffire. Il ne veut rien interdire. Il offre des libertés : n’aimer qu’un tableau, s’asseoir, repartir.",
-        "source": "https://www.culture.gouv.fr/thematiques/musees"
+        "source": "https://www.culture.gouv.fr/thematiques/musees",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "choisir peu d’œuvres",
+                    "clues": [
+                        "un seul",
+                        "peu",
+                        "un tableau",
+                        "quelques",
+                        "choisir",
+                        "tout voir",
+                        "pas tout"
+                    ]
+                },
+                {
+                    "label": "prendre son temps, regarder vraiment",
+                    "clues": [
+                        "temps",
+                        "assoi",
+                        "asseoir",
+                        "regard",
+                        "profit",
+                        "lentement",
+                        "libre"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-118",
@@ -1711,15 +2198,40 @@
         "code": "reading-123",
         "document": "text-21",
         "theme": "implicit",
-        "sentence": "À quoi servent, au fond, les disputes entre voisins ?",
-        "answer": "À éviter la vraie question",
-        "distractors": [
-            "À faire respecter la loi",
-            "À économiser beaucoup d’eau",
-            "À créer des liens"
-        ],
+        "sentence": "Selon l’auteur, à quoi servent nos disputes entre voisins au sujet de l’arrosage ?",
+        "answer": "Elles nous évitent de poser la vraie question : comment partager l’eau entre tous ceux qui en ont besoin.",
+        "distractors": [],
         "explanation": "« Nos petites guerres de clôture nous évitent une conversation plus rude. » Ces disputes n’économisent rien et ne créent aucun lien : elles occupent les esprits.",
-        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "elles nous font éviter une question plus difficile",
+                    "clues": [
+                        "evit",
+                        "detourn",
+                        "cach",
+                        "oubli",
+                        "fuir",
+                        "vrai",
+                        "difficile"
+                    ]
+                },
+                {
+                    "label": "cette question est le partage de l’eau",
+                    "clues": [
+                        "partag",
+                        "besoin",
+                        "usage",
+                        "agricul",
+                        "usine",
+                        "qui a",
+                        "repart"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-124",
@@ -1795,15 +2307,40 @@
         "code": "reading-129",
         "document": "text-22",
         "theme": "implicit",
-        "sentence": "Que sous-entend « On appelle cela un choix » ?",
-        "answer": "Ce n’est pas un vrai choix",
-        "distractors": [
-            "C’est un très bon choix",
-            "Le mot est mal traduit",
-            "Les élèves choisissent trop tôt"
-        ],
+        "sentence": "« On appelle cela un choix. » Pourquoi cette phrase est-elle ironique ?",
+        "answer": "Les élèves n’ont pas vraiment choisi : leur milieu et les conseils reçus ont décidé à leur place.",
+        "distractors": [],
         "explanation": "L’auteur prend ses distances avec le mot « choix ». La suite le confirme. Si l’auteur était d’accord, il écrirait « c’est un choix ». « On appelle cela » laisse entendre que le mot est mal choisi.",
-        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "ce n’est pas un vrai choix",
+                    "clues": [
+                        "pas vraiment",
+                        "pas un vrai",
+                        "faux",
+                        "n'ont pas",
+                        "pas choisi",
+                        "pas libre",
+                        "subi"
+                    ]
+                },
+                {
+                    "label": "c’est le milieu, le quartier ou la famille qui décide",
+                    "clues": [
+                        "milieu",
+                        "quartier",
+                        "famille",
+                        "adresse",
+                        "origine",
+                        "conseil",
+                        "social"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-130",
@@ -1879,15 +2416,44 @@
         "code": "reading-135",
         "document": "text-23",
         "theme": "implicit",
-        "sentence": "Que veut dire « En ville, le loup est un poster » ?",
-        "answer": "On n’en connaît qu’une image agréable",
-        "distractors": [
-            "On en a peur, parce qu’on n’en a jamais vu de près",
-            "On y voit souvent des loups",
-            "On voudrait le chasser"
-        ],
+        "sentence": "Expliquez l’opposition : « En ville, le loup est un poster » ; dans la vallée, « il a une odeur ».",
+        "answer": "En ville, on a une belle image du loup, vue de loin. Dans la vallée, on vit avec lui et avec les dégâts qu’il cause.",
+        "distractors": [],
         "explanation": "En ville, on l’aime « de loin », sans en vivre les conséquences. La ville n’en a pas peur : elle l’aime, justement parce qu’il est loin.",
-        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "en ville, on n’en connaît qu’une belle image",
+                    "clues": [
+                        "image",
+                        "beau",
+                        "belle",
+                        "loin",
+                        "photo",
+                        "reve",
+                        "poster",
+                        "ideal"
+                    ]
+                },
+                {
+                    "label": "dans la vallée, il est réel et cause des dégâts",
+                    "clues": [
+                        "reel",
+                        "realite",
+                        "degat",
+                        "attaque",
+                        "brebis",
+                        "mouton",
+                        "vit avec",
+                        "vivre avec",
+                        "concret",
+                        "danger"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-136",
@@ -1963,15 +2529,37 @@
         "code": "reading-141",
         "document": "text-24",
         "theme": "implicit",
-        "sentence": "De quel « coût actuel » l’auteur parle-t-il ?",
-        "answer": "Le temps et l’attention qu’elle nous prend",
-        "distractors": [
-            "Le prix des affiches",
-            "Les impôts de la ville",
-            "Le salaire des publicitaires"
-        ],
+        "sentence": "De quel « coût », absent des factures, l’auteur parle-t-il ?",
+        "answer": "La publicité nous prend notre attention et notre temps, sans nous demander notre avis.",
+        "distractors": [],
         "explanation": "Il ne « figure sur aucune facture » : ce sont nos minutes d’attention. Il ne s’agit pas d’euros : un coût qui n’apparaît « sur aucune facture » n’est ni un impôt, ni un salaire.",
-        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "notre attention, notre temps",
+                    "clues": [
+                        "attention",
+                        "temps",
+                        "minute",
+                        "esprit",
+                        "concentr"
+                    ]
+                },
+                {
+                    "label": "elle s’impose à nous, elle nous fait douter de nous",
+                    "clues": [
+                        "impos",
+                        "choisir",
+                        "choix",
+                        "mince",
+                        "riche",
+                        "presse"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-142",
@@ -2047,15 +2635,40 @@
         "code": "reading-147",
         "document": "text-25",
         "theme": "implicit",
-        "sentence": "Que montre le « coin de haie » laissé par Sylvain ?",
-        "answer": "Il agit désormais pour les oiseaux",
-        "distractors": [
-            "Il espère que les oiseaux attireront de nouveaux clients",
-            "Il veut cacher sa boulangerie",
-            "Il obéit à la chercheuse"
-        ],
+        "sentence": "Pourquoi l’auteur parle-t-il du « coin de haie » que Sylvain a laissé pousser ?",
+        "answer": "Pour montrer qu’en comptant les oiseaux, Sylvain s’est attaché à eux et a commencé à les protéger.",
+        "distractors": [],
         "explanation": "Compter les oiseaux lui a donné envie de les protéger. La chercheuse ne lui a rien demandé, et une haie n’attire pas de clients. C’est une initiative à lui.",
-        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Sylvain agit pour les oiseaux",
+                    "clues": [
+                        "oiseau",
+                        "proteg",
+                        "abri",
+                        "nid",
+                        "accueil",
+                        "aide"
+                    ]
+                },
+                {
+                    "label": "compter l’a changé, l’a rendu attentif",
+                    "clues": [
+                        "chang",
+                        "attentif",
+                        "attach",
+                        "transform",
+                        "maintenant",
+                        "depuis",
+                        "interess",
+                        "devenu"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-148",
@@ -2131,15 +2744,40 @@
         "code": "reading-153",
         "document": "text-26",
         "theme": "implicit",
-        "sentence": "Que faut-il comprendre par « J’ai appris à tomber malade le jeudi » ?",
-        "answer": "Il inventait des excuses pour éviter le sport",
-        "distractors": [
-            "Il avait une santé fragile",
-            "Il détestait le médecin",
-            "Il se blessait souvent à force de jouer avec trop d’énergie"
-        ],
+        "sentence": "« J’ai surtout appris à tomber malade le jeudi. » Qu’avoue l’auteur ? Expliquez la cause.",
+        "answer": "Il faisait semblant d’être malade pour éviter le cours de sport, parce qu’il avait honte d’être choisi en dernier.",
+        "distractors": [],
         "explanation": "Le jeudi était sans doute le jour du sport : il faisait semblant d’être malade. Il n’était pas malade et ne se blessait pas : on n’« apprend » pas à tomber malade, on apprend à faire semblant.",
-        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il inventait une maladie pour ne pas aller au sport",
+                    "clues": [
+                        "semblant",
+                        "excuse",
+                        "mensonge",
+                        "invent",
+                        "evit",
+                        "simul",
+                        "faux"
+                    ]
+                },
+                {
+                    "label": "il souffrait d’être le dernier choisi",
+                    "clues": [
+                        "honte",
+                        "dernier",
+                        "humili",
+                        "choisi",
+                        "souffr",
+                        "peur",
+                        "moqu"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-154",
@@ -2215,15 +2853,40 @@
         "code": "reading-159",
         "document": "text-27",
         "theme": "implicit",
-        "sentence": "Que vise la phrase « Curieuse histoire, que l’on n’avait jamais pris la peine de lire » ?",
-        "answer": "Ceux qui défendent une histoire qu’ils ignoraient",
-        "distractors": [
-            "La lycéenne trop curieuse",
-            "Les auteurs de livres",
-            "Les touristes pressés"
-        ],
+        "sentence": "Qui l’auteur vise-t-il quand il parle d’une « curieuse histoire, que l’on n’avait jamais pris la peine de lire » ?",
+        "answer": "Il vise ceux qui défendent la statue au nom de l’histoire, alors qu’ils ne s’y intéressaient pas avant.",
+        "distractors": [],
         "explanation": "Ils crient qu’on « efface l’histoire », alors que personne ne s’y intéressait. La lycéenne, elle, a fait l’effort de chercher. La critique vise ceux qui crient sans avoir lu.",
-        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "ceux qui veulent garder la statue au nom de l’histoire",
+                    "clues": [
+                        "defend",
+                        "garder",
+                        "conserv",
+                        "contre",
+                        "histoire",
+                        "crient",
+                        "effac"
+                    ]
+                },
+                {
+                    "label": "ils ne s’y étaient jamais intéressés",
+                    "clues": [
+                        "interess",
+                        "ignor",
+                        "jamais",
+                        "ne connai",
+                        "savaient pas",
+                        "regard",
+                        "avant"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-160",
@@ -2299,15 +2962,40 @@
         "code": "reading-165",
         "document": "text-28",
         "theme": "implicit",
-        "sentence": "Que sous-entend « on oublie de compter ceux qui en repartent » ?",
-        "answer": "Les échecs sont passés sous silence",
-        "distractors": [
-            "Les citadins comptent mal",
-            "Personne ne quitte la terre",
-            "Les villages se remplissent"
-        ],
+        "sentence": "« On oublie de compter ceux qui en repartent. » Que reproche l’auteur à la manière dont on parle de ces nouveaux paysans ?",
+        "answer": "On ne montre que les réussites, et on ne parle pas de ceux qui ont dû abandonner.",
+        "distractors": [],
         "explanation": "On montre les réussites, jamais les abandons : l’image est donc trompeuse. Le texte joue avec le verbe « compter » : Jeanne compte ses factures, mais personne ne compte les départs.",
-        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "on ne parle que des réussites",
+                    "clues": [
+                        "reussi",
+                        "succes",
+                        "beau",
+                        "positif",
+                        "celebr",
+                        "ideal",
+                        "enthousias"
+                    ]
+                },
+                {
+                    "label": "on oublie les échecs",
+                    "clues": [
+                        "echec",
+                        "echou",
+                        "abandon",
+                        "repart",
+                        "arret",
+                        "quitt",
+                        "difficult"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-166",
@@ -2383,15 +3071,38 @@
         "code": "reading-171",
         "document": "text-29",
         "theme": "implicit",
-        "sentence": "Pourquoi la réponse « pour rien » soulage-t-elle la femme ?",
-        "answer": "Elle comprend qu’elle n’est pas responsable",
-        "distractors": [
-            "Elle apprend le nom du voleur",
-            "Elle retrouve ses affaires",
-            "Elle voit que l’homme ment"
-        ],
+        "sentence": "Pourquoi la réponse « pour rien » soulage-t-elle cette femme ?",
+        "answer": "Elle comprend qu’elle n’avait rien fait de mal : le voleur ne l’avait pas choisie, c’était le hasard.",
+        "distractors": [],
         "explanation": "« Depuis deux ans, elle se cherchait une faute » : elle se croyait coupable. Elle n’apprend rien sur son propre voleur. Mais une fenêtre ouverte, ce n’est pas une faute.",
-        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu",
+        "rubric": {
+            "needed": 1,
+            "ideas": [
+                {
+                    "label": "elle n’est pas coupable",
+                    "clues": [
+                        "faute",
+                        "coupab",
+                        "responsab",
+                        "rien fait",
+                        "culpab"
+                    ]
+                },
+                {
+                    "label": "c’était un hasard, on ne la visait pas",
+                    "clues": [
+                        "hasard",
+                        "vise",
+                        "visee",
+                        "choisi",
+                        "personnel",
+                        "fenetre",
+                        "n'importe"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-172",
@@ -2467,15 +3178,39 @@
         "code": "reading-177",
         "document": "text-30",
         "theme": "implicit",
-        "sentence": "Que comprenaient les invités de l’oncle, autrefois ?",
-        "answer": "Qu’il avait de l’argent",
-        "distractors": [
-            "Qu’il était malade",
-            "Qu’il fallait partir",
-            "Qu’il manquait de vêtements"
-        ],
+        "sentence": "Autrefois, l’oncle recevait en chemise en janvier. Que voulait-il montrer, et qu’est-ce qui a changé aujourd’hui ?",
+        "answer": "Il montrait qu’il était assez riche pour bien chauffer sa maison. Aujourd’hui, il est fier de consommer peu.",
+        "distractors": [],
         "explanation": "Être en chemise en janvier montrait qu’il pouvait payer beaucoup de chauffage. Personne ne le croyait malade ou mal habillé : la chaleur servait à montrer sa réussite.",
-        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il montrait sa richesse",
+                    "clues": [
+                        "riche",
+                        "argent",
+                        "moyens",
+                        "chauff",
+                        "aise"
+                    ]
+                },
+                {
+                    "label": "maintenant, il se vante d’être économe",
+                    "clues": [
+                        "econom",
+                        "sobr",
+                        "moins",
+                        "pull",
+                        "peu",
+                        "fier",
+                        "elegan",
+                        "mode"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "reading-178",
