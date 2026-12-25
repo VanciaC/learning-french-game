@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { parseTurn } from '../../exercises/transcript'
 import type { RecordingPlayer } from '../../hooks/useRecording'
 import type { SeriesDocument } from '../../types/Series'
+import RadioVideo from '../RadioVideo/RadioVideo'
 import './RadioShow.css'
 
 const NORMAL = 1
@@ -26,14 +27,17 @@ function RadioShow({ document, player, isOver }: RadioShowProps) {
   const { canPlay, isPlaying, position, duration, play, pause, moveTo } = player
   const { title, paragraphs, recording } = document
   const [wantsText, setWantsText] = useState(false)
+  const video = recording?.video
   // On écoute d'abord. Le texte vient à la fin, ou tout de suite si l'enregistrement ne se lance pas.
-  const showsText = isOver || wantsText || !canPlay
+  const showsText = isOver || wantsText || !(canPlay || video)
 
   return (
     <article className="radio-show" aria-label={title}>
       <h3>{title}</h3>
 
-      {canPlay ? (
+      {video && <RadioVideo id={video} title={title} />}
+
+      {canPlay && (
         <>
           <div className="radio-tape">
             <input
@@ -61,9 +65,9 @@ function RadioShow({ document, player, isOver }: RadioShowProps) {
             </button>
           </div>
         </>
-      ) : (
-        <p>L’enregistrement ne se lance pas. Lis l’émission à la place.</p>
       )}
+
+      {!canPlay && !video && <p>L’enregistrement ne se lance pas. Lis l’émission à la place.</p>}
 
       {showsText ? (
         <dl className="radio-transcript">
@@ -82,7 +86,7 @@ function RadioShow({ document, player, isOver }: RadioShowProps) {
 
       {recording && (
         <p className="radio-credit">
-          De vraies voix : un extrait de <a href={recording.source} target="_blank" rel="noreferrer">{recording.author}</a>, licence {recording.license}.
+          De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={recording.source} target="_blank" rel="noreferrer">{recording.author}</a>, licence {recording.license}.
         </p>
       )}
     </article>

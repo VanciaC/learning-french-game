@@ -16,9 +16,11 @@ export type SeriesExercise = {
   document: SeriesDocument | null
 }
 
-/** L'extrait d'une vraie émission, et ce qu'il faut citer pour avoir le droit de le diffuser. */
+/** Une vraie émission, et ce qu'il faut citer pour avoir le droit de la diffuser. */
 export type Recording = {
-  file: string
+  /** Un fichier à nous, ou une vidéo qui reste chez YouTube. */
+  file: string | null
+  video: string | null
   author: string
   license: string
   source: string

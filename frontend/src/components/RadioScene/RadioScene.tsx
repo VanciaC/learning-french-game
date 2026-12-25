@@ -11,7 +11,8 @@ const REELS = 6
 /** Le studio : la bande tourne pendant l'écoute, et chaque réponse range une bobine. */
 function RadioScene({ exercises, document }: SceneProps) {
   const player = useRecording(document?.recording?.file)
-  const { isPlaying } = player
+  // YouTube ne nous dit pas quand la vidéo tourne : on se tait dès qu'elle est à l'écran.
+  const isPlaying = player.isPlaying || Boolean(document?.recording?.video)
   const { setQuiet } = useSound()
 
   // On coupe la musique pendant l'émission, et on la rend en partant.

@@ -264,7 +264,7 @@ const SHOW = {
   title: 'La girafe du parking',
   genre: 'Émission',
   paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'],
-  recording: { file: 'girafe.mp3', author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
+  recording: { file: 'girafe.mp3', video: null, author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
 }
 
 /** jsdom ne sait pas lire un son : ce faux lecteur prévient comme un vrai. */
@@ -303,6 +303,15 @@ it('fait écouter une vraie voix sans montrer le texte, et cite sa source', () =
 
   fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
   expect(screen.getByRole('button', { name: 'Écouter' })).toBeInTheDocument()
+})
+
+it('montre une vidéo sans la copier, et garde le texte pour la fin', () => {
+  const document = { ...SHOW, recording: { ...SHOW.recording, file: null, video: 'abc123' } }
+  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={document} />)
+
+  expect(screen.getByTitle(SHOW.title)).toHaveAttribute('src', expect.stringContaining('youtube-nocookie.com/embed/abc123'))
+  expect(screen.queryByText('La photo est vraie.')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
 })
 
 it('revient en arrière pour réentendre une phrase', () => {

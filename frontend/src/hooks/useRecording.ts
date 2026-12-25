@@ -5,7 +5,7 @@ const FOLDER = '/recordings'
 export type RecordingPlayer = ReturnType<typeof useRecording>
 
 /** Lit un enregistrement, avec pause, reprise, retour en arrière et vitesse. */
-export function useRecording(file?: string) {
+export function useRecording(file?: string | null) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasFailed, setHasFailed] = useState(false)
@@ -49,5 +49,5 @@ export function useRecording(file?: string) {
     setPosition(audio.current.currentTime)
   }
 
-  return { isPlaying, canPlay: file !== undefined && !hasFailed, position, duration, play, pause: () => audio.current?.pause(), moveTo }
+  return { isPlaying, canPlay: Boolean(file) && !hasFailed, position, duration, play, pause: () => audio.current?.pause(), moveTo }
 }

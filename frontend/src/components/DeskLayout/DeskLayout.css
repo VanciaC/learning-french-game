@@ -6,18 +6,26 @@
   box-sizing: border-box;
   width: min(62vw, calc((100svh - 118px) * 320 / 270));
   height: calc(100svh - 118px);
+  overflow-y: auto;
+  container-type: inline-size;
   box-shadow: 0 0 0 3px var(--ink);
   image-rendering: pixelated;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wood) transparent;
 }
 
-/* Si le texte est long, on le fait défiler sans perdre le mur. */
+/* Le mur s'efface quand on fait défiler un long texte, mais son bas reste : c'est là que la série avance. */
+.desk-wall {
+  position: sticky;
+  z-index: 1;
+  top: -19cqw;
+  flex: none;
+}
+
 .desk {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+  flex: 1 0 auto;
   padding: 24px 26px 20px;
   background: url('../../assets/desk.png') 0 0 / 192px 72px;
-  scrollbar-color: var(--wood) transparent;
 }
 
 .desk-hint {
@@ -33,6 +41,11 @@
     align-self: center;
     width: min(100%, 560px);
     height: auto;
+    overflow: visible;
+  }
+
+  .desk-wall {
+    position: static;
   }
 
   .desk {
