@@ -7,11 +7,11 @@ import { drawKnitting } from './drawKnitting'
 import { GESTURES, REST, type Move } from './gesture'
 
 /** Le rayon des ronds à traverser, en pixels. */
-const TOLERANCE = 9
+const TOLERANCE = 8.2
 /** Au-delà, deux ronds voisins se toucheraient. */
 const MAX_TOLERANCE = 22
-const FALL_OFF = 14
-const SECONDS_PER_STITCH = 2.4
+const FALL_OFF = 12
+const SECONDS_PER_STITCH = 2.3
 /** Le temps pour rattraper une maille qui file. */
 const RESCUE_SECONDS = 1.6
 /** Une maille rattrapée tient, mais elle se voit un peu. */

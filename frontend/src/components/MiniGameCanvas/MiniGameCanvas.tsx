@@ -13,19 +13,24 @@ type MiniGameCanvasProps = {
   game: MiniGame
   isRunning: boolean
   label: string
+  /** Sur téléphone seulement : le jeu prend tout l'écran, couché. */
+  isLandscape?: boolean
+  onLeaveLandscape?: () => void
   onFinish: (score: number) => void
 }
 
 function getPoint(event: MouseEvent<HTMLCanvasElement>): Point {
   const box = event.currentTarget.getBoundingClientRect()
+  const right = (event.clientX - box.left) / box.width
+  const down = (event.clientY - box.top) / box.height
 
-  return {
-    x: ((event.clientX - box.left) / box.width) * WIDTH,
-    y: ((event.clientY - box.top) / box.height) * HEIGHT,
-  }
+  // Le jeu est toujours plus large que haut : sinon, c'est qu'il est couché d'un quart de tour.
+  const isTurned = box.height > box.width
+
+  return isTurned ? { x: down * WIDTH, y: (1 - right) * HEIGHT } : { x: right * WIDTH, y: down * HEIGHT }
 }
 
-function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProps) {
+function MiniGameCanvas({ game, isRunning, label, isLandscape = false, onLeaveLandscape, onFinish }: MiniGameCanvasProps) {
   const { startSong } = useSound()
   /** Un jeu de rythme compte lui-même, en musique. */
   const wholeCountdown = game.music ? 0 : COUNTDOWN
@@ -93,8 +98,10 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
     }
   }, [game, isRunning, startSong, wholeCountdown])
 
+  const classes = ['mini-game', isRunning && 'is-running', isRunning && isLandscape && 'is-landscape']
+
   return (
-    <div className={isRunning ? 'mini-game is-running' : 'mini-game'}>
+    <div className={classes.filter(Boolean).join(' ')}>
       <canvas
         ref={canvasRef}
         width={WIDTH}
@@ -121,6 +128,7 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
       <div className="mini-game-status">
         <progress value={percent} max={100} aria-label="Avancement" />
         <span>{seconds} s</span>
+        <button type="button" className="mini-game-leave" onClick={onLeaveLandscape}>Réduire</button>
       </div>
     </div>
   )

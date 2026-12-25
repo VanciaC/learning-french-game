@@ -139,3 +139,36 @@
     flex: none;
   }
 }
+
+/* Un nom de sortie un peu long, comme « Mes vêtements », ne pousse plus les réglages hors de l'écran. */
+@media (max-width: 420px) {
+  .topbar-inside {
+    gap: 5px;
+  }
+
+  .topbar-inside nav {
+    gap: 5px;
+    font-size: clamp(15px, 4.4vw, 18px);
+  }
+
+  .topbar-inside a,
+  .topbar-inside button {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 370px) {
+  .topbar-inside nav {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .topbar-exits a:first-child::before {
+    display: none;
+  }
+
+  .topbar-inside a,
+  .topbar-inside button {
+    padding-inline: 5px;
+  }
+}

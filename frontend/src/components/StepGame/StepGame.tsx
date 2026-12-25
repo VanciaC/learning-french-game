@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { completeStep } from '../../api/sewing'
+import { useLandscape } from '../../hooks/useLandscape'
 import type { GameInfo } from '../../minigames/games'
 import { MAX_WITH_BIG_MISTAKE } from '../../minigames/score'
 import { useSound } from '../../sound/SoundContext'
@@ -34,6 +35,7 @@ function getComment(score: number): string {
 function StepGame({ creation, step, info, tool, isNight, onNext }: StepGameProps) {
   const { playEffect, playNotes } = useSound()
   const hasTool = tool?.owned ?? false
+  const [isLandscape, setIsLandscape] = useLandscape()
   const createGame = () => info.create({ garment: creation, hasTool, playNotes })
 
   const [game, setGame] = useState(createGame)
@@ -78,6 +80,8 @@ function StepGame({ creation, step, info, tool, isNight, onNext }: StepGameProps
           game={game}
           isRunning={phase === 'playing'}
           label={`Mini-jeu ${STEP_NAMES[step]}, ${creation.name}`}
+          isLandscape={isLandscape}
+          onLeaveLandscape={() => setIsLandscape(false)}
           onFinish={finish}
         />
       }
@@ -103,6 +107,9 @@ function StepGame({ creation, step, info, tool, isNight, onNext }: StepGameProps
         <div className="step-actions">
           <button type="button" className="main-button" onClick={() => play(false)}>C’est parti</button>
           <button type="button" className="step-practice" onClick={() => play(true)}>M’entraîner d’abord</button>
+          <button type="button" className="step-landscape" aria-pressed={isLandscape} onClick={() => setIsLandscape(!isLandscape)}>
+            Téléphone couché : {isLandscape ? 'oui' : 'non'}
+          </button>
         </div>
       )}
 

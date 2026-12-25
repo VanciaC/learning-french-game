@@ -13,8 +13,8 @@ const TEMPO = 104
 /** La difficulté change la vitesse, mais moins qu'ailleurs : trop lent, un rythme ne se sent plus. */
 const TEMPO_EFFECT = 0.6
 /** L'écart permis autour d'un geste, puis celui où il perd ses points peu à peu, en secondes. */
-const TOLERANCE = 0.06
-const FALL_OFF = 0.09
+const TOLERANCE = 0.048
+const FALL_OFF = 0.08
 /** Un geste au milieu de nulle part coûte la moitié d'un geste réussi. */
 const STRAY_COST = 0.5
 const COMB_SECONDS = 0.2

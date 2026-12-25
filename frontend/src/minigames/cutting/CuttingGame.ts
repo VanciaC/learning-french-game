@@ -4,13 +4,14 @@ import { drawCutting } from './drawCutting'
 import { getOutline, POINT_GAP } from './outlines'
 import { getDifficulty, ratePrecision } from '../difficulty'
 
-/** En pixels, de chaque côté du trait. */
-const TOLERANCE = 2
+/** En pixels, de chaque côté du trait, puis au bord de la bande : de quoi se rattraper. */
+const TOLERANCE = 1.9
+const FALL_OFF = 6
 /** Le chemin à couper par seconde, compté en points du contour. */
-const PACE = 20
-const EXTRA_SECONDS = 5
+const PACE = 23
+const EXTRA_SECONDS = 4
 /** Ce qu'on peut couper d'une traite loin du trait, en pixels, avant de faire un trou. */
-const MAX_STRAY = 32
+const MAX_STRAY = 44
 
 const GRAB_DISTANCE = 24
 const MAX_DISTANCE = 26
@@ -155,7 +156,7 @@ export class CuttingGame implements MiniGame {
     }
 
     const distance = getDistance(point, this.outline[closest])
-    const quality = ratePrecision(distance, this.tolerance)
+    const quality = ratePrecision(distance, this.tolerance, FALL_OFF)
     if (quality === 0) this.wasted += length / POINT_GAP
     this.stray = quality === 0 ? this.stray + length : 0
     if (this.stray > MAX_STRAY) this.hasHole = true

@@ -92,3 +92,99 @@
     width: min(100%, 560px);
   }
 }
+
+.mini-game-leave {
+  display: none;
+}
+
+/*
+ * Sur téléphone, le jeu se joue couché et prend tout l'écran.
+ * Si le téléphone tourne son écran, il n'y a rien à faire ; s'il reste debout, c'est le jeu qu'on couche.
+ */
+@media (max-width: 640px) and (orientation: portrait) {
+  .mini-game.is-landscape {
+    --long: 100svh;
+    --short: 100vw;
+    transform: translateX(100vw) rotate(90deg);
+    transform-origin: 0 0;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .mini-game.is-landscape {
+    --long: 100vw;
+    --short: 100svh;
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  .mini-game.is-landscape {
+    --side: 104px;
+    --game-width: min(var(--short) * 1.6, var(--long) - var(--side));
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--long);
+    height: var(--short);
+    box-shadow: none;
+  }
+
+  /* Le décor est isolé du reste de la page : c'est lui qui doit passer devant la barre et la fiche. */
+  .room-scene:has(> .is-landscape) {
+    z-index: 10;
+  }
+
+  .room-layout .room-scene > .mini-game.is-landscape:first-child {
+    position: fixed;
+  }
+
+  .mini-game.is-landscape canvas {
+    flex: none;
+    width: var(--game-width);
+  }
+
+  .room-layout-night .room-scene > .mini-game.is-landscape:first-child::after {
+    inset: calc((var(--short) - var(--game-width) / 1.6) / 2) auto auto calc((var(--long) - var(--game-width) - var(--side)) / 2);
+    width: var(--game-width);
+  }
+
+  .is-landscape .mini-game-countdown {
+    top: 50%;
+    left: calc(50% - var(--side) / 2);
+  }
+
+  .is-landscape .mini-game-status {
+    box-sizing: border-box;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: var(--side);
+    height: 100%;
+    padding: 14px 8px;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  .is-landscape .mini-game-status span {
+    order: -1;
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .is-landscape progress {
+    flex: none;
+    width: 100%;
+  }
+
+  .is-landscape .mini-game-leave {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    padding: 2px 4px 5px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    box-shadow: inset 0 -4px 0 var(--paper-edge);
+  }
+}
