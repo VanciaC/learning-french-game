@@ -403,7 +403,7 @@ expect(findRoute(getPlace('bridge').door, mill)).toEqual([mill])
 On aurait pu demander à une IA d'inventer des phrases pendant le jeu. On ne l'a pas fait, pour trois raisons :
 
 - **une erreur serait apprise.** Une phrase fausse, ou avec deux bonnes réponses, est pire que pas de phrase. Écrites à l'avance, elles peuvent être relues et corrigées ;
-- **chaque explication a une source.** Le lien mène à la page exacte du [Dictionnaire de l'Académie française](https://www.dictionnaire-academie.fr/), ou à celle du [Trésor de la langue française](https://www.cnrtl.fr/definition/), au CNRS. La joueuse peut vérifier. À la bibliothèque, le lien joue un autre rôle : voir [plus bas](#la-bibliothèque--un-texte-pour-six-questions) ;
+- **chaque explication a une source.** Le lien mène à la page exacte du [Dictionnaire de l'Académie française](https://www.dictionnaire-academie.fr/), ou à celle du [Trésor de la langue française](https://www.cnrtl.fr/definition/), au CNRS. La joueuse peut vérifier. À la bibliothèque, le lien joue un autre rôle : voir [plus bas](#la-bibliothèque--un-texte-pour-plusieurs-séries) ;
 - **c'est gratuit et immédiat**, et le jeu marche sans dépendre d'un autre service.
 
 Chaque lieu a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
@@ -414,7 +414,7 @@ Le test vérifie aussi que chaque fichier a **au moins 180 exercices**. Sans cet
 
 ### Deux étals au marché : l'examen et la vie de tous les jours
 
-Le marché a 180 mots : 120 sur les grands thèmes du DALF (travail, environnement, santé, médias…) et 60 du français qu'on parle entre amis (« flemme », « boulot », « poser un lapin »).
+Le marché a 300 mots : 120 sur les grands thèmes du DALF (travail, environnement, santé, médias…), 120 pour écrire un essai (le verbe juste, le nom qui reprend une idée, les formules, le ton soigné) et 60 du français qu'on parle entre amis (« flemme », « boulot », « poser un lapin »).
 
 **Pourquoi les séparer à l'écran ?** Un mot familier est utile dans une conversation, et maladroit dans une copie d'examen. L'étal bleu et l'étal orange montrent la différence **avant** même de répondre. Les explications le répètent, et donnent souvent le mot à écrire à l'examen.
 
@@ -426,21 +426,23 @@ L'argot très récent, comme « kiffer » ou « relou », n'est dans aucun des d
 
 ### Le café : comprendre une expression, pas la traduire
 
-Le café a 180 expressions idiomatiques, comme « rire jaune » ou « couper la poire en deux ». Traduites mot à mot, elles ne veulent rien dire : on apprend leur sens grâce à la phrase autour.
+Le café a 315 expressions idiomatiques, comme « rire jaune » ou « couper la poire en deux ». Traduites mot à mot, elles ne veulent rien dire : on apprend leur sens grâce à la phrase autour.
 
-**Deux façons de jouer.** Pour 121 phrases, on lit l'expression en entier et on choisit son sens. Pour les 59 autres, l'expression a un trou, et on retrouve le mot. Comprendre et se souvenir sont deux exercices différents.
+**Deux façons de jouer.** Pour 235 phrases, on lit l'expression en entier et on choisit son sens. Pour les 80 autres, l'expression a un trou, et on retrouve le mot. Comprendre et se souvenir sont deux exercices différents.
 
 **Pourquoi donner le registre ?** Chaque explication dit si l'expression est courante, familière ou soutenue. « Avoir la gueule de bois » se dit entre amis, pas dans une copie.
 
 **Chaque expression est vérifiée** dans le dictionnaire de l'Académie, ou dans le Trésor de la langue française quand il est plus précis. On a contrôlé le sens, et aussi l'origine quand l'explication en donne une. Une origine non confirmée a été retirée. Une expression introuvable, « la cerise sur le gâteau », a été remplacée. Comme au marché, l'argot récent sans source est laissé de côté.
 
+**Un peu de culture générale.** Certaines expressions viennent d'une histoire que tout le monde connaît en France : le tonneau des Danaïdes, l'épée de Damoclès, l'âne de Buridan. L'explication raconte cette histoire en une phrase, car à l'oral du DALF on doit la comprendre sans aide.
+
 **À l'écran**, `CafeScene` montre six habitués, un par phrase. Une bonne réponse sert la tasse, une erreur la renverse. C'est Marius, le patron, qui accueille la joueuse.
 
-### La bibliothèque : un texte pour six questions
+### La bibliothèque : un texte pour plusieurs séries
 
-La bibliothèque a 30 textes : chroniques, reportages, tribunes… Chacun a six questions, toujours dans le même ordre, sur ce qu'on doit savoir faire à l'écrit du DALF : l'idée principale, un détail, un sous-entendu, le ton, un mot en contexte et la construction du texte.
+La bibliothèque a 41 textes. Trente sont des textes courts, écrits pour le jeu : chroniques, reportages, tribunes… Onze sont de **vrais articles** de 1 000 à 2 000 mots, signés par des chercheurs. C'est la longueur du DALF, qui donne un texte de 1 500 à 2 000 mots.
 
-**Le problème.** Six questions parlent du même texte. Si on le range dans `Exercise`, on le recopie six fois. Une faute corrigée dans une copie reste dans les cinq autres.
+**Le problème.** Plusieurs questions parlent du même texte. Si on le range dans `Exercise`, on le recopie à chaque fois. Une faute corrigée dans une copie reste dans les autres.
 
 **La solution : l'entité `Document`.** Le texte est écrit une fois, dans sa table. Chaque question a seulement un lien vers lui. Ce lien est facultatif : au pont, au marché et au café, il vaut `null`, et rien ne change pour eux.
 
@@ -448,62 +450,92 @@ La bibliothèque a 30 textes : chroniques, reportages, tribunes… Chacun a six 
 
 **Comment tirer une série ?** On ne peut pas mélanger les questions de six textes : il faudrait tout lire pour une seule réponse. `BankPicker` range donc la réserve comme d'habitude, puis `choose()` regarde le premier exercice :
 
-- s'il n'a pas de texte, on prend les six premiers et on les mélange, comme avant ;
-- s'il en a un, on prend toutes les questions de **ce** texte, dans l'ordre de leur code.
+- s'il n'a pas de texte, on prend les six premiers qui n'en ont pas, et on les mélange ;
+- s'il en a un, on prend six questions de **ce** texte, dans l'ordre de leur code. Un long article a deux séries : on donne celle où se trouve ce premier exercice.
 
-Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis un texte où l'on s'est trompé. Un `if` suffit ici, car le tri est le même dans les deux cas : seule la fin change. Quand c'est toute la règle qui change, comme au champ, on écrit [une autre classe](#strategy-côté-serveur--une-classe-par-façon-de-tirer).
+Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis un texte où l'on s'est trompé.
+
+**De vrais articles, avec leurs droits.** Ils viennent de [The Conversation](https://theconversation.com/fr/republishing-guidelines), qui autorise à les republier, sous la licence [CC BY-ND](https://creativecommons.org/licenses/by-nd/4.0/deed.fr). Il faut citer l'auteur, garder le lien, et ne rien changer au texte : aucun article n'a donc été raccourci ni simplifié. `Publication` transporte ces informations, et `DocumentPage` les affiche sous le titre.
 
 **À l'écran**, `LibraryScene` montre l'étagère en haut et le texte en bas, dans `DocumentPage`. Le texte reste visible jusqu'à la dernière question : on s'entraîne à lire, pas à retenir par cœur. Une bonne réponse remet un livre debout, une erreur le laisse couché. Colette, la bibliothécaire, accueille la joueuse, et Virgule, le chat, dort devant l'étagère.
 
-**Un lien pour aller plus loin, pas une preuve.** Les textes sont inventés pour le jeu : aucune page ne peut les « prouver ». `Explanation` choisit donc son texte selon l'adresse :
+**Le rayon des leçons.** Une porte mène à sept fiches (`/bibliotheque/lecons`) : l'examen, l'écoute, la lecture, la synthèse, l'essai, les liens entre les idées et l'oral. Chacune finit par un exemple, ses sources, et un bouton vers le lieu où s'entraîner. Les fiches sont dans `lessons.ts`, côté React : elles ne changent pas selon la joueuse, donc l'API n'a rien à savoir. `ExerciseGame` a gagné un champ facultatif, `door`, pour cette porte. Les autres lieux n'en ont pas, et n'ont rien eu à changer.
 
-- pour un mot en contexte, « Voir le mot dans le dictionnaire… » ;
-- pour une faute courante, au moulin et à l'estrade, « Lire la règle sur le site de l'Académie française » ;
-- pour les autres questions, « En savoir plus sur ce thème », avec un lien vers un site public, le plus souvent du gouvernement. La page parle du même sujet, elle ne confirme pas ce que dit le texte. L'explication, elle, renvoie au passage qui donne la réponse.
+### Des explications qui disent aussi pourquoi les autres sont fausses
+
+Une seule ligne ne suffisait pas : savoir que « puisque » est juste ne dit pas pourquoi « car » est faux. Au pont, au marché et à l'estrade, l'explication a donc une ligne par mauvaise réponse, quand la raison n'est pas évidente :
+
+```
+✗ bien que : il annonce une opposition, et demande le subjonctif.
+```
+
+`Explanation` reconnaît le `✗` et range ces lignes à part. Il n'y a ni colonne ni table en plus : c'est un petit format de texte, comme `___` pour un trou.
+
+**Le lien dit ce qu'on va trouver** : « Voir le mot dans le dictionnaire… », « Lire la règle… », « Relire l'article original… », « Lire la transcription complète… ». Pour un texte écrit pour le jeu, c'est « En savoir plus sur ce thème » : la page parle du même sujet, elle ne prouve pas ce que dit le texte.
 
 ### La gazette : une synthèse, étape par étape
 
-Au DALF, une synthèse rassemble plusieurs documents en un seul texte, sans donner son avis. C'est un exercice long. La gazette le découpe en six questions, toujours dans le même ordre :
+Au DALF, une synthèse rassemble plusieurs documents en un seul texte, sans donner son avis. On part d'environ 1 000 mots pour en écrire 200 à 240. La gazette la prépare avec 15 dossiers de trois articles, soit environ 900 mots par dossier. Chaque dossier a deux séries :
 
-| Étape | Ce qu'on cherche |
+| Série | Ce qu'on travaille |
 | --- | --- |
-| Question commune | Le sujet qui réunit les deux documents |
-| Accord | Ce que les deux disent |
-| Différence | Ce qui les sépare |
-| Tri | Le détail à laisser de côté |
-| Reformulation | Dire la même chose avec d'autres mots, sans donner son avis |
-| Plan | Une organisation par idées, pas un document après l'autre |
+| Comprendre | La question commune, la thèse, l'accord, la différence, le point de vue de chacun, le rôle d'un exemple |
+| Écrire | Ce qu'on garde, la reformulation, la fusion de deux idées, l'introduction, les liens, le plan |
 
-Il y a 30 dossiers, chacun avec deux témoignages inventés de 40 à 60 mots.
+La reformulation est une question ouverte : on écrit sa phrase.
 
-**Ce qui n'a pas changé.** Un dossier est un `Document` dont chaque paragraphe est un témoignage. L'import, le tirage et la correction de la bibliothèque marchent donc tels quels : côté serveur, la gazette n'a ajouté que des données.
+**Des articles inventés, des chiffres vrais.** Les journalistes et les témoins n'existent pas. Les chiffres et les lois, eux, viennent de pages officielles, et le lien sous l'explication y mène.
 
-**La limite.** On choisit entre des réponses, on n'écrit pas encore. C'est un entraînement à la méthode. Écrire une vraie synthèse demandera une correction par IA, prévue plus tard.
+**Un article dans un paragraphe.** Un dossier est un `Document` dont chaque paragraphe est un article : son titre, sa signature, puis son texte, un par ligne. `parseArticle()`, dans `newspaper.ts`, est seul à connaître ce format. Il n'a fallu ni table ni colonne pour passer de deux témoignages à trois articles.
 
-**À l'écran**, `GazetteScene` montre la une en haut et les deux témoignages en bas, côte à côte quand il y a la place. Une bonne réponse imprime un article, une erreur fait une tache d'encre. Solange, la rédactrice en chef, accueille la joueuse.
+**À l'écran**, `GazetteScene` montre la une en haut, et `GazetteFile` les articles en bas, avec un onglet par document. On garde l'onglet ouvert d'une question à l'autre. Une bonne réponse imprime un article, une erreur fait une tache d'encre. Solange, la rédactrice en chef, accueille la joueuse.
 
-### Le moulin : préparer un essai
+### Le moulin : écrire un essai, ligne par ligne
 
-L'essai du DALF demande de défendre un point de vue par écrit. Le moulin a 180 exercices, en six familles de 30 :
+Avant, le moulin faisait surtout du vocabulaire, comme le marché. Deux lieux travaillaient la même chose. Les 120 mots de l'essai sont donc partis au marché, et le moulin est devenu un **atelier d'essai**.
 
-| Famille | Exemple |
+Il a 20 sujets. Pour chacun, une série construit l'essai dans l'ordre :
+
+| Étape | Ce qu'on fait |
 | --- | --- |
-| Le verbe juste | « L'école **joue** un rôle essentiel » |
-| Le nom qui reprend une idée | « Les prix montent. Cette **hausse** inquiète les ménages. » |
-| Les formules | « Force est de constater que… » |
-| Le ton soigné | « du coup » devient « par conséquent » |
-| Le rôle de chaque phrase | thèse, argument, exemple, concession… |
-| Les raisonnements qui ne tiennent pas | « On a toujours fait ainsi, donc c'est la meilleure façon. » |
+| La question | Trouver le vrai problème derrière le sujet |
+| Le plan | Choisir une organisation qui avance |
+| L'argument, puis son exemple | Défendre une idée, puis la montrer |
+| La concession | **Écrire** : reconnaître un point à l'autre, puis lui répondre |
+| La conclusion | **Écrire** : répondre à la question |
 
-Les trois premières sont des phrases à trou, les trois autres de simples questions.
+S'ajoutent 60 questions sans sujet : le rôle d'une phrase, et les raisonnements qui ne tiennent pas.
 
-**Ouvert/fermé, en pratique.** Le moulin n'a demandé aucun nouveau service ni aucun changement dans l'API. Il a fallu un fichier JSON, un objet `ExerciseGame`, un décor, un `path`, et une quête créée par une migration. C'est ce que promet le « O » de SOLID : pour ajouter, on n'a presque rien modifié.
+**On voit l'essai se faire.** `EssaySheet` ajoute une ligne par réponse, sous le sujet. À la fin de la série, on relit un essai entier. Pour une question ouverte réussie, c'est la phrase de la joueuse qui s'affiche, pas le modèle.
 
-**« Voir le mot », et pas « vérifier ».** Une page de dictionnaire définit un mot. Elle ne prouve pas un conseil comme « un paragraphe par idée ». Le lien dit donc « Voir le mot dans le dictionnaire… » : il aide à comprendre le mot principal de la question. « Ouverture » et « accroche » n'ont pas de définition pour un essai : leurs questions renvoient vers « conclusion » et « introduction ».
+**Côté serveur, rien n'a changé.** Un sujet est un `Document`, comme un texte de la bibliothèque. C'est ce que promet le « O » de SOLID : pour ajouter, on n'a presque rien modifié.
 
 **À l'écran**, `MillScene` montre six sacs. Une bonne réponse fait tourner les ailes et remplit un sac. Une erreur arrête le moulin et perce le sac. Quatre images suffisent pour les ailes : elles font un quart de tour, et comme les quatre ailes sont pareilles, la boucle ne se voit pas. Firmin, le meunier, accueille la joueuse.
 
-**La limite.** On choisit des réponses, on n'écrit pas encore d'essai.
+### Corriger une réponse écrite, sans IA
+
+**Le problème.** Au DALF, on ne coche pas seulement des cases : on écrit. Mais un programme ne sait pas lire. Une IA saurait, mais elle coûte de l'argent à chaque réponse, et elle peut se tromper avec assurance.
+
+**La solution : la grille du correcteur.** Au vrai examen, le correcteur a une liste d'idées à trouver. `Rubric` fait pareil. Chaque idée a un nom, et des **indices** : des débuts de mots qui la trahissent.
+
+```json
+"rubric": {
+    "needed": 2,
+    "ideas": [
+        { "label": "l'effet sur la planète", "clues": ["dechet", "pollu", "climat"] }
+    ]
+}
+```
+
+« dechet » reconnaît « déchet » et « déchets ». On enlève les accents et les majuscules avant de comparer : on corrige les idées, pas l'orthographe.
+
+**Et si l'idée est dite autrement ?** Les indices ne prévoient pas tout. L'écran montre donc la grille, les idées trouvées, une réponse modèle, et un bouton : « Si, je l'ai dit avec d'autres mots ». La joueuse a le dernier mot. `AnswerClaimer` compte alors la réponse juste, et paie ce qui manquait si la série est déjà finie.
+
+**On peut donc tricher.** C'est accepté : on ne triche qu'avec soi-même, et trois séries payées par jour limitent le gain. Se relire avec une grille est aussi un vrai exercice.
+
+**Les limites.** Une réponse peut contenir les bons mots et dire le contraire. Le programme ne voit ni la grammaire ni le style. C'est pour ça que la réponse modèle est toujours affichée.
+
+Il y a 168 questions ouvertes : à la radio, à la bibliothèque, à la gazette et au moulin. L'académie les reprend.
 
 ### L'estrade : parler devant un jury
 
@@ -524,34 +556,46 @@ La dernière famille sert à deux choses : comprendre ce que disent des amis, et
 
 **À l'écran**, `StageScene` montre six personnes dans le public, une par question. Une bonne réponse la fait applaudir, une erreur l'endort. Une seule image contient les six personnes (en colonnes) et leurs trois attitudes (en lignes) : le CSS la décale pour montrer la bonne case, avec la variable `--seat`. Séraphine, la souffleuse, accueille la joueuse.
 
-**Ce que les sources ne prouvent pas.** Comme au moulin, la page définit un mot. Elle ne prouve pas un conseil de méthode, comme regarder le jury ou garder une phrase calme. Et pour cinq expressions entre amis, elle donne le mot, mais pas cet emploi : « ça craint », « tu m'étonnes », « ça marche » pour dire d'accord, « genre » comme tic de langage, et « merde » pour souhaiter bonne chance.
+**Le micro.** On répète à l'estrade, donc on parle. Après chaque correction, `SpeakAloud` propose de dire la phrase et de se réécouter. Le hook `useMicrophone` utilise [`MediaRecorder`](https://developer.mozilla.org/fr/docs/Web/API/MediaRecorder), qui est dans le navigateur : c'est gratuit, et **rien n'est envoyé**. Le son reste dans la page, et disparaît à la question suivante. Personne ne note : ce serait une promesse qu'on ne sait pas tenir. On s'écoute, et trois questions aident à se juger.
 
-### La radio : écouter avant de lire
+Le hook rend toujours le micro : à l'arrêt, après trois minutes, ou si on quitte la question. Sinon, le voyant du navigateur resterait allumé. Le navigateur ne donne le micro qu'en `https` ou sur `localhost`.
 
-La radio a 30 émissions inventées : des dialogues courts, avec le français qu'on parle vraiment. Chacune a six questions, toujours dans le même ordre, comme à l'épreuve orale du DALF : le sujet, l'opinion, un détail, le ton, une expression, et ce qu'on comprend sans que ce soit dit.
+`ExerciseGame` a un champ facultatif, `Practice`, pour ce genre d'exercice en plus. `ExercisePage` l'affiche sans savoir ce que c'est.
 
-**D'où vient la voix ?** Du navigateur. Il sait lire un texte à voix haute avec [`speechSynthesis`](https://developer.mozilla.org/fr/docs/Web/API/Window/speechSynthesis).
+**Ce que les sources ne prouvent pas.** La page définit un mot. Elle ne prouve pas un conseil de méthode, comme regarder le jury ou garder une phrase calme. Et pour cinq expressions entre amis, elle donne le mot, mais pas cet emploi : « ça craint », « tu m'étonnes », « ça marche » pour dire d'accord, « genre » comme tic de langage, et « merde » pour souhaiter bonne chance.
 
-| Solution | Avantage | Problème |
+### La radio : de vraies voix
+
+La radio a 53 documents, avec de vraies personnes : des accents, des hésitations, des phrases qui repartent. Six questions chacun, dont trois à rédiger pour les longs.
+
+| Documents | Durée | D'où ils viennent |
 | --- | --- | --- |
-| Des fichiers audio | Une belle voix, toujours la même | 30 enregistrements à faire, et à refaire à chaque correction du texte |
-| Un service de voix en ligne | Une belle voix | Payant, et le jeu dépend de lui |
-| **La voix du navigateur** | Gratuite, sans fichier, et toujours d'accord avec le texte | La qualité dépend des voix installées sur l'appareil |
+| 30 extraits courts | 40 s à 1 min 45 | L'émission [Libre à vous !](https://www.libreavous.org), de l'April |
+| 20 extraits longs | 4 min 40 à 8 min 30 | La même émission |
+| 3 vidéos | Quelques minutes | [Vie publique](https://www.vie-publique.fr), sur YouTube |
 
-**Le hook `useSpeech`** cache tout ça. Le composant connaît seulement `canSpeak`, `isPlaying`, `play` et `stop`. Le jour où l'on veut de vrais enregistrements, c'est ce fichier qu'on change, pas l'écran. Il règle quatre détails :
+**Pourquoi pas la voix du navigateur ?** C'était la première version : elle lisait des dialogues inventés. Gratuit, mais on entendait un robot. Or l'épreuve orale du DALF, c'est justement comprendre des gens qui parlent vraiment.
 
-- **qui parle ?** Chaque personne a sa hauteur de voix (`PITCHES`). On les distingue même s'il n'y a qu'une voix française sur l'appareil ;
-- **les voix arrivent en retard.** Chrome les charge après la page. Le hook écoute l'événement `voiceschanged` et met la liste à jour ;
-- **un texte trop long peut être coupé** par certains navigateurs. `splitSentences` l'envoie donc phrase par phrase ;
-- **une lecture arrêtée peut encore prévenir de sa fin.** Le hook retient la lecture en cours dans une `ref`, et ignore les autres. Une `ref` garde une valeur sans redessiner l'écran.
+**A-t-on le droit ?** Oui, à une condition : citer. L'émission est sous [Licence Art Libre](https://artlibre.org/), CC BY-SA et GFDL. On peut la couper et la partager, en donnant l'auteur, la licence et la page d'origine. Ces informations sont dans `Publication`, et `RadioShow` les affiche sous chaque extrait. Les vidéos, elles, restent chez YouTube : on les montre dans un `iframe`, sans les copier. Les [règles de YouTube](https://developers.google.com/youtube/terms/developer-policies) interdisent d'en extraire le son.
 
-**Le texte se cache, mais il n'est jamais perdu.** On écoute d'abord. Le texte s'affiche après la dernière question, ou avec le bouton « Je préfère lire le texte ». Sans voix française, il s'affiche tout de suite. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition.
+**Comme à l'examen.** `ExamPlayer` suit les consignes du DALF. `listening.ts` contient les durées :
 
-**`transcript.ts` connaît seul le format d'une réplique**, comme `sentence.ts` pour les phrases. `parseTurn` sépare « Inès : Bonjour ! » en un nom et une réplique : on ne lit pas le nom à voix haute. Ce sont des fonctions pures, testées sans navigateur.
+| | Lire les questions | Écoutes | Répondre |
+| --- | --- | --- | --- |
+| Document court (moins de 2 min) | 50 s | 1 | 1 min |
+| Document long | 3 min | 2, avec 3 min entre les deux | 5 min |
+
+La bande ne revient pas en arrière. Le compte à rebours, lui, ne bloque rien : à zéro, l'écoute se lance, mais on peut finir de répondre. Et si on préfère, `FreePlayer` laisse mettre en pause, ralentir et reculer de cinq secondes. C'est lui qui s'affiche après la dernière réponse.
+
+**`Countdown` compare à l'heure.** Compter « moins un » chaque seconde semble plus simple, mais un onglet caché ralentit les minuteurs. L'heure, elle, ne ralentit pas.
+
+**Un seul endroit parle au lecteur audio.** `useRecording` écoute les événements du navigateur (`onplay`, `onpause`, `ontimeupdate`) au lieu de deviner. Si le casque met la lecture en pause, l'écran le sait.
+
+**Le texte se cache, mais il n'est jamais perdu.** Il s'affiche à la fin, avec le bouton « Je préfère lire le texte », ou tout de suite si le son ne se lance pas. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition. Pour les vidéos, c'est un résumé, et un lien vers la transcription officielle.
+
+**Le poids.** Les 50 fichiers pèsent 59 Mo. Ils sont dans `frontend/public/recordings`, et le navigateur ne charge que celui qu'on écoute.
 
 **À l'écran**, `RadioScene` montre le studio : les bobines du magnétophone tournent pendant l'écoute. Une bonne réponse range une bobine, une erreur emmêle la bande. Rosalie, la preneuse de son, accueille la joueuse.
-
-**Ce que les sources ne prouvent pas.** Pour trois expressions, la page ne donne pas exactement l'emploi de l'émission. « Coûter un bras » mène à « coûter les yeux de la tête », qui veut dire la même chose. « Dormir en pointillé » mène à « pointillé ». Et « mais alors » y est dans une question, pas pour renforcer un mot.
 
 ### Le champ : reprendre ses erreurs
 
@@ -563,7 +607,7 @@ Une question ratée quelque part dans le village pousse au champ. On la reprend,
 
 **La série mélange les lieux.** Avant, l'API donnait un seul `document` par série. Au champ, une question peut venir de la bibliothèque et la suivante du pont. `place` et `document` sont donc maintenant sur chaque exercice. L'écran affiche le lieu à côté du numéro de la question.
 
-**Montrer le texte comme dans son lieu.** `ExerciseDocument` choisit selon le lieu : une émission à écouter, les deux témoignages de la gazette, ou un texte à lire. Pour ça, `RadioShow` et `GazetteFile` sont sortis de `RadioScene` et de `GazetteScene`. Encore une fois, on extrait au deuxième usage.
+**Montrer le texte comme dans son lieu.** `ExerciseDocument` choisit selon le lieu : une émission à écouter, les articles de la gazette, ou un texte à lire. Pour ça, `RadioShow` et `GazetteFile` sont sortis de `RadioScene` et de `GazetteScene`. Encore une fois, on extrait au deuxième usage.
 
 **Le paiement.** Ailleurs, une phrase déjà vue rapporte moitié. Au champ, tout est déjà vu, et réviser est justement le travail demandé : c'est payé en entier. L'enum `Place` porte cette règle, avec `isMadeForReview()`. Deux protections évitent d'en abuser :
 
@@ -589,6 +633,8 @@ L'académie reprend les quatre épreuves du DALF C1, en 24 questions :
 
 **`exam.ts` contient ces règles**, dans des fonctions pures. `gradeExam` reçoit les réponses et renvoie les quatre notes, le total et le résultat. On teste les cas limites sans écran : 50 pile, ou un bon total avec une épreuve sous 5. Chaque note est arrondie : trois bonnes réponses sur six donnent 13 sur 25.
 
+**On y rédige.** `pickForExam()` part d'une question ouverte, quand le lieu en a une : il y en a donc dans chaque examen, à l'oral, à l'écrit et dans l'essai. Pendant l'examen, on ne sait pas si la réponse a été reconnue. À la fin, les fiches montrent la grille, et on peut réclamer une idée : la note et les sous suivent.
+
 **Aucune correction avant la fin.** `useSeries` reçoit `showsCorrections`, faux à l'académie : il passe tout de suite à la question suivante. Pendant l'examen, un carreau du vitrail dit seulement qu'on a répondu. À la fin, il se colore en juste ou en faux.
 
 **Un objet à la place de trois paramètres.** `useSeries` reçoit maintenant `{ placeId, showsCorrections, onCoinsChange }`. Avec `useSeries('academy', false, updateCoins)`, on ne sait pas ce que veut dire `false`. Avec des noms, l'appel se lit tout seul.
@@ -597,7 +643,7 @@ L'académie reprend les quatre épreuves du DALF C1, en 24 questions :
 
 **Les limites.**
 
-- **Ce n'est pas le vrai examen.** On choisit des réponses : on n'écrit pas de synthèse, et on ne parle pas devant un jury. Une bonne note dit qu'on connaît la méthode, pas qu'on aura le diplôme.
+- **Ce n'est pas le vrai examen.** On rédige quelques phrases, mais pas une synthèse entière, et on ne parle pas devant un jury. Une bonne note dit qu'on connaît la méthode, pas qu'on aura le diplôme.
 - **La solution arrive quand même dans le navigateur** après chaque réponse, comme partout. C'est l'écran qui la cache. En ouvrant les outils du navigateur, on peut la lire, mais trop tard pour changer sa réponse.
 
 ### Une table à la place des `if`
@@ -1814,17 +1860,20 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 
 - **Un casque Bluetooth peut décaler le tissage.** Il ajoute un retard que le navigateur n'annonce pas toujours. Mieux vaut jouer sans, ou se fier aux gestes qui descendent.
 - **La musique n'a été vérifiée que par des calculs et une écoute sur un ordinateur.** Il reste à l'essayer sur téléphone.
-- **La voix de la radio dépend de l'appareil.** Elle peut être belle ou robotique. Le jeu a été testé avec une fausse voix, il faut encore l'écouter sur de vrais appareils.
-- **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni production écrite, ni production orale. Voir [ses limites](#lacadémie--un-examen-blanc).
-- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
-- **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
+- **Les extraits de la radio ont été coupés sans être écoutés.** Le découpage suit la transcription. Il faut les écouter une fois, pour vérifier le début et la fin de chacun.
+- **Les transcriptions lissent un peu l'oral.** Certaines hésitations n'y sont pas.
+- **Les sujets de la radio parlent souvent de numérique.** C'est le thème de l'émission. Les trois vidéos et les autres lieux élargissent un peu.
+- **Une réponse rédigée est corrigée par des indices.** Voir [les limites](#corriger-une-réponse-écrite-sans-ia).
+- **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni synthèse entière, ni oral devant un jury. Voir [ses limites](#lacadémie--un-examen-blanc).
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la gazette, et pour les trente textes courts de la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
+- **Des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes des textes courts, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Le nombre de séries payées est écrit deux fois** : dans `SeriesAllowance` côté Symfony, et dans `DailyTickets` côté React, pour dessiner les tickets. Si on change l'un, il faut changer l'autre.
 - **Une série ratée compte aussi.** Même sans gagner un sou, elle utilise une des trois séries du jour.
 - **Au champ, une petite série compte comme une grande.** Corriger une seule erreur rapporte 2 sous, mais utilise une des trois séries payées du jour. Mieux vaut attendre d'avoir six erreurs.
 - **La limite du jour est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Comme trois séries sont payées par jour, il faut au moins dix jours pour tout gagner dans un lieu. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
+- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent environ 900 sous chacune, et plus depuis qu'elles ont plus de trente séries, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Comme trois séries sont payées par jour, il faut au moins dix jours pour tout gagner dans un lieu. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.

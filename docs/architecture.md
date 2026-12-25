@@ -160,12 +160,14 @@ erDiagram
         json distractors
         text explanation
         string source
+        json rubric
     }
     DOCUMENT {
         string code
         string title
         string genre
         json paragraphs
+        json publication
     }
     SERIES {
         datetime started_at
@@ -231,7 +233,7 @@ En mots :
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
 - un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une simple question : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
-- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un témoignage. À la radio, c'est une émission, et chaque paragraphe est une réplique. Six exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
+- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un article. À la radio, c'est une émission, et chaque paragraphe est une réplique. Au moulin, c'est un sujet d'essai. S'il a été publié ailleurs, `publication` garde son auteur, sa licence et sa page d'origine. Six ou douze exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
 - une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, moins au champ s'il reste peu d'erreurs, vingt-quatre à l'académie, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
@@ -325,7 +327,7 @@ Une quête ne se termine pas d'un clic : il faut y jouer une série. C'est le tr
 
 ## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode. À l'estrade (`/estrade`), on prépare son exposé et le débat avec le jury. À la radio (`/radio`), on écoute une émission avant de répondre. Au champ (`/champ`), on reprend ses erreurs de tous les lieux. À l'académie (`/academie`), on passe un examen blanc de 24 questions.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de six de ses questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de trois articles. Au moulin (`/moulin`), on construit un essai étape par étape. À l'estrade (`/estrade`), on prépare son exposé et le débat avec le jury. À la radio (`/radio`), on écoute une émission avant de répondre. Au champ (`/champ`), on reprend ses erreurs de tous les lieux. À l'académie (`/academie`), on passe un examen blanc de 24 questions.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
@@ -354,7 +356,9 @@ Le champ et l'académie n'ont pas de phrases à eux : ils reprennent celles des 
 
 Soit elle n'a ni trou ni étoiles : c'est une simple question, sur un texte ou sur la méthode de l'essai et de l'exposé.
 
-**Les textes ont leur propre fichier**, avec le même nom : `library.json`, `gazette.json` et `radio.json`, dans `backend/data/documents/fr-c1/`. Chaque question donne le code de son texte, dans `document` :
+**Une question ouverte a une grille.** Au lieu de mauvais choix, elle a `rubric` : les idées attendues, et les mots qui les trahissent. `answer` est alors une réponse modèle. Voir [corriger une réponse écrite](choix-techniques.md#corriger-une-réponse-écrite-sans-ia).
+
+**Les textes ont leur propre fichier**, avec le même nom : `library.json`, `gazette.json`, `radio.json` et `mill.json`, dans `backend/data/documents/fr-c1/`. Chaque question donne le code de son texte, dans `document` :
 
 ```json
 {
@@ -418,6 +422,8 @@ sequenceDiagram
 6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche. À l'académie, l'écran passe tout de suite à la question suivante.
 7. Après la dernière réponse, **`SeriesAllowance`** dit si le lieu est encore ouvert, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
 8. **`useSeries`** transmet le nouveau solde, et **`SeriesResult`** montre le score, les sous et une fiche de correction par question.
+
+**Pour une question ouverte**, `answers` reçoit le texte écrit, et la réponse contient aussi `ideas`, la grille avec ce qui a été trouvé. Si la joueuse a dit une idée autrement, `POST /api/series/{id}/claims` compte sa réponse juste. **`AnswerClaimer`** verse alors la différence si la série est déjà payée.
 
 L'ordre du tirage et le calcul des sous sont expliqués dans [choix-techniques.md](choix-techniques.md#une-série-commence-par-ce-quon-na-jamais-vu).
 
