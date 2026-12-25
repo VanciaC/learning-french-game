@@ -71,6 +71,14 @@ button:disabled {
   line-height: 1.1;
 }
 
+/* Quand un habitant t'appelle : une couleur vive, et un point de couture dessous. */
+.hero-name {
+  color: var(--brick);
+  font-weight: 400;
+  text-decoration: underline 3px dashed #d9a441;
+  text-underline-offset: 4px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

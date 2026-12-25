@@ -9,8 +9,14 @@ const SLIDERS: { id: keyof Volumes; name: string }[] = [
   { id: 'effects', name: 'Bruitages' },
 ]
 
+type SettingsBubbleProps = {
+  onSignOut: () => void
+  /** Absent tant que le personnage n'existe pas. */
+  onEditHero?: () => void
+}
+
 /** Les réglages s'ouvrent par-dessus la page : on ne quitte pas sa série pour baisser le son. */
-function SettingsBubble({ onSignOut }: { onSignOut: () => void }) {
+function SettingsBubble({ onSignOut, onEditHero }: SettingsBubbleProps) {
   const id = useId()
   const { volumes, setVolumes, playEffect } = useSound()
   const isMuted = volumes.music === 0 && volumes.effects === 0
@@ -44,6 +50,11 @@ function SettingsBubble({ onSignOut }: { onSignOut: () => void }) {
         <button type="button" disabled={isMuted} onClick={() => setVolumes({ music: 0, effects: 0 })}>
           {isMuted ? 'Le son est coupé' : 'Couper tout le son'}
         </button>
+        {onEditHero && (
+          <button type="button" className="settings-hero" popoverTarget={id} popoverTargetAction="hide" onClick={onEditHero}>
+            Changer de look
+          </button>
+        )}
         <button type="button" className="settings-signout" onClick={onSignOut}>Déconnexion</button>
       </section>
     </>

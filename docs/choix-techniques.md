@@ -1717,6 +1717,40 @@ Côté React, `TUTORIAL_STEPS` donne les textes et le lieu de chaque étape, et 
 
 Avec `prefers-reduced-motion`, le texte s'affiche d'un coup. Les tests utilisent ce réglage, donc ils n'attendent pas.
 
+### Un personnage à soi
+
+À la première visite, Lucette accueille la joueuse, lui demande son prénom, puis à quoi elle ressemble. L'apparence se change ensuite dans les réglages. Le genre, non : il se choisit une seule fois.
+
+**Un genre qui ne peut pas changer.** On pourrait vérifier dans le contrôleur que personne ne le modifie. Mais une vérification s'oublie. Ici, `Hero` n'a pas de méthode pour le changer, et `UpdateHeroRequest` n'a pas de champ `gender`. Il n'y a rien à vérifier : c'est impossible à écrire.
+
+**`Look`, un embeddable de Doctrine.** Coiffure, couleur des cheveux, peau, vêtement, écharpe et lunettes vont toujours ensemble. `Look` les réunit dans un objet qui ne change jamais : pour une nouvelle coupe, on le remplace en entier. C'est un [value object](#value-object--des-valeurs-qui-vont-ensemble), mais enregistré. Avec [`#[ORM\Embedded]`](https://www.doctrine-project.org/projects/doctrine-orm/en/current/tutorials/embeddables.html), ses colonnes vivent dans la table `hero` : on a un objet de plus dans le code, sans table de plus en base.
+
+**Une règle à sa place.** Chaque coiffure va avec un genre. `Haircut::suits()` le sait, et `Hero::changeLook()` refuse un mauvais mélange. L'écran ne propose que les bonnes coupes, mais l'API ne lui fait pas confiance.
+
+### Des milliers de personnages, sans des milliers d'images
+
+**Le problème.** Dix coiffures, cinq couleurs de cheveux, quatre peaux, cinq vêtements, une écharpe de cinq couleurs ou aucune, des lunettes ou pas : cela fait 12 000 apparences. On ne peut pas dessiner 12 000 images.
+
+**La solution.** On dessine des **calques** (le corps, le visage, les cheveux, l'écharpe, les lunettes), et on les empile. Dans `layers.json`, un pixel n'a pas de couleur, mais une lettre : `h` pour « cheveux », `f` pour « écharpe ». `drawHero.ts` remplace chaque lettre par la vraie couleur au moment de dessiner sur un `canvas`.
+
+**L'intérêt.** Ajouter une couleur de cheveux, c'est ajouter une ligne dans `looks.ts`. Ajouter une coiffure, c'est ajouter ses calques. Rien d'autre ne change.
+
+**Comment les décors l'affichent.** `HeroProvider` met l'image dans une variable CSS, `--hero-sprite`. La carte, le pont, le marché et le café s'en servent comme d'un fichier. Ils ne savent pas qu'elle vient d'être dessinée.
+
+### Des textes qui s'adressent à la bonne personne
+
+**Le problème.** Les textes disaient « Te voilà arrivée ». Il faut maintenant un prénom, et le bon accord. Écrire chaque phrase deux fois doublerait le travail, et les deux versions finiraient par être différentes.
+
+**La solution.** Un petit code dans le texte : `{name}` pour le prénom, `{arrivée|arrivé}` pour l'accord. `personalize()` le remplace. C'est une [fonction pure](#fonction-pure), appelée à un seul endroit, dans `Speech` : tous les habitants en profitent, sans y penser.
+
+**Pourquoi renvoie-t-elle des morceaux ?** Le prénom est mis en couleur dans la bulle. Chercher le prénom dans la phrase terminée serait risqué : pour quelqu'un qui s'appelle « Pont », le mot « pont » serait coloré aussi. `personalize()` découpe donc la phrase, et marque le morceau qui est le prénom.
+
+### Les signes de la carte
+
+Avant, un point flottait au-dessus de chaque lieu, et rien ne disait ce qu'il voulait dire. Maintenant, une étiquette « ! » porte une couture par série encore payée. Quand la journée est finie, elle devient un bouton coché.
+
+Les quatre dessins sont dans une seule image, rangés selon le nombre de séries qui restent. Le CSS la décale avec `--left`, le nombre donné par l'API. Il n'y a donc ni `if`, ni une classe par cas. Le nombre est aussi écrit à côté du nom du lieu, pour un lecteur d'écran.
+
 ### Les sorties sont dans la barre du haut
 
 Le bouton « Retour au village » était dans le panneau de chaque lieu. Sur téléphone, il fallait descendre pour le trouver. Il est maintenant dans `Topbar`, toujours au même endroit.

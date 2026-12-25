@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { GAMES } from '../../exercises/games'
+import { useHero } from '../../hero/HeroContext'
 import type { Quest } from '../../types/Quest'
 import { getHost } from '../../village/hosts'
 import type { Place } from '../../village/places'
@@ -16,15 +17,16 @@ type DialogBoxProps = {
 }
 
 function DialogBox({ place, quest, error, arrived }: DialogBoxProps) {
+  const { hero, portrait } = useHero()
+  const speaker = getHost(place.id) ?? { name: hero.name, portrait }
   const night = GAMES.find(({ placeId }) => placeId === place.id)?.night
   const isClosed = quest?.paidSeriesLeft === 0
-  const text = quest?.description ?? place.text
 
   return (
     <section className="dialog-box" aria-live="polite">
       <div className="dialog-text">
         <h2>{quest ? quest.title : place.name}</h2>
-        <Speech {...getHost(place.id)} text={isClosed && night ? night.closed : text} />
+        <Speech {...speaker} text={isClosed && night ? night.closed : place.text} />
         {error && <p role="alert">{error}</p>}
       </div>
 

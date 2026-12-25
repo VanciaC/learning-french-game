@@ -146,5 +146,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Des instruments et un accompagnement propres à chaque lieu
 - [x] Tissage en rythme : chaque geste joue une note de la mélodie
 - [x] Petites animations dans les décors
+- [x] Personnage à créer à l'arrivée : prénom, coiffure, couleurs, écharpe et lunettes, `POST` et `PATCH /api/me/hero`
+- [x] Habitants qui appellent la joueuse par son prénom, avec le bon accord
+- [x] Carte : une étiquette par lieu, avec les séries qui restent
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement

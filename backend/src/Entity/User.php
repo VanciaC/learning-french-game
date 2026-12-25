@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Enum\Wallpaper;
+use App\Exception\HeroAlreadyCreatedException;
 use App\Exception\NotEnoughCoinsException;
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -38,6 +39,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 20, enumType: Wallpaper::class, options: ['default' => 'cream'])]
     private Wallpaper $wallpaper = Wallpaper::Cream;
+
+    /** Null tant que Lucette n'a pas accueilli la nouvelle tête. */
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    private ?Hero $hero = null;
 
     public function getId(): ?int
     {
@@ -155,5 +160,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function changeWallpaper(Wallpaper $wallpaper): void
     {
         $this->wallpaper = $wallpaper;
+    }
+
+    public function getHero(): ?Hero
+    {
+        return $this->hero;
+    }
+
+    public function welcomeHero(Hero $hero): void
+    {
+        if (null !== $this->hero) {
+            throw new HeroAlreadyCreatedException();
+        }
+
+        $this->hero = $hero;
     }
 }

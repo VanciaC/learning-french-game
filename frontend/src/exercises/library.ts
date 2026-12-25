@@ -7,7 +7,7 @@ export const LIBRARY: ExerciseGame = {
   title: 'La bibliothèque',
   host: { name: 'Colette', job: 'bibliothécaire', portrait: colette },
   story:
-    'Chut, doucement… Virgule, mon chat, a dormi sur le fichier, et plus un seul livre n’est à sa place. Pour ranger un texte, il faut l’avoir vraiment compris : ce qu’il dit, et surtout ce qu’il ne dit pas. Tu m’aides ? Moi, je tiens le chat.',
+    'Chut, doucement, {name}… Virgule, mon chat, a dormi sur le fichier, et plus un seul livre n’est à sa place. Pour ranger un texte, il faut l’avoir vraiment compris : ce qu’il dit, et surtout ce qu’il ne dit pas. Tu m’aides ? Moi, je tiens le chat.',
   rules: [
     'Lis d’abord le texte en entier, sans te presser. Il reste sous tes yeux jusqu’à la fin.',
     'Six questions, comme à l’épreuve écrite du DALF : l’idée principale, un détail, un sous-entendu, le ton, un mot en contexte et la construction du texte.',
@@ -19,7 +19,7 @@ export const LIBRARY: ExerciseGame = {
     story: 'Chut… Officiellement, c’est fermé, et je ne peux rien te payer. Mais je n’ai jamais su refuser une bougie à quelqu’un qui veut lire.',
   },
   comments: {
-    perfect: 'Tout est debout, et par ordre alphabétique ! Même Virgule est impressionné.',
+    perfect: 'Tout est debout, et par ordre alphabétique ! Même Virgule est impressionné, {name}.',
     good: 'L’étagère a fière allure. Relis les passages des livres couchés, ils t’attendent.',
     hard: 'Ce texte-là était coriace. Relis-le tranquillement avec les corrections : la seconde lecture dit toujours plus.',
   },

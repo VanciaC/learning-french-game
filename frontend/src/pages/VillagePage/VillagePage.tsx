@@ -5,6 +5,7 @@ import TutorialNotice from '../../components/TutorialNotice/TutorialNotice'
 import VillageMap from '../../components/VillageMap/VillageMap'
 import { useQuests } from '../../hooks/useQuests'
 import { useTutorial } from '../../hooks/useTutorial'
+import { useHero } from '../../hero/HeroContext'
 import { GUIDE } from '../../tutorial/guide'
 import { getNextStep } from '../../tutorial/steps'
 import { getPlace, type PlaceId } from '../../village/places'
@@ -17,6 +18,7 @@ const START: PlaceId = 'bridge'
 
 function VillagePage() {
   useMusic('village')
+  const { hero } = useHero()
   const { quests, error } = useQuests(COURSE_CODE)
   const progress = useTutorial()
   const location = useLocation()
@@ -28,7 +30,6 @@ function VillagePage() {
   const quest = quests.find((candidate) => candidate.place === selectedId)
 
   const step = progress ? getNextStep(progress) : undefined
-  const isNewcomer = step?.id === 'learn' && !location.state?.from
 
   function handleSelect(id: PlaceId) {
     setSelectedId(id)
@@ -43,10 +44,9 @@ function VillagePage() {
         {step && (
           <TutorialNotice step={step} isThere={step.placeId === selectedId} onGo={() => handleSelect(step.placeId)} />
         )}
-        <InfoBubble title="Bienvenue au village !" portrait={GUIDE.portrait} opensAtStart={isNewcomer}>
+        <InfoBubble title="Comment marche le village" portrait={GUIDE.portrait}>
           <p>
-            Je suis Lucette, la mercière. L’atelier au bout de la rue dormait depuis des années : tiens, voici la clé.
-            Ici, les sous se gagnent en français. Chaque lieu a son jeu et son habitant, et tous préparent au DALF C1.
+            Besoin d’un rappel, <strong className="hero-name">{hero.name}</strong>&nbsp;? Ici, les sous se gagnent en français. Chaque lieu a son jeu et son habitant, et tous préparent au DALF C1.
           </p>
           <p>
             Avec tes sous, tu achètes chez moi de quoi coudre, et tu vends ce que tu as cousu.

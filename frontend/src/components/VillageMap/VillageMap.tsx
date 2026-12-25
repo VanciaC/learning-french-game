@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import mapImage from '../../assets/village/map.png'
 import type { Quest } from '../../types/Quest'
 import { getPlace, MAP, PLACES, type PlaceId } from '../../village/places'
@@ -20,7 +20,7 @@ const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
 
 function getStatus({ paidSeriesLeft }: Quest): string {
-  if (paidSeriesLeft === 0) return 'fermé jusqu’à demain'
+  if (paidSeriesLeft === 0) return 'fini pour aujourd’hui'
 
   return paidSeriesLeft === 1 ? 'encore 1 série payée' : `encore ${paidSeriesLeft} séries payées`
 }
@@ -55,7 +55,7 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
             <button
               key={id}
               type="button"
-              className="place"
+              className={`place place-${id}`}
               aria-label={status ? `${name}, ${status}` : name}
               aria-pressed={id === selectedId}
               onClick={() => onSelect(id)}
@@ -69,9 +69,12 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
               {id === guidedId ? (
                 <span className="guide-arrow" />
               ) : (
-                quest && <span className={quest.paidSeriesLeft === 0 ? 'marker marker-closed' : 'marker'} />
+                quest && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
               )}
-              <span className="place-name">{name}</span>
+              <span className="place-name">
+                {name}
+                {status && <small>{status}</small>}
+              </span>
             </button>
           )
         })}

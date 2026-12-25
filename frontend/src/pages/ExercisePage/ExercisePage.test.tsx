@@ -3,6 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
+import { joinPieces, personalize } from '../../hero/personalize'
 import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
 import { ACADEMY } from '../../exercises/academy'
@@ -62,6 +63,9 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+/** Sans HeroProvider, les habitants parlent au personnage par défaut. */
+const sayToHero = (text: string) => joinPieces(personalize(text, { name: 'Camille', gender: 'woman' }))
+
 function renderBridge(savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3) {
   return renderExercises(BRIDGE, savedSeries, updateCoins, paidSeriesLeft)
 }
@@ -84,7 +88,7 @@ function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateC
 
 function renderPage(game: ExerciseGame, updateCoins = vi.fn()) {
   render(
-    <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
+    <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins, updateHero: vi.fn() }}>
       <MemoryRouter>
         <ExercisePage game={game} />
       </MemoryRouter>
@@ -158,7 +162,7 @@ it('ramène à l’accueil quand on revient après une série finie', async () =
 it('travaille de nuit, sans client, quand le lieu est fermé', async () => {
   renderExercises(MARKET, null, vi.fn(), 0)
 
-  expect(await screen.findByText(MARKET.night.story)).toBeInTheDocument()
+  expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(MARKET.night.story))
   expect(screen.getByText('Plus de série payée aujourd’hui')).toBeInTheDocument()
 
   await enter('Préparer l’étal de nuit')
@@ -185,15 +189,15 @@ it.each(GAMES)('raconte l’histoire du lieu avant de commencer ($title)', async
     new Response(JSON.stringify(String(url).endsWith('/quests') ? [quest] : { series: null, paidSeriesLeft: 3 })),
   )
   render(
-    <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}>
+    <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn(), updateHero: vi.fn() }}>
       <MemoryRouter>
         <ExercisePage game={game} />
       </MemoryRouter>
     </AuthContext>,
   )
 
-  // Le texte a des espaces insécables : on le compare tel quel.
-  expect(await screen.findByText(game.story, { normalizer: (text) => text })).toBeInTheDocument()
+  // Le prénom est dans sa propre balise : on compare le texte de toute la bulle.
+  expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(game.story))
   expect(screen.getByText(new RegExp(game.host.name))).toBeInTheDocument()
 })
 
@@ -400,7 +404,7 @@ it('affiche un message si l’API ne répond pas', async () => {
     </MemoryRouter>,
     {
       wrapper: ({ children }) => (
-        <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}>
+        <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn(), updateHero: vi.fn() }}>
           {children}
         </AuthContext>
       ),

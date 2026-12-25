@@ -44,8 +44,15 @@
   background: var(--paper);
   font-size: 21px;
   white-space: nowrap;
+  line-height: 1;
   opacity: 0;
   pointer-events: none;
+}
+
+.place-name small {
+  display: block;
+  margin-top: 2px;
+  font-size: 17px;
 }
 
 /* Le nom n'apparaît que pour le lieu qu'on regarde : on voit mieux le village. */
@@ -59,22 +66,27 @@
   background: var(--gold);
 }
 
-/* Un simple point : il reste une série payée à faire ici. La nuit, une petite lune. */
-.marker {
+/* Une étiquette « ! » avec une couture par série du jour, ou un bouton coché quand tout est fait.
+   L'image range les signes dans l'ordre des séries qui restent, de 0 à 3. */
+.task-sign {
   position: absolute;
-  bottom: calc(100% - 4px);
+  bottom: calc(100% - 6px);
   left: 50%;
-  width: 21px;
-  height: 21px;
-  margin-left: -10px;
-  background: url('../../assets/ui/dot.png') 0 0 / 100% 100%;
+  width: 30px;
+  height: 38px;
+  margin-left: -15px;
+  background: url('../../assets/ui/task-signs.png') calc(var(--left) * 100% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 
-.marker-closed {
-  width: 22px;
-  height: 22px;
-  background-image: url('../../assets/ui/moon.png');
+/* Le haut de la tour passe sous la barre du haut : le signe se pose sur le toit, à côté. */
+.place-academy .task-sign {
+  bottom: 45%;
+  left: 24%;
+}
+
+.place:hover .task-sign {
+  transform: translateY(-4px);
 }
 
 .academy-tower-clock {
@@ -118,7 +130,7 @@
 .hero-sprite {
   width: 100%;
   height: 100%;
-  background: url('../../assets/village/hero.png') 0 0 / 300% 100% no-repeat;
+  background: var(--hero-sprite) 0 0 / 300% 100% no-repeat;
   image-rendering: pixelated;
 }
 

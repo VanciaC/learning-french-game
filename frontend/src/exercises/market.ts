@@ -7,7 +7,7 @@ export const MARKET: ExerciseGame = {
   title: 'Marché aux mots',
   host: { name: 'Odette', job: 'marchande de mots', portrait: odette },
   story:
-    'Ah, tu tombes bien, ma belle ! Un coup de vent a mélangé toutes mes ardoises, et je ne retrouve plus mes mots. Ici, on vient chercher le mot juste comme on vient chercher ses pommes. Tu veux bien servir mes clients pendant que je range ?',
+    'Ah, tu tombes bien, {name} ! Un coup de vent a mélangé toutes mes ardoises, et je ne retrouve plus mes mots. Ici, on vient chercher le mot juste comme on vient chercher ses pommes. Tu veux bien servir mes clients pendant que je range ?',
   rules: [
     'Chaque client te dit une phrase, mais il lui manque un mot. Choisis la bonne ardoise.',
     'À l’étal bleu, on parle des grands thèmes du DALF, dans un français soigné. À l’étal orange, on discute entre amis : ces mots-là, garde-les pour l’oral de tous les jours, pas pour l’examen.',
@@ -16,10 +16,10 @@ export const MARKET: ExerciseGame = {
   night: {
     closed: 'Le marché est plié, mes clients sont rentrés. Reviens demain, j’aurai des mots tout frais !',
     action: 'Préparer l’étal de nuit',
-    story: 'Pas un client à cette heure, donc pas un sou. Mais si tu veux trier les ardoises avec moi pour demain, je ne dis pas non.',
+    story: 'Pas un client à cette heure, {name}, donc pas un sou. Mais si tu veux trier les ardoises avec moi pour demain, je ne dis pas non.',
   },
   comments: {
-    perfect: 'Pas un panier vide ! Je devrais t’embaucher, tiens.',
+    perfect: 'Pas un panier vide ! {name}, je devrais t’embaucher !',
     good: 'Beau travail ! Il reste un peu de tomate par terre, mais les clients repartent contents.',
     hard: 'Oh là là, mes pauvres tomates ! Relis les corrections, demain ça ira mieux.',
   },

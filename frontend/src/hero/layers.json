@@ -1,0 +1,159 @@
+{
+ "portrait": {
+  "body-woman": ".2522o13.50oS13o.49oS13o.49oS13o.49oS13o.49oS13o.49oS13o.49oS13o.48o2S13o2.45o2CS15Co2.42oc3CS13Cc3o.o.37o2c5CS11Cc5oCo.35oc8CS9Cc7C2o2.31o2c10CS7Cc8C4o.28o2c13CS5Cc9C5o.26oc16CS3Cc10C6o2.22o2c18CSCc11C8o.20oc21Cc12C9o.19oc35C8o.19oc35C8o.18oc36C9o.17oc36C9o.17oc36C9o.17oc36C9o.16oc37C10o.7",
+  "body-man": ".2522o13.50oS13o.49oS13o.49oS13o.49oS13o.49oS13o.49oS13o.49oS13o.46o4S13o4.41o2c2CS15Cc2o2.37o2c5CS13Cc5o3.32o2c8CS11Cc8Co2.29oc11CS9Cc9C3o.26o2c13CS7Cc10C4o2.22o2c16CS5Cc11C6o2.18o2c19CS3Cc12C8o.15o2c22CSCc13C9o2.12oc25Cc14C11o.11oc40C11o.11oc39C12o.10oc40C13o.9oc40C13o.9oc40C13o.9oc40C13o.8oc41C14o.3",
+  "face-woman": ".1107o27.36os27o.35os27o.35os27o.35os27o.35os27o.35os27o.35os26So.35os26So.35os26So.34os27Sso.33os27Sso.33os27Sso.33os27Sso.33os5o5s9o5s3Sso.33os6w2o2s9w2o2s4Sso.33os6w2o2s9w2o2s4Sso.33os6o4s9o4s4Sso.34os5e4s9e4s4So.35os5e4s9e4s4So.36os11S3s11o.37os25o.37ob4s17b4o.38os7ms7ms6So.40os7m7s5S2o.42os17Sso.44o2s13S2o2.47os11Sso.50oS11o.52o11.1114",
+  "face-man": ".1106o29.34os29o.33os29o.33os29o.33os29o.33os29o.33os29o.33os27Sso.33os27Sso.33os27Sso.33os5j5s9j5s3Sso.32os6j6s7j6s3Ss2o.31os28Ss2o.31os28Ss2o.31os7o4s9o4s4Ss2o.31os7w2o2s9w2o2s4Ss2o.31os7w2o2s9w2o2s4Ss2o.31os7o4s9o4s4Ss2o.31os7e4s9e4s4Ss2o.31os7e4s9e4s4Ss2o.31os14S3s14o.32os29o.33os2b4s17b4s2o.34os9ms7ms6Ss2o.36os9m7s5S2s2o.37os20Ss4o.38os17S2s4o.40o2s14Ss4o2.43os3S11s3o.46o2s13o2.49o13.1049",
+  "scarf": ".2899o27.36of27o.35of2G23f3o.33of30o.32of30o.32of2Ff3Ff3Ff3Ff3Ff3Ff3Ff4o.30of3Ff3Ff3Ff3Ff3Ff3Ff3Ff5o.29of33o.30of31o.32of3Ff3Ff3Ff3Ff3Ff3Ff3Ff2o.33of2Ff3Ff3Ff3Ff3Ff3Ff3Ffo.34of28o.35of20o5fo.37of15o4f6o.38o7f9of8o.45o7fo2f3Ff4o.52o2fof2Ff4o.53ofof2Ff4o.54o2f2Ff4o.16",
+  "back-bun": ".47o5.57o2h5o2.54oh9o.52oh11o.50oh2H6h5o.48oh15o.47oh15o.46oh17o.45oh17o.45oh17o.45oh17o.45oh17o.46oh15o.47oh15o.48oh13o.26o25h11o.25o2h35o.25oh35o2.25oh33o3.26oh35o.26oh37o.25oh37o.24oh39o.23oh39o.23oh39o.23oh39o.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.23oh31j7ho.24oh30j7o.25oh30j7o.26oh29j7o.27oh33o2.29oh31o.32o2h27o2.35o27.1106",
+  "hair-bun": ".349o7.54o3h7o3.49o2h13o2.45o2h17o2.42oh21o.40oh23o.38oh5H7h13o.36oh27o.34oh4H6h19o.33oh29o.32oh3H5h23o.30oh33o.29oh3H3h27o.29oh33o.28oh35o.27oh35o.27oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh11o16h10o.25oh9o2.16o2h8o.25oh8o.20oh7o.25oh6o2.22oh6o.25oh5o.25oh5o.25oh5o.25oh5o.25oh4o.27oh4o.25oh3o.29oh3o.25oh3o.29oh3o.25oh2o.31oh2o.25oh2o.31oh2o.25oho.33oho.26o.35o.1549",
+  "back-long": ".1229o39.24oh39o.23oh39o.23oh39o.23oh39o.23oh32j7o.23oh32j7o.23oh32j7o.22oh33j7ho.21oh33j7ho.21oh33j7ho.21oh33j7ho.21oh33j8o.21oh33j8o.21oh33j8o.21oh34j7o.21oh34j7o.21oh34j7o.21oh34j7o.21oh2Hh31j7o.21oh2Hh31j7o.21oh2Hh31j7o.20oh3Hh31j7ho.19oh3Hh31j7ho.19oh3Hh31j8o.19oh3Hh31j8o.19oh3Hh31j8o.19oh3Hh31j8o.19oh2Hh32j8o.19oh2Hh32j8o.19oh2Hh32j8o.19oh2Hh32j8o.19oh2Hh32j8o.19oh2Hh32j8o.19oh2Hh32j8o.18oh3Hh33j7ho.17oh3Hh33j8o.17oh3Hh33j8o.17oh37j8o.17oh37j8o.17oh37j8o.17oh37j8o.18o2h35j6o2.21o3h32j3o3.26o2h30jo2.14",
+  "hair-long": ".349o7.54o3h7o3.49o2h13o2.45o2h17o2.42oh21o.40oh23o.38oh5H7h13o.36oh27o.34oh4H6h19o.33oh29o.32oh3H5h23o.30oh33o.29oh3H3h27o.29oh33o.28oh35o.27oh35o.27oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh8o17h12o.25oh8o.16o2h10o.25oh7o.19o2h8o.25oh6o.22o2h6o.25oh5o.25oh5o.25oh5o.25oh5o.25oh4o.27oh4o.25oh4o.27oh4o.25oh3o.29oh3o.25oh3o.29oh3o.25oh2o.31oh2o.25oh2o.31oh2o.25oho.33oho.25oho.33oho.26o.35o.1421",
+  "back-bob": ".848o33.29o2h33o2.26oh37o.24oh39o.22oh41o.21oh41o.20oh43o.19oh43o.19oh43o.19oh43o.19oh43o.19oh43o.19oh43o.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.19oh35j7ho.20oh34j7o.21oh34j7o.22oh39o.24oh37o.26o2h33o2.29o33.975",
+  "hair-bob": ".348o9.52o3h9o3.47o2h15o2.44oh19o.42oh21o.39o2h23o2.36oh6H7h14o.34oh29o.33oh4H6h19o.32oh31o.30oh4H5h24o.29oh33o.28oh4H3h28o.27oh35o.26oh37o.25oh37o.25oh37o.24oh39o.23oh39o.23oh39o.23oh39o.23oh11jh5jh5jh5jh9o.23oh11jh5jh5jh5jh9o.23oh11jh5jh5jh5jh3j6o.23oh6o27j6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.23oh6o.25oj6o.24o6.27o6.1164",
+  "back-braids": ".852o25.37o2h25o2.34oh29o.32oh31o.30oh33o.28oh35o.27oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.22o5h35o5.18oh5oh33oj5o.16oh7oh31oj7o.14oh9oh29oj9o.13oh9oh29oj9o.13oh9oh29oj9o.13oh9o3h25o3j9o.14oho5ho.3o25.3ojo5jo.16oh5o.33oj5o.16oh7o.31oj7o.14oh9o.29oj9o.13oh9o.29oj9o.13oh9o.29oj9o.13oh9o.29oj9o.14oho5ho.31ojo5jo.16oh5o.33oj5o.16oh7o.31oj7o.14oh9o.29oj9o.13oh9o.29oj9o.13oh9o.29oj9o.13oh9o.29oj9o.14oh7o.31oj7o.16oh5o.33oj5o.17of5o.33of5o.17of5o.33of5o.17of5o.33of5o.16oh7o.31oj7o.15oh7o.31oj7o.15oh7o.31oj7o.15oh7o.31oj7o.7",
+  "hair-braids": ".349o7.54o3h7o3.49o2h6jh6o2.45o2h8jh8o2.42oh10jh10o.40oh11jh11o.38oh5H7jh12o.36oh13jh13o.34oh4H6h4jh14o.33oh14jh14o.32oh3H5h7jh15o.30oh16jh16o.29oh3H3h10jh16o.29oh16jh16o.28oh17jh17o.27oh17jh17o.27oh17jh17o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh10o17h10o.25oh9o.17oh9o.25oh7o2.19o2h7o.25oh6o.23oh6o.25oh5o.25oh5o.25oh3o2.27o2h3o.25oh2o.31oh2o.25oho.33oho.26o.35o.1805",
+  "back-curls": ".35o4.51o4.3o2h4o2.47o2h4o3h8o.45oh18o.o4.38oh10H4h6oh4o2.35oh2H4h22o.31o4h29o.28o2h24H4h6o.26oh36o.25oh38o.23oh2H4h19j2h12o2.22oh16j2h6jh16o2.19oh16jh27o.18oh35j2h8o.16o2h34jhH4h6o.14oh48o.13oh12j2h36o.11oh2H4h6jh38o.11oh51o.10oh52o.10oh47j2h2o.11oh46jh4o.11oh52o.11oh8j2h32H4h6o.10oh7jh44o.10oh53o.8oh2H4h48o.8oh54o.7oh55o.7oh50j2h2o.8oh49jh4o.8oh53o.10oh8j2h41o.11oh7jh34H4h6o.11oh51o.12oh2H4h45o.11oh51o.10oh37oh14o.10oh36o2h14o.10oh35o.2oh8j2h2o.11oh33o2.2oh8jh4o.12oh8j2h2o3h15o2.3oh2H4h7o.13oh7jh4o.2o3h9o3.5oh12o.15oh2H4h6o.4o9.7oh14o.14oh12o.20oh14o.13oh14o.19oh14o.13oh14o.19oh14o.13oh14o.20oh8j2h2o.14oh14o.20oh7jh4o.15oh8j2h2o.22oh10o.16oh7jh4o.23oh8o.18oh10o.25o2h4o2.20oh8o.28o4.23o2h4o2.58o4.621",
+  "hair-curls": ".665o4.4o4.50o2h4o4h4o2.47oh16o.45oh18o5.37o4h2H4h4H4h4oh4o2.33o2h29o.31oh32o.29oh25H4h4o.29oh2H4h28o.27oh35o.27oh35o.27oh10j5h3j5h12o.27oh15o4h4oh10o.29oh10o4.4o5h10o.29oh10o.12oh8o.31oh8o.14o2h4o2.33o2h4o2.17o4.37o4.2346",
+  "back-short": ".851o27.36oh27o.34oh29o.32oh31o.30oh33o.28oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.28oh33o.30oh31o.32oh29o.34oh27o.36o27.1874",
+  "hair-short": ".284o9.53o2h9o2.49o2h13o2.45o2h17o2.42oh21o.40oh23o.38oh25o.36oh6H7h14o.34oh29o.32oh5H6h20o.31oh31o.30oh4H5h24o.29oh33o.28oh4H3h28o.27oh35o.27oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh14o17h6o.25oh6o4ho3.16oh6o.25oh6o.3o.19oh6o.25oh5o.25oh5o.25oh5o.25oh5o.25oh5o.25oh5o.25oh5o.25oh5o.26o5.27o5.1997",
+  "back-mid-length": ".914o29.33o2h29o2.29o2h33o2.26oh37o.24oh39o.23oh39o.22oh41o.21oh41o.20oh43o.19oh43o.19oh43o.19oh43o.19oh43o.19oh43o.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.19oh36j6ho.20oh35j6o.21oh35j6o.22oh34j6o.22oh39o.24oh37o.26o2h33o2.29o2h29o2.33o29.1041",
+  "hair-mid-length": ".349o7.54o3h7o3.49o2h13o2.45o2h17o2.42oh21o.40oh23o.38oh5H7h13o.36oh27o.34oh4H6h19o.33oh29o.32oh3H5h23o.30oh33o.29oh3H3h27o.29oh33o.28oh35o.27oh35o.27oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh10o16h11o.25oh8o2.16o2h9o.25oh7o.20oh8o.25oh6o.22o2h6o.25oh6o.23oh6o.25oh5o.25oh5o.25oh5o.25oh5o.25oh4o.27oh4o.25oh4o.27oh4o.25oh3o.29oh3o.25oh3o.29oh3o.25oh3o.29oh3o.25oh2o.31oh2o.25oh2o.31oh2o.25oho.33oho.25oho.33oho.26o.35o.1293",
+  "back-curly": ".850o29.34oh29o.32oh31o.30oh33o.28oh35o.26oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.25oh37o.26oh35o.28oh33o.30oh31o.32oh29o.34o29.1809",
+  "hair-curly": ".96o5.51o5.2oh5o.49oh5o2h7o.47oh16o6.40oh9H4h10o.38oh2H4h19o.34o3h27o.32oh22H4h5o.30oh33o.28oh34o.27oh2H4h29o.26oh36o.26oh37o.25oh14H4h20o.24oh27j5h7o.23oh40o.23oh39o.22oh40o.21oh41o.21oh41o.21oh13oh2j5h3j5h11o.22oh13o2h7oh16o.23oh13o.oh5o.oh5o2h7o.25oh11o.3o5.3o5.2oh5o.27oh9o.20o5.29oh7o.56oh5o.58o5.2283",
+  "back-spiky": ".1104o33.30oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.29oj33o.30o33.1935",
+  "hair-spiky": ".97o.55o.6oho.53oho.4oh2o.6o.40o.5oh2o.3oh3o.4oho.38oho.3oh4o.oh4o.3oh2o.38oh2o.2oh4o2h6o3h4o.4o.31oh4o2h6oh6oh6o.2o2ho.30oh5oh8H4h9o2h3o.30oh32o.29oh33o.29oh5H6h22o.29oh34o.27oh5H4h26o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.28oh34o.28oh33o.29oh3o27h3o.29oh3o.25oh3o.29oh2o.27oh2o.29oh2o.27oh2o.29oho.29oho.30o.31o.2319",
+  "back-tied": ".25oh13o.48oh3H6h6o.47oh15o.46oh17o.45oh17o.45oh17o.45oh17o.46oh15o.47oh15o.48oh13o.50oh11o.52o2h7o2.55o7.47o27.36oh27o.34oh29o.32oh31o.30oh33o.28oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.27oh35o.28oh33o.30oh31o.32oh29o.34oh27o.36o27.1810",
+  "hair-tied": ".412o9.53o2h9o2.49o2h13o2.45o2h17o2.42oh5jh4jh4jh5o.40oh4H7jh5jh5o.38oh6jh5jh5jh6o.36oh3H6h4jh6jh6o.34oh7jh6jh6jh7o.33oh6jh7jh7jh6o.32oh7jh7jh7jh7o.31oh6jh8jh8jh6o.30oh7jh8jh8jh7o.29oh6jh9jh9jh6o.29oh6jh9jh9jh6o.28oh35o.27oh35o.27oh35o.27oh35o.27oh4o27h4o.27oh4o.25oh4o.28oh2o.27oh2o.29oh2o.27oh2o.29oho.29oho.29oho.29oho.30o.31o.2063"
+ },
+ "walk": {
+  "bun": {
+   "plain": [
+    ".4o7h3o.4oH2h8o.3oH2h9o.2oh10o2.3oh3sh2sh3o.4oh2s7ho.4ohsos4osho.4ohsos4osho.5os8So.5os8So.6os7o.8o7.7o2c7o.5oc9Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.5o2h8o.4oh10o.4oh7s3o.4oh7s3o.5o2h3s3os2o.5oh3s3os2o.5oh2s7o.5oh2s6o.7o2s6o.8o7.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.5o2h8o.4oh10o.4oh7s3o.4oh7s3o.5o2h3s3os2o.5oh3s3os2o.5oh2s7o.5oh2s6o.7o2s6o.8o7.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7h3o.4oH2h8o.3oH2h9o.2oh10o2.3oh3sh2sh3o.4oh2s7ho.4ohsos4osho.4ohsos4osho.5os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc4Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.5o2h8o.4oh10o.4oh7s3o.4oh7s3o.5o2h3s3os2o.5oh3s3os2o.5oh2s7o.5oh2s6o.7o2s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.5o2h8o.4oh10o.4oh7s3o.4oh7s3o.5o2h3s3os2o.5oh3s3os2o.5oh2s7o.5oh2s6o.7o2s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ]
+  },
+  "long": {
+   "plain": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7jo.4ohsos4osjo.4ohsos4osjo.4ohs8jo.4ohs8jo.4ohjs7jo.4ohj9o.4ohj9o.4ohj9o.4ohj9o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.5oh3j3o3.6oh3j3c3o.5oh3j3c3o.5oh3j3cC2o.6o2c2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.5oh3j3o3.6oh3j3c3o.5oh3j3c3o.5oh3j3cC2o.6o2c2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7jo.4ohsos4osjo.4ohsos4osjo.4ohs8jo.4ohs8jo.4ohjs7jo.4ohf7Fjo.4ohjf6j2o.4ohj2fFj5o.4ohj9o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.5ohf7Fo.5of8co.4oFh3j3c3o.5oh3j3cC2o.6o2c2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.5ohf7Fo.5of8co.4oFh3j3c3o.5oh3j3cC2o.6o2c2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ]
+  },
+  "bob": {
+   "plain": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.3ojh3sh2sh3jo.2ojh2s7hjo.2ojhsos4oshjo.2ojhsos4oshjo.2oj2s8Sjo.2oj2s8Sjo.2oj3s7j2o.3o12.5o2c7o.5oc9Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6o9.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6o9.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.3ojh3sh2sh3jo.2ojh2s7hjo.2ojhsos4oshjo.2ojhsos4oshjo.2oj2s8Sjo.2oj2s8Sjo.2oj3s7j2o.3o2f7Fo2.5o2f6co.5oc3fFc4Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ]
+  },
+  "braids": {
+   "plain": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.4ohsos4osho.4ohsos4osho2.2oh2s8Sj2o.oh2s8Sj2o.oh2os7oj2o.oh2o9j2o.oh2oc7oj2o.of2c8Cf2o.2oc7C3o2.3osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.4oh3s7o.4oh3s6o.5oh2os6o.5oh2o7.6oh2c7o.5of2c7o.6o2c5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.4oh3s7o.4oh3s6o.5oh2os6o.5oh2o7.6oh2c7o.5of2c7o.6o2c5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.4ohsos4osho.4ohsos4osho2.2oh2s8Sj2o.oh2s8Sj2o.oh2os7oj2o.oh2f7Foj2o.oh2of6coj2o.of2c2fFc4Cf2o.2oc7C3o2.3osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.4oh3s7o.4oh3s6o.5oh2os6o.5ohf7Fo.5of8co.4oFf2c7o.5o3c5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.4oh3s7o.4oh3s6o.5oh2os6o.5ohf7Fo.5of8co.4oFf2c7o.5o3c5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ]
+  },
+  "curls": {
+   "plain": [
+    ".4o7.6o3Hjh5o3.2oh2H2h3jh5o.oh13o.oh4sh2sh5o.oh3s7h3o.oh2sos4osh3o.2ohsos4osho2.4os8So.5os8So.6os7o.8o7.7o2c7o.5oc9Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.5oh2s7o.5oh2s6o.7o2s6o.8o7.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.5oh2s7o.5oh2s6o.7o2s6o.8o7.8oc7o.7oc7o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.6o3Hjh5o3.2oh2H2h3jh5o.oh13o.oh4sh2sh5o.oh3s7h3o.oh2sos4osh3o.2ohsos4osho2.4os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc4Co.4oc7C3o.4osc6C2so.4osoc5C2so.5o2c5C2co.6oc5C2co.7o8.8opo.opo.9opo.opo.5",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.5oh2s7o.5oh2s6o.7o2s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.7op2o.opo.9o2.2op2o.4",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.5oh2s7o.5oh2s6o.7o2s6o.6of7Fo.5of8co.4oFo2c7o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7oc5C2co.6oc5C2co.7o8.9op3o.11op4o.5"
+   ]
+  },
+  "short": {
+   "plain": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.8o7.7o2c7o.5oc7C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc2C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ]
+  },
+  "mid-length": {
+   "plain": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.3ojh3sh2sh3jo.2ojh2s7hjo.2ojhsos4oshjo.2ojhsos4oshjo.2ojhs8hjo.2ojhs8hjo.2ojhjs7hjo.3o12.5o2c7o.5oc7C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6o9.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6o9.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.8oH2h5o.6oH2h7o.4oh10o.3ojh3sh2sh3jo.2ojh2s7hjo.2ojhsos4oshjo.2ojhsos4oshjo.2ojhs8hjo.2ojhs8hjo.2ojhjs7hjo.3o2f7Fo2.5o2f6co.5oc3fFc2C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.8ohH2h4o.6oh8o.6oh8o.6oh5s3o.5oh6s3o.5oh4s3os2o.4oh4s3os2o.4oh3s7o.4oh3s6o.5oh3s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ]
+  },
+  "curly": {
+   "plain": [
+    ".4o7.6o3Hjh5o3.2oh2H2h3jh5o.oh13o.oh4sh2sh5o.2oh2s7ho2.4osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.8o7.7o2c7o.5oc7C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o7.6o3Hjh5o3.2oh2H2h3jh5o.oh13o.oh4sh2sh5o.2oh2s7ho2.4osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc2C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".4o7.7o2hH2h4o.5oh4jh4o.5oh9o.5oh6s3o.5oh6s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ]
+  },
+  "spiky": {
+   "plain": [
+    ".3oho3ho3.6ohHh7o.5oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.8o7.7o2c7o.5oc7C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".3oho3ho2.7oh8o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".3oho3ho2.7oh8o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".3oho3ho3.6ohHh7o.5oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc2C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".3oho3ho2.7oh8o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".3oho3ho2.7oh8o.6oh8o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ]
+  },
+  "tied": {
+   "plain": [
+    ".4o2h3o2.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.8o7.7o2c7o.5oc7C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".2o9.6oh3H2h4o.5oh9o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".2o9.6oh3H2h4o.5oh9o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.8os6o.8o7.8oc7o.7oc5C2o.7oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ],
+   "scarf": [
+    ".4o2h3o2.8oH2h5o.6oH2h7o.4oh10o.4oh3sh2sh3o.4oh2s7ho.5osos4osSo.5osos4osSo.5os8So.5os8So.6os7o.6of7Fo.6o2f6co.5oc3fFc2C3o.4oc7C3o.4osc6C2so.4osoc5C2so.5o2p7o.7op7o.8o7.9opo.opo.9opo.opo.5",
+    ".2o9.6oh3H2h4o.5oh9o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.8op2o.opo.9o2.2op2o.4",
+    ".2o9.6oh3H2h4o.5oh9o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
+   ]
+  }
+ },
+ "glasses": {
+  "portrait": ".1878o7.7o7.42o2.5o2.5o2.5o2.41o.w.5o.5o.w.5o.38o4w.6o7w.6o3.39o.7o.5o.7o.41o.7o.5o.7o.41o.7o.5o.7o.41o.7o.5o.7o.41o2.5o2.5o2.5o2.42o7.7o7.1621",
+  "walk": [
+   ".99l.le2l.l.8l.l.2l.l.8e3.2e3.213",
+   ".102e2l.l.13l.l.13e3.213",
+   ".102e2l.l.13l.l.13e3.213"
+  ]
+ }
+}

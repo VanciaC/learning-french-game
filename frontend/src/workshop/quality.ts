@@ -10,7 +10,7 @@ export type QualityLevel = {
 
 /** Du meilleur au moins bon : getQualityLevel prend le premier niveau atteint. */
 const LEVELS: QualityLevel[] = [
-  { min: 90, code: 'masterpiece', title: 'Chef-d’œuvre', comment: 'Du travail de grande couturière, tout le village va en parler !', clientLine: 'Je le porterai au mariage de ma sœur !' },
+  { min: 90, code: 'masterpiece', title: 'Chef-d’œuvre', comment: 'Du travail de haute couture, tout le village va en parler !', clientLine: 'Je le porterai au mariage de ma sœur !' },
   { min: 80, code: 'great', title: 'Superbe', comment: 'Très belle pièce, presque parfaite.', clientLine: 'C’est exactement ce que je cherchais !' },
   { min: 65, code: 'good', title: 'Joli travail', comment: 'Bien cousu, il fera plaisir à quelqu’un.', clientLine: 'Il est très joli, merci.' },
   { min: 50, code: 'wearable', title: 'Portable', comment: 'Il a quelques défauts, mais il tient.', clientLine: 'Ça fera l’affaire.' },

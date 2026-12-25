@@ -65,10 +65,10 @@ function mockApi(items: object[] = [RUG, SCISSORS]) {
 }
 
 function renderWorkshop(coins: number, updateCoins = vi.fn()) {
-  const user = { id: 1, email: 'joueuse@example.com', coins }
+  const user = { id: 1, email: 'joueuse@example.com', coins, hero: null }
 
   render(
-    <AuthContext value={{ user, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
+    <AuthContext value={{ user, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins, updateHero: vi.fn() }}>
       <MemoryRouter>
         <WorkshopPage />
       </MemoryRouter>

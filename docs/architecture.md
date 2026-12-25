@@ -98,6 +98,7 @@ Une différence compte plus que les autres. Avec Eloquent, l'objet s'enregistre 
 
 ```mermaid
 erDiagram
+    USER |o--o| HERO : "incarne"
     COURSE ||--o{ ACTIVITY : "contient"
     ACTIVITY ||--o{ QUEST : "regroupe"
     USER ||--o{ ENROLLMENT : "suit"
@@ -223,6 +224,7 @@ erDiagram
 
 En mots :
 
+- un **personnage** (`Hero`) appartient à un compte. Un compte neuf n'en a pas encore ;
 - un **parcours** (`Course`) est une langue, un niveau et un examen : `fr-c1` pour le DALF C1 ;
 - il contient des **activités** (`Activity`), chacune dans un lieu différent ;
 - une activité regroupe des **quêtes** (`Quest`) ;
@@ -447,6 +449,12 @@ access_control:
 Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf trois adresses. Une nouvelle route est protégée sans rien ajouter.
 
 Côté React, `RequireAuth` renvoie les visiteuses vers la page de connexion. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
+
+### Un compte sans personnage
+
+`RequireAuth` pose une deuxième question : ce compte a-t-il un personnage ? `GET /api/me` répond avec `hero`, ou `null`. Sans personnage, on voit `WelcomePage`, quelle que soit l'adresse : Lucette accueille la joueuse, et `POST /api/me/hero` enregistre ses réponses. `updateHero` met ensuite le compte à jour, et le village s'affiche, sans changer de page.
+
+Les anciens comptes n'ont pas de personnage non plus : ils passent aussi par Lucette, une seule fois.
 
 ### Après un rechargement
 
