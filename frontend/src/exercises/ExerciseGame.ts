@@ -6,7 +6,7 @@ export type SceneProps = {
   exercises: SeriesExercise[]
   /** La phrase affichée, ou null avant le début et après la fin. */
   current: SeriesExercise | null
-  /** Le texte à lire, dans les lieux où il y en a un. */
+  /** Le texte sur lequel porte la question, s'il y en a un. Il reste affiché après la dernière. */
   document: SeriesDocument | null
 }
 
@@ -27,5 +27,9 @@ export type ExerciseGame = {
   comments: { perfect: string; good: string; hard: string }
   /** La phrase est dite par quelqu'un : on l'affiche dans une bulle. */
   isSpoken: boolean
+  /** Le lieu ne propose que des questions déjà vues : elles y sont payées en entier. */
+  isReview?: boolean
+  /** Ce que dit l'hôte quand il n'a aucun exercice à donner. */
+  nothingToDo?: string
   Scene: ComponentType<SceneProps>
 }

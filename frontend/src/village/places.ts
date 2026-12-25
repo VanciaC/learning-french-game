@@ -26,7 +26,7 @@ export const PLACES: Place[] = [
   { id: 'radio', name: 'Radio du village', text: 'Ici, on écoute des émissions et on note l’essentiel.', path: '/radio', door: { x: 448, y: HIGH_STREET }, area: { x: 404, y: 86, width: 62, height: 67 } },
   { id: 'academy', name: 'L’académie', text: 'Ici, on passe des examens blancs.', door: { x: 542, y: HIGH_STREET }, area: { x: 492, y: 34, width: 100, height: 119 } },
   { id: 'mill', name: 'Moulin à idées', text: 'Ici, on fait tourner ses arguments pour écrire un essai.', path: '/moulin', door: { x: 655, y: HIGH_STREET }, area: { x: 625, y: 66, width: 60, height: 87 } },
-  { id: 'field', name: 'Champ des révisions', text: 'Ce que tu as raté repousse ici.', door: { x: 60, y: LOW_STREET }, area: { x: 12, y: 206, width: 96, height: 58 } },
+  { id: 'field', name: 'Champ des révisions', text: 'Ce que tu as raté repousse ici.', path: '/champ', door: { x: 60, y: LOW_STREET }, area: { x: 12, y: 206, width: 96, height: 58 } },
   { id: 'market', name: 'Marché aux mots', text: 'Ici, on remplit son panier de vocabulaire.', path: '/marche', door: { x: 178, y: LOW_STREET }, area: { x: 136, y: 206, width: 95, height: 61 } },
   { id: 'cafe', name: 'Café des expressions', text: 'Ici, on écoute parler les habitués.', path: '/cafe', door: { x: 324, y: LOW_STREET }, area: { x: 306, y: 196, width: 76, height: 69 } },
   { id: 'gazette', name: 'La gazette', text: 'Ici, la rédaction écrit des synthèses.', path: '/gazette', door: { x: 456, y: LOW_STREET }, area: { x: 412, y: 196, width: 88, height: 69 } },

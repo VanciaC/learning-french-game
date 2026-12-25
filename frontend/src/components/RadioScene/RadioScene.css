@@ -50,64 +50,6 @@
   background-position-x: 100%;
 }
 
-.radio-show {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 14px 20px 18px;
-  border: 3px solid var(--ink);
-  background: var(--cream);
-  box-shadow: 6px 6px 0 rgb(58 42 46 / 35%);
-}
-
-.radio-show h3 {
-  margin: 0 0 12px;
-  font-size: 28px;
-  font-weight: 400;
-}
-
-.radio-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.radio-buttons .main-button {
-  flex: 1 1 160px;
-}
-
-.radio-buttons .radio-slow {
-  background: var(--teal);
-}
-
-.radio-read {
-  margin-top: 14px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.radio-transcript {
-  margin: 16px 0 0;
-  font-size: 21px;
-  line-height: 1.35;
-}
-
-.radio-transcript div + div {
-  margin-top: 10px;
-}
-
-.radio-transcript dt {
-  color: var(--teal);
-}
-
-.radio-transcript dd {
-  margin: 0;
-}
-
 @keyframes reel-turn {
   to { background-position-x: 100%; }
 }

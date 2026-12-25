@@ -1,3 +1,5 @@
+import type { PlaceId } from '../village/places'
+
 export type SeriesExercise = {
   id: number
   theme: string
@@ -9,6 +11,9 @@ export type SeriesExercise = {
   solution: string | null
   explanation: string | null
   source: string | null
+  /** Le lieu d'où vient l'exercice. Au champ et à l'académie, une série en mélange plusieurs. */
+  place: PlaceId
+  document: SeriesDocument | null
 }
 
 export type SeriesDocument = {
@@ -22,7 +27,6 @@ export type Series = {
   finished: boolean
   coinsEarned: number | null
   exercises: SeriesExercise[]
-  document: SeriesDocument | null
 }
 
 export type SeriesProgress = {

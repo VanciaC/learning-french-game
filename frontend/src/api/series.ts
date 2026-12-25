@@ -9,8 +9,11 @@ export async function fetchSeries(questId: number): Promise<SeriesProgress> {
   return res.json()
 }
 
-export async function startSeries(questId: number): Promise<StartedSeries> {
+/** Rend null si le lieu n'a rien à proposer à la joueuse. */
+export async function startSeries(questId: number): Promise<StartedSeries | null> {
   const res = await authFetch(`/api/quests/${questId}/series`, 'POST')
+
+  if (res.status === 404) return null
 
   if (!res.ok) throw new Error('Impossible de commencer la série')
 

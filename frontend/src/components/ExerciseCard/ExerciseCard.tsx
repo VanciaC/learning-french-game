@@ -1,5 +1,6 @@
 import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
+import { getPlace } from '../../village/places'
 import Explanation from '../Explanation/Explanation'
 import './ExerciseCard.css'
 
@@ -8,6 +9,8 @@ type ExerciseCardProps = {
   position: number
   total: number
   isSpoken: boolean
+  /** La série mélange plusieurs lieux : on dit d'où vient la question. */
+  showsPlace: boolean
   busy: boolean
   onAnswer: (choice: string) => void
   onNext: () => void
@@ -20,13 +23,16 @@ function getChoiceClass(exercise: SeriesExercise, choice: string): string {
   return 'choice'
 }
 
-function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onNext }: ExerciseCardProps) {
+function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onNext }: ExerciseCardProps) {
   const isAnswered = exercise.answer !== null
   const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
 
   return (
     <section className="exercise">
-      <p className="exercise-position">Question {position} sur {total}</p>
+      <p className="exercise-position">
+        Question {position} sur {total}
+        {showsPlace && ` · ${getPlace(exercise.place).name}`}
+      </p>
 
       <p className={isSpoken ? 'exercise-sentence exercise-spoken' : 'exercise-sentence'}>
         {before}

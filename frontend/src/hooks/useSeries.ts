@@ -13,6 +13,7 @@ export function useSeries(placeId: PlaceId, onCoinsChange: (coins: number) => vo
   const [correctedId, setCorrectedId] = useState<number | null>(null)
   /** Vrai si on a répondu depuis l'ouverture de la page : on ne refête pas une série déjà finie en revenant. */
   const [hasPlayed, setHasPlayed] = useState(false)
+  const [hasNothingToDo, setHasNothingToDo] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -45,7 +46,12 @@ export function useSeries(placeId: PlaceId, onCoinsChange: (coins: number) => vo
   function start() {
     if (!quest) return
 
-    return run(async () => setProgress(await startSeries(quest.id)))
+    return run(async () => {
+      const started = await startSeries(quest.id)
+
+      setHasNothingToDo(started === null)
+      if (started) setProgress(started)
+    })
   }
 
   function answer(exerciseId: number, choice: string) {
@@ -65,5 +71,17 @@ export function useSeries(placeId: PlaceId, onCoinsChange: (coins: number) => vo
     series?.exercises.find((exercise) => exercise.answer === null) ??
     null
 
-  return { quest, series, paidReviewsLeft, hasPlayed, current, error, busy, start, answer, next: () => setCorrectedId(null) }
+  return {
+    quest,
+    series,
+    paidReviewsLeft,
+    hasPlayed,
+    hasNothingToDo,
+    current,
+    error,
+    busy,
+    start,
+    answer,
+    next: () => setCorrectedId(null),
+  }
 }
