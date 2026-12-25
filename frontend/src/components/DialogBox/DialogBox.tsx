@@ -9,12 +9,10 @@ type DialogBoxProps = {
   place: Place
   quest?: Quest
   error: string | null
-  completing: boolean
   arrived: boolean
-  onComplete: (questId: number) => void
 }
 
-function DialogBox({ place, quest, error, completing, arrived, onComplete }: DialogBoxProps) {
+function DialogBox({ place, quest, error, arrived }: DialogBoxProps) {
   return (
     <section className="dialog-box" aria-live="polite">
       <img className="dialog-portrait" src={portrait} alt="" />
@@ -30,11 +28,6 @@ function DialogBox({ place, quest, error, completing, arrived, onComplete }: Dia
         <div className="dialog-actions">
           <Coins amount={quest.rewardCoins} />
           {quest.completed && <p>✓ Terminée</p>}
-          {!quest.completed && !quest.hasExercises && (
-            <button type="button" className="main-button" disabled={completing} onClick={() => onComplete(quest.id)}>
-              Terminer la quête
-            </button>
-          )}
         </div>
       )}
 

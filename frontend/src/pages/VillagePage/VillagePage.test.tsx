@@ -1,8 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, type InitialEntry } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
-import { AuthContext } from '../../auth/AuthContext'
 import VillagePage from './VillagePage'
 
 const QUEST = {
@@ -13,7 +12,6 @@ const QUEST = {
   place: 'gazette',
   rewardCoins: 150,
   completed: false,
-  hasExercises: false,
 }
 
 afterEach(() => {
@@ -22,21 +20,14 @@ afterEach(() => {
 })
 
 function mockApi() {
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
-    const isComplete = String(url).endsWith('/complete')
-    return new Response(JSON.stringify(isComplete ? { coinsEarned: 150, coins: 170 } : [QUEST]))
-  })
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify([QUEST])))
 }
 
-function renderVillage(updateCoins = vi.fn()) {
+function renderVillage(entry: InitialEntry = '/') {
   render(
-    <AuthContext
-      value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}
-    >
-      <MemoryRouter>
-        <VillagePage />
-      </MemoryRouter>
-    </AuthContext>,
+    <MemoryRouter initialEntries={[entry]}>
+      <VillagePage />
+    </MemoryRouter>,
   )
 }
 
@@ -57,20 +48,7 @@ it('présente un lieu sans quête', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Moulin à idées' }))
 
   expect(screen.getByRole('heading', { name: 'Moulin à idées' })).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Terminer la quête' })).not.toBeInTheDocument()
   await screen.findByRole('button', { name: 'La gazette, quête du jour' })
-})
-
-it('termine une quête et transmet le nouveau solde', async () => {
-  mockApi()
-  const updateCoins = vi.fn()
-  renderVillage(updateCoins)
-
-  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, quête du jour' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Terminer la quête' }))
-
-  expect(await screen.findByText('✓ Terminée')).toBeInTheDocument()
-  expect(updateCoins).toHaveBeenCalledWith(170)
 })
 
 it('affiche un message si l’API ne répond pas', async () => {
@@ -94,28 +72,19 @@ it('ouvre la mercerie quand l’héroïne arrive devant la porte', async () => {
 
 it('ressort devant le lieu que l’héroïne vient de quitter', async () => {
   mockApi()
-  render(
-    <AuthContext
-      value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}
-    >
-      <MemoryRouter initialEntries={[{ pathname: '/', state: { from: 'shop' } }]}>
-        <VillagePage />
-      </MemoryRouter>
-    </AuthContext>,
-  )
+  renderVillage({ pathname: '/', state: { from: 'shop' } })
 
   expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/mercerie')
   await screen.findByRole('button', { name: 'La gazette, quête du jour' })
 })
 
-it('fait entrer sur le pont au lieu de terminer la quête d’un clic', async () => {
+it('fait entrer sur le pont pour jouer sa quête', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    new Response(JSON.stringify([{ ...QUEST, title: 'Les connecteurs', place: 'bridge', hasExercises: true }])),
+    new Response(JSON.stringify([{ ...QUEST, title: 'Les connecteurs', place: 'bridge' }])),
   )
   renderVillage()
 
   expect(await screen.findByRole('heading', { name: 'Les connecteurs' })).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Terminer la quête' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/pont')
 })

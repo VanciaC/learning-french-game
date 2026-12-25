@@ -1,0 +1,46 @@
+.stage-scene {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  background: url('../../assets/stage/scene.png') 0 0 / 100% 100%;
+  box-shadow: 0 0 0 3px var(--ink);
+  image-rendering: pixelated;
+}
+
+/* Une colonne de l'image par personne, une ligne par attitude. */
+.spectator {
+  position: absolute;
+  bottom: 0.8%;
+  left: calc(6.9% + var(--seat) * 15%);
+  width: 12.5%;
+  aspect-ratio: 40 / 56;
+  background: url('../../assets/stage/audience.png') calc(var(--seat) * 20%) 0 / 600% 300%;
+}
+
+.spectator-clapping {
+  background-position-y: 50%;
+  animation: spectator-cheer 0.5s steps(2, jump-none) 4;
+}
+
+.spectator-asleep {
+  background-position-y: 100%;
+}
+
+@keyframes spectator-cheer {
+  to { transform: translateY(-5%); }
+}
+
+@media (max-width: 860px) {
+  .stage-scene {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spectator-clapping {
+    animation: none;
+  }
+}

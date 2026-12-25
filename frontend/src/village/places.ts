@@ -30,7 +30,7 @@ export const PLACES: Place[] = [
   { id: 'market', name: 'Marché aux mots', text: 'Ici, on remplit son panier de vocabulaire.', path: '/marche', door: { x: 178, y: LOW_STREET }, area: { x: 136, y: 206, width: 95, height: 61 } },
   { id: 'cafe', name: 'Café des expressions', text: 'Ici, on écoute parler les habitués.', path: '/cafe', door: { x: 324, y: LOW_STREET }, area: { x: 306, y: 196, width: 76, height: 69 } },
   { id: 'gazette', name: 'La gazette', text: 'Ici, la rédaction écrit des synthèses.', path: '/gazette', door: { x: 456, y: LOW_STREET }, area: { x: 412, y: 196, width: 88, height: 69 } },
-  { id: 'stage', name: 'L’estrade', text: 'Ici, on prépare ses exposés.', door: { x: 590, y: LOW_STREET }, area: { x: 548, y: 191, width: 84, height: 76 } },
+  { id: 'stage', name: 'L’estrade', text: 'Ici, on prépare ses exposés.', path: '/estrade', door: { x: 590, y: LOW_STREET }, area: { x: 548, y: 191, width: 84, height: 76 } },
 ]
 
 export function getPlace(id: PlaceId): Place {
