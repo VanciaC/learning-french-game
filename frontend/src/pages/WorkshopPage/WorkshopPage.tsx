@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import FurnitureList from '../../components/FurnitureList/FurnitureList'
 import GarmentRack from '../../components/GarmentRack/GarmentRack'
 import GarmentsPanel from '../../components/GarmentsPanel/GarmentsPanel'
+import ProgressPanel from '../../components/ProgressPanel/ProgressPanel'
+import ProgressWall from '../../components/ProgressWall/ProgressWall'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import SewingPanel from '../../components/SewingPanel/SewingPanel'
 import SewingScene from '../../components/SewingScene/SewingScene'
@@ -13,7 +15,9 @@ import WorkshopRoom from '../../components/WorkshopRoom/WorkshopRoom'
 import { useDay } from '../../hooks/useDay'
 import { useGarments } from '../../hooks/useGarments'
 import { useMaterials } from '../../hooks/useMaterials'
+import { useProgress } from '../../hooks/useProgress'
 import { useWorkshop } from '../../hooks/useWorkshop'
+import { FIRST_CHAPTER, type Chapter } from '../../progress/chapters'
 import type { Garment } from '../../types/Sewing'
 import { CORNERS, getLinkedCorner, type Corner } from '../../workshop/corners'
 import { FREE_WALLPAPERS } from '../../workshop/wallpapers'
@@ -43,10 +47,20 @@ function WorkshopPage() {
   const garments = useGarments(updateCoins)
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
+  const progress = useProgress()
+  const [chapter, setChapter] = useState(FIRST_CHAPTER)
+  const wallRef = useRef<HTMLDivElement>(null)
+
   /** Coudre utilise des matières : on relit le stock en quittant la couture. */
   function openCorner(next: Corner) {
     setCorner(next)
     if (corner === 'sewing') storage.reload()
+  }
+
+  /** Sur un téléphone, le mur est au-dessus des catégories : on remonte pour le voir. */
+  function openChapter(next: Chapter) {
+    setChapter(next)
+    wallRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }
 
   const coins = user?.coins ?? 0
@@ -54,6 +68,8 @@ function WorkshopPage() {
   const isStorage = corner === 'storage'
   const isDecor = corner === 'decor'
   const isGarments = corner === 'garments'
+  const isProgress = corner === 'progress'
+  const isRoom = !isSewing && !isGarments && !isProgress
   const creations = garments.workbench?.creations ?? []
   const started = creations.filter(({ currentStep }) => currentStep !== null).length
   const ownedWallpapers = [
@@ -78,7 +94,8 @@ function WorkshopPage() {
               onSelect={setSelectedId}
             />
           )}
-          {!isSewing && !isGarments && (
+          {isProgress && <ProgressWall ref={wallRef} chapter={chapter} themes={progress.themes ?? []} />}
+          {isRoom && (
             <WorkshopRoom
               items={items}
               materials={storage.store?.materials ?? []}
@@ -118,7 +135,11 @@ function WorkshopPage() {
         />
       )}
       {isStorage && <StoragePanel storage={storage} />}
-      {!isSewing && !isGarments && !isStorage && (
+      {isProgress && progress.error && <p role="alert">{progress.error}</p>}
+      {isProgress && progress.themes && (
+        <ProgressPanel themes={progress.themes} chapter={chapter} isNight={isNight} onSelect={openChapter} />
+      )}
+      {isRoom && !isStorage && (
         <>
           {error && <p role="alert">{error}</p>}
           {isDecor && (

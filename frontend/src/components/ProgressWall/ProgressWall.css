@@ -1,0 +1,181 @@
+.progress-wall {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  --wall-width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  width: var(--wall-width);
+  aspect-ratio: 320 / 270;
+  padding: 5.5% 2.5% 16%;
+  box-shadow: 0 0 0 3px var(--ink);
+  background: url('../../assets/progress/wall.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  /* La barre du haut reste fixe : sans cette marge, elle cacherait le titre. */
+  scroll-margin-top: 92px;
+}
+
+/* La nuit, le mur s'assombrit, mais pas ce qu'on doit lire. */
+.progress-quilt {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #f3dfb4;
+  box-shadow: 0 0 0 3px var(--ink), 0 8px 0 3px rgb(58 42 46 / 0.28);
+}
+
+.progress-quilt header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 14px 8px;
+  background: var(--cloth-dark);
+  color: var(--cream);
+}
+
+.progress-quilt h3 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.progress-quilt ul {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, 1fr);
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.patch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px;
+}
+
+.patch > span {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 3px 8px 6px;
+  text-align: center;
+  line-height: 1;
+}
+
+.patch strong {
+  display: block;
+  font-weight: 400;
+  font-size: 23px;
+}
+
+.patch small {
+  font-size: 19px;
+}
+
+.patch-known {
+  outline: 2px dashed var(--cream);
+  outline-offset: -9px;
+  background: var(--cloth);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.patch-weak {
+  background: repeating-linear-gradient(45deg, var(--cloth) 0 6px, var(--paper) 6px 15px);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.patch-known > span,
+.patch-weak > span {
+  background: var(--cream);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.patch-new {
+  outline: 3px dashed #b99a68;
+  outline-offset: -3px;
+  background: #fdf4dc;
+  color: #6b4a35;
+}
+
+@media (max-width: 1100px) {
+  /* Le mur grandit si toutes les pièces ne tiennent pas. */
+  .progress-wall {
+    aspect-ratio: auto;
+    min-height: calc(var(--wall-width) * 270 / 320);
+  }
+
+  .progress-quilt ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .patch {
+    padding: 4px;
+  }
+
+  .patch strong {
+    font-size: 19px;
+  }
+
+  .patch small {
+    font-size: 17px;
+  }
+}
+
+/* Sur un téléphone, le mur s'allonge avec le nombre de pièces. */
+@media (max-width: 860px) {
+  .progress-wall {
+    width: 100%;
+    min-height: 330px;
+    padding: 20px 9px 34px;
+    background-size: 100% 100%;
+  }
+
+  .progress-quilt {
+    padding: 9px;
+  }
+
+  .progress-quilt h3 {
+    font-size: 28px;
+  }
+
+  .progress-quilt header p {
+    font-size: 21px;
+  }
+
+  .progress-quilt ul {
+    grid-auto-rows: minmax(74px, 1fr);
+    gap: 5px;
+  }
+
+  .patch > span {
+    padding: 2px 5px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-quilt ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(58px, 1fr);
+  }
+}
+
+@media (min-width: 1500px) {
+  .patch strong {
+    font-size: 30px;
+  }
+
+  .patch small {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,156 @@
+.progress-panel {
+  --cloth: var(--teal);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.progress-panel strong {
+  font-weight: 400;
+  color: var(--brick-dark);
+}
+
+.progress-panel h3 {
+  margin: 0 0 3px;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--brick-dark);
+}
+
+.progress-bar {
+  display: flex;
+  height: 9px;
+  border: 2px solid var(--ink);
+  background: #fdf4dc;
+}
+
+.progress-total .progress-bar {
+  height: 18px;
+  margin: 6px 0 7px;
+  border-width: 3px;
+}
+
+.progress-known,
+.legend-known::before {
+  background: var(--cloth);
+}
+
+.progress-weak,
+.legend-weak::before {
+  background: repeating-linear-gradient(45deg, var(--cloth) 0 3px, var(--paper) 3px 7px);
+}
+
+.progress-total ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+}
+
+.progress-total li::before {
+  content: '';
+  box-sizing: border-box;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border: 2px solid var(--ink);
+  vertical-align: -2px;
+}
+
+.progress-total .legend-new::before {
+  border: 2px dashed #b99a68;
+  background: #fdf4dc;
+}
+
+.chapter-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.chapter-card {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 8px;
+  min-width: 0;
+  padding: 5px 7px 8px;
+  border: 3px solid var(--paper-edge);
+  background: #fdf4dc;
+  text-align: left;
+  line-height: 1;
+}
+
+.chapter-card:hover {
+  border-color: var(--wood);
+}
+
+.chapter-card[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--gold);
+}
+
+.chapter-name {
+  grid-column: 1 / -1;
+  font-size: 21px;
+}
+
+.chapter-card img {
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 0 3px var(--cloth);
+  image-rendering: pixelated;
+}
+
+.chapter-count {
+  font-size: 19px;
+  color: #6b4a35;
+}
+
+.chapter-count .progress-bar {
+  margin-top: 3px;
+}
+
+.progress-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 8px 10px;
+  line-height: 1.05;
+  border: 3px solid var(--paper-edge);
+  background: #fdf4dc;
+}
+
+.progress-next p {
+  flex: 1 1 190px;
+}
+
+.progress-next small {
+  display: block;
+  font-size: 19px;
+  color: #6b4a35;
+}
+
+.progress-next .main-button {
+  flex: none;
+  min-height: 48px;
+  padding: 2px 14px 6px;
+  font-size: 24px;
+  text-align: center;
+  line-height: 1;
+}
+
+@media (max-width: 1100px) and (min-width: 861px), (max-width: 480px) {
+  .chapter-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter-name {
+    font-size: 18px;
+  }
+}

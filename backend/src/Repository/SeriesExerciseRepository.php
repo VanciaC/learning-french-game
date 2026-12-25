@@ -39,11 +39,12 @@ class SeriesExerciseRepository extends ServiceEntityRepository
      * Les réponses données dans tous les lieux du parcours, de la plus ancienne à la plus récente.
      * Sans les essais : une page entière se réécrit à l'académie, pas entre deux questions de révision.
      *
-     * @return list<array{exerciseId: int, theme: string, correct: bool}>
+     * @return list<array{exerciseId: int, theme: string, correct: bool, place: Place}>
      */
     public function findCourseAnswers(User $user, Course $course): array
     {
         return $this->createAnswersQuery($user)
+            ->addSelect('a.place')
             ->innerJoin('e.quest', 'q')
             ->innerJoin('q.activity', 'a')
             ->andWhere('a.course = :course')
