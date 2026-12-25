@@ -1,4 +1,5 @@
 import gaspard from '../assets/hosts/gaspard.png'
+import gaspardNight from '../assets/hosts/gaspard-night.png'
 import FieldScene from '../components/FieldScene/FieldScene'
 import { LESSONS_PATH } from '../lessons/lessons'
 import type { ExerciseGame } from './ExerciseGame'
@@ -6,7 +7,7 @@ import type { ExerciseGame } from './ExerciseGame'
 export const FIELD: ExerciseGame = {
   placeId: 'field',
   title: 'Champ des révisions',
-  host: { name: 'Gaspard', job: 'jardinier', portrait: gaspard },
+  host: { name: 'Gaspard', job: 'jardinier', portrait: gaspard, nightPortrait: gaspardNight },
   story:
     'Le vent emporte tout, au village, même les erreurs. Elles se posent dans mon champ, et elles prennent racine ! Ne fais pas cette tête, {name} : une erreur, c’est une graine. Si on ne s’en occupe pas, ça donne de la mauvaise herbe. Mais si tu la reprends à temps, regarde un peu ce que ça donne.',
   rules: [

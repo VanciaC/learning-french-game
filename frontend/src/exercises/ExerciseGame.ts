@@ -15,6 +15,8 @@ export type Host = {
   name: string
   job: string
   portrait: string
+  /** Le même, une fois la nuit tombée : à la lanterne, à la bougie, en bonnet de nuit… */
+  nightPortrait: string
 }
 
 /** Après les séries payées du jour, le lieu ferme. La nuit, il rouvre pour s'entraîner, sans gagner de sous. */
@@ -25,6 +27,11 @@ export type Night = {
   action: string
   /** Son accueil, une fois à l'intérieur. */
   story: string
+}
+
+/** Le visage de l'habitant, selon l'heure du village. */
+export function getPortrait({ portrait, nightPortrait }: Host, isNight: boolean): string {
+  return isNight ? nightPortrait : portrait
 }
 
 /** La nuit, on s'entraîne sans gagner de sous. L'examen du jour, lui, reste un vrai examen. */

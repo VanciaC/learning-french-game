@@ -1859,6 +1859,14 @@ Si `onSubmit` échoue, le cadre affiche le message de l'erreur. La page n'a donc
 
 Avec `prefers-reduced-motion`, le texte s'affiche d'un coup. Les tests utilisent ce réglage, donc ils n'attendent pas.
 
+### Un portrait de nuit pour chacun
+
+La nuit, chaque habitant fait ce que son texte raconte : Basile tient sa lanterne, Marius range ses verres, Colette lit à la bougie, Hortense a allumé ses chandeliers, et Firmin est en bonnet de nuit. La lumière du portrait vient de cet objet.
+
+`Host` demande donc deux images, `portrait` et `nightPortrait`. **L'intérêt de rendre la seconde obligatoire** : si on ajoute un habitant sans son portrait de nuit, TypeScript refuse de compiler. L'oubli se voit tout de suite, et pas un soir dans le jeu. `Speech` reçoit `isNight` et choisit. Avant, Lucette avait deux objets, `GUIDE` et `SLEEPY_GUIDE` : il n'en faut plus qu'un.
+
+Le personnage du compte est dessiné à partir de ses choix, sur un fond transparent. La nuit, seul ce fond change : `.speech-night` met son atelier éclairé derrière lui, avec une simple image de fond en CSS. Les portraits des habitants, eux, sont opaques et la cachent.
+
 ### Un personnage à soi
 
 À la première visite, Lucette accueille la joueuse, lui demande son prénom, puis à quoi elle ressemble. L'apparence se change ensuite dans les réglages. Le genre, non : il se choisit une seule fois.

@@ -1,11 +1,12 @@
 import odette from '../assets/hosts/odette.png'
+import odetteNight from '../assets/hosts/odette-night.png'
 import MarketScene from '../components/MarketScene/MarketScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const MARKET: ExerciseGame = {
   placeId: 'market',
   title: 'Marché aux mots',
-  host: { name: 'Odette', job: 'marchande de mots', portrait: odette },
+  host: { name: 'Odette', job: 'marchande de mots', portrait: odette, nightPortrait: odetteNight },
   story:
     'Ah, tu tombes bien, {name} ! Un coup de vent a mélangé toutes mes ardoises, et je ne retrouve plus mes mots. Ici, on vient chercher le mot juste comme on vient chercher ses pommes. Tu veux bien servir mes clients pendant que je range ?',
   rules: [

@@ -155,5 +155,6 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Habitants qui appellent la joueuse par son prénom, avec le bon accord
 - [x] Carte : une étiquette par lieu, avec les séries qui restent
 - [x] Page d'accueil « De fil en mots », de jour ou de nuit, et inscription avec confirmation du mot de passe
+- [x] Un portrait de nuit pour chaque habitant, selon son lieu
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement

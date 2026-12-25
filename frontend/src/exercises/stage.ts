@@ -1,4 +1,5 @@
 import seraphine from '../assets/hosts/seraphine.png'
+import seraphineNight from '../assets/hosts/seraphine-night.png'
 import SpeakAloud from '../components/SpeakAloud/SpeakAloud'
 import StageScene from '../components/StageScene/StageScene'
 import type { ExerciseGame } from './ExerciseGame'
@@ -6,7 +7,7 @@ import type { ExerciseGame } from './ExerciseGame'
 export const STAGE: ExerciseGame = {
   placeId: 'stage',
   title: 'L’estrade',
-  host: { name: 'Séraphine', job: 'souffleuse', portrait: seraphine },
+  host: { name: 'Séraphine', job: 'souffleuse', portrait: seraphine, nightPortrait: seraphineNight },
   story:
     'Chut, {name} ! Je vis sous la scène depuis quarante ans, et je souffle leur texte à ceux qui l’oublient. Ce soir, c’est toi qui montes. Le public est gentil, mais il s’endort vite si on parle mal. Trouve la bonne formule, et tu verras les mains se lever. En cas de trou, je suis là !',
   rules: [

@@ -8,7 +8,7 @@ import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
 import Speech from '../../components/Speech/Speech'
-import { isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
+import { getPortrait, isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
 import { useMusic } from '../../sound/SoundContext'
 import './ExercisePage.css'
@@ -73,18 +73,18 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
       isNight={isNight}
       room={<Scene key={series?.id} exercises={exercises} current={shown} document={(shown ?? exercises[0])?.document ?? null} />}
       help={isPlaying && (
-        <InfoBubble title="Comment jouer" label="Comment jouer" portrait={host.portrait}>
+        <InfoBubble title="Comment jouer" label="Comment jouer" portrait={getPortrait(host, isNight)}>
           {rules}
         </InfoBubble>
       )}
     >
       {error && <p role="alert">{error}</p>}
 
-      {hasNothingToDo && <Speech {...host} text={game.nothingToDo ?? 'Je n’ai pas encore d’exercice pour toi. Repasse bientôt !'} />}
+      {hasNothingToDo && <Speech {...host} isNight={isNight} text={game.nothingToDo ?? 'Je n’ai pas encore d’exercice pour toi. Repasse bientôt !'} />}
 
       {quest && isAtWelcome && !hasNothingToDo && (
         <>
-          <Speech {...host} text={getStory()} />
+          <Speech {...host} isNight={isNight} text={getStory()} />
           {!isFree && <DailyTickets left={paidSeriesLeft} total={quest.paidSeriesPerDay} />}
           {isClosed && !game.isExam && <NightNotice day={day} />}
           {!isClosed && (

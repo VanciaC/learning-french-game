@@ -4,6 +4,7 @@ import DialogBox from '../../components/DialogBox/DialogBox'
 import InfoBubble from '../../components/InfoBubble/InfoBubble'
 import TutorialNotice from '../../components/TutorialNotice/TutorialNotice'
 import VillageMap from '../../components/VillageMap/VillageMap'
+import { getPortrait } from '../../exercises/ExerciseGame'
 import { useDay } from '../../hooks/useDay'
 import { useQuests } from '../../hooks/useQuests'
 import { useTutorial } from '../../hooks/useTutorial'
@@ -57,7 +58,7 @@ function VillagePage() {
         {step && (
           <TutorialNotice step={step} isThere={step.placeId === selectedId} onGo={() => handleSelect(step.placeId)} />
         )}
-        <InfoBubble title="Comment marche le village" portrait={GUIDE.portrait}>
+        <InfoBubble title="Comment marche le village" portrait={getPortrait(GUIDE, isNight)}>
           <p>
             Besoin d’un rappel, <strong className="hero-name">{hero.name}</strong>&nbsp;? Ici, les sous se gagnent en français. Chaque lieu a son jeu et son habitant, et tous préparent au DALF C1.
           </p>

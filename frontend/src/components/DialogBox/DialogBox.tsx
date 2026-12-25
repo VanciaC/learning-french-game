@@ -5,7 +5,6 @@ import { useHero } from '../../hero/HeroContext'
 import type { Day } from '../../types/Day'
 import type { Quest } from '../../types/Quest'
 import { useSound } from '../../sound/SoundContext'
-import { SLEEPY_GUIDE } from '../../tutorial/guide'
 import { getHost } from '../../village/hosts'
 import { SHOP_ASLEEP, type Place } from '../../village/places'
 import Coins from '../Coins/Coins'
@@ -53,8 +52,7 @@ function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
   const isFree = game !== undefined && isTraining(game, isNight)
   const isClosed = !isFree && quest?.paidSeriesLeft === 0
   const isShopAsleep = isNight && place.id === 'shop'
-  const host = isShopAsleep ? SLEEPY_GUIDE : getHost(place.id)
-  const speaker = host ?? { name: hero.name, portrait }
+  const speaker = getHost(place.id) ?? { name: hero.name, portrait }
 
   function getText(): string {
     if (isShopAsleep) return SHOP_ASLEEP
@@ -73,7 +71,7 @@ function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
     <section className="dialog-box" aria-live="polite">
       <div className="dialog-text">
         <h2>{quest ? quest.title : place.name}</h2>
-        <Speech {...speaker} text={getText()} />
+        <Speech {...speaker} isNight={isNight} text={getText()} />
         {error && <p role="alert">{error}</p>}
       </div>
 

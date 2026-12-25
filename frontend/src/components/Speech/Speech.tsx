@@ -9,6 +9,9 @@ type SpeechProps = {
   name: string
   job?: string
   portrait: string
+  /** Le portrait à montrer la nuit. Le personnage du compte n'en a pas : seul son décor change. */
+  nightPortrait?: string
+  isNight?: boolean
   /** Peut contenir « {name} » et « {venue|venu} » : le personnage s'adresse à la personne qui joue. */
   text: string
   /** À qui on parle : par défaut, au personnage du compte. */
@@ -33,7 +36,7 @@ function Pieces({ pieces }: { pieces: Piece[] }) {
 }
 
 /** Un personnage qui parle : son portrait s'anime tant que le texte s'écrit. Un clic affiche tout. */
-function Speech({ name, job, portrait, text: writtenText, listener }: SpeechProps) {
+function Speech({ name, job, portrait, nightPortrait, isNight = false, text: writtenText, listener }: SpeechProps) {
   const { playEffect } = useSound()
   const { hero } = useHero()
   const { name: heroName, gender } = listener ?? hero
@@ -47,9 +50,11 @@ function Speech({ name, job, portrait, text: writtenText, listener }: SpeechProp
     if (isTalking) playEffect('letter', getVoice(name) + (syllable % 3))
   }, [syllable, isTalking, name, playEffect])
 
+  const classes = ['speech', isTalking && 'speech-talking', isNight && 'speech-night']
+
   return (
-    <figure className={isTalking ? 'speech speech-talking' : 'speech'} onClick={finish}>
-      <img src={portrait} alt="" width={64} height={64} />
+    <figure className={classes.filter(Boolean).join(' ')} onClick={finish}>
+      <img src={(isNight && nightPortrait) || portrait} alt="" width={64} height={64} />
       <figcaption>
         <strong>{name}</strong>
         {job && <small>{job}</small>}

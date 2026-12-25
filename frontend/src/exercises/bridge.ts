@@ -1,11 +1,12 @@
 import basile from '../assets/hosts/basile.png'
+import basileNight from '../assets/hosts/basile-night.png'
 import BridgeScene from '../components/BridgeScene/BridgeScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const BRIDGE: ExerciseGame = {
   placeId: 'bridge',
   title: 'Pont des connecteurs',
-  host: { name: 'Basile', job: 'charpentier', portrait: basile },
+  host: { name: 'Basile', job: 'charpentier', portrait: basile, nightPortrait: basileNight },
   story:
     'Te voilà, {name} ! Cette nuit, la rivière a emporté mon pont, et la moitié du village est coincée de l’autre côté. J’ai du bois, j’ai des clous… mais ici, un pont ne tient que si les idées se suivent. Trouve-moi les bons mots de liaison, je m’occupe des planches.',
   rules: [

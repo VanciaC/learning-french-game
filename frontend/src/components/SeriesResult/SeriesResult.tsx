@@ -42,7 +42,7 @@ function SeriesResult({ series, game, paidSeriesLeft, paidSeriesPerDay, day, bus
     <>
       <section className="series-result">
         {isExam ? <ExamResult exercises={exercises} /> : <h3>{score} / {exercises.length}</h3>}
-        <Speech {...host} text={getComment(comments, score, exercises.length)} />
+        <Speech {...host} isNight={isNight} text={getComment(comments, score, exercises.length)} />
         {coins > 0 ? <CoinPile amount={coins} sparkling={score === exercises.length} /> : <Coins amount={coins} />}
         {!isFree && <DailyTickets left={paidSeriesLeft} total={paidSeriesPerDay} />}
         {!isClosed && (
