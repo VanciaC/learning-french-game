@@ -16,10 +16,19 @@ export type SeriesExercise = {
   document: SeriesDocument | null
 }
 
+/** L'extrait d'une vraie émission, et ce qu'il faut citer pour avoir le droit de le diffuser. */
+export type Recording = {
+  file: string
+  author: string
+  license: string
+  source: string
+}
+
 export type SeriesDocument = {
   title: string
   genre: string
   paragraphs: string[]
+  recording: Recording | null
 }
 
 export type Series = {

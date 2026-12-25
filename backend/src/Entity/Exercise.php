@@ -18,7 +18,7 @@ class Exercise
     #[ORM\Column(type: Types::TEXT)]
     private string $sentence;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 255)]
     private string $answer;
 
     /** @var string[] */

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\DocumentRepository;
+use App\ValueObject\Recording;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -27,6 +28,10 @@ class Document
     #[ORM\Column(length: 50)]
     private string $genre;
 
+    /** @var array{file: string, author: string, license: string, source: string}|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $recording;
+
     /**
      * @param string[] $paragraphs
      */
@@ -36,18 +41,20 @@ class Document
         string $title,
         string $genre,
         array $paragraphs,
+        ?Recording $recording = null,
     ) {
-        $this->rewrite($title, $genre, $paragraphs);
+        $this->rewrite($title, $genre, $paragraphs, $recording);
     }
 
     /**
      * @param string[] $paragraphs
      */
-    public function rewrite(string $title, string $genre, array $paragraphs): void
+    public function rewrite(string $title, string $genre, array $paragraphs, ?Recording $recording = null): void
     {
         $this->title = $title;
         $this->genre = $genre;
         $this->paragraphs = $paragraphs;
+        $this->recording = $recording ? get_object_vars($recording) : null;
     }
 
     public function getId(): ?int
@@ -76,5 +83,11 @@ class Document
     public function getParagraphs(): array
     {
         return $this->paragraphs;
+    }
+
+    /** Ce qu'on écoute à la radio. Un texte à lire n'en a pas. */
+    public function getRecording(): ?Recording
+    {
+        return $this->recording ? Recording::fromArray($this->recording) : null;
     }
 }

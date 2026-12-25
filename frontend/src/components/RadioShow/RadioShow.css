@@ -13,6 +13,51 @@
   font-weight: 400;
 }
 
+.radio-tape {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+
+/* La bande : une ligne droite, et une bobine carrée qu'on fait glisser. */
+.radio-tape input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 6px no-repeat;
+  cursor: pointer;
+}
+
+.radio-tape input::-webkit-slider-thumb {
+  width: 18px;
+  height: 26px;
+  appearance: none;
+  border: 3px solid var(--ink);
+  background: var(--gold);
+}
+
+.radio-tape input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 26px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--gold);
+}
+
+.radio-credit {
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+
+.radio-credit a {
+  color: var(--teal-dark);
+}
+
 .radio-buttons {
   display: flex;
   flex-wrap: wrap;

@@ -214,7 +214,7 @@ it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => 
 })
 
 it('garde le texte sous les yeux pendant les questions', async () => {
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'] }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'], recording: null }
   const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], place: 'library' as const, document }
   renderExercises(LIBRARY, { ...STARTED, exercises: [question] })
   await enter('Reprendre ma série')
@@ -224,13 +224,17 @@ it('garde le texte sous les yeux pendant les questions', async () => {
   expect(screen.queryByRole('img', { name: 'mot à trouver' })).not.toBeInTheDocument()
 })
 
-it('présente les deux documents du dossier, et compose la une', () => {
-  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Je dors mieux.', 'On apprend moins vite.'] }
+it('présente les articles du dossier un par un, et compose la une', () => {
+  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Le calme\nTribune, par Lou\nJe dors mieux.', 'Le bruit\nEntretien\nOn apprend moins vite.'], recording: null }
   const { container } = render(
     <GAZETTE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }]} current={null} document={document} />,
   )
 
-  expect(screen.getByRole('heading', { name: 'Document 2' }).nextSibling).toHaveTextContent('On apprend moins vite.')
+  expect(screen.getByRole('heading', { name: 'Le calme' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Document 2' }))
+  expect(screen.getByRole('heading', { name: 'Le bruit' })).toBeInTheDocument()
+  expect(screen.getByText('On apprend moins vite.')).toBeInTheDocument()
+  expect(screen.queryByText('Je dors mieux.')).not.toBeInTheDocument()
   expect(screen.getByRole('img', { name: 'La une : 2 articles posés sur 2' })).toBeInTheDocument()
   expect(container.querySelectorAll('.gazette-blot')).toHaveLength(1)
 })
@@ -256,43 +260,73 @@ it('fait applaudir le public pour une bonne réponse, et l’endort pour une err
   expect(container.querySelectorAll('.spectator-waiting')).toHaveLength(4)
 })
 
-const SHOW = { title: 'La girafe du parking', genre: 'Émission', paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'] }
-
-function mockSpeech() {
-  const speak = vi.fn()
-  vi.stubGlobal('speechSynthesis', { getVoices: () => [{ lang: 'en-US' }, { lang: 'fr-FR' }], speak, cancel: vi.fn() })
-  vi.stubGlobal('SpeechSynthesisUtterance', class {
-    text: string
-    constructor(text: string) {
-      this.text = text
-    }
-  })
-  return speak
+const SHOW = {
+  title: 'La girafe du parking',
+  genre: 'Émission',
+  paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'],
+  recording: { file: 'girafe.mp3', author: 'La radio libre', license: 'CC BY-SA', source: 'https://radio.test/girafe' },
 }
 
-it('fait écouter l’émission sans montrer le texte', () => {
-  const speak = mockSpeech()
+/** jsdom ne sait pas lire un son : ce faux lecteur prévient comme un vrai. */
+class FakeAudio {
+  static last: FakeAudio
+  src: string
+  playbackRate = 1
+  currentTime = 0
+  onplay?: () => void
+  onpause?: (() => void) | null
+  onerror?: (() => void) | null
+
+  constructor(src: string) {
+    this.src = src
+    FakeAudio.last = this
+  }
+
+  async play() {
+    this.onplay?.()
+  }
+
+  pause() {
+    this.onpause?.()
+  }
+}
+
+it('fait écouter une vraie voix sans montrer le texte, et cite sa source', () => {
+  vi.stubGlobal('Audio', FakeAudio)
   render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
 
   expect(screen.queryByText('La photo est vraie.')).not.toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: 'Écouter' }))
+  expect(screen.getByRole('link', { name: 'La radio libre' })).toHaveAttribute('href', 'https://radio.test/girafe')
 
-  expect(speak.mock.calls.map(([{ text }]) => text)).toEqual(['Pardon\u00a0?', 'La photo est vraie.'])
-  expect(speak.mock.calls[0][0].voice.lang).toBe('fr-FR')
+  fireEvent.click(screen.getByRole('button', { name: 'Plus lentement' }))
+  expect(FakeAudio.last).toMatchObject({ src: '/recordings/girafe.mp3', playbackRate: 0.8 })
 
-  act(() => speak.mock.calls[1][0].onend())
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
   expect(screen.getByRole('button', { name: 'Écouter' })).toBeInTheDocument()
 })
 
+it('revient en arrière pour réentendre une phrase', () => {
+  vi.stubGlobal('Audio', FakeAudio)
+  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+
+  fireEvent.change(screen.getByRole('slider', { name: 'Position dans l’émission' }), { target: { value: 1 } })
+  fireEvent.click(screen.getByRole('button', { name: 'Reculer de 5 s' }))
+
+  expect(FakeAudio.last.currentTime).toBe(0)
+})
+
 it('montre le texte de l’émission quand toutes les réponses sont données', () => {
-  mockSpeech()
+  vi.stubGlobal('Audio', FakeAudio)
   render(<RADIO.Scene exercises={[ANSWERED]} current={null} document={SHOW} />)
 
   expect(screen.getByText('La photo est vraie.')).toBeInTheDocument()
 })
 
-it('donne le texte à lire si l’appareil n’a pas de voix française', () => {
+it('donne le texte à lire si l’enregistrement ne se lance pas', () => {
+  vi.stubGlobal('Audio', FakeAudio)
   render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+
+  act(() => FakeAudio.last.onerror?.())
 
   expect(screen.getByText('La photo est vraie.')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
@@ -300,7 +334,7 @@ it('donne le texte à lire si l’appareil n’a pas de voix française', () => 
 
 it('fait pousser une récolte par erreur corrigée, et montre le texte de la question', () => {
   const current = { ...EXERCISE, id: 13, place: 'library' as const }
-  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'] }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'], recording: null }
   const { container } = render(
     <FIELD.Scene exercises={[{ ...ANSWERED, correct: true }, ANSWERED, current]} current={current} document={document} />,
   )
