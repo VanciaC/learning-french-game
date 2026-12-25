@@ -9,7 +9,7 @@
             "Puisque",
             "Étant donné que"
         ],
-        "explanation": "« Bien que » exprime la concession et demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
+        "explanation": "« Bien que » exprime la concession et demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -22,7 +22,7 @@
             "si bien que",
             "dès lors que"
         ],
-        "explanation": "« Pourvu que » pose une condition et demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
+        "explanation": "« Pourvu que » pose une condition et demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
     },
     {
@@ -35,7 +35,7 @@
             "bien que",
             "à moins que"
         ],
-        "explanation": "« Si bien que » annonce une conséquence réelle, à l’indicatif : « avons manqué ». Les trois autres demandent le subjonctif.",
+        "explanation": "« Si bien que » annonce une conséquence réelle, à l’indicatif : « avons manqué ». Les trois autres demandent le subjonctif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -48,7 +48,7 @@
             "parce que",
             "si bien que"
         ],
-        "explanation": "« À condition que » demande le subjonctif : « rendes ». Avec les trois autres, on dirait « tu me la rends ».",
+        "explanation": "« À condition que » demande le subjonctif : « rendes ». Avec les trois autres, on dirait « tu me la rends ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
     },
     {
@@ -61,7 +61,7 @@
             "de sorte que",
             "dès que"
         ],
-        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif, souvent avec un « ne » explétif qui n’a pas de sens négatif.",
+        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif, souvent avec un « ne » explétif qui n’a pas de sens négatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
     },
     {
@@ -74,7 +74,7 @@
             "En raison de",
             "À force de"
         ],
-        "explanation": "« Faute de » donne une cause par le manque : l’association n’avait pas assez de moyens.",
+        "explanation": "« Faute de » donne une cause par le manque : l’association n’avait pas assez de moyens.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
     },
     {
@@ -87,7 +87,7 @@
             "Faute de",
             "Afin de"
         ],
-        "explanation": "« Malgré » est suivi d’un nom et marque la concession : son âge aurait pu l’en empêcher.",
+        "explanation": "« Malgré » est suivi d’un nom et marque la concession : son âge aurait pu l’en empêcher.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
     },
     {
@@ -100,46 +100,46 @@
             "Malgré",
             "Faute de"
         ],
-        "explanation": "« Grâce à » présente une cause favorable. « À cause de » s’emploie plutôt pour une cause négative.",
+        "explanation": "« Grâce à » présente une cause favorable. « À cause de » s’emploie plutôt pour une cause négative.",
         "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
     },
     {
         "code": "connector-009",
         "theme": "opposition",
-        "sentence": "Les prix ont augmenté ; ___, les salaires sont restés les mêmes.",
+        "sentence": "Les prix ont augmenté ; ___, les salaires sont restés les mêmes.",
         "answer": "en revanche",
         "distractors": [
             "par conséquent",
             "en effet",
             "autrement dit"
         ],
-        "explanation": "« En revanche » oppose deux faits : les prix bougent, les salaires non.",
+        "explanation": "« En revanche » oppose deux faits : les prix bougent, les salaires non.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
     },
     {
         "code": "connector-010",
         "theme": "consequence",
-        "sentence": "Tous les hommes sont mortels ; ___ Socrate est un homme ; donc Socrate est mortel.",
+        "sentence": "Tous les hommes sont mortels ; ___ Socrate est un homme ; donc Socrate est mortel.",
         "answer": "or",
         "distractors": [
             "car",
             "pourtant",
             "puis"
         ],
-        "explanation": "« Or » ajoute une étape au raisonnement, juste avant la conclusion introduite par « donc ».",
+        "explanation": "« Or » ajoute une étape au raisonnement, juste avant la conclusion introduite par « donc ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
     },
     {
         "code": "connector-011",
         "theme": "concession",
-        "sentence": "Cette étude est intéressante ; ___, elle ne porte que sur vingt personnes.",
+        "sentence": "Cette étude est intéressante ; ___, elle ne porte que sur vingt personnes.",
         "answer": "toutefois",
         "distractors": [
             "par conséquent",
             "de même",
             "en effet"
         ],
-        "explanation": "« Toutefois » introduit une réserve : l’étude est intéressante, mais elle a une limite.",
+        "explanation": "« Toutefois » introduit une réserve : l’étude est intéressante, mais elle a une limite.",
         "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
     },
     {
@@ -152,7 +152,7 @@
             "pourtant",
             "bien que"
         ],
-        "explanation": "« C’est pourquoi » introduit la conséquence. « Car » introduirait la cause.",
+        "explanation": "« C’est pourquoi » introduit la conséquence. « Car » introduirait la cause.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
     },
     {
@@ -165,7 +165,7 @@
             "Pourtant",
             "C’est pourquoi"
         ],
-        "explanation": "« De plus » ajoute un argument qui va dans le même sens que le premier.",
+        "explanation": "« De plus » ajoute un argument qui va dans le même sens que le premier.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
     },
     {
@@ -178,20 +178,20 @@
             "hormis",
             "outre"
         ],
-        "explanation": "« Voire » renforce ce qu’on vient de dire : efficace, et même indispensable.",
+        "explanation": "« Voire » renforce ce qu’on vient de dire : efficace, et même indispensable.",
         "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
     },
     {
         "code": "connector-015",
         "theme": "cause",
-        "sentence": "Elle parle très bien breton ; ___, ses grands-parents le lui ont appris.",
+        "sentence": "Elle parle très bien breton ; ___, ses grands-parents le lui ont appris.",
         "answer": "en effet",
         "distractors": [
             "néanmoins",
             "en revanche",
             "par conséquent"
         ],
-        "explanation": "« En effet » explique ce qui vient d’être affirmé.",
+        "explanation": "« En effet » explique ce qui vient d’être affirmé.",
         "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
     },
     {
@@ -204,7 +204,7 @@
             "faute de",
             "quitte à"
         ],
-        "explanation": "« Plutôt que de » compare deux possibilités et écarte la seconde.",
+        "explanation": "« Plutôt que de » compare deux possibilités et écarte la seconde.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
     },
     {
@@ -217,7 +217,7 @@
             "afin de",
             "grâce à"
         ],
-        "explanation": "« Quitte à » veut dire qu’on accepte un inconvénient pour obtenir ce qu’on veut.",
+        "explanation": "« Quitte à » veut dire qu’on accepte un inconvénient pour obtenir ce qu’on veut.",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0303"
     },
     {
@@ -230,7 +230,7 @@
             "beaucoup",
             "davantage"
         ],
-        "explanation": "« D’autant plus… que » renforce une idée en donnant une raison : le vote sans débat aggrave la contestation.",
+        "explanation": "« D’autant plus… que » renforce une idée en donnant une raison : le vote sans débat aggrave la contestation.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
     },
     {
@@ -243,7 +243,7 @@
             "puisque",
             "si bien que"
         ],
-        "explanation": "« De peur que » demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
+        "explanation": "« De peur que » demande le subjonctif : « soit ». Les trois autres se construisent avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
     },
     {
@@ -256,20 +256,20 @@
             "Afin de",
             "Faute de"
         ],
-        "explanation": "« À force de » donne une cause répétée ou intense : c’est l’excès de travail qui l’a rendu malade.",
+        "explanation": "« À force de » donne une cause répétée ou intense : c’est l’excès de travail qui l’a rendu malade.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
     },
     {
         "code": "connector-021",
         "theme": "addition",
-        "sentence": "Le directeur parlera du budget ; ___ calendrier, il sera présenté demain.",
+        "sentence": "Le directeur parlera du budget ; ___ calendrier, il sera présenté demain.",
         "answer": "quant au",
         "distractors": [
             "grâce au",
             "malgré le",
             "hormis le"
         ],
-        "explanation": "« Quant à » fait passer à un autre sujet. Il s’écrit avec un t, à ne pas confondre avec « quand ».",
+        "explanation": "« Quant à » fait passer à un autre sujet. Il s’écrit avec un t, à ne pas confondre avec « quand ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
     },
     {
@@ -282,7 +282,7 @@
             "selon",
             "dès"
         ],
-        "explanation": "« Hormis » veut dire « sauf », dans un registre plus soutenu.",
+        "explanation": "« Hormis » veut dire « sauf », dans un registre plus soutenu.",
         "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
     },
     {
@@ -295,7 +295,7 @@
             "pourvu que",
             "de peur que"
         ],
-        "explanation": "« Tandis que » oppose ici deux personnes. Le verbe reste à l’indicatif.",
+        "explanation": "« Tandis que » oppose ici deux personnes. Le verbe reste à l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
     },
     {
@@ -308,7 +308,7 @@
             "si bien que",
             "puisque"
         ],
-        "explanation": "« Pour que » exprime le but et demande le subjonctif : « aient ».",
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « aient ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
     },
     {
@@ -321,20 +321,20 @@
             "Pour que",
             "À moins que"
         ],
-        "explanation": "« Puisque » présente une cause que tout le monde connaît déjà. Il se construit avec l’indicatif : « avez ».",
+        "explanation": "« Puisque » présente une cause que tout le monde connaît déjà. Il se construit avec l’indicatif : « avez ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
     },
     {
         "code": "connector-026",
         "theme": "cause",
-        "sentence": "Il a refusé l’invitation ___ devoir travailler ; en réalité, il est allé au cinéma.",
+        "sentence": "Il a refusé l’invitation ___ devoir travailler ; en réalité, il est allé au cinéma.",
         "answer": "sous prétexte de",
         "distractors": [
             "au lieu de",
             "à force de",
             "afin de"
         ],
-        "explanation": "« Sous prétexte de » donne une fausse raison. La fin de la phrase révèle la vraie.",
+        "explanation": "« Sous prétexte de » donne une fausse raison. La fin de la phrase révèle la vraie.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
     },
     {
@@ -347,7 +347,7 @@
             "de peur que",
             "bien que"
         ],
-        "explanation": "« À mesure que » décrit deux changements qui avancent ensemble : plus on s’éloigne, plus les loyers baissent.",
+        "explanation": "« À mesure que » décrit deux changements qui avancent ensemble : plus on s’éloigne, plus les loyers baissent.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
     },
     {
@@ -360,20 +360,20 @@
             "Au lieu des",
             "Faute de"
         ],
-        "explanation": "« À l’instar de » veut dire « à l’exemple de », dans un registre soutenu.",
+        "explanation": "« À l’instar de » veut dire « à l’exemple de », dans un registre soutenu.",
         "source": "https://www.dictionnaire-academie.fr/article/A9I1522"
     },
     {
         "code": "connector-029",
         "theme": "consequence",
-        "sentence": "Le réchauffement est rapide ; ___, il faut agir dès maintenant.",
+        "sentence": "Le réchauffement est rapide ; ___, il faut agir dès maintenant.",
         "answer": "par conséquent",
         "distractors": [
             "néanmoins",
             "en revanche",
             "de même"
         ],
-        "explanation": "« Par conséquent » introduit la conséquence logique de ce qui précède.",
+        "explanation": "« Par conséquent » introduit la conséquence logique de ce qui précède.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
     },
     {
@@ -386,7 +386,7 @@
             "donc",
             "or"
         ],
-        "explanation": "« Certes… mais » est une concession en deux temps : on accepte un argument, puis on lui répond.",
+        "explanation": "« Certes… mais » est une concession en deux temps : on accepte un argument, puis on lui répond.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
     },
     {
@@ -399,7 +399,7 @@
             "Dès",
             "Faute de"
         ],
-        "explanation": "« Outre » veut dire « en plus de ». Il est suivi directement du nom.",
+        "explanation": "« Outre » veut dire « en plus de ». Il est suivi directement du nom.",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
     },
     {
@@ -412,7 +412,7 @@
             "or",
             "c’est pourquoi"
         ],
-        "explanation": "« Sinon » annonce ce qui arrivera si on ne suit pas le conseil.",
+        "explanation": "« Sinon » annonce ce qui arrivera si on ne suit pas le conseil.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
     },
     {
@@ -425,7 +425,7 @@
             "donc",
             "sinon"
         ],
-        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
+        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
     },
     {
@@ -438,7 +438,7 @@
             "Avant que",
             "Pour que"
         ],
-        "explanation": "« Étant donné que » présente une cause établie, à l’indicatif : « ont échoué ». Les trois autres demandent le subjonctif.",
+        "explanation": "« Étant donné que » présente une cause établie, à l’indicatif : « ont échoué ». Les trois autres demandent le subjonctif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
     },
     {
@@ -451,7 +451,7 @@
             "pour que",
             "bien que"
         ],
-        "explanation": "« Dès que » se construit avec l’indicatif, ici au futur antérieur : l’arrivée aura lieu avant l’appel.",
+        "explanation": "« Dès que » se construit avec l’indicatif, ici au futur antérieur : l’arrivée aura lieu avant l’appel.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
     },
     {
@@ -464,7 +464,7 @@
             "parce que",
             "puisque"
         ],
-        "explanation": "« Avant que » demande le subjonctif : « soit ». « Après que », lui, se construit avec l’indicatif.",
+        "explanation": "« Avant que » demande le subjonctif : « soit ». « Après que », lui, se construit avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
     },
     {
@@ -477,7 +477,7 @@
             "dès que",
             "si bien que"
         ],
-        "explanation": "« Bien que » oppose deux faits qui sont vrais en même temps. Il demande le subjonctif : « ait déconseillé ».",
+        "explanation": "« Bien que » oppose deux faits qui sont vrais en même temps. Il demande le subjonctif : « ait déconseillé ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -490,7 +490,7 @@
             "tandis que",
             "si bien que"
         ],
-        "explanation": "« Pourvu que » pose une condition suffisante et demande le subjonctif : « soit ».",
+        "explanation": "« Pourvu que » pose une condition suffisante et demande le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
     },
     {
@@ -503,7 +503,7 @@
             "à moins que",
             "pourvu que"
         ],
-        "explanation": "« Si bien que » introduit le résultat d’un fait, à l’indicatif : « est coupée ».",
+        "explanation": "« Si bien que » introduit le résultat d’un fait, à l’indicatif : « est coupée ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -516,7 +516,7 @@
             "étant donné que",
             "si bien que"
         ],
-        "explanation": "« À condition que » veut dire « sous réserve que » : sans cet accord, pas de signature.",
+        "explanation": "« À condition que » veut dire « sous réserve que » : sans cet accord, pas de signature.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
     },
     {
@@ -529,7 +529,7 @@
             "étant donné que",
             "si bien que"
         ],
-        "explanation": "« À moins que » introduit la seule chose qui changerait le programme. Il demande le subjonctif : « soit ».",
+        "explanation": "« À moins que » introduit la seule chose qui changerait le programme. Il demande le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
     },
     {
@@ -542,7 +542,7 @@
             "À force de",
             "Afin de"
         ],
-        "explanation": "« Faute de » veut dire « par manque de » : il n’y avait pas assez de preuves.",
+        "explanation": "« Faute de » veut dire « par manque de » : il n’y avait pas assez de preuves.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
     },
     {
@@ -555,7 +555,7 @@
             "faute de",
             "afin de"
         ],
-        "explanation": "« Malgré » marque la concession : la grève aurait pu empêcher le concert.",
+        "explanation": "« Malgré » marque la concession : la grève aurait pu empêcher le concert.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
     },
     {
@@ -568,7 +568,7 @@
             "faute de",
             "à cause de"
         ],
-        "explanation": "« Grâce à » introduit une cause dont l’effet est favorable.",
+        "explanation": "« Grâce à » introduit une cause dont l’effet est favorable.",
         "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
     },
     {
@@ -581,20 +581,20 @@
             "En effet",
             "De plus"
         ],
-        "explanation": "« En revanche » met en contraste deux faits opposés : l’ennui, puis la passion.",
+        "explanation": "« En revanche » met en contraste deux faits opposés : l’ennui, puis la passion.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
     },
     {
         "code": "connector-046",
         "theme": "concession",
-        "sentence": "Le traitement donne de bons résultats ; ___, son prix reste un obstacle.",
+        "sentence": "Le traitement donne de bons résultats ; ___, son prix reste un obstacle.",
         "answer": "toutefois",
         "distractors": [
             "en effet",
             "par conséquent",
             "de plus"
         ],
-        "explanation": "« Toutefois » a le sens de « cependant » : il ajoute une réserve à ce qui vient d’être dit.",
+        "explanation": "« Toutefois » a le sens de « cependant » : il ajoute une réserve à ce qui vient d’être dit.",
         "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
     },
     {
@@ -607,20 +607,20 @@
             "Toutefois",
             "Pourtant"
         ],
-        "explanation": "« De plus » ajoute un second défaut au premier. Les trois autres annonceraient un point qui s’y oppose.",
+        "explanation": "« De plus » ajoute un second défaut au premier. Les trois autres annonceraient un point qui s’y oppose.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
     },
     {
         "code": "connector-048",
         "theme": "cause",
-        "sentence": "Le musée est fermé ; ___, il est en travaux jusqu’en juin.",
+        "sentence": "Le musée est fermé ; ___, il est en travaux jusqu’en juin.",
         "answer": "en effet",
         "distractors": [
             "toutefois",
             "en revanche",
             "par conséquent"
         ],
-        "explanation": "En tête de proposition, « en effet » introduit une explication : les travaux expliquent la fermeture.",
+        "explanation": "En tête de proposition, « en effet » introduit une explication : les travaux expliquent la fermeture.",
         "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
     },
     {
@@ -633,7 +633,7 @@
             "faute de",
             "à force de"
         ],
-        "explanation": "« Plutôt que de » écarte une possibilité au profit d’une autre, jugée meilleure.",
+        "explanation": "« Plutôt que de » écarte une possibilité au profit d’une autre, jugée meilleure.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
     },
     {
@@ -646,7 +646,7 @@
             "faute de",
             "à force de"
         ],
-        "explanation": "« Quitte à » introduit un risque qu’on accepte de courir.",
+        "explanation": "« Quitte à » introduit un risque qu’on accepte de courir.",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0303"
     },
     {
@@ -659,7 +659,7 @@
             "si bien",
             "davantage"
         ],
-        "explanation": "« D’autant plus… que » renforce une idée en s’appuyant sur un autre fait : l’absence de soutien.",
+        "explanation": "« D’autant plus… que » renforce une idée en s’appuyant sur un autre fait : l’absence de soutien.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
     },
     {
@@ -672,7 +672,7 @@
             "dès que",
             "si bien que"
         ],
-        "explanation": "« De peur que » veut dire « pour éviter que ». Il demande le subjonctif et accepte un « ne » explétif.",
+        "explanation": "« De peur que » veut dire « pour éviter que ». Il demande le subjonctif et accepte un « ne » explétif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
     },
     {
@@ -685,7 +685,7 @@
             "Faute de",
             "Quitte à"
         ],
-        "explanation": "Devant un infinitif, « à force de » marque la répétition : c’est en répétant qu’elle a réussi.",
+        "explanation": "Devant un infinitif, « à force de » marque la répétition : c’est en répétant qu’elle a réussi.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
     },
     {
@@ -698,7 +698,7 @@
             "outre",
             "selon"
         ],
-        "explanation": "« Hormis » veut dire « excepté » : le lundi est le seul jour de fermeture.",
+        "explanation": "« Hormis » veut dire « excepté » : le lundi est le seul jour de fermeture.",
         "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
     },
     {
@@ -711,7 +711,7 @@
             "à moins que",
             "pourvu que"
         ],
-        "explanation": "« Tandis que » marque ici le contraste entre deux camps, à l’indicatif : « défendent ».",
+        "explanation": "« Tandis que » marque ici le contraste entre deux camps, à l’indicatif : « défendent ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
     },
     {
@@ -724,7 +724,7 @@
             "puisque",
             "dès que"
         ],
-        "explanation": "« Pour que » exprime le but et demande le subjonctif : « comprenne ».",
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « comprenne ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
     },
     {
@@ -737,7 +737,7 @@
             "Pour que",
             "De peur que"
         ],
-        "explanation": "« Puisque » introduit une cause que l’autre connaît déjà : il sait bien qu’il est curieux.",
+        "explanation": "« Puisque » introduit une cause que l’autre connaît déjà : il sait bien qu’il est curieux.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
     },
     {
@@ -750,7 +750,7 @@
             "Pour que",
             "De peur que"
         ],
-        "explanation": "« À mesure que » indique que deux choses évoluent en même temps et en proportion.",
+        "explanation": "« À mesure que » indique que deux choses évoluent en même temps et en proportion.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
     },
     {
@@ -763,7 +763,7 @@
             "selon",
             "dès"
         ],
-        "explanation": "« Outre » veut dire « en plus de » : il faut les deux qualités.",
+        "explanation": "« Outre » veut dire « en plus de » : il faut les deux qualités.",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
     },
     {
@@ -776,7 +776,7 @@
             "pour que",
             "bien que"
         ],
-        "explanation": "« Dès que » veut dire « aussitôt que ». Il se construit avec l’indicatif, ici au futur antérieur : « aurai relu ».",
+        "explanation": "« Dès que » veut dire « aussitôt que ». Il se construit avec l’indicatif, ici au futur antérieur : « aurai relu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
     },
     {
@@ -789,7 +789,7 @@
             "Étant donné que",
             "Parce que"
         ],
-        "explanation": "« Quoique » a le même sens que « bien que » et demande lui aussi le subjonctif : « soit ».",
+        "explanation": "« Quoique » a le même sens que « bien que » et demande lui aussi le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0313"
     },
     {
@@ -802,7 +802,7 @@
             "si bien que",
             "dès que"
         ],
-        "explanation": "« Quoique », en un seul mot, marque la concession. Il demande le subjonctif : « soit ».",
+        "explanation": "« Quoique », en un seul mot, marque la concession. Il demande le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0313"
     },
     {
@@ -815,7 +815,7 @@
             "parce que",
             "étant donné que"
         ],
-        "explanation": "« Bien que » introduit un obstacle qui n’a rien empêché. Il demande le subjonctif : « ayons ».",
+        "explanation": "« Bien que » introduit un obstacle qui n’a rien empêché. Il demande le subjonctif : « ayons ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -828,7 +828,7 @@
             "au lieu de",
             "à force de"
         ],
-        "explanation": "« En dépit de » a le sens de « malgré » : l’absence du capitaine aurait pu coûter la victoire.",
+        "explanation": "« En dépit de » a le sens de « malgré » : l’absence du capitaine aurait pu coûter la victoire.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1499"
     },
     {
@@ -841,20 +841,20 @@
             "Faute de",
             "Afin de"
         ],
-        "explanation": "« En dépit de » marque la concession : on attendait un marché vide.",
+        "explanation": "« En dépit de » marque la concession : on attendait un marché vide.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1499"
     },
     {
         "code": "connector-066",
         "theme": "concession",
-        "sentence": "Elle avait mis son réveil ; ___, elle est arrivée en retard.",
+        "sentence": "Elle avait mis son réveil ; ___, elle est arrivée en retard.",
         "answer": "pourtant",
         "distractors": [
             "par conséquent",
             "en effet",
             "de plus"
         ],
-        "explanation": "« Pourtant » introduit un fait qui contredit ce qu’on attendait.",
+        "explanation": "« Pourtant » introduit un fait qui contredit ce qu’on attendait.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3799"
     },
     {
@@ -867,20 +867,20 @@
             "de plus",
             "par conséquent"
         ],
-        "explanation": "« Pourtant » souligne la contradiction entre les prix et l’accueil du public.",
+        "explanation": "« Pourtant » souligne la contradiction entre les prix et l’accueil du public.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3799"
     },
     {
         "code": "connector-068",
         "theme": "concession",
-        "sentence": "L’idée est séduisante ; ___, personne ne sait comment la financer.",
+        "sentence": "L’idée est séduisante ; ___, personne ne sait comment la financer.",
         "answer": "cependant",
         "distractors": [
             "en effet",
             "par conséquent",
             "de même"
         ],
-        "explanation": "« Cependant » introduit une réserve qui nuance la première affirmation.",
+        "explanation": "« Cependant » introduit une réserve qui nuance la première affirmation.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C1347"
     },
     {
@@ -893,33 +893,33 @@
             "En effet",
             "De même"
         ],
-        "explanation": "« Cependant » a ici le sens de « toutefois » : l’examen vient nuancer le message rassurant.",
+        "explanation": "« Cependant » a ici le sens de « toutefois » : l’examen vient nuancer le message rassurant.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C1347"
     },
     {
         "code": "connector-070",
         "theme": "concession",
-        "sentence": "Le voyage était épuisant ; j’en garde ___ un excellent souvenir.",
+        "sentence": "Le voyage était épuisant ; j’en garde ___ un excellent souvenir.",
         "answer": "néanmoins",
         "distractors": [
             "par conséquent",
             "en effet",
             "de plus"
         ],
-        "explanation": "« Néanmoins » veut dire « malgré cela » : la fatigue n’a pas gâché le souvenir.",
+        "explanation": "« Néanmoins » veut dire « malgré cela » : la fatigue n’a pas gâché le souvenir.",
         "source": "https://www.dictionnaire-academie.fr/article/A9N0178"
     },
     {
         "code": "connector-071",
         "theme": "concession",
-        "sentence": "La réforme est impopulaire ; le gouvernement entend ___ la mener à bien.",
+        "sentence": "La réforme est impopulaire ; le gouvernement entend ___ la mener à bien.",
         "answer": "néanmoins",
         "distractors": [
             "par conséquent",
             "en effet",
             "de même"
         ],
-        "explanation": "« Néanmoins » marque que l’obstacle ne change pas la décision.",
+        "explanation": "« Néanmoins » marque que l’obstacle ne change pas la décision.",
         "source": "https://www.dictionnaire-academie.fr/article/A9N0178"
     },
     {
@@ -932,7 +932,7 @@
             "en effet",
             "de plus"
         ],
-        "explanation": "« Sans toutefois » accorde une permission, puis en fixe la limite.",
+        "explanation": "« Sans toutefois » accorde une permission, puis en fixe la limite.",
         "source": "https://www.dictionnaire-academie.fr/article/A9T1679"
     },
     {
@@ -945,7 +945,7 @@
             "pour que",
             "à moins que"
         ],
-        "explanation": "« Même si » se construit avec l’indicatif : « est ». « Bien que » demanderait « soit ».",
+        "explanation": "« Même si » se construit avec l’indicatif : « est ». « Bien que » demanderait « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
     },
     {
@@ -958,7 +958,7 @@
             "Quoique",
             "Pour que"
         ],
-        "explanation": "« Même si » se construit avec l’indicatif : « as ». Avec « bien que » ou « quoique », on dirait « tu aies raison ».",
+        "explanation": "« Même si » se construit avec l’indicatif : « as ». Avec « bien que » ou « quoique », on dirait « tu aies raison ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
     },
     {
@@ -971,7 +971,7 @@
             "pourvu que",
             "de peur que"
         ],
-        "explanation": "« Quand bien même » introduit une hypothèse extrême, au conditionnel : « offririez ».",
+        "explanation": "« Quand bien même » introduit une hypothèse extrême, au conditionnel : « offririez ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0066"
     },
     {
@@ -984,7 +984,7 @@
             "si bien que",
             "parce que"
         ],
-        "explanation": "« Encore que » ajoute une réserve après coup. Il demande le subjonctif : « soit ».",
+        "explanation": "« Encore que » ajoute une réserve après coup. Il demande le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9E1394"
     },
     {
@@ -997,7 +997,7 @@
             "donc",
             "ni"
         ],
-        "explanation": "« Certes » accorde un point, « mais » le dépasse. Les deux marchent souvent ensemble dans une concession.",
+        "explanation": "« Certes » accorde un point, « mais » le dépasse. Les deux marchent souvent ensemble dans une concession.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
     },
     {
@@ -1010,7 +1010,7 @@
             "afin de",
             "quant à"
         ],
-        "explanation": "« Malgré » est suivi d’un nom : le froid ne l’a pas arrêté.",
+        "explanation": "« Malgré » est suivi d’un nom : le froid ne l’a pas arrêté.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0342"
     },
     {
@@ -1023,7 +1023,7 @@
             "puisque",
             "dès que"
         ],
-        "explanation": "« Sans que » nie la seconde action : personne ne l’a vu. Il demande le subjonctif : « voie ».",
+        "explanation": "« Sans que » nie la seconde action : personne ne l’a vu. Il demande le subjonctif : « voie ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9S0380"
     },
     {
@@ -1036,7 +1036,7 @@
             "puisque",
             "dès que"
         ],
-        "explanation": "« Sans que » demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
+        "explanation": "« Sans que » demande le subjonctif : « soient ». Les trois autres se construisent avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S0380"
     },
     {
@@ -1049,7 +1049,7 @@
             "de peur que",
             "à moins que"
         ],
-        "explanation": "« Alors que » oppose ici deux situations. Il se construit avec l’indicatif : « a ».",
+        "explanation": "« Alors que » oppose ici deux situations. Il se construit avec l’indicatif : « a ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A1282"
     },
     {
@@ -1062,7 +1062,7 @@
             "pourvu que",
             "de peur que"
         ],
-        "explanation": "« Alors que » marque le contraste entre deux faits réels, à l’indicatif : « ont baissé ».",
+        "explanation": "« Alors que » marque le contraste entre deux faits réels, à l’indicatif : « ont baissé ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A1282"
     },
     {
@@ -1075,20 +1075,20 @@
             "pour que",
             "à moins que"
         ],
-        "explanation": "« Tandis que » met ici deux personnes en contraste. Il se construit avec l’indicatif : « dit ».",
+        "explanation": "« Tandis que » met ici deux personnes en contraste. Il se construit avec l’indicatif : « dit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9T0214"
     },
     {
         "code": "connector-084",
         "theme": "opposition",
-        "sentence": "Je n’aime pas la mer ; la montagne, ___, me ravit.",
+        "sentence": "Je n’aime pas la mer ; la montagne, ___, me ravit.",
         "answer": "en revanche",
         "distractors": [
             "par conséquent",
             "en effet",
             "de plus"
         ],
-        "explanation": "« En revanche » peut se glisser après le sujet : il oppose la montagne à la mer.",
+        "explanation": "« En revanche » peut se glisser après le sujet : il oppose la montagne à la mer.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
     },
     {
@@ -1101,20 +1101,20 @@
             "C’est pourquoi",
             "De même"
         ],
-        "explanation": "« En revanche » introduit un avantage qui compense le défaut cité avant.",
+        "explanation": "« En revanche » introduit un avantage qui compense le défaut cité avant.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R2348"
     },
     {
         "code": "connector-086",
         "theme": "opposition",
-        "sentence": "Il ne parle pas allemand ; ___, il se débrouille très bien en japonais.",
+        "sentence": "Il ne parle pas allemand ; ___, il se débrouille très bien en japonais.",
         "answer": "par contre",
         "distractors": [
             "par conséquent",
             "en effet",
             "c’est pourquoi"
         ],
-        "explanation": "« Par contre » oppose deux faits. À l’écrit soutenu, on lui préfère souvent « en revanche ».",
+        "explanation": "« Par contre » oppose deux faits. À l’écrit soutenu, on lui préfère souvent « en revanche ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3899"
     },
     {
@@ -1127,7 +1127,7 @@
             "Faute de",
             "Afin de"
         ],
-        "explanation": "« Au lieu de » remplace une action par une autre, jugée meilleure ici.",
+        "explanation": "« Au lieu de » remplace une action par une autre, jugée meilleure ici.",
         "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
     },
     {
@@ -1140,7 +1140,7 @@
             "à force de",
             "quitte à"
         ],
-        "explanation": "« Au lieu de » oppose ce qu’elle a fait à ce qu’on attendait.",
+        "explanation": "« Au lieu de » oppose ce qu’elle a fait à ce qu’on attendait.",
         "source": "https://www.dictionnaire-academie.fr/article/A9L0782"
     },
     {
@@ -1153,7 +1153,7 @@
             "à force de",
             "sous prétexte de"
         ],
-        "explanation": "« Plutôt que de » présente la solution qu’on a écartée.",
+        "explanation": "« Plutôt que de » présente la solution qu’on a écartée.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2998"
     },
     {
@@ -1166,7 +1166,7 @@
             "outre",
             "quant à"
         ],
-        "explanation": "« Sauf » exclut un élément de l’ensemble : août est la seule pause.",
+        "explanation": "« Sauf » exclut un élément de l’ensemble : août est la seule pause.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S0569"
     },
     {
@@ -1179,7 +1179,7 @@
             "afin de",
             "faute de"
         ],
-        "explanation": "« Sauf » introduit une exception : Julie est la seule à ne pas avoir signé.",
+        "explanation": "« Sauf » introduit une exception : Julie est la seule à ne pas avoir signé.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S0569"
     },
     {
@@ -1192,7 +1192,7 @@
             "selon",
             "grâce à"
         ],
-        "explanation": "« Excepté », placé devant le nom, reste invariable. Il a le sens de « sauf ».",
+        "explanation": "« Excepté », placé devant le nom, reste invariable. Il a le sens de « sauf ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9E3242"
     },
     {
@@ -1205,7 +1205,7 @@
             "grâce à",
             "afin de"
         ],
-        "explanation": "« Hormis » introduit la seule exception : la couleur de la mairie.",
+        "explanation": "« Hormis » introduit la seule exception : la couleur de la mairie.",
         "source": "https://www.dictionnaire-academie.fr/article/A9H0939"
     },
     {
@@ -1218,20 +1218,20 @@
             "bien que",
             "afin que"
         ],
-        "explanation": "« Parce que » donne la cause, à l’indicatif : « est né ».",
+        "explanation": "« Parce que » donne la cause, à l’indicatif : « est né ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P0572"
     },
     {
         "code": "connector-095",
         "theme": "cause",
-        "sentence": "« Pourquoi es-tu en retard ? » « ___ le métro est en panne. »",
+        "sentence": "« Pourquoi es-tu en retard ? » « ___ le métro est en panne. »",
         "answer": "Parce que",
         "distractors": [
             "Puisque",
             "Pour que",
             "Bien que"
         ],
-        "explanation": "« Parce que » répond à la question « pourquoi ? ». « Puisque » ne peut jamais introduire cette réponse.",
+        "explanation": "« Parce que » répond à la question « pourquoi ? ». « Puisque » ne peut jamais introduire cette réponse.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P0572"
     },
     {
@@ -1244,7 +1244,7 @@
             "bien que",
             "avant que"
         ],
-        "explanation": "« Puisque » s’appuie sur un fait évident pour les deux personnes, à l’indicatif : « es ».",
+        "explanation": "« Puisque » s’appuie sur un fait évident pour les deux personnes, à l’indicatif : « es ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P5031"
     },
     {
@@ -1257,7 +1257,7 @@
             "Bien que",
             "À moins que"
         ],
-        "explanation": "« Comme », en tête de phrase, donne la cause avant la conséquence. Il se construit avec l’indicatif.",
+        "explanation": "« Comme », en tête de phrase, donne la cause avant la conséquence. Il se construit avec l’indicatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3099"
     },
     {
@@ -1270,7 +1270,7 @@
             "Quoique",
             "Avant que"
         ],
-        "explanation": "Quand « comme » exprime la cause, il se place d’habitude au début de la phrase.",
+        "explanation": "Quand « comme » exprime la cause, il se place d’habitude au début de la phrase.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3099"
     },
     {
@@ -1283,7 +1283,7 @@
             "au lieu de",
             "quant à"
         ],
-        "explanation": "« En raison de » introduit une cause de façon neutre. On le trouve souvent dans les annonces officielles.",
+        "explanation": "« En raison de » introduit une cause de façon neutre. On le trouve souvent dans les annonces officielles.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R0321"
     },
     {
@@ -1296,7 +1296,7 @@
             "Afin de",
             "Quant à"
         ],
-        "explanation": "« En raison de » est suivi d’un nom et donne la cause : la forte demande allonge les délais.",
+        "explanation": "« En raison de » est suivi d’un nom et donne la cause : la forte demande allonge les délais.",
         "source": "https://www.dictionnaire-academie.fr/article/A9R0321"
     },
     {
@@ -1309,7 +1309,7 @@
             "afin de",
             "faute de"
         ],
-        "explanation": "« À cause de » introduit ici une cause gênante. « Grâce à » annoncerait un effet heureux.",
+        "explanation": "« À cause de » introduit ici une cause gênante. « Grâce à » annoncerait un effet heureux.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
     },
     {
@@ -1322,7 +1322,7 @@
             "faute de",
             "quant à"
         ],
-        "explanation": "La cause a un effet désagréable : on emploie « à cause de », pas « grâce à ».",
+        "explanation": "La cause a un effet désagréable : on emploie « à cause de », pas « grâce à ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C1160"
     },
     {
@@ -1335,7 +1335,7 @@
             "Au lieu de",
             "Faute de"
         ],
-        "explanation": "« Grâce à » introduit une cause dont le résultat est heureux.",
+        "explanation": "« Grâce à » introduit une cause dont le résultat est heureux.",
         "source": "https://www.dictionnaire-academie.fr/article/A9G1142"
     },
     {
@@ -1348,7 +1348,7 @@
             "quant à",
             "à force de"
         ],
-        "explanation": "« Faute de » veut dire « par manque de » : il n’avait pas assez d’argent.",
+        "explanation": "« Faute de » veut dire « par manque de » : il n’avait pas assez d’argent.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
     },
     {
@@ -1361,7 +1361,7 @@
             "Au lieu de",
             "Afin de"
         ],
-        "explanation": "« Faute de temps » veut dire que le temps a manqué.",
+        "explanation": "« Faute de temps » veut dire que le temps a manqué.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F0336"
     },
     {
@@ -1374,7 +1374,7 @@
             "pour que",
             "à moins que"
         ],
-        "explanation": "« Étant donné que » s’appuie sur un fait établi, à l’indicatif : « est ».",
+        "explanation": "« Étant donné que » s’appuie sur un fait établi, à l’indicatif : « est ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
     },
     {
@@ -1387,7 +1387,7 @@
             "Avant que",
             "Afin que"
         ],
-        "explanation": "« Étant donné que » introduit la cause d’une décision. Il se construit avec l’indicatif : « peut ».",
+        "explanation": "« Étant donné que » introduit la cause d’une décision. Il se construit avec l’indicatif : « peut ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9D3038"
     },
     {
@@ -1400,7 +1400,7 @@
             "bien que",
             "à moins que"
         ],
-        "explanation": "« D’autant plus que » ajoute une raison qui renforce la première idée.",
+        "explanation": "« D’autant plus que » ajoute une raison qui renforce la première idée.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3201"
     },
     {
@@ -1413,7 +1413,7 @@
             "pourtant",
             "sinon"
         ],
-        "explanation": "« Car » explique ce qu’on vient de dire. Il ne se place pas en tête de la phrase.",
+        "explanation": "« Car » explique ce qu’on vient de dire. Il ne se place pas en tête de la phrase.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
     },
     {
@@ -1426,20 +1426,20 @@
             "sinon",
             "pourtant"
         ],
-        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
+        "explanation": "« Car » introduit la cause. « Donc » introduirait la conséquence.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C0708"
     },
     {
         "code": "connector-111",
         "theme": "cause",
-        "sentence": "Ce village est très isolé ; ___, aucun bus ne le dessert.",
+        "sentence": "Ce village est très isolé ; ___, aucun bus ne le dessert.",
         "answer": "en effet",
         "distractors": [
             "pourtant",
             "en revanche",
             "sinon"
         ],
-        "explanation": "« En effet » apporte la preuve de ce qu’on vient d’affirmer.",
+        "explanation": "« En effet » apporte la preuve de ce qu’on vient d’affirmer.",
         "source": "https://www.dictionnaire-academie.fr/article/A9E0467"
     },
     {
@@ -1452,7 +1452,7 @@
             "Faute de",
             "De peur de"
         ],
-        "explanation": "« À force de » marque l’insistance : c’est en cherchant encore et encore qu’on trouve.",
+        "explanation": "« À force de » marque l’insistance : c’est en cherchant encore et encore qu’on trouve.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
     },
     {
@@ -1465,7 +1465,7 @@
             "au lieu de",
             "faute de"
         ],
-        "explanation": "« À force de » exprime une cause répétée : il a trop crié.",
+        "explanation": "« À force de » exprime une cause répétée : il a trop crié.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F1230"
     },
     {
@@ -1478,7 +1478,7 @@
             "faute de",
             "à force de"
         ],
-        "explanation": "« Sous prétexte de » donne la raison annoncée, qui n’est pas la vraie.",
+        "explanation": "« Sous prétexte de » donne la raison annoncée, qui n’est pas la vraie.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
     },
     {
@@ -1491,7 +1491,7 @@
             "De peur de",
             "Quant à"
         ],
-        "explanation": "« Sous prétexte de » dévoile une fausse raison : l’aide cachait la curiosité.",
+        "explanation": "« Sous prétexte de » dévoile une fausse raison : l’aide cachait la curiosité.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
     },
     {
@@ -1504,7 +1504,7 @@
             "bien que",
             "avant que"
         ],
-        "explanation": "« Si bien que » introduit une conséquence réelle, à l’indicatif : « est devenu ».",
+        "explanation": "« Si bien que » introduit une conséquence réelle, à l’indicatif : « est devenu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -1517,7 +1517,7 @@
             "quoique",
             "à moins que"
         ],
-        "explanation": "« Si bien que » annonce le résultat, à l’indicatif : « avons perdu ».",
+        "explanation": "« Si bien que » annonce le résultat, à l’indicatif : « avons perdu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9B1034"
     },
     {
@@ -1530,7 +1530,7 @@
             "or",
             "pourtant"
         ],
-        "explanation": "« Donc » tire la conclusion. C’est la phrase célèbre de Descartes.",
+        "explanation": "« Donc » tire la conclusion. C’est la phrase célèbre de Descartes.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D3028"
     },
     {
@@ -1543,20 +1543,20 @@
             "sinon",
             "pourtant"
         ],
-        "explanation": "« Donc » introduit la conséquence : sans batterie, pas d’appel.",
+        "explanation": "« Donc » introduit la conséquence : sans batterie, pas d’appel.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D3028"
     },
     {
         "code": "connector-120",
         "theme": "consequence",
-        "sentence": "Ce sentier est dangereux ; ___ il est fermé en hiver.",
+        "sentence": "Ce sentier est dangereux ; ___ il est fermé en hiver.",
         "answer": "c’est pourquoi",
         "distractors": [
             "à l’inverse",
             "pourtant",
             "sinon"
         ],
-        "explanation": "« C’est pourquoi » introduit la conséquence de ce qui vient d’être dit.",
+        "explanation": "« C’est pourquoi » introduit la conséquence de ce qui vient d’être dit.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
     },
     {
@@ -1569,33 +1569,33 @@
             "Sinon",
             "De même"
         ],
-        "explanation": "« C’est pourquoi » relie une situation à la décision qu’elle entraîne.",
+        "explanation": "« C’est pourquoi » relie une situation à la décision qu’elle entraîne.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3785"
     },
     {
         "code": "connector-122",
         "theme": "consequence",
-        "sentence": "Vous n’avez pas répondu à temps ; ___, votre demande est annulée.",
+        "sentence": "Vous n’avez pas répondu à temps ; ___, votre demande est annulée.",
         "answer": "par conséquent",
         "distractors": [
             "en effet",
             "pourtant",
             "en revanche"
         ],
-        "explanation": "« Par conséquent » introduit une suite logique, dans un registre plutôt soutenu.",
+        "explanation": "« Par conséquent » introduit une suite logique, dans un registre plutôt soutenu.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
     },
     {
         "code": "connector-123",
         "theme": "consequence",
-        "sentence": "Les deux témoins se contredisent ; ___, le juge demande une nouvelle enquête.",
+        "sentence": "Les deux témoins se contredisent ; ___, le juge demande une nouvelle enquête.",
         "answer": "par conséquent",
         "distractors": [
             "néanmoins",
             "en revanche",
             "de même"
         ],
-        "explanation": "« Par conséquent » montre que la décision découle de ce qui précède.",
+        "explanation": "« Par conséquent » montre que la décision découle de ce qui précède.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3685"
     },
     {
@@ -1608,7 +1608,7 @@
             "donc",
             "mais"
         ],
-        "explanation": "En tête de proposition, « aussi » exprime la conséquence et entraîne l’inversion : « a-t-on ».",
+        "explanation": "En tête de proposition, « aussi » exprime la conséquence et entraîne l’inversion : « a-t-on ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3190"
     },
     {
@@ -1621,20 +1621,20 @@
             "Car",
             "Or"
         ],
-        "explanation": "« Aussi » a ici le sens de « c’est pourquoi ». L’inversion « devons-nous » est l’indice.",
+        "explanation": "« Aussi » a ici le sens de « c’est pourquoi ». L’inversion « devons-nous » est l’indice.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3190"
     },
     {
         "code": "connector-126",
         "theme": "consequence",
-        "sentence": "L’accusé a avoué ; ___, le procès sera plus court.",
+        "sentence": "L’accusé a avoué ; ___, le procès sera plus court.",
         "answer": "dès lors",
         "distractors": [
             "pourtant",
             "en revanche",
             "sinon"
         ],
-        "explanation": "« Dès lors » veut dire ici « en conséquence » : les aveux changent la suite.",
+        "explanation": "« Dès lors » veut dire ici « en conséquence » : les aveux changent la suite.",
         "source": "https://www.dictionnaire-academie.fr/article/A9L1223"
     },
     {
@@ -1647,7 +1647,7 @@
             "or",
             "pourtant"
         ],
-        "explanation": "« Sinon » veut dire « dans le cas contraire » : si tu ne te dépêches pas.",
+        "explanation": "« Sinon » veut dire « dans le cas contraire » : si tu ne te dépêches pas.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
     },
     {
@@ -1660,33 +1660,33 @@
             "or",
             "pourtant"
         ],
-        "explanation": "« Sinon » annonce ce qui se passera si le conseil n’est pas suivi.",
+        "explanation": "« Sinon » annonce ce qui se passera si le conseil n’est pas suivi.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1746"
     },
     {
         "code": "connector-129",
         "theme": "consequence",
-        "sentence": "Il prétend être resté chez lui ; ___ trois personnes l’ont vu en ville.",
+        "sentence": "Il prétend être resté chez lui ; ___ trois personnes l’ont vu en ville.",
         "answer": "or",
         "distractors": [
             "car",
             "donc",
             "sinon"
         ],
-        "explanation": "« Or » apporte un fait nouveau qui fait avancer le raisonnement, ici contre lui.",
+        "explanation": "« Or » apporte un fait nouveau qui fait avancer le raisonnement, ici contre lui.",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
     },
     {
         "code": "connector-130",
         "theme": "consequence",
-        "sentence": "Pour voter, il faut être inscrit ; ___ tu ne l’es pas ; donc tu ne pourras pas voter.",
+        "sentence": "Pour voter, il faut être inscrit ; ___ tu ne l’es pas ; donc tu ne pourras pas voter.",
         "answer": "or",
         "distractors": [
             "car",
             "sinon",
             "puis"
         ],
-        "explanation": "« Or » introduit le deuxième temps du raisonnement, avant « donc ».",
+        "explanation": "« Or » introduit le deuxième temps du raisonnement, avant « donc ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0609"
     },
     {
@@ -1699,7 +1699,7 @@
             "à moins que",
             "avant que"
         ],
-        "explanation": "Avec l’indicatif, « de sorte que » exprime un résultat réel : la pièce « paraît » plus grande.",
+        "explanation": "Avec l’indicatif, « de sorte que » exprime un résultat réel : la pièce « paraît » plus grande.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S2174"
     },
     {
@@ -1712,7 +1712,7 @@
             "si bien que",
             "puisque"
         ],
-        "explanation": "« Afin que » exprime le but et demande le subjonctif : « puisse ».",
+        "explanation": "« Afin que » exprime le but et demande le subjonctif : « puisse ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
     },
     {
@@ -1725,7 +1725,7 @@
             "parce que",
             "puisque"
         ],
-        "explanation": "On emploie « afin que » quand les deux verbes ont des sujets différents : « je » et « tu ».",
+        "explanation": "On emploie « afin que » quand les deux verbes ont des sujets différents : « je » et « tu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
     },
     {
@@ -1738,7 +1738,7 @@
             "en raison de",
             "quant à"
         ],
-        "explanation": "On emploie « afin de » avec l’infinitif quand le sujet est le même : c’est lui qui change de métier.",
+        "explanation": "On emploie « afin de » avec l’infinitif quand le sujet est le même : c’est lui qui change de métier.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
     },
     {
@@ -1751,7 +1751,7 @@
             "à force de",
             "quant à"
         ],
-        "explanation": "« Afin de » introduit le but, avec un infinitif.",
+        "explanation": "« Afin de » introduit le but, avec un infinitif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A0798"
     },
     {
@@ -1764,20 +1764,20 @@
             "parce que",
             "dès que"
         ],
-        "explanation": "« Pour que » exprime le but et demande le subjonctif : « fasse ».",
+        "explanation": "« Pour que » exprime le but et demande le subjonctif : « fasse ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
     },
     {
         "code": "connector-137",
         "theme": "goal",
-        "sentence": "Que faut-il faire ___ ce projet soit accepté ?",
+        "sentence": "Que faut-il faire ___ ce projet soit accepté ?",
         "answer": "pour que",
         "distractors": [
             "parce que",
             "puisque",
             "si bien que"
         ],
-        "explanation": "« Pour que » introduit le résultat souhaité, au subjonctif : « soit ».",
+        "explanation": "« Pour que » introduit le résultat souhaité, au subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
     },
     {
@@ -1790,7 +1790,7 @@
             "puisque",
             "si bien que"
         ],
-        "explanation": "« De peur que » introduit ce qu’on veut éviter. Le « ne » n’a pas de sens négatif.",
+        "explanation": "« De peur que » introduit ce qu’on veut éviter. Le « ne » n’a pas de sens négatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
     },
     {
@@ -1803,7 +1803,7 @@
             "au lieu de",
             "faute de"
         ],
-        "explanation": "« De peur de » est suivi de l’infinitif quand le sujet est le même : c’est lui qui craint de se tromper.",
+        "explanation": "« De peur de » est suivi de l’infinitif quand le sujet est le même : c’est lui qui craint de se tromper.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
     },
     {
@@ -1816,7 +1816,7 @@
             "faute de",
             "sous prétexte de"
         ],
-        "explanation": "« De peur de » veut dire « pour éviter de ».",
+        "explanation": "« De peur de » veut dire « pour éviter de ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
     },
     {
@@ -1829,7 +1829,7 @@
             "à force de",
             "au lieu de"
         ],
-        "explanation": "« À condition de » est suivi de l’infinitif quand le sujet est le même : « vous ».",
+        "explanation": "« À condition de » est suivi de l’infinitif quand le sujet est le même : « vous ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
     },
     {
@@ -1842,7 +1842,7 @@
             "quant à",
             "au lieu de"
         ],
-        "explanation": "« À condition de » pose une condition nécessaire, avec un infinitif.",
+        "explanation": "« À condition de » pose une condition nécessaire, avec un infinitif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
     },
     {
@@ -1855,7 +1855,7 @@
             "puisque",
             "si bien que"
         ],
-        "explanation": "« À condition que » demande le subjonctif : « soit ». Les deux sujets sont différents.",
+        "explanation": "« À condition que » demande le subjonctif : « soit ». Les deux sujets sont différents.",
         "source": "https://www.dictionnaire-academie.fr/article/A9C3455"
     },
     {
@@ -1868,20 +1868,20 @@
             "parce que",
             "dès que"
         ],
-        "explanation": "« Pourvu que » introduit la seule condition qui compte, au subjonctif : « soyons ».",
+        "explanation": "« Pourvu que » introduit la seule condition qui compte, au subjonctif : « soyons ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
     },
     {
         "code": "connector-145",
         "theme": "condition",
-        "sentence": "___ le train ne soit pas déjà parti !",
+        "sentence": "___ le train ne soit pas déjà parti !",
         "answer": "Pourvu que",
         "distractors": [
             "Parce que",
             "Puisque",
             "Dès que"
         ],
-        "explanation": "En tête d’une phrase exclamative, « pourvu que » exprime un souhait.",
+        "explanation": "En tête d’une phrase exclamative, « pourvu que » exprime un souhait.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3805"
     },
     {
@@ -1894,7 +1894,7 @@
             "si bien que",
             "parce que"
         ],
-        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif : « fasse ».",
+        "explanation": "« À moins que » veut dire « sauf si ». Il demande le subjonctif : « fasse ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
     },
     {
@@ -1907,7 +1907,7 @@
             "à force de",
             "au lieu de"
         ],
-        "explanation": "« À moins de » est suivi de l’infinitif. Il veut dire « sauf si l’on connaît le code ».",
+        "explanation": "« À moins de » est suivi de l’infinitif. Il veut dire « sauf si l’on connaît le code ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9M2499"
     },
     {
@@ -1920,7 +1920,7 @@
             "pour que",
             "à moins que"
         ],
-        "explanation": "« Au cas où » se construit avec le conditionnel : « reviendrait ».",
+        "explanation": "« Au cas où » se construit avec le conditionnel : « reviendrait ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C0972"
     },
     {
@@ -1933,7 +1933,7 @@
             "de peur que",
             "pourvu que"
         ],
-        "explanation": "« Au cas où » envisage une possibilité, au conditionnel : « aurions ».",
+        "explanation": "« Au cas où » envisage une possibilité, au conditionnel : « aurions ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9C0972"
     },
     {
@@ -1946,7 +1946,7 @@
             "Parce que",
             "Étant donné que"
         ],
-        "explanation": "« Pour peu que » veut dire qu’une petite condition suffit. Il demande le subjonctif : « fasses ».",
+        "explanation": "« Pour peu que » veut dire qu’une petite condition suffit. Il demande le subjonctif : « fasses ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9P1860"
     },
     {
@@ -1959,7 +1959,7 @@
             "pour que",
             "bien que"
         ],
-        "explanation": "« Tant que » veut dire « aussi longtemps que ». Il se construit avec l’indicatif : « est ».",
+        "explanation": "« Tant que » veut dire « aussi longtemps que ». Il se construit avec l’indicatif : « est ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9T0247"
     },
     {
@@ -1972,7 +1972,7 @@
             "pour que",
             "à condition que"
         ],
-        "explanation": "« Si » se construit ici avec le présent : « permet ». « À condition que » demanderait « permette ».",
+        "explanation": "« Si » se construit ici avec le présent : « permet ». « À condition que » demanderait « permette ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
     },
     {
@@ -1985,7 +1985,7 @@
             "Bien que",
             "Pour que"
         ],
-        "explanation": "Pour un regret, « si » est suivi du plus-que-parfait, et l’autre verbe se met au conditionnel passé.",
+        "explanation": "Pour un regret, « si » est suivi du plus-que-parfait, et l’autre verbe se met au conditionnel passé.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1537"
     },
     {
@@ -1998,7 +1998,7 @@
             "Puisque",
             "Dès que"
         ],
-        "explanation": "« Pour autant que je sache » limite ce qu’on affirme à ce qu’on sait. Le verbe est au subjonctif.",
+        "explanation": "« Pour autant que je sache » limite ce qu’on affirme à ce qu’on sait. Le verbe est au subjonctif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P3767"
     },
     {
@@ -2011,7 +2011,7 @@
             "pour que",
             "bien que"
         ],
-        "explanation": "« Lorsque » a le sens de « quand », dans un registre plus soutenu.",
+        "explanation": "« Lorsque » a le sens de « quand », dans un registre plus soutenu.",
         "source": "https://www.dictionnaire-academie.fr/article/A9L1224"
     },
     {
@@ -2024,7 +2024,7 @@
             "jusqu’à ce que",
             "pour que"
         ],
-        "explanation": "« Après que » se construit avec l’indicatif : « est tombé ». C’est « avant que » qui demande le subjonctif.",
+        "explanation": "« Après que » se construit avec l’indicatif : « est tombé ». C’est « avant que » qui demande le subjonctif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A2289"
     },
     {
@@ -2037,7 +2037,7 @@
             "jusqu’à ce que",
             "pourvu que"
         ],
-        "explanation": "« Après que » se construit avec l’indicatif, ici au futur antérieur : « aurez lu ».",
+        "explanation": "« Après que » se construit avec l’indicatif, ici au futur antérieur : « aurez lu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A2289"
     },
     {
@@ -2050,7 +2050,7 @@
             "lorsque",
             "après que"
         ],
-        "explanation": "« Avant que » demande le subjonctif, car l’action n’a pas encore eu lieu : « revienne ».",
+        "explanation": "« Avant que » demande le subjonctif, car l’action n’a pas encore eu lieu : « revienne ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
     },
     {
@@ -2063,7 +2063,7 @@
             "lorsque",
             "puisque"
         ],
-        "explanation": "« Avant que » demande le subjonctif : « atteigne ». Le « ne » est facultatif.",
+        "explanation": "« Avant que » demande le subjonctif : « atteigne ». Le « ne » est facultatif.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
     },
     {
@@ -2076,7 +2076,7 @@
             "à force de",
             "sous prétexte de"
         ],
-        "explanation": "On emploie « avant de » avec l’infinitif quand le sujet est le même.",
+        "explanation": "On emploie « avant de » avec l’infinitif quand le sujet est le même.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A3344"
     },
     {
@@ -2089,7 +2089,7 @@
             "après que",
             "lorsque"
         ],
-        "explanation": "« Jusqu’à ce que » fixe le moment où l’action s’arrête. Il demande ici le subjonctif : « soit ».",
+        "explanation": "« Jusqu’à ce que » fixe le moment où l’action s’arrête. Il demande ici le subjonctif : « soit ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9J0414"
     },
     {
@@ -2102,7 +2102,7 @@
             "après que",
             "lorsque"
         ],
-        "explanation": "« Jusqu’à ce que » se construit ici avec le subjonctif : « ait disparu ».",
+        "explanation": "« Jusqu’à ce que » se construit ici avec le subjonctif : « ait disparu ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9J0414"
     },
     {
@@ -2115,7 +2115,7 @@
             "Bien que",
             "Pour que"
         ],
-        "explanation": "« Dès que » marque que la seconde action suit aussitôt la première.",
+        "explanation": "« Dès que » marque que la seconde action suit aussitôt la première.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
     },
     {
@@ -2128,7 +2128,7 @@
             "avant que",
             "bien que"
         ],
-        "explanation": "« Depuis que » donne le point de départ d’une situation qui dure encore.",
+        "explanation": "« Depuis que » donne le point de départ d’une situation qui dure encore.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1606"
     },
     {
@@ -2141,7 +2141,7 @@
             "Afin que",
             "De peur que"
         ],
-        "explanation": "« Depuis que » se construit avec l’indicatif : « est ». La situation dure toujours.",
+        "explanation": "« Depuis que » se construit avec l’indicatif : « est ». La situation dure toujours.",
         "source": "https://www.dictionnaire-academie.fr/article/A9D1606"
     },
     {
@@ -2154,7 +2154,7 @@
             "Pour que",
             "Avant que"
         ],
-        "explanation": "« À mesure que » relie deux évolutions parallèles, à l’indicatif : « avançons ».",
+        "explanation": "« À mesure que » relie deux évolutions parallèles, à l’indicatif : « avançons ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9M1881"
     },
     {
@@ -2167,7 +2167,7 @@
             "bien que",
             "avant que"
         ],
-        "explanation": "« Au fur et à mesure que » veut dire que les deux actions avancent au même rythme.",
+        "explanation": "« Au fur et à mesure que » veut dire que les deux actions avancent au même rythme.",
         "source": "https://www.dictionnaire-academie.fr/article/A9F1888"
     },
     {
@@ -2180,7 +2180,7 @@
             "Toutefois",
             "Sinon"
         ],
-        "explanation": "« En outre » ajoute un argument de même sens. Il est un peu plus soutenu que « de plus ».",
+        "explanation": "« En outre » ajoute un argument de même sens. Il est un peu plus soutenu que « de plus ».",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
     },
     {
@@ -2193,7 +2193,7 @@
             "Pourtant",
             "Toutefois"
         ],
-        "explanation": "« De plus » ajoute un second reproche au premier.",
+        "explanation": "« De plus » ajoute un second reproche au premier.",
         "source": "https://www.dictionnaire-academie.fr/article/A9P2988"
     },
     {
@@ -2206,7 +2206,7 @@
             "Dès",
             "Selon"
         ],
-        "explanation": "« Outre » veut dire « en plus de » : elle parle trois langues.",
+        "explanation": "« Outre » veut dire « en plus de » : elle parle trois langues.",
         "source": "https://www.dictionnaire-academie.fr/article/A9O0994"
     },
     {
@@ -2219,7 +2219,7 @@
             "donc",
             "or"
         ],
-        "explanation": "« Non seulement… mais aussi » ajoute une qualité en insistant sur la seconde.",
+        "explanation": "« Non seulement… mais aussi » ajoute une qualité en insistant sur la seconde.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M0240"
     },
     {
@@ -2232,7 +2232,7 @@
             "sauf",
             "hormis"
         ],
-        "explanation": "« Voire » renforce ce qui précède : des mois, et peut-être même des années.",
+        "explanation": "« Voire » renforce ce qui précède : des mois, et peut-être même des années.",
         "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
     },
     {
@@ -2245,7 +2245,7 @@
             "hormis",
             "outre"
         ],
-        "explanation": "« Voire » va plus loin que le premier mot : secondaire, et même inutile.",
+        "explanation": "« Voire » va plus loin que le premier mot : secondaire, et même inutile.",
         "source": "https://www.dictionnaire-academie.fr/article/A9V1095"
     },
     {
@@ -2258,20 +2258,20 @@
             "Grâce à",
             "En dépit de"
         ],
-        "explanation": "« Quant à » veut dire « en ce qui concerne » et introduit un nouveau sujet.",
+        "explanation": "« Quant à » veut dire « en ce qui concerne » et introduit un nouveau sujet.",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
     },
     {
         "code": "connector-175",
         "theme": "addition",
-        "sentence": "Marc adore le jazz ; ___ sa sœur, elle n’écoute que du classique.",
+        "sentence": "Marc adore le jazz ; ___ sa sœur, elle n’écoute que du classique.",
         "answer": "quant à",
         "distractors": [
             "grâce à",
             "malgré",
             "faute de"
         ],
-        "explanation": "« Quant à » fait passer d’une personne à une autre.",
+        "explanation": "« Quant à » fait passer d’une personne à une autre.",
         "source": "https://www.dictionnaire-academie.fr/article/A9Q0067"
     },
     {
@@ -2284,7 +2284,7 @@
             "À force de",
             "Au lieu de"
         ],
-        "explanation": "« À l’instar de » veut dire « à l’exemple de » : elle a suivi le même chemin.",
+        "explanation": "« À l’instar de » veut dire « à l’exemple de » : elle a suivi le même chemin.",
         "source": "https://www.dictionnaire-academie.fr/article/A9I1522"
     },
     {
@@ -2297,7 +2297,7 @@
             "et",
             "mais"
         ],
-        "explanation": "« Ni… ni » relie deux éléments dans une phrase négative.",
+        "explanation": "« Ni… ni » relie deux éléments dans une phrase négative.",
         "source": "https://www.dictionnaire-academie.fr/article/A9N0392"
     },
     {
@@ -2310,33 +2310,33 @@
             "et",
             "ni"
         ],
-        "explanation": "« Soit… soit » présente deux possibilités, dont une seule se réalisera.",
+        "explanation": "« Soit… soit » présente deux possibilités, dont une seule se réalisera.",
         "source": "https://www.dictionnaire-academie.fr/article/A9S1951"
     },
     {
         "code": "connector-179",
         "theme": "addition",
-        "sentence": "Il dirige un orchestre ; il compose ___ pour le cinéma.",
+        "sentence": "Il dirige un orchestre ; il compose ___ pour le cinéma.",
         "answer": "également",
         "distractors": [
             "voire",
             "sinon",
             "par conséquent"
         ],
-        "explanation": "« Également » a ici le sens de « aussi » : il ajoute une seconde activité.",
+        "explanation": "« Également » a ici le sens de « aussi » : il ajoute une seconde activité.",
         "source": "https://www.dictionnaire-academie.fr/article/A9E0531"
     },
     {
         "code": "connector-180",
         "theme": "addition",
-        "sentence": "Je n’irai pas à ce dîner ; ___, personne ne m’a invitée.",
+        "sentence": "Je n’irai pas à ce dîner ; ___, personne ne m’a invitée.",
         "answer": "d’ailleurs",
         "distractors": [
             "pourtant",
             "par conséquent",
             "en revanche"
         ],
-        "explanation": "« D’ailleurs » ajoute une raison supplémentaire, un peu à part de la première.",
+        "explanation": "« D’ailleurs » ajoute une raison supplémentaire, un peu à part de la première.",
         "source": "https://www.dictionnaire-academie.fr/article/A9A1008"
     }
 ]
