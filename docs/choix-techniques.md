@@ -735,7 +735,7 @@ Dans les huit lieux qui ont leur réserve, `BankPicker` range toute la réserve,
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin, nuance ou faute à l'estrade, ton ou sous-entendu à la radio… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin, nuance ou faute à l'estrade, ton ou sous-entendu à la radio… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite sur les dix dernières. Dans chaque groupe, deux phrases de ce thème passent en premier ;
 - **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
@@ -795,6 +795,22 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 **La lumière d'une pièce est une image.** `RoomLayout` multiplie le décor par une couleur : le blanc ne change rien, le bleu assombrit. Dans l'atelier, au lieu d'un bleu uni, chaque décor donne sa propre image avec la variable CSS `--night-light`, dorée autour de la lanterne et bleue dans les coins. Un nouveau décor n'a donc qu'une ligne de CSS à écrire. Le temps et l'avancement d'un mini-jeu restent en pleine lumière.
 
 **Sur un téléphone, la boîte de dialogue a une taille fixe**, la même pour tous les lieux, et la carte s'arrête où elle commence. Avant, un texte long recouvrait la moitié du village. `display: contents` efface les deux blocs de la boîte sans changer le HTML, et une seule grille range le portrait, le titre, le gain et le bouton. Téléphone couché, la boîte passe à droite.
+
+### Le carnet : ce que je sais déjà
+
+**Le besoin.** Les sous disent qu'on a joué, pas ce qu'on a appris. Le carnet, un onglet de l'atelier, montre les 67 thèmes de français du parcours, rangés en huit catégories. Chaque thème est une pièce de tissu : cousue quand il est su, rayée quand il est à reprendre, vide quand il reste à découvrir.
+
+**Rien de nouveau n'est enregistré.** Toutes les réponses sont déjà dans `series_exercise`. Le carnet les relit et calcule. Il est donc juste dès le premier jour, même pour les comptes créés avant lui, et il ne peut pas se contredire avec les séries.
+
+**Quand un thème est-il su ?** Quand 80 % des **dix dernières réponses** sont bonnes, avec au moins trois réponses. Une seule bonne réponse peut être un coup de chance. Et si toutes les réponses comptaient, quelqu'un qui a tout raté au début devrait répondre juste pendant des semaines avant de voir son progrès. Ces chiffres sont un choix du jeu, pas une règle officielle du DALF.
+
+**Une règle, un seul endroit.** `ThemeAnalyzer` cherchait déjà le thème le plus faible pour composer les séries. Le carnet a besoin de la même règle. Elle est donc passée dans un value object, `ThemeResult`, et les deux l'utilisent. Quand le carnet dit « à reprendre : la concession », le pont propose vraiment plus de concessions.
+
+**L'API donne des codes, React donne les mots.** L'API répond `bridge`, `concession`, `weak`. Le nom français, la couleur du tissu et le lien vers le lieu sont dans `chapters.ts`. Changer un mot ne demande pas de toucher au PHP.
+
+**Le lieu compte autant que le thème.** « Culture » existe au marché et au café, « détail » à la bibliothèque et à la radio. `ProgressBook` range donc les réponses par lieu avant de les compter.
+
+**Pas seulement une couleur.** Uni, rayé, en pointillé : chaque état a son motif et son texte. Quelqu'un qui distingue mal les couleurs lit le carnet aussi bien. C'est une règle d'accessibilité, [expliquée par MDN](https://developer.mozilla.org/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Use_of_color).
 
 ### La solution n'est envoyée qu'après la réponse
 

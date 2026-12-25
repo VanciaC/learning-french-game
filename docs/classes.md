@@ -13,6 +13,7 @@
 | `POST /api/me/hero` | Connectée | 201 : `name`, `gender` et `look` | 401, 409 personnage déjà créé, 422 prénom invalide, ou coiffure qui ne va pas avec le genre |
 | `PATCH /api/me/hero` | Connectée | 200 : comme à la création. Le genre ne change pas | 401, 404 pas encore de personnage, 422 comme à la création |
 | `GET /api/courses/{code}/quests` | Connectée | 200 : liste de quêtes | 401, 404 parcours inconnu |
+| `GET /api/courses/{code}/progress` | Connectée | 200 : tous les thèmes du parcours, avec `place`, `theme`, `state` (`new`, `weak` ou `known`), `rate` et `answersLeft` | 401, 404 parcours inconnu |
 | `GET /api/me/tutorial` | Connectée | 200 : `learn`, `supply`, `sew` et `sell`, vrai pour chaque étape déjà faite | 401 |
 | `GET /api/quests/{id}/series` | Connectée | 200 : `series`, la dernière série de cette quête ou `null`, et `paidSeriesLeft` | 401, 404 quête inconnue |
 | `POST /api/quests/{id}/series` | Connectée | 201 : `series`, six phrases au plus, ou 24 à l'académie, et `paidSeriesLeft` | 401, 403 parcours non suivi, 404 quête inconnue, ou rien à proposer, 409 série déjà en cours |
@@ -68,6 +69,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `QuestController` | Renvoie les quêtes d'un parcours, avec celles déjà terminées | `fetchQuests()` dans `api/quests.ts` |
 | `SeriesController` | `latest()` renvoie la dernière série, `start()` en commence une, `answer()` reçoit une réponse, `claim()` la réclame ; traduit les refus en 403, 404, 409 ou 422 | `api/series.ts` |
 | `DayController` | `show()` dit s'il fait nuit et quels lieux manquent à la tournée ; `end()` laisse tomber la nuit, ou répond 409 | `api/day.ts` |
+| `ProgressController` | Renvoie le carnet : où en est la joueuse, thème par thème | `api/progress.ts` |
 | `ItemController` | Renvoie les objets, tous ou d'une seule catégorie, avec ceux déjà achetés | `fetchItems()` dans `api/items.ts`, `fetchWorkshopItems()` dans `api/workshop.ts` |
 | `UserItemController` | Pose ou range un objet déjà acheté | `moveItem()` dans `api/workshop.ts` |
 | `WorkshopController` | Donne le papier peint de l'atelier, ou le change et répond 200 ou 409 | `fetchWorkshop()` et `changeWallpaper()` dans `api/workshop.ts` |
@@ -101,7 +103,8 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `MistakePicker` | Reprend les questions ratées dans tous les lieux, les plus anciennes d'abord | `PickerSelector` |
 | `ExamPicker` | Compose l'examen blanc : 24 questions tirées dans cinq lieux avec `BankPicker`, en gardant celles où l'on rédige, et un essai | `PickerSelector` |
 | `PickerSelector` | `select()` donne la façon de tirer d'un lieu | `SeriesStarter` |
-| `ThemeAnalyzer` | Trouve le thème que la joueuse rate le plus, ou `null` | `BankPicker` |
+| `ThemeAnalyzer` | `analyze()` : le résultat de chaque thème ; `findWeakest()` : celui que la joueuse rate le plus, ou `null` | `BankPicker`, `ProgressBook` |
+| `ProgressBook` | Le carnet : tous les thèmes du parcours, même jamais vus, avec leur résultat | `ProgressController` |
 | `AnswerRecorder` | Enregistre une réponse. À la dernière, paie la série et termine la quête | `SeriesController` |
 | `AnswerClaimer` | Compte juste une réponse rédigée que la grille n’a pas reconnue, et paie la différence si la série est finie | `SeriesController` |
 | `SeriesPricer` | Le gain d'une série : une part par bonne réponse, la moitié pour une phrase déjà vue. Au champ, une part entière. Le tarif du moment (`PayRate`) s'applique à la fin | `AnswerRecorder` |
@@ -137,6 +140,7 @@ Un value object transporte des valeurs qui vont ensemble. Il n'est pas enregistr
 | `Rubric` | La grille d’une réponse rédigée. `findIdeas()` dit quelles idées sont là, `isMetBy()` s’il y en a assez. `minWords` en fait un essai, que la joueuse valide elle-même | `ExerciseImporter`, `Exercise`, `SeriesExerciseResponse` |
 | `Publication` | L’auteur, la licence et la page d’origine d’une émission ou d’un article, et son fichier son ou sa vidéo | `DocumentImporter`, `Document`, `DocumentResponse` |
 | `AnswerHistory` | La dernière réponse à chaque exercice : `hasSeen()`, `getMissedIds()`, `getSucceededIds()` | `BankPicker`, `MistakePicker` |
+| `ThemeResult` | Les réponses données sur un thème : `getRate()` sur les dix dernières, et `getState()` | `ThemeAnalyzer`, `ProgressBook`, `ThemeResponse` |
 
 ### Entity
 
@@ -174,7 +178,7 @@ Un repository regroupe les requêtes d'une entité.
 | `ResetPasswordRequestRepository` | Les demandes de nouveau mot de passe, avec les méthodes que le bundle attend | `symfonycasts/reset-password-bundle` |
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité ; `findOneByPlace()` : celle d'un lieu | `QuestController`, `ExerciseImporter`, `ExamPicker` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `AnswerRecorder` |
-| `ExerciseRepository` | Les méthodes de Doctrine suffisent : `findBy()` donne les exercices d'une quête, `findOneBy()` en retrouve un par son code | `ExerciseImporter`, `BankPicker`, `MistakePicker` |
+| `ExerciseRepository` | `findCourseThemes()` : les thèmes travaillés dans chaque lieu. Pour le reste, les méthodes de Doctrine suffisent | `ProgressBook`, `ExerciseImporter`, `BankPicker`, `MistakePicker` |
 | `DocumentRepository` | Les méthodes de Doctrine suffisent : `findOneBy()` retrouve un texte par son code | `DocumentImporter` |
 | `SeriesRepository` | `findLatest()` : la dernière série d'une joueuse ; `countFinishedSince()` : ses séries finies depuis une date, par quête ; `hasFinishedOne()` : en a-t-elle déjà fini une | `SeriesController`, `SeriesStarter`, `SeriesAllowance`, `TutorialTracker` |
 | `SeriesExerciseRepository` | `findAnswers()` : les réponses d'une joueuse aux exercices d'une quête, même données au champ ; `findCourseAnswers()` : celles de tout le parcours. De la plus ancienne à la plus récente | `BankPicker`, `MistakePicker` |
@@ -192,6 +196,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
+| `ThemeResponse` | Une ligne du carnet : le lieu, le thème, son état, le taux et les réponses qui manquent | `ProgressBook` |
 | `ForgotPasswordRequest` | L'email de celle qui a oublié son mot de passe | `PasswordController` |
 | `NewPasswordRequest` | Le code du lien et le nouveau mot de passe, 8 caractères au moins | `PasswordController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `paidSeriesLeft` | `QuestController` |
@@ -221,6 +226,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…). `isMadeForReview()` est vrai au champ, où réviser est payé en entier ; `isPartOfRound()` dit s'il compte dans la tournée ; `isExam()` et `getPaidSeriesPerDay()` donnent sa limite du jour | `PickerSelector`, `SeriesPricer`, `SeriesAllowance`, `SeriesStarter`, `VillageRound`, `QuestResponse`, `Activity`, `AppFixtures`, `ExerciseImporter`, `QuestRepository` |
 | `PayRate` | Ce que rapporte une série : entier, moitié ou rien. `apply()` calcule | `SeriesAllowance`, `SeriesPricer`, `Series` |
+| `ThemeState` | Où en est un thème : à découvrir, à reprendre ou su | `ThemeResult`, `ThemeAnalyzer`, `ThemeResponse` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
 | `Color` | Les quatorze couleurs de fil, de tissu et de boutons | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `RemoveMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `MaterialRemover`, `MaterialStock`, `UserMaterialRepository`, `GarmentPlan`, `MaterialNeed` |
 | `ItemCategory` | Outil, décoration ou papier peint | `Item`, `ItemController`, `AppFixtures` |
@@ -295,6 +301,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
 | `password.ts` | `askNewPassword()`, `changePassword()` : demande le lien du mail, puis enregistre le nouveau mot de passe | `ForgotPasswordPage`, `ResetPasswordPage` |
+| `progress.ts` | `fetchProgress()` : où en est la joueuse, thème par thème | `useProgress` |
 | `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts`, `tutorial.ts` |
 | `tutorial.ts` | `fetchTutorial()` | `useTutorial` |
 | `hero.ts` | Crée le personnage, ou change son prénom et son apparence | `WelcomePage`, `HeroDialog` |
@@ -321,6 +328,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useSeries.ts` | Charge la série d'un lieu, en commence une, envoie les réponses, et dit quelle phrase afficher. `isAtWelcome` dit si on est à l'accueil du lieu, `isNight` si la série n'est plus payée, `hasNothingToDo` si le lieu n'a rien à proposer. Avec `showsCorrections` à faux, passe à la suite sans corriger | `ExercisePage` |
 | `useDay.ts` | Dit s'il fait nuit et quels lieux manquent, laisse tomber la nuit, et dit si elle vient de tomber ici (`isNightFalling`) | `VillagePage`, `ShopPage`, `WorkshopPage`, `SewingGamePage`, `LessonsPage` |
 | `useGarments.ts` | Charge les vêtements ; en vend un, ou en abandonne un | `WorkshopPage` |
+| `useProgress.ts` | Charge le carnet | `WorkshopPage` |
 | `useTutorial.ts` | Charge les étapes du tutoriel. En cas de panne, ne dit rien : on joue sans | `VillagePage` |
 | `useTypewriter.ts` | Fait apparaître un texte peu à peu : `said`, `unsaid`, `isTalking` et `finish()` | `Speech` |
 | `useRecording.ts` | Lit un enregistrement : lecture, pause, vitesse, position, volume, et combien de fois il est allé au bout | `RadioScene`, `ExerciseDocument` |
@@ -391,6 +399,13 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `newspaper.ts` | Le format d’un article : `parseArticle()` sépare le titre, la signature et le texte | `GazetteFile` |
 | `time.ts` | `formatTime()` : 65 secondes s’écrivent 1:05 | `Countdown`, `FreePlayer` |
 
+### progress
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `chapters.ts` | Les huit catégories du carnet : lieu, couleurs, et nom français de chaque thème | `ProgressWall`, `ProgressPanel`, `WorkshopPage` |
+| `themes.ts` | Trier les thèmes, les compter par état, trouver le prochain à travailler | `ProgressWall`, `ProgressPanel`, `ProgressBar` |
+
 ### lessons
 
 | Fichier | Rôle | Utilisé par |
@@ -434,7 +449,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | --- | --- | --- |
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce ; `FREE_WALLPAPERS`, les gratuits | `WorkshopRoom`, `WallpaperPicker`, `WallpaperList`, `WorkshopPage`, `useWorkshop`, `api/workshop.ts`, `WorkshopItem.ts` |
-| `corners.ts` | Les quatre onglets de l'atelier : code, nom et image | `WorkshopPage`, `WorkshopRoom` |
+| `corners.ts` | Les six onglets de l'atelier : code, nom et image, et ceux qu'un lien peut ouvrir | `WorkshopPage`, `WorkshopRoom` |
 | `storage.ts` | Où se range chaque modèle (cintre, patère, étagère, tapis de coupe), et `getSpot()`, sa place dans le décor | `GarmentRack` |
 | `shelf.ts` | `listCoupons()` : un coupon par tissu en stock, trente au plus ; `getPlace()` : la place de chacun sur les planches | `ShelfStock` |
 | `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel`, `purchase.ts` |
@@ -560,6 +575,9 @@ Chaque composant a son dossier, avec son CSS.
 | `QualityEffect/QualityEffect.tsx` | Les étoiles, les mouches ou les fumées autour d'un vêtement fini, selon sa qualité | `SewingScene` |
 | `GarmentsPanel/GarmentsPanel.tsx` | L'onglet « Vêtements » : la penderie, et le vêtement choisi. Continuer, abandonner ou vendre, les clientes et la dernière vente | `WorkshopPage` |
 | `GarmentRack/GarmentRack.tsx` | La penderie : chaque vêtement fini dans son rangement, et un tapis de coupe par vêtement qu'on peut garder en cours | `WorkshopPage` |
+| `ProgressWall/ProgressWall.tsx` | Le mur du carnet : une pièce de tissu par thème de la catégorie choisie | `WorkshopPage` |
+| `ProgressPanel/ProgressPanel.tsx` | L'onglet « Carnet » : le total, la prochaine étape et les huit catégories | `WorkshopPage` |
+| `ProgressPanel/ProgressBar.tsx` | La barre unie puis rayée : su, puis à reprendre | `ProgressPanel` |
 | `GarmentPreview/GarmentPreview.tsx` | Un vêtement sur son cintre, dessiné selon son avancée et sa qualité | `GarmentRack`, `GarmentsPanel` |
 | `ConfirmButton/ConfirmButton.tsx` | Un bouton qui demande confirmation avant un geste définitif | `GarmentsPanel`, `EssayEditor` |
 | `ClientQueue/ClientQueue.tsx` | Les clientes qui attendent, six dessinées au plus, et les sous à gagner en français avant la prochaine | `GarmentsPanel` |
@@ -626,7 +644,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `SeriesControllerTest` | Six phrases nouvelles sans la solution, série reprise, une seule à la fois, solution après la réponse, première réponse gardée, choix inconnu, série d'une autre, gain et quête terminée, aucune phrase revue trop tôt, trois séries payées par jour, erreurs reprises au champ jusqu'à la bonne réponse, les 24 questions de l'examen dans l'ordre des épreuves, import sans doublon |
 | `ExerciseFilesTest` | Chaque fichier a au moins 180 exercices ; chaque phrase a au plus un trou ou une expression entre étoiles, quatre choix différents ou une grille que la réponse modèle remplit, une explication, un thème, une source et un code unique ; chaque texte a des séries complètes |
 | `BankPickerTest` | Sans base de données : le thème raté revient, pas deux fois le même connecteur, les jamais vues d'abord, les réussies récentes attendent, une série ne porte que sur un seul texte, une question ne vient jamais sans le sien, et l'examen préfère un texte où l'on rédige |
-| `ThemeAnalyzerTest` | Sans base de données : quel thème est le plus raté, et quand il n'y en a pas |
+| `ThemeAnalyzerTest` | Sans base de données : quel thème est le plus raté, quand il n'y en a pas, et les vieilles erreurs qui ne comptent plus |
+| `ProgressControllerTest` | Tout à découvrir au départ, thème su, à reprendre ou pas encore jugé, même nom dans deux lieux, réponses d'une autre ignorées |
 | `SeriesPricerTest` | Sans base de données : le gain selon les bonnes réponses, les phrases déjà vues et la limite du jour |
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, achat de nuit refusé, pas assez de sous, token obligatoire |
 | `WorkshopControllerTest` | Papier peint de départ, retenu, inconnu, à acheter d'abord ; décorations ; objet posé puis rangé ; objet pas encore acheté |
@@ -655,6 +674,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `CoinPile.test.tsx` | Une pièce par sou, vingt-deux au plus |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé, seulement des matières la nuit |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu ou pas encore acheté, étagère et machine cliquables, vieille machine remplacée, sortie de la couture |
+| `progress/themes.test.ts` | L'ordre des pièces, le compte par état, le prochain thème et la phrase affichée |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
 | `StoragePanel.test.tsx` | Seulement ce qu'on a, vente et solde transmis, confirmation avant de jeter |
 | `shelf.test.ts` | Un coupon par tissu, tous les tissus visibles quand il y en a trop, une place différente pour chacun |

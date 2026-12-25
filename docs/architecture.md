@@ -72,6 +72,7 @@ frontend/src/
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les onglets, ce qu'on voit sur l'étagère, les étapes de couture, le calcul des matières nécessaires et de leur prix.
 ├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et ce qu'ils partagent, et un dossier par jeu.
+├── progress/       Le carnet : les catégories, leurs thèmes, et ce qu'il reste à apprendre.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, les séries d'exercices, la mercerie, l'atelier, la couture.
 ├── sound/          Le son : les airs, les bruitages, les volumes, et la boîte qui les joue.
 ├── ambience/       Les petites animations du décor : pétales, reflets, lucioles.
