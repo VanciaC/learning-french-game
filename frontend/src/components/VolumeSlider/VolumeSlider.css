@@ -56,3 +56,10 @@
   min-width: 3.2em;
   text-align: right;
 }
+
+/* Sur téléphone, la place va au curseur : il montre déjà le niveau. */
+@media (max-width: 480px) {
+  .volume-slider output {
+    display: none;
+  }
+}

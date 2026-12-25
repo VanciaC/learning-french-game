@@ -535,7 +535,7 @@ S'ajoutent 60 questions sans sujet : le rôle d'une phrase, et les raisonnements
 
 **Les limites.** Une réponse peut contenir les bons mots et dire le contraire. Le programme ne voit ni la grammaire ni le style. C'est pour ça que la réponse modèle est toujours affichée.
 
-Il y a 168 questions ouvertes : à la radio, à la bibliothèque, à la gazette et au moulin. L'académie les reprend.
+Il y a 129 questions ouvertes : à la radio, à la bibliothèque, à la gazette et au moulin. L'académie les reprend.
 
 ### L'estrade : parler devant un jury
 
@@ -566,24 +566,29 @@ Le hook rend toujours le micro : à l'arrêt, après trois minutes, ou si on qui
 
 ### La radio : de vraies voix
 
-La radio a 53 documents, avec de vraies personnes : des accents, des hésitations, des phrases qui repartent. Six questions chacun, dont trois à rédiger pour les longs.
+La radio a 53 documents, avec de vraies personnes : des accents, des hésitations, des phrases qui repartent. Six questions chacun.
 
 | Documents | Durée | D'où ils viennent |
 | --- | --- | --- |
-| 30 extraits courts | 40 s à 1 min 45 | L'émission [Libre à vous !](https://www.libreavous.org), de l'April |
-| 20 extraits longs | 4 min 40 à 8 min 30 | La même émission |
+| 50 extraits | 1 min 30 à 3 min | L'émission [Libre à vous !](https://www.libreavous.org), de l'April |
 | 3 vidéos | Quelques minutes | [Vie publique](https://www.vie-publique.fr), sur YouTube |
+
+**Que demande-t-on ?** Trois sortes de questions : ce qui est dit, pourquoi c'est dit, et ce qu'il faut déduire. Une déduction n'est pas une interprétation : l'explication cite toujours la phrase de l'extrait qui la prouve. Un script vérifie que chaque citation est dans le texte.
+
+**Qui parle ?** À l'examen, une consigne présente le document. Ici, c'est `introduction` : le nom des personnes et le sujet, avant d'écouter. Une question ne parle donc jamais de quelqu'un qu'on ne connaît pas. Le champ est vide pour les textes à lire, qui se présentent tout seuls.
 
 **Pourquoi pas la voix du navigateur ?** C'était la première version : elle lisait des dialogues inventés. Gratuit, mais on entendait un robot. Or l'épreuve orale du DALF, c'est justement comprendre des gens qui parlent vraiment.
 
 **A-t-on le droit ?** Oui, à une condition : citer. L'émission est sous [Licence Art Libre](https://artlibre.org/), CC BY-SA et GFDL. On peut la couper et la partager, en donnant l'auteur, la licence et la page d'origine. Ces informations sont dans `Publication`, et `RadioShow` les affiche sous chaque extrait. Les vidéos, elles, restent chez YouTube : on les montre dans un `iframe`, sans les copier. Les [règles de YouTube](https://developers.google.com/youtube/terms/developer-policies) interdisent d'en extraire le son.
 
-**Comme à l'examen.** `ExamPlayer` suit les consignes du DALF. `listening.ts` contient les durées :
+**Comme à l'examen.** `ExamPlayer` suit le déroulé des documents courts du DALF : on lit les questions, on écoute une fois, on finit de répondre. L'examen donne moins d'une minute, pour deux à cinq questions. Ici, il y en a six, alors le temps suit leur nombre. `listening.ts` contient le calcul :
 
-| | Lire les questions | Écoutes | Répondre |
-| --- | --- | --- | --- |
-| Document court (moins de 2 min) | 50 s | 1 | 1 min |
-| Document long | 3 min | 2, avec 3 min entre les deux | 5 min |
+| | Par question | Pour six questions |
+| --- | --- | --- |
+| Lire, avant l'écoute | 15 s | 1 min 30 |
+| Répondre, après l'écoute | 25 s | 2 min 30 |
+
+Une première version avait aussi des extraits de 8 minutes, écoutés deux fois. C'est l'autre exercice de l'épreuve, mais c'était trop lourd pour un jeu.
 
 La bande ne revient pas en arrière. Le compte à rebours, lui, ne bloque rien : à zéro, l'écoute se lance, mais on peut finir de répondre. Et si on préfère, `FreePlayer` laisse mettre en pause, ralentir et reculer de cinq secondes. C'est lui qui s'affiche après la dernière réponse.
 
@@ -591,9 +596,11 @@ La bande ne revient pas en arrière. Le compte à rebours, lui, ne bloque rien :
 
 **Un seul endroit parle au lecteur audio.** `useRecording` écoute les événements du navigateur (`onplay`, `onpause`, `ontimeupdate`) au lieu de deviner. Si le casque met la lecture en pause, l'écran le sait.
 
+**Le volume se règle pendant l'écoute.** `VolumeSlider` ne connaît que deux choses : un volume, et une fonction à appeler quand il change. Il sert donc aux deux lecteurs. `useRecording` applique le volume et le garde dans le navigateur, car il dépend de l'appareil, pas du compte. Sur iPhone, Apple ne laisse pas un site [changer le volume](https://developer.apple.com/library/safari/documentation/audiovideo/conceptual/using_html5_audio_video/Device-SpecificConsiderations/Device-SpecificConsiderations.html) : là, on utilise les boutons du téléphone.
+
 **Le texte se cache, mais il n'est jamais perdu.** Il s'affiche à la fin, avec le bouton « Je préfère lire le texte », ou tout de suite si le son ne se lance pas. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition. Pour les vidéos, c'est un résumé, et un lien vers la transcription officielle.
 
-**Le poids.** Les 50 fichiers pèsent 59 Mo. Ils sont dans `frontend/public/recordings`, et le navigateur ne charge que celui qu'on écoute.
+**Le poids.** Les 50 fichiers pèsent 39 Mo. Ils sont dans `frontend/public/recordings`, et le navigateur ne charge que celui qu'on écoute.
 
 **À l'écran**, `RadioScene` montre le studio : les bobines du magnétophone tournent pendant l'écoute. Une bonne réponse range une bobine, une erreur emmêle la bande. Rosalie, la preneuse de son, accueille la joueuse.
 
@@ -1860,9 +1867,10 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 
 - **Un casque Bluetooth peut décaler le tissage.** Il ajoute un retard que le navigateur n'annonce pas toujours. Mieux vaut jouer sans, ou se fier aux gestes qui descendent.
 - **La musique n'a été vérifiée que par des calculs et une écoute sur un ordinateur.** Il reste à l'essayer sur téléphone.
-- **Les extraits de la radio ont été coupés sans être écoutés.** Le découpage suit la transcription. Il faut les écouter une fois, pour vérifier le début et la fin de chacun.
+- **Personne n'a encore écouté les extraits de la radio en entier.** Le début et la fin de chacun ont été contrôlés par une reconnaissance vocale. Le texte officiel, lui, gomme des hésitations et reformule parfois : on peut entendre une phrase un peu différente de celle qu'on lit.
 - **Les transcriptions lissent un peu l'oral.** Certaines hésitations n'y sont pas.
-- **Les sujets de la radio parlent souvent de numérique.** C'est le thème de l'émission. Les trois vidéos et les autres lieux élargissent un peu.
+- **La radio vient d'une seule émission.** Les thèmes sont ceux du DALF : éducation, santé, travail, justice, égalité, environnement, alimentation, culture. Mais comme c'est une émission sur le numérique, on y revient souvent. Les trois vidéos et les autres lieux élargissent.
+- **La durée des trois vidéos n'est pas vérifiée.** YouTube ne la donne pas à un programme : il faut les ouvrir.
 - **Une réponse rédigée est corrigée par des indices.** Voir [les limites](#corriger-une-réponse-écrite-sans-ia).
 - **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni synthèse entière, ni oral devant un jury. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la gazette, et pour les trente textes courts de la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.

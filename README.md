@@ -134,7 +134,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Gazette : 15 dossiers de trois articles, pour comprendre puis écrire une synthèse
 - [x] Moulin à idées : 20 sujets d’essai à construire étape par étape, et 60 questions de raisonnement
 - [x] Estrade : 180 questions pour préparer l’exposé et le débat, avec un micro pour se réécouter
-- [x] Radio du village : 50 extraits d’une vraie émission et 3 vidéos, avec les temps d’écoute du DALF
+- [x] Radio du village : 50 extraits d’une vraie émission, de 1 min 30 à 3 min, et 3 vidéos, au rythme du DALF
 - [x] Champ des révisions : les questions ratées dans tous les lieux reviennent, jusqu'à la bonne réponse
 - [x] Académie : un examen blanc en 24 questions, avec des réponses à rédiger, noté sur 100 avec le barème du DALF C1
 - [x] Questions ouvertes corrigées avec une grille, sans IA, `POST /api/series/{id}/claims`

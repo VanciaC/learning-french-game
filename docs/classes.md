@@ -34,7 +34,7 @@
 
 Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins`, `completed` et `paidSeriesLeft`. `place` est le code du lieu, par exemple `gazette`. Une quête est terminée à la fin de sa première série.
 
-Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie) et `exercises`. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`, l'expression à comprendre est entre étoiles), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation`, `source`, `place` et `document`. `ideasNeeded` est le nombre d'idées à donner dans une réponse rédigée, ou `null` s'il suffit de choisir : `choices` est alors rempli. `ideas` est la grille corrigée. `answer`, `correct`, `solution`, `explanation`, `source` et `ideas` valent `null` tant qu'on n'a pas répondu. `place` est le lieu d'où vient la phrase. `document` est le texte à lire, avec `title`, `genre` et `paragraphs`, ou `null` s'il n'y en a pas. À la gazette, chaque paragraphe est un des deux témoignages. À la radio, c'est une réplique, avec le nom de la personne : « Inès : Bonjour ! ». `paidSeriesLeft` est le nombre de séries qui rapportent encore des sous aujourd'hui dans ce lieu. À 0, il est fermé. Pour répondre, on envoie `exerciseId` et `answer`.
+Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie) et `exercises`. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`, l'expression à comprendre est entre étoiles), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation`, `source`, `place` et `document`. `ideasNeeded` est le nombre d'idées à donner dans une réponse rédigée, ou `null` s'il suffit de choisir : `choices` est alors rempli. `ideas` est la grille corrigée. `answer`, `correct`, `solution`, `explanation`, `source` et `ideas` valent `null` tant qu'on n'a pas répondu. `place` est le lieu d'où vient la phrase. `document` est le texte à lire, avec `title`, `genre` et `paragraphs`, ou `null` s'il n'y en a pas. À la gazette, chaque paragraphe est un des deux témoignages. À la radio, c'est une réplique, avec le nom de la personne : « Inès : Bonjour ! », et `introduction` dit qui parle, et de quoi. `paidSeriesLeft` est le nombre de séries qui rapportent encore des sous aujourd'hui dans ce lieu. À 0, il est fermé. Pour répondre, on envoie `exerciseId` et `answer`.
 
 Un personnage est renvoyé avec `name`, `gender` (`woman` ou `man`) et `look`, qui contient `haircut`, `hairColor`, `skin`, `outfit`, `scarf` (une couleur ou `null`) et `glasses`.
 
@@ -142,7 +142,7 @@ Une entité correspond à une table de la base.
 | `Quest` | Une quête à faire | Sa compétence et son gain viennent de son activité |
 | `Enrollment` | L'inscription d'une joueuse à un parcours | `totalEarned` cumule les gains en français, et fait venir les clientes ; une seule inscription par parcours |
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
-| `Document` | Un texte à lire, partagé par six ou douze exercices : code, titre, genre, paragraphes, publication d'origine | `rewrite()` met le contenu à jour ; `code` est unique |
+| `Document` | Un texte à lire, partagé par six ou douze exercices : code, titre, genre, paragraphes, publication d'origine, et présentation avant l'écoute | `rewrite()` met le contenu à jour ; `code` est unique |
 | `Exercise` | Une phrase avec un trou, une expression à comprendre ou une simple question : code, thème, phrase, réponse, mauvais choix, explication, source | `getChoices()` range les choix par ordre alphabétique, pour ne pas trahir la réponse ; `rewrite()` met le contenu à jour ; `code` est unique |
 | `Series` | Six phrases tirées pour une joueuse, avec les dates et le gain | `isFullyAnswered()` dit si tout est répondu ; `finish()` note le gain et la date ; supprimée avec le compte |
 | `SeriesExercise` | Une phrase dans une série : place, réponse donnée, juste ou non, première fois ou non | `answer()` corrige, et refuse une deuxième réponse ou un choix inconnu ; `claim()` compte juste une réponse rédigée ; une phrase ne sert qu'une fois par série |
@@ -187,7 +187,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `TutorialResponse` | Ce qu'on renvoie pour le tutoriel : ses quatre étapes, faites ou non | `TutorialController`, `TutorialTracker` |
 | `AnswerRequest` | Ce qu'on accepte pour répondre : une phrase et un choix | `SeriesController` |
 | `ClaimRequest` | Ce qu’on accepte pour réclamer une réponse : une phrase | `SeriesController` |
-| `DocumentResponse` | Ce qu'on renvoie pour un texte : titre, genre, paragraphes, et sa publication d'origine | `SeriesExerciseResponse` |
+| `DocumentResponse` | Ce qu'on renvoie pour un texte : titre, genre, paragraphes, sa publication d'origine et sa présentation | `SeriesExerciseResponse` |
 | `SeriesResponse` | Ce qu'on renvoie pour une série, avec ses phrases | `SeriesController` |
 | `SeriesExerciseResponse` | Ce qu'on renvoie pour une phrase, avec son thème, son lieu et son texte. La solution, l'explication et la source seulement après la réponse | `SeriesResponse` |
 | `ItemResponse` | Ce qu'on renvoie pour un objet, avec `owned` et `placed` | `ItemController` |
@@ -299,7 +299,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useSeries.ts` | Charge la série d'un lieu, en commence une, envoie les réponses, et dit quelle phrase afficher. `isAtWelcome` dit si on est à l'accueil du lieu, `isNight` si la série n'est plus payée, `hasNothingToDo` si le lieu n'a rien à proposer. Avec `showsCorrections` à faux, passe à la suite sans corriger | `ExercisePage` |
 | `useTutorial.ts` | Charge les étapes du tutoriel. En cas de panne, ne dit rien : on joue sans | `VillagePage` |
 | `useTypewriter.ts` | Fait apparaître un texte peu à peu : `said`, `unsaid`, `isTalking` et `finish()` | `Speech` |
-| `useRecording.ts` | Lit un enregistrement : lecture, pause, vitesse, position, et combien de fois il est allé au bout | `RadioScene`, `ExerciseDocument` |
+| `useRecording.ts` | Lit un enregistrement : lecture, pause, vitesse, position, volume, et combien de fois il est allé au bout | `RadioScene`, `ExerciseDocument` |
 | `useMicrophone.ts` | Enregistre la voix dans le navigateur, sans rien envoyer | `SpeakAloud` |
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
 | `useMaterials.ts` | Charge les matières et la place ; en achète, en vend ou en jette ; met le stock à jour. `reload()` le relit | `MaterialAisle`, `WorkshopPage` |
@@ -360,7 +360,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `academy.ts` | `ACADEMY` : Hortense la présidente du jury, son histoire, ses règles et la salle d'examen | `games.ts` |
 | `exam.ts` | `EXAM_PARTS` : les quatre épreuves et leurs lieux ; `gradeExam()` : les notes sur 25, le total et le résultat | `AcademyScene`, `ExamResult` |
 | `transcript.ts` | Le format d’une émission : `parseTurn()` sépare le nom et la réplique | `RadioShow` |
-| `listening.ts` | `getRhythm()` : les temps de lecture, d’écoute et de réponse du DALF, selon la durée ; `getQuestions()` : celles d’une émission | `ExamPlayer`, `RadioScene`, `AcademyScene`, `FieldScene` |
+| `listening.ts` | `getRhythm()` : le temps pour lire et pour répondre, selon le nombre de questions ; `getQuestions()` : celles d’une émission | `ExamPlayer`, `RadioScene`, `AcademyScene`, `FieldScene` |
 | `newspaper.ts` | Le format d’un article : `parseArticle()` sépare le titre, la signature et le texte | `GazetteFile` |
 | `time.ts` | `formatTime()` : 65 secondes s’écrivent 1:05 | `Countdown`, `FreePlayer` |
 
@@ -488,9 +488,10 @@ Chaque composant a son dossier, avec son CSS.
 | `StageScene/StageScene.tsx` | L'estrade : six personnes dans le public. Une bonne réponse en fait applaudir une, une erreur l'endort | `stage.ts` |
 | `SpeakAloud/SpeakAloud.tsx` | Le micro de l’estrade : dire la phrase, puis se réécouter | `stage.ts` |
 | `RadioScene/RadioScene.tsx` | La radio : le studio, avec une bobine rangée par bonne réponse et une bande emmêlée par erreur, et l'émission sur le bureau | `radio.ts` |
-| `RadioShow/RadioShow.tsx` | Une émission ou une vidéo : l'écoute comme à l'examen, puis libre, le texte à la fin ou sur demande, et les droits | `RadioScene`, `ExerciseDocument` |
-| `ExamPlayer/ExamPlayer.tsx` | L’écoute comme au DALF : les questions, le compte à rebours, une ou deux écoutes, sans retour en arrière | `RadioShow` |
+| `RadioShow/RadioShow.tsx` | Une émission ou une vidéo : qui parle et de quoi, l'écoute comme à l'examen, puis libre, le texte à la fin ou sur demande, et les droits | `RadioScene`, `ExerciseDocument` |
+| `ExamPlayer/ExamPlayer.tsx` | L’écoute comme au DALF : les questions, le compte à rebours, une seule écoute, sans retour en arrière | `RadioShow` |
 | `FreePlayer/FreePlayer.tsx` | L’écoute libre : pause, ralenti, et retour de cinq secondes | `RadioShow` |
+| `VolumeSlider/VolumeSlider.tsx` | Le volume de l’émission : un curseur, et deux boutons pour monter ou baisser | `ExamPlayer`, `FreePlayer` |
 | `RadioVideo/RadioVideo.tsx` | Une vidéo de YouTube, dans son lecteur sans cookie avant la lecture | `RadioShow` |
 | `Countdown/Countdown.tsx` | Un compte à rebours, qui prévient à la fin | `ExamPlayer` |
 | `GazetteFile/GazetteFile.tsx` | Un dossier de la gazette : ses trois articles, avec un onglet par document | `GazetteScene`, `ExerciseDocument` |

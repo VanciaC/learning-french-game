@@ -168,6 +168,7 @@ erDiagram
         string genre
         json paragraphs
         json publication
+        string introduction
     }
     SERIES {
         datetime started_at
@@ -233,7 +234,7 @@ En mots :
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
 - un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une simple question : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
-- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un article. À la radio, c'est une émission, et chaque paragraphe est une réplique. Au moulin, c'est un sujet d'essai. S'il a été publié ailleurs, `publication` garde son auteur, sa licence et sa page d'origine. Six ou douze exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
+- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un article. À la radio, c'est une émission, et chaque paragraphe est une réplique. Au moulin, c'est un sujet d'essai. S'il a été publié ailleurs, `publication` garde son auteur, sa licence et sa page d'origine. À la radio, `introduction` dit qui parle, et de quoi. Six ou douze exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
 - une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, moins au champ s'il reste peu d'erreurs, vingt-quatre à l'académie, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
