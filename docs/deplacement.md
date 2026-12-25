@@ -140,11 +140,13 @@ Un lieu a ce bouton s'il a un `path` dans `places.ts`. Aujourd'hui, les douze li
 
 Quand on entre à la mercerie, la page du village disparaît, avec tout ce qu'elle retenait. Au retour, React en crée une nouvelle. Sans rien faire, l'héroïne réapparaîtrait toujours au pont.
 
-Le lien « Retour au village » transmet donc le lieu quitté :
+Le lien « Village » de la barre du haut transmet donc le lieu quitté :
 
 ```tsx
-<Link to="/" state={{ from: placeId }}>Retour au village</Link>
+<Link to={path} state={from && { from }}>{label}</Link>
 ```
+
+`getExits`, dans `village/exits.ts`, trouve ce lieu à partir de l'adresse de la page : aucune page n'a besoin de le dire.
 
 `state` est une petite donnée attachée à la navigation. Elle n'apparaît pas dans l'adresse. `VillagePage` la lit avec `useLocation` :
 

@@ -228,14 +228,14 @@ Pour aller plus loin : [Sharing State Between Components](https://react.dev/lear
 
 ### Composition : une mise en page à remplir
 
-**Le problème.** La mercerie et l'atelier ont le même cadre : une pièce à gauche, un panneau à droite, un retour au village. Copier ce cadre dans les deux pages obligerait à tout corriger deux fois.
+**Le problème.** La mercerie et l'atelier ont le même cadre : une pièce à gauche, un panneau à droite, une aide. Copier ce cadre dans les deux pages obligerait à tout corriger deux fois.
 
 **L'intérêt.** Le cadre est écrit une fois, et chaque page le remplit avec ce qu'elle veut. Le cadre n'a pas besoin de savoir ce qu'il contient.
 
 **Comment ça marche ici.** `RoomLayout` reçoit des morceaux d'écran en paramètres :
 
 ```tsx
-<RoomLayout title="Mon atelier" placeId="workshop" room={<WorkshopRoom … />}>
+<RoomLayout title="Mon atelier" room={<WorkshopRoom … />}>
   <Tabs … />
   <FurnitureList … />
 </RoomLayout>
@@ -243,7 +243,7 @@ Pour aller plus loin : [Sharing State Between Components](https://react.dev/lear
 
 `room` est la pièce. Tout ce qui est entre les balises arrive dans `children`. C'est comme `@yield` et `@section` dans Blade, ou un composant Blade avec ses « slots ».
 
-`shortcut` est facultatif : la mercerie s'en sert pour « Aller à l'atelier ».
+`help` est facultatif : les lieux d'exercices y mettent le bouton « Comment jouer ». `isNight` baisse la lumière quand le lieu est fermé.
 
 `Tabs` suit la même idée avec un **type générique**, `Tabs<Id extends string>`. Il accepte n'importe quels onglets, mais TypeScript vérifie que l'onglet choisi fait partie de la liste.
 
@@ -622,7 +622,7 @@ Larousse sert pour une seule expression, « manger son chapeau » : elle n'est n
 
 **Pourquoi ne pas le garder « au cas où » ?** Du code inutile doit quand même être lu, testé et corrigé. Ici, il laissait aussi une route qui donne des sous sans travail. S'il fallait le retrouver, il est dans l'historique de Git.
 
-**Ce qui reste** : l'entité `QuestCompletion`. `AnswerRecorder` la crée à la fin de la première série, et c'est elle qui affiche « ✓ Terminée ».
+**Ce qui reste** : l'entité `QuestCompletion`. `AnswerRecorder` la crée à la fin de la première série, et l'API s'en sert pour remplir `completed`. L'écran ne l'affiche plus : les tickets du jour sont plus utiles.
 
 ### Factoriser au deuxième usage : `DeskLayout`
 
@@ -685,9 +685,15 @@ gain = arrondi(20 × parts gagnées / 6)
 
 Une phrase **déjà vue** vaut une demi-part, sauf [au champ](#le-champ--reprendre-ses-erreurs) : réviser reste utile, mais découvrir rapporte plus.
 
-**Trois révisions payées par jour et par lieu.** Une révision est une série qui contient au moins une phrase déjà vue. Sans limite, on pourrait gagner des sous toute la journée avec des réponses connues par cœur. Après la troisième, on peut continuer à s'entraîner, sans gagner de sous. Les phrases jamais vues, elles, sont toujours payées.
+**Trois séries payées par jour et par lieu.** Avant, seules les révisions étaient limitées. Maintenant, toutes les séries finies comptent, même sans aucune bonne réponse : la règle est plus simple à comprendre, et elle pousse à visiter plusieurs lieux. Après la troisième, le lieu ferme jusqu'au lendemain.
 
-Comme pour les clientes, **le nombre est calculé, jamais stocké** : `ReviewAllowance` compte les séries payées depuis minuit. Il n'y a donc aucun compteur à remettre à zéro. C'est minuit à Paris, sinon la journée changerait en pleine soirée ou en pleine nuit selon l'heure du serveur.
+**Fermé, mais pas interdit.** Bloquer quelqu'un qui veut travailler son français serait dommage. On peut donc rester « de nuit » : les exercices sont les mêmes, mais `SeriesPricer` répond 0. Chaque lieu a son histoire de nuit, dans le champ `night` de son `ExerciseGame`. TypeScript la rend obligatoire : un nouveau lieu ne peut pas l'oublier.
+
+**La nuit ne tombe pas au milieu d'une série.** `useSeries` retient `isNight` au début de la série. Sinon, la lumière baisserait pendant qu'on lit le résultat d'une série payée.
+
+**Une requête pour toute la carte.** `countLeftByQuest()` compte les séries de tous les lieux d'un coup, avec `GROUP BY`. Une requête par lieu en ferait dix à chaque affichage du village : c'est le problème « N+1 ».
+
+Comme pour les clientes, **le nombre est calculé, jamais stocké** : `SeriesAllowance` compte les séries finies depuis minuit. Il n'y a donc aucun compteur à remettre à zéro. C'est minuit à Paris, sinon la journée changerait en pleine soirée ou en pleine nuit selon l'heure du serveur.
 
 ### La solution n'est envoyée qu'après la réponse
 
@@ -1622,7 +1628,7 @@ Certaines personnes demandent à leur ordinateur de limiter les animations. Le C
 
 ### Une bulle d'aide ouverte par le navigateur
 
-Les règles prenaient de la place pendant l'exercice. `InfoBubble` les range derrière un bouton, avec l'attribut HTML [`popover`](https://developer.mozilla.org/fr/docs/Web/API/Popover_API) :
+Les règles prenaient de la place pendant l'exercice. `InfoBubble` les range derrière un bouton « Comment jouer », avec l'attribut HTML [`popover`](https://developer.mozilla.org/fr/docs/Web/API/Popover_API) :
 
 ```tsx
 <button popoverTarget={id}>…</button>
@@ -1631,11 +1637,43 @@ Les règles prenaient de la place pendant l'exercice. `InfoBubble` les range der
 
 Le navigateur ouvre la bulle, la place au-dessus de tout, et la ferme avec Échap ou un clic à côté. Il n'y a donc ni `useState`, ni écouteur de clavier à écrire. `useId` donne un identifiant unique, pour relier le bouton à sa bulle.
 
+Au village, la bulle de bienvenue s'ouvre seule pour une nouvelle joueuse. Le HTML ne sait pas faire ça : `opensAtStart` appelle `showPopover()` dans un `useEffect`.
+
+### Le tutoriel ne retient rien
+
+**Le problème.** Il faut savoir où en est la joueuse : gagner des sous, acheter, coudre, vendre. On pourrait ajouter une colonne « étape du tutoriel », mais il faudrait la mettre à jour partout, et elle pourrait se tromper.
+
+**Comment ça marche ici.** `TutorialTracker` regarde ce que la joueuse a **déjà fait** : une série finie, du tissu et du fil en stock, un vêtement fini, un vêtement vendu. Il n'y a ni colonne ni migration, et les anciens comptes sont à jour tout seuls. Commencer un vêtement vide le stock, donc un vêtement commencé compte aussi pour l'étape des achats.
+
+Côté React, `TUTORIAL_STEPS` donne les textes et le lieu de chaque étape, et `getNextStep()` renvoie la première qui manque. `TutorialNotice` l'annonce avec une étoile et le nombre d'étapes qui restent. La fiche ne s'ouvre que sur demande, pour ne pas cacher la carte. Si l'API du tutoriel tombe en panne, le village marche quand même : une aide ne doit jamais bloquer le jeu.
+
+### Un personnage qui parle
+
+`Speech` affiche un portrait, un nom et une bulle. Il remplace l'ancien `HostSpeech`, et sert maintenant aussi au village et sur la page de connexion.
+
+`useTypewriter` écrit le texte peu à peu. **Trois précautions** :
+
+- **un clic affiche tout** : on n'attend jamais la fin d'une phrase déjà lue ;
+- **un lecteur d'écran lit la phrase entière d'un coup**, dans un texte caché à l'œil. Les lettres animées sont marquées `aria-hidden` ;
+- **la bulle a tout de suite sa taille finale** : la partie pas encore dite est là, mais invisible. Sinon, la page bougerait à chaque ligne.
+
+Avec `prefers-reduced-motion`, le texte s'affiche d'un coup. Les tests utilisent ce réglage, donc ils n'attendent pas.
+
+### Les sorties sont dans la barre du haut
+
+Le bouton « Retour au village » était dans le panneau de chaque lieu. Sur téléphone, il fallait descendre pour le trouver. Il est maintenant dans `Topbar`, toujours au même endroit.
+
+`getExits(pathname)` est une **fonction pure** : elle reçoit l'adresse et renvoie les sorties. Les pages n'ont plus rien à transmettre, et un nouveau lieu a sa sortie sans une ligne de plus, puisqu'elle est lue dans `PLACES`.
+
+### L'horloge suit l'heure de l'ordinateur
+
+`getHandPixels()` calcule les pixels d'une aiguille à partir de l'heure. C'est aussi une fonction pure : le test lui donne une heure précise, sans attendre. On dessine des carrés dans un SVG plutôt qu'une image qui tourne, car une image penchée rendrait les pixels flous. `PixelClock` sert deux fois : sur la tour de l'académie, au village, et dans sa salle.
+
 ### Les pièces tombent en CSS
 
 `CoinPile` calcule seulement la place de chaque pièce dans le tas, puis la donne au CSS avec des variables (`--column`, `--row`, `--order`). Le CSS les fait tomber une par une, avec un délai qui dépend de `--order`. Au-delà de 22 sous, le tas ne grandit plus : la somme est écrite en dessous.
 
-L'animation ne se joue que si on vient de finir la série. `useSeries` le retient avec `hasPlayed`. En revenant plus tard sur la page, le tas est déjà posé. Si la joueuse a demandé moins d'animations dans son système (`prefers-reduced-motion`), rien ne bouge.
+Le résultat ne s'affiche qu'une fois, juste après la série : en revenant plus tard, on arrive à l'accueil du lieu. Si la joueuse a demandé moins d'animations dans son système (`prefers-reduced-motion`), rien ne bouge.
 
 ### Les fichiers d'un composant sont rangés ensemble
 
@@ -1686,12 +1724,13 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni production écrite, ni production orale. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
-- **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
+- **Le nombre de séries payées est écrit deux fois** : dans `SeriesAllowance` côté Symfony, et dans `DailyTickets` côté React, pour dessiner les tickets. Si on change l'un, il faut changer l'autre.
+- **Une série ratée compte aussi.** Même sans gagner un sou, elle utilise une des trois séries du jour.
 - **Au champ, une petite série compte comme une grande.** Corriger une seule erreur rapporte 2 sous, mais utilise une des trois séries payées du jour. Mieux vaut attendre d'avoir six erreurs.
-- **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
+- **La limite du jour est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
+- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Comme trois séries sont payées par jour, il faut au moins dix jours pour tout gagner dans un lieu. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
