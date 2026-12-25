@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
+import { ACADEMY } from '../../exercises/academy'
 import { CAFE } from '../../exercises/cafe'
 import { GAMES } from '../../exercises/games'
 import { FIELD } from '../../exercises/field'
@@ -294,6 +295,29 @@ it('félicite la joueuse quand il ne reste aucune erreur', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Commencer' }))
 
   expect(await screen.findByText(/Rien à désherber/)).toBeInTheDocument()
+})
+
+it('passe à la suite sans corriger pendant l’examen, puis donne les notes', async () => {
+  const exercise = { ...EXERCISE, place: 'radio' as const }
+  const fetchMock = renderExercises(ACADEMY, { ...STARTED, exercises: [exercise] })
+
+  fireEvent.click(await screen.findByRole('button', { name: 'car' }))
+
+  expect(await screen.findByRole('heading', { name: '0 / 100' })).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('/answers'), expect.anything())
+  expect(screen.queryByRole('heading', { name: 'C’était « donc »' })).not.toBeInTheDocument()
+  expect(screen.getByText(/Diplôme non obtenu/)).toBeInTheDocument()
+})
+
+it('ne colore les vitraux qu’à la fin de l’examen', () => {
+  const right = { ...ANSWERED, correct: true, place: 'radio' as const }
+  const { container, rerender } = render(<ACADEMY.Scene exercises={[right, EXERCISE]} current={EXERCISE} document={null} />)
+  expect(container.querySelectorAll('.academy-pane')).toHaveLength(1)
+  expect(container.querySelector('.academy-right')).not.toBeInTheDocument()
+
+  rerender(<ACADEMY.Scene exercises={[right]} current={null} document={null} />)
+
+  expect(container.querySelectorAll('.academy-right')).toHaveLength(1)
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {

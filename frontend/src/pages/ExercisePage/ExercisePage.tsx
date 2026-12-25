@@ -32,7 +32,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
   const { placeId, title, host, story, comments, isSpoken, Scene } = game
   const { updateCoins } = useAuth()
   const { quest, series, paidReviewsLeft, hasPlayed, hasNothingToDo, current, error, busy, start, answer, next } =
-    useSeries(placeId, updateCoins)
+    useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
   const exercises = series?.exercises ?? []
   const showsResult = series?.finished && !current
@@ -93,6 +93,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
           series={series}
           host={host}
           comments={comments}
+          isExam={game.isExam ?? false}
           paidReviewsLeft={paidReviewsLeft}
           justFinished={hasPlayed}
           busy={busy}

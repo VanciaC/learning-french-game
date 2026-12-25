@@ -228,7 +228,7 @@ En mots :
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
 - un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une simple question : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
 - un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un témoignage. À la radio, c'est une émission, et chaque paragraphe est une réplique. Six exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
-- une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, ou moins au champ s'il reste peu d'erreurs, avec ce qu'elle a rapporté ;
+- une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, moins au champ s'il reste peu d'erreurs, vingt-quatre à l'académie, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
 - un **objet acheté** (`UserItem`) relie une joueuse à un objet, avec la date, le prix payé, et `placed`, qui dit s'il est posé dans l'atelier. Pour un papier peint, c'est `User.wallpaper` qui compte ;
@@ -321,13 +321,13 @@ Une quête ne se termine pas d'un clic : il faut y jouer une série. C'est le tr
 
 ## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode. À l'estrade (`/estrade`), on prépare son exposé et le débat avec le jury. À la radio (`/radio`), on écoute une émission avant de répondre. Au champ (`/champ`), on reprend ses erreurs de tous les lieux.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode. À l'estrade (`/estrade`), on prépare son exposé et le débat avec le jury. À la radio (`/radio`), on écoute une émission avant de répondre. Au champ (`/champ`), on reprend ses erreurs de tous les lieux. À l'académie (`/academie`), on passe un examen blanc de 24 questions.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Le champ n'a pas de phrases à lui : il reprend celles des autres. Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette, `mill.json` pour le moulin, `stage.json` pour l'estrade, `radio.json` pour la radio. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Le champ et l'académie n'ont pas de phrases à eux : ils reprennent celles des autres. Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette, `mill.json` pour le moulin, `stage.json` pour l'estrade, `radio.json` pour la radio. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -408,11 +408,11 @@ sequenceDiagram
 
 1. **`useSeries`** demande la dernière série. Si elle n'est pas finie, la joueuse la reprend où elle s'était arrêtée.
 2. **`SeriesStarter`** vérifie que la joueuse suit le parcours et qu'elle n'a pas déjà une série en cours. Sinon, la réponse est 403 ou 409.
-3. **`PickerSelector`** donne la façon de tirer du lieu. Partout sauf au champ, c'est **`BankPicker`** : il choisit six phrases, selon ce que la joueuse a déjà vu et raté. Si la première a un texte, il prend les questions de ce texte. Au champ, c'est **`MistakePicker`** : il reprend six erreurs au plus. S'il n'y en a pas, la réponse est 404, et l'habitant le dit. Voir [une stratégie par façon de tirer](choix-techniques.md#strategy-côté-serveur--une-classe-par-façon-de-tirer).
-4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client. Au champ, `place` dit de quel lieu vient chaque phrase. À la bibliothèque et à la gazette, `document` contient ce qu'il faut lire. À la radio, ce qu'il faut écouter.
+3. **`PickerSelector`** donne la façon de tirer du lieu. Dans les huit lieux qui ont leur réserve, c'est **`BankPicker`** : il choisit six phrases, selon ce que la joueuse a déjà vu et raté. Si la première a un texte, il prend les questions de ce texte. Au champ, c'est **`MistakePicker`** : il reprend six erreurs au plus. S'il n'y en a pas, la réponse est 404, et l'habitant le dit. À l'académie, c'est **`ExamPicker`** : il compose les quatre épreuves. Voir [une stratégie par façon de tirer](choix-techniques.md#strategy-côté-serveur--une-classe-par-façon-de-tirer).
+4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client. Au champ et à l'académie, `place` dit de quel lieu vient chaque phrase. À la bibliothèque et à la gazette, `document` contient ce qu'il faut lire. À la radio, ce qu'il faut écouter.
 5. **`AnswerRecorder`** verrouille la joueuse et enregistre la réponse. Une deuxième réponse à la même phrase est refusée avec une 409.
-6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche.
-7. Après la sixième réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
+6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche. À l'académie, l'écran passe tout de suite à la question suivante.
+7. Après la dernière réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
 8. **`useSeries`** transmet le nouveau solde, et **`SeriesResult`** montre le score, les sous et toutes les explications.
 
 L'ordre du tirage et le calcul des sous sont expliqués dans [choix-techniques.md](choix-techniques.md#une-série-commence-par-ce-quon-na-jamais-vu).

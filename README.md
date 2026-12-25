@@ -136,8 +136,9 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Estrade : 180 questions pour préparer l'exposé et le débat, des formules aux fautes qui s'entendent
 - [x] Radio du village : 30 émissions à écouter, lues par la voix du navigateur, avec 6 questions chacune
 - [x] Champ des révisions : les questions ratées dans tous les lieux reviennent, jusqu'à la bonne réponse
+- [x] Académie : un examen blanc en 24 questions, noté sur 100 avec le barème du DALF C1
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
-- [ ] Des exercices dans les autres lieux du village
+- [x] Des exercices dans les dix lieux de français du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement
