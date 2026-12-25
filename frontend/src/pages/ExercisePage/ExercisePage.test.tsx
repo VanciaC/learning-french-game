@@ -7,7 +7,9 @@ import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
 import { CAFE } from '../../exercises/cafe'
 import { GAMES } from '../../exercises/games'
+import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
+import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import ExercisePage from './ExercisePage'
 
 const QUEST = {
@@ -43,8 +45,8 @@ const ANSWERED: SeriesExercise = {
   source: 'https://www.dictionnaire-academie.fr/article/A9D3028',
 }
 
-const STARTED: Series = { id: 5, finished: false, coinsEarned: null, exercises: [EXERCISE] }
-const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [ANSWERED] }
+const STARTED: Series = { id: 5, finished: false, coinsEarned: null, exercises: [EXERCISE], document: null }
+const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [ANSWERED], document: null }
 
 afterEach(() => {
   cleanup()
@@ -52,8 +54,12 @@ afterEach(() => {
 })
 
 function renderBridge(savedSeries: Series | null, updateCoins = vi.fn()) {
+  return renderExercises(BRIDGE, savedSeries, updateCoins)
+}
+
+function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn()) {
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) => {
-    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([QUEST]))
+    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: game.placeId }]))
     if (String(url).endsWith('/answers')) return new Response(JSON.stringify({ series: FINISHED, paidReviewsLeft: 0, coins: 42 }))
 
     return new Response(JSON.stringify({
@@ -65,7 +71,7 @@ function renderBridge(savedSeries: Series | null, updateCoins = vi.fn()) {
   render(
     <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
       <MemoryRouter>
-        <ExercisePage game={BRIDGE} />
+        <ExercisePage game={game} />
       </MemoryRouter>
     </AuthContext>,
   )
@@ -78,7 +84,7 @@ it('commence une série quand la joueuse le demande', async () => {
 
   fireEvent.click(await screen.findByRole('button', { name: 'Commencer' }))
 
-  expect(await screen.findByText('Phrase 1 sur 1')).toBeInTheDocument()
+  expect(await screen.findByText('Question 1 sur 1')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'donc' })).toBeEnabled()
 })
 
@@ -124,7 +130,7 @@ it('montre le tas déjà posé quand on revient sur une série finie', async () 
 it('sert les clients au bon étal du marché', async () => {
   const served = { ...ANSWERED, id: 11, theme: 'everyday', correct: true }
   const { container } = render(
-    <MARKET.Scene exercises={[{ ...EXERCISE, theme: 'work' }, served]} current={{ ...EXERCISE, theme: 'work' }} />,
+    <MARKET.Scene exercises={[{ ...EXERCISE, theme: 'work' }, served]} current={{ ...EXERCISE, theme: 'work' }} document={null} />,
   )
 
   expect(screen.getByRole('img', { name: 'Le marché : 1 sur 2 clients servis' })).toBeInTheDocument()
@@ -153,13 +159,23 @@ it.each(GAMES)('raconte l’histoire du lieu avant de commencer ($title)', async
 it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => {
   const next = { ...EXERCISE, id: 12 }
   const { container } = render(
-    <CAFE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }, next]} current={next} />,
+    <CAFE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }, next]} current={next} document={null} />,
   )
 
   expect(screen.getByRole('img', { name: 'Le café : 2 sur 3 habitués servis' })).toBeInTheDocument()
   expect(container.querySelectorAll('.cafe-cup')).toHaveLength(1)
   expect(container.querySelectorAll('.cafe-spill')).toHaveLength(1)
   expect(container.querySelector('.cafe-hero-1')).toBeInTheDocument()
+})
+
+it('garde le texte sous les yeux pendant les questions', async () => {
+  const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], solution: null }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'] }
+  renderExercises(LIBRARY, { ...STARTED, exercises: [question], document })
+
+  expect(await screen.findByRole('article')).toHaveTextContent('Je n’ai jamais ouvert un roman')
+  expect(screen.getByText('Quel est le ton ?')).toBeInTheDocument()
+  expect(screen.queryByRole('img', { name: 'mot à trouver' })).not.toBeInTheDocument()
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {
@@ -179,7 +195,7 @@ it('ne demande de nouveaux exercices que si la joueuse clique', async () => {
 
   fireEvent.click(button)
 
-  expect(await screen.findByText('Phrase 1 sur 1')).toBeInTheDocument()
+  expect(await screen.findByText('Question 1 sur 1')).toBeInTheDocument()
 })
 
 it('explique aussi les bonnes réponses', async () => {

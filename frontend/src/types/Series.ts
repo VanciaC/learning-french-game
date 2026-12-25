@@ -11,11 +11,18 @@ export type SeriesExercise = {
   source: string | null
 }
 
+export type SeriesDocument = {
+  title: string
+  genre: string
+  paragraphs: string[]
+}
+
 export type Series = {
   id: number
   finished: boolean
   coinsEarned: number | null
   exercises: SeriesExercise[]
+  document: SeriesDocument | null
 }
 
 export type SeriesProgress = {
