@@ -1835,9 +1835,21 @@ Au village, la bulle de bienvenue s'ouvre seule pour une nouvelle joueuse. Le HT
 
 Côté React, `TUTORIAL_STEPS` donne les textes et le lieu de chaque étape, et `getNextStep()` renvoie la première qui manque. `TutorialNotice` l'annonce avec une étoile et le nombre d'étapes qui restent. La fiche ne s'ouvre que sur demande, pour ne pas cacher la carte. Si l'API du tutoriel tombe en panne, le village marche quand même : une aide ne doit jamais bloquer le jeu.
 
+### Un seul cadre pour les pages d'avant le jeu
+
+La connexion et l'inscription se ressemblent : Lucette, des champs, un bouton, deux liens. Avant, chaque page recopiait aussi l'envoi, le chargement et l'erreur. `EntranceForm` s'occupe maintenant de tout ça, et chaque page ne donne que ce qui change : ses textes, ses champs et ce qu'il faut faire à l'envoi.
+
+**C'est de la composition** : la page passe ses champs avec `children`, comme on glisse une lettre dans une enveloppe. `EntranceForm` ne sait pas s'il entoure un email ou deux mots de passe. **L'intérêt** : une nouvelle page tient en quelques lignes, et une amélioration du cadre profite à toutes.
+
+Si `onSubmit` échoue, le cadre affiche le message de l'erreur. La page n'a donc pas de `try` : elle raconte seulement ce qui se passe quand tout va bien.
+
+**Des champs de la même taille.** Le bouton « Voir » est posé dans le champ, et non à côté. Un mot de passe et un email ont donc exactement la même largeur et la même hauteur.
+
+**L'accueil suit l'heure.** De 20 h à 7 h, le village est éclairé et la musique est celle de la nuit. Ce n'est que le décor : la nuit du jeu, elle, dépend de la tournée.
+
 ### Un personnage qui parle
 
-`Speech` affiche un portrait, un nom et une bulle. Il remplace l'ancien `HostSpeech`, et sert maintenant aussi au village et sur la page de connexion.
+`Speech` affiche un portrait, un nom et une bulle. Il remplace l'ancien `HostSpeech`, et sert maintenant aussi au village.
 
 `useTypewriter` écrit le texte peu à peu. **Trois précautions** :
 

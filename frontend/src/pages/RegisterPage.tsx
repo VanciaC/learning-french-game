@@ -1,69 +1,57 @@
-import { useState, type SubmitEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { register } from '../api/auth'
-import Entrance from '../components/Entrance/Entrance'
- 
+import { useAuth } from '../auth/AuthContext'
+import EntranceForm from '../components/EntranceForm/EntranceForm'
+import NewPassword from '../components/NewPassword/NewPassword'
+
 function RegisterPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [confirmation, setConfirmation] = useState('')
+  const { signIn } = useAuth()
   const navigate = useNavigate()
- 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setError(null)
-    setLoading(true)
- 
-    try {
-      await register(email, password)
-      navigate('/login')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue')
-    } finally {
-      setLoading(false)
-    }
+
+  /** Le mot de passe vient d'être écrit deux fois : on ne le redemande pas pour entrer. */
+  async function handleSubmit() {
+    await register(email, password)
+    await signIn(email, password)
+    navigate('/')
   }
- 
+
   return (
-    <Entrance>
-      <form onSubmit={handleSubmit}>
-        <h2>Créer mon compte</h2>
-
-        <p>
-          <label htmlFor="email">Email</label>{' '}
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </p>
-
-        <p>
-          <label htmlFor="password">Mot de passe (8 caractères minimum)</label>{' '}
-          <input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-        </p>
-
-        {error && <p role="alert">{error}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Création...' : "S'inscrire"}
-        </button>
-      </form>
-    </Entrance>
+    <EntranceForm
+      title="Bienvenue !"
+      talk="Un email, un mot de passe, et je t’ouvre la porte du village."
+      action="Créer mon compte"
+      isBlocked={password !== confirmation}
+      onSubmit={handleSubmit}
+      links={
+        <>
+          <Link to="/">Retour</Link>
+          <Link to="/login">J’ai déjà un compte</Link>
+        </>
+      }
+    >
+      <label>
+        Email
+        <input
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+      </label>
+      <NewPassword
+        label="Mot de passe"
+        password={password}
+        confirmation={confirmation}
+        onPasswordChange={setPassword}
+        onConfirmationChange={setConfirmation}
+      />
+    </EntranceForm>
   )
 }
- 
+
 export default RegisterPage
- 

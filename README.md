@@ -1,6 +1,6 @@
 # Learning French Game 🧶
 
-Application web pour préparer le **DALF C1** en s'amusant : quêtes, sous à gagner et mini-jeux autour de la couture et du tricot.
+**De fil en mots** : une application web pour préparer le **DALF C1** en s'amusant : quêtes, sous à gagner et mini-jeux autour de la couture et du tricot.
 
 Projet personnel pour monter en compétence sur **Symfony** et **React**, de la création jusqu'au déploiement.
 
@@ -154,5 +154,6 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Personnage à créer à l'arrivée : prénom, coiffure, couleurs, écharpe et lunettes, `POST` et `PATCH /api/me/hero`
 - [x] Habitants qui appellent la joueuse par son prénom, avec le bon accord
 - [x] Carte : une étiquette par lieu, avec les séries qui restent
+- [x] Page d'accueil « De fil en mots », de jour ou de nuit, et inscription avec confirmation du mot de passe
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement

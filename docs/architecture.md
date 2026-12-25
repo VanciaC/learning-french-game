@@ -64,7 +64,7 @@ frontend/src/
 ├── App.tsx         Le menu et les routes.
 ├── api/            Les appels à l'API. Les composants n'utilisent jamais fetch directement.
 ├── auth/           Qui est connectée, et quelles pages sont protégées.
-├── pages/          Les pages : le village, les exercices, la mercerie, l'atelier, le mini-jeu, la connexion et l'inscription.
+├── pages/          Les pages : le village, les exercices, la mercerie, l'atelier, le mini-jeu, l'accueil, la connexion et l'inscription.
 ├── components/     Les morceaux d'écran : la carte, la boîte de dialogue, les exercices, la boutique, l'atelier, la couture, les sous.
 ├── exercises/      Ce qui change d'un lieu d'exercices à l'autre : l'habitant, l'histoire, les règles, le décor.
 ├── village/        Tout ce qui décrit le village : les lieux, l'itinéraire, la marche.
@@ -441,6 +441,10 @@ L'API est « stateless » : elle ne garde aucune session. La joueuse doit donc p
 3. `AuthProvider` appelle `GET /api/me` pour connaître l'email et le solde.
 4. Le token est gardé dans le `localStorage` du navigateur.
 
+### S'inscrire
+
+`RegisterPage` demande le mot de passe deux fois. `NewPassword` compare les deux à chaque lettre, et le bouton reste grisé tant qu'ils sont différents. La confirmation ne part pas à l'API : elle sert seulement à repérer une faute de frappe, et l'API n'a rien à vérifier de plus. Une fois le compte créé, la page appelle `signIn()` tout de suite : la joueuse vient d'écrire son mot de passe deux fois, on ne le lui redemande pas.
+
 ### Utiliser le token
 
 Le front ajoute l'en-tête `Authorization: Bearer <token>`. Symfony vérifie la signature, lit l'email dans le token, puis charge la joueuse en base avec `app_user_provider`. Les contrôleurs la reçoivent avec `#[CurrentUser] User $user`.
@@ -457,7 +461,7 @@ access_control:
 
 Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf trois adresses. Une nouvelle route est protégée sans rien ajouter.
 
-Côté React, `RequireAuth` renvoie les visiteuses vers la page de connexion. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
+Côté React, `RequireAuth` montre la page d'accueil, `HomePage`, aux visiteuses, et ramène les autres adresses vers elle. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
 
 ### Un compte sans personnage
 
