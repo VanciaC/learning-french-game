@@ -19,7 +19,7 @@ import { useMusic } from '../../sound/SoundContext'
 const START: PlaceId = 'bridge'
 
 function VillagePage() {
-  const { day, error: dayError, end } = useDay()
+  const { day, isNightFalling, error: dayError, end } = useDay()
   const isNight = day?.isNight ?? false
   useMusic(isNight ? 'night' : 'village')
   const { hero } = useHero()
@@ -42,7 +42,15 @@ function VillagePage() {
 
   return (
     <div className="village">
-      <VillageMap isNight={isNight} quests={quests} selectedId={selectedId} guidedId={step?.placeId} walk={walk} onSelect={handleSelect} />
+      <VillageMap
+        isNight={isNight}
+        isNightFalling={isNightFalling}
+        quests={quests}
+        selectedId={selectedId}
+        guidedId={step?.placeId}
+        walk={walk}
+        onSelect={handleSelect}
+      />
 
       <div className="village-guide">
         {day && <DayTracker day={day} onSelect={handleSelect} onEndDay={end} />}

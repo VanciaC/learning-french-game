@@ -66,6 +66,7 @@ const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [AN
 
 afterEach(() => {
   cleanup()
+  sessionStorage.clear()
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()

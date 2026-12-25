@@ -53,8 +53,8 @@ function GarmentCard({ creation, isSelected, hasClient, busy, onSell, onAbandon 
               <Link to={`/atelier/creations/${id}`}>Continuer : {STEP_NAMES[currentStep]}</Link>
               <ConfirmButton
                 label="Abandonner"
-                confirmLabel="Oui, tout défaire"
-                warning={`Tes matières (${materialsValue} sous) reviennent dans ta réserve.`}
+                confirmLabel="Oui, le jeter"
+                warning={`Le tissu est déjà coupé : tes matières (${materialsValue} sous) seront perdues.`}
                 isQuiet
                 disabled={busy}
                 onConfirm={() => onAbandon(creation)}

@@ -24,7 +24,7 @@ function DailyTickets({ left, total }: DailyTicketsProps) {
           <img key={index} src={index < left ? ticket : usedTicket} alt="" width={40} height={26} />
         ))}
       </span>
-      {getText({ left, total })}
+      <p className="daily-tickets-text">{getText({ left, total })}</p>
     </div>
   )
 }

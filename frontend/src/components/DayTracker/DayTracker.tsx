@@ -32,10 +32,10 @@ function DayTracker({ day, onSelect, onEndDay }: DayTrackerProps) {
   const isDone = !isNight && placesLeft.length === 0
 
   return (
-    <div className="day-tracker">
+    <div className={isDone ? 'day-tracker day-done' : 'day-tracker'}>
       <button type="button" className="day-sky" popoverTarget={id}>
         <img src={getSky(day)} alt="" width={44} height={44} />
-        {getTitle(day)}
+        <span>{getTitle(day)}</span>
       </button>
 
       <section id={id} popover="auto" className="day-sheet" aria-label="La journée au village">

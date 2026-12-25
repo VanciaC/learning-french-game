@@ -5,20 +5,16 @@ namespace App\Service;
 use App\Entity\Creation;
 use App\Entity\User;
 use App\Exception\CreationAlreadyFinishedException;
-use App\ValueObject\GarmentPlan;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * Défait un vêtement commencé : tout ce qu'il a coûté revient dans la réserve.
+ * Jette un vêtement commencé. Le tissu est coupé et le fil est cousu : ses matières sont perdues.
  */
 final readonly class CreationAbandoner
 {
-    public function __construct(
-        private GarmentPlanner $planner,
-        private MaterialStock $stock,
-        private EntityManagerInterface $em,
-    ) {
+    public function __construct(private EntityManagerInterface $em)
+    {
     }
 
     public function abandon(User $user, Creation $creation): void
@@ -29,11 +25,6 @@ final readonly class CreationAbandoner
 
             if ($creation->isFinished()) {
                 throw new CreationAlreadyFinishedException();
-            }
-
-            foreach ($this->planner->listNeeds(GarmentPlan::fromCreation($creation)) as $need) {
-                // La réserve peut déborder un peu : on ne perd jamais une matière déjà payée.
-                $this->stock->add($user, $need->material, $need->color, $need->quantity);
             }
 
             $this->em->remove($creation);

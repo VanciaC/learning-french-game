@@ -16,6 +16,7 @@ const USER: User = {
 
 afterEach(() => {
   cleanup()
+  sessionStorage.clear()
   vi.restoreAllMocks()
   localStorage.clear()
 })

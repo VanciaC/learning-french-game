@@ -33,7 +33,7 @@ function WorkshopPage() {
   const { day } = useDay()
   const isNight = day?.isNight ?? false
   const navigate = useNavigate()
-  useMusic('workshop')
+  useMusic(isNight ? 'night' : 'workshop')
   const { user, updateCoins } = useAuth()
   const { items, wallpapers, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
   const storage = useMaterials(updateCoins)
@@ -43,10 +43,10 @@ function WorkshopPage() {
   const garments = useGarments(updateCoins)
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
-  /** Coudre utilise des matières, et abandonner en rend : on relit le stock en ouvrant la réserve ou la déco. */
+  /** Coudre utilise des matières : on relit le stock en quittant la couture. */
   function openCorner(next: Corner) {
     setCorner(next)
-    if (corner === 'sewing' || corner === 'garments') storage.reload()
+    if (corner === 'sewing') storage.reload()
   }
 
   const coins = user?.coins ?? 0
@@ -66,15 +66,24 @@ function WorkshopPage() {
     <RoomLayout
       title="Mon atelier"
       placeId="workshop"
+      isNight={isNight}
       room={
         <>
           {isSewing && <SewingScene garment={garment} onBack={() => openCorner('decor')} />}
-          {isGarments && <GarmentRack creations={creations} selectedId={selectedId} onSelect={setSelectedId} />}
+          {isGarments && (
+            <GarmentRack
+              creations={creations}
+              capacity={garments.workbench?.capacity ?? 1}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+            />
+          )}
           {!isSewing && !isGarments && (
             <WorkshopRoom
               items={items}
               materials={storage.store?.materials ?? []}
               wallpaper={wallpaper}
+              isNight={isNight}
               onOpen={openCorner}
             />
           )}

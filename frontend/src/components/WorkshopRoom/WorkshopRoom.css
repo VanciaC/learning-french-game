@@ -1,4 +1,5 @@
 .workshop-room {
+  --night-light: url('../../assets/workshop/light-room.png') 0 0 / 100% 100%;
   position: relative;
   flex: none;
   align-self: flex-start;
@@ -13,14 +14,25 @@
   image-rendering: pixelated;
 }
 
-.workshop-wall {
+.workshop-wall,
+.workshop-window {
   width: 100%;
+}
+
+.workshop-window {
+  position: absolute;
+  inset: 0;
 }
 
 .furniture {
   position: absolute;
   pointer-events: none;
   animation: furniture-drop 0.35s steps(4);
+}
+
+/* La nuit, la guirlande brille par-dessus l'ombre. */
+.furniture-lit {
+  z-index: 3;
 }
 
 /* Les meubles qui ouvrent un coin de l'atelier. */

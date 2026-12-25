@@ -5,6 +5,7 @@ import LibraryShelves from '../../components/LibraryShelves/LibraryShelves'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import { LESSONS } from '../../lessons/lessons'
 import type { Lesson } from '../../lessons/lessons'
+import { useDay } from '../../hooks/useDay'
 import { useMusic } from '../../sound/SoundContext'
 import { getPlace } from '../../village/places'
 import './LessonsPage.css'
@@ -13,7 +14,9 @@ import './LessonsPage.css'
 function LessonsPage() {
   const [opened, setOpened] = useState<Lesson | null>(null)
 
-  useMusic('library')
+  const { day } = useDay()
+  const isNight = day?.isNight ?? false
+  useMusic(isNight ? 'night' : 'library')
 
   const desk = (
     <DeskLayout wall={<LibraryShelves exercises={[]} />} hint="Choisis un livre, et je l’ouvre sur ton bureau.">
@@ -22,7 +25,7 @@ function LessonsPage() {
   )
 
   return (
-    <RoomLayout title="Le rayon des leçons" placeId="library" room={desk}>
+    <RoomLayout title="Le rayon des leçons" placeId="library" isNight={isNight} room={desk}>
       <p>Une leçon par épreuve, courte et sans détour. Prends un livre, lis-le, puis va t’exercer.</p>
       <ul className="lesson-list">
         {LESSONS.map((lesson) => (

@@ -56,42 +56,128 @@
   text-align: center;
 }
 
-@media (max-width: 760px) {
+/* Sur un petit écran, la boîte a une taille fixe, la même pour tous les lieux : la carte garde le reste.
+   Les blocs du texte et des actions s'effacent (display: contents) pour ranger leur contenu dans une seule grille. */
+@media (max-width: 760px), (max-height: 500px) {
   .dialog-box {
-    inset: auto 11px 11px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    padding: 8px 10px 10px;
+    inset: auto 0 0;
+    display: grid;
+    grid-template:
+      'portrait title coins' auto
+      'portrait name tickets' auto
+      'bubble bubble bubble' minmax(0, 1fr)
+      'note note note' auto
+      'door door door' auto / auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 10px;
+    height: var(--dialog-height);
+    max-width: none;
+    padding: 7px 9px 9px;
     border-width: 4px;
+    box-shadow: 0 -3px 0 var(--ink), inset 0 0 0 3px var(--paper-edge);
+  }
+
+  .dialog-text,
+  .dialog-actions,
+  .dialog-box .speech {
+    display: contents;
   }
 
   .dialog-text h2 {
-    font-size: 25px;
+    grid-area: title;
+    align-self: end;
+    font-size: 21px;
+    line-height: 0.9;
   }
 
-  .dialog-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 12px;
-    max-width: none;
+  .dialog-box .speech img {
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+  }
+
+  .dialog-box .speech figcaption {
+    align-self: start;
+    margin: 6px 3px 0;
+    padding: 0 8px 2px;
+  }
+
+  .dialog-box .speech figcaption strong {
+    font-size: 19px;
+  }
+
+  .dialog-box .speech small {
+    font-size: 16px;
+  }
+
+  .dialog-box .speech blockquote {
+    align-self: stretch;
+    min-height: 0;
+    margin: 13px 3px 9px;
+    padding: 5px 9px 7px;
+    font-size: 19px;
+    line-height: 1.05;
+  }
+
+  .dialog-box .speech blockquote::before {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: 17px;
+    width: 21px;
+    height: 15px;
+    background-image: url('../../assets/bubble-tail-up.png');
+  }
+
+  .dialog-actions .coins {
+    grid-area: coins;
+    justify-self: end;
     font-size: 21px;
   }
 
+  .dialog-actions .daily-tickets {
+    grid-area: tickets;
+    justify-self: end;
+  }
+
+  .dialog-actions .daily-tickets img {
+    width: 27px;
+    height: 18px;
+  }
+
+  /* Les tickets suffisent ici : la phrase reste lue par les lecteurs d'écran. */
+  .dialog-actions .daily-tickets-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .dialog-night,
+  .dialog-text [role='alert'] {
+    grid-area: note;
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1;
+  }
+
   .dialog-actions .main-button {
-    flex: 1 1 100%;
+    grid-area: door;
     min-height: 44px;
     padding: 2px 14px 5px;
     font-size: 23px;
   }
+}
 
-  .dialog-actions .daily-tickets {
-    font-size: 18px;
-  }
-
-  .dialog-actions .daily-tickets img {
-    width: 30px;
-    height: 20px;
+/* Un téléphone couché : la boîte passe à droite, sous la barre du haut. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dialog-box {
+    inset: 0 0 0 auto;
+    width: var(--dialog-width);
+    height: auto;
+    padding-top: 84px;
+    margin: 0;
+    box-shadow: -3px 0 0 var(--ink), inset 0 0 0 3px var(--paper-edge);
   }
 }

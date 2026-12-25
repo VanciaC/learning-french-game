@@ -18,14 +18,6 @@ final readonly class MaterialStock
     ) {
     }
 
-    public function add(User $user, Material $material, Color $color, int $quantity): void
-    {
-        $stock = $this->find($user, $material, $color) ?? new UserMaterial($user, $material, $color);
-        $stock->add($quantity);
-
-        $this->em->persist($stock);
-    }
-
     /**
      * À appeler dans une transaction, une fois la joueuse verrouillée.
      *

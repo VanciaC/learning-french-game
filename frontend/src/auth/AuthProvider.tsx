@@ -3,6 +3,7 @@ import { fetchMe, login } from '../api/auth'
 import type { Hero } from '../types/Hero'
 import type { User } from '../types/User'
 import { AuthContext } from './AuthContext'
+import { forgetDay } from '../village/lastDay'
 
 const TOKEN_KEY = 'token'
 
@@ -34,6 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function signOut() {
     localStorage.removeItem(TOKEN_KEY)
+    forgetDay()
     setUser(null)
   }
 

@@ -1,5 +1,6 @@
 import basicMachine from '../../assets/workshop/machine-basic.png'
 import emptyShelf from '../../assets/workshop/shelf-empty.png'
+import nightWindow from '../../assets/workshop/window-night.png'
 import type { Material } from '../../types/Material'
 import type { Furnishing } from '../../types/WorkshopItem'
 import type { Corner } from '../../workshop/corners'
@@ -12,13 +13,15 @@ type WorkshopRoomProps = {
   items: Furnishing[]
   materials: Material[]
   wallpaper: WallpaperCode
+  isNight?: boolean
   onOpen: (corner: Corner) => void
 }
 
-function WorkshopRoom({ items, materials, wallpaper, onOpen }: WorkshopRoomProps) {
+function WorkshopRoom({ items, materials, wallpaper, isNight = false, onOpen }: WorkshopRoomProps) {
   return (
     <div className="workshop-room">
       <img className="workshop-wall" src={WALLPAPERS[wallpaper].image} alt="" />
+      {isNight && <img className="workshop-window" src={nightWindow} alt="" />}
 
       {FURNITURE.map(({ code, image, ...position }) => {
         const item = items.find((candidate) => candidate.code === code)
@@ -75,7 +78,9 @@ function WorkshopRoom({ items, materials, wallpaper, onOpen }: WorkshopRoomProps
           )
         }
 
-        return <img key={code} className="furniture" src={image} alt={item.name} style={position} />
+        const isLit = isNight && code === 'garland'
+
+        return <img key={code} className={isLit ? 'furniture furniture-lit' : 'furniture'} src={image} alt={item.name} style={position} />
       })}
     </div>
   )

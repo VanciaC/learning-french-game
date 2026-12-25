@@ -81,7 +81,38 @@
   }
 }
 
-@media (max-width: 640px) {
+/* Sur un téléphone, tout tient sur une ligne : la carte reste libre dessous. */
+@media (max-width: 640px), (max-height: 500px) {
+  /* Le bouton de la nuit dit déjà que la tournée est finie. */
+  .day-done .day-sky {
+    flex: none;
+    padding-right: 3px;
+  }
+
+  .day-done .day-sky span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .day-end::before {
+    display: none;
+  }
+
+  .day-tracker {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .day-tracker > * {
+    pointer-events: auto;
+  }
+
   .day-sky {
     font-size: 19px;
   }
@@ -92,8 +123,9 @@
   }
 
   .day-end {
-    min-height: 44px;
-    padding: 2px 12px 5px;
-    font-size: 20px;
+    min-height: 42px;
+    padding: 2px 10px 5px;
+    font-size: 18px;
+    line-height: 1;
   }
 }

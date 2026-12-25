@@ -1,4 +1,5 @@
 .garment-rack {
+  --night-light: url('../../assets/workshop/light-bench.png') 0 0 / 100% 100%;
   position: relative;
   isolation: isolate;
   width: min(62vw, calc((100svh - 118px) * 320 / 270));
@@ -8,27 +9,58 @@
   image-rendering: pixelated;
 }
 
-.rack-garment {
+.rack-spot {
   position: absolute;
+  isolation: isolate;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   background: none;
 }
 
-/* Les cintres sont tous les 71 pixels, les tapis de coupe tous les 62, sur un décor de 320. */
-.rack-hanger {
-  top: 14.5%;
-  left: calc(5.625% + 22.19% * var(--place));
-  width: 22.5%;
+/* Ce qui tient le vêtement est dessiné derrière lui, à la hauteur où il est accroché. Les tailles suivent celle du
+   vêtement, dessiné sur 72 pixels. */
+.rack-hanger::before,
+.rack-peg::before,
+.rack-mat::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--anchor, 0) * 100% / 72);
+  left: 50%;
+  background: center / 100% 100% no-repeat;
 }
 
-.rack-mat {
-  top: 68%;
-  left: calc(2.8% + 19.375% * var(--place));
-  width: 17%;
+.rack-hanger::before {
+  width: 50%;
+  aspect-ratio: 36 / 28;
+  background-image: url('../../assets/sewing/hanger.png');
+  transform: translate(-50%, -57%);
 }
 
-.rack-garment:hover {
+.rack-peg::before {
+  width: 14%;
+  aspect-ratio: 8 / 9;
+  background-image: url('../../assets/sewing/peg.png');
+  transform: translate(-50%, -30%);
+}
+
+.rack-mat::before {
+  width: 100%;
+  aspect-ratio: 60 / 64;
+  background-image: url('../../assets/sewing/mat.png');
+  transform: translateX(-50%);
+}
+
+/* Quand la rangée est serrée, le vêtement qu'on regarde passe devant. */
+.rack-garment:hover,
+.rack-garment:focus-visible,
+.rack-garment[aria-pressed='true'] {
+  z-index: 1;
+}
+
+.rack-garment:hover .garment-icon,
+.rack-garment:hover .garment-preview {
   transform: translateY(-3%);
 }
 
@@ -44,14 +76,9 @@
   aspect-ratio: 320 / 270;
 }
 
-.rack-more {
-  position: absolute;
-  top: 3.5%;
-  right: 8%;
-  padding: 1px 8px 3px;
-  border: 3px solid var(--ink);
-  background: var(--paper);
-  line-height: 1;
+/* Les rayons dorés rempliraient le trou d'un chouchou : ici, les étoiles suffisent. */
+.rack-garment .quality-masterpiece::before {
+  display: none;
 }
 
 @media (max-width: 860px) {

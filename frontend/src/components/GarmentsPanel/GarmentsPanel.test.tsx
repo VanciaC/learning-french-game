@@ -52,14 +52,14 @@ it('reprend un vêtement là où il en est', () => {
   expect(screen.getByRole('progressbar', { name: 'Avancement : Écharpe' })).toHaveAttribute('value', '1')
 })
 
-it('demande avant d’abandonner, et dit que les matières reviennent', () => {
+it('demande avant d’abandonner, et prévient que les matières sont perdues', () => {
   const { onAbandon } = renderPanel()
 
   fireEvent.click(screen.getByRole('button', { name: 'Abandonner' }))
-  expect(screen.getByText('Tes matières (30 sous) reviennent dans ta réserve.')).toBeInTheDocument()
+  expect(screen.getByText('Le tissu est déjà coupé : tes matières (30 sous) seront perdues.')).toBeInTheDocument()
   expect(onAbandon).not.toHaveBeenCalled()
 
-  fireEvent.click(screen.getByRole('button', { name: 'Oui, tout défaire' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Oui, le jeter' }))
   expect(onAbandon).toHaveBeenCalledWith(STARTED)
 })
 

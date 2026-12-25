@@ -55,7 +55,7 @@ export async function completeStep(creationId: number, step: SewingStep, score: 
   return res.json()
 }
 
-/** Défait un vêtement commencé. Ses matières reviennent dans la réserve. */
+/** Jette un vêtement commencé. Ses matières sont perdues. */
 export async function abandonCreation(creationId: number): Promise<void> {
   const res = await authFetch(`/api/me/creations/${creationId}`, 'DELETE')
 

@@ -20,6 +20,7 @@ const QUEST = {
 
 afterEach(() => {
   cleanup()
+  sessionStorage.clear()
   vi.restoreAllMocks()
 })
 
@@ -208,11 +209,24 @@ it('laisse tomber la nuit quand la tournée est finie', async () => {
 
   expect(await screen.findByRole('button', { name: 'C’est la nuit' })).toBeInTheDocument()
   expect(fetchMock).toHaveBeenCalledWith('/api/courses/fr-c1/day/end', expect.objectContaining({ method: 'POST' }))
-  expect(container.querySelector('.village-night')).toBeInTheDocument()
+  expect(container.querySelector('.village-night')).toHaveClass('village-night-falling')
   expect(screen.getByRole('link', { name: 'Clouer à la lanterne' })).toHaveAttribute('href', '/pont')
 
   // La mercerie dort.
   fireEvent.click(screen.getByRole('button', { name: 'La mercerie, fermée la nuit' }))
   expect(screen.getByText(/Les volets sont tirés/)).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Fermée jusqu’au matin' })).toBeDisabled()
+})
+
+it('revient au village de nuit sans rejouer la tombée de la nuit', async () => {
+  mockApi({ quest: { ...QUEST, place: 'bridge' }, day: { isNight: true, placesLeft: [] } })
+  renderVillage().unmount()
+  await vi.waitFor(() => expect(sessionStorage.getItem('lastDay')).toContain('true'))
+
+  const { container } = renderVillage()
+
+  // La nuit est là dès la première image.
+  expect(container.querySelector('.village-night')).toBeInTheDocument()
+  expect(container.querySelector('.village-night-falling')).not.toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Clouer à la lanterne' })).toBeInTheDocument()
 })

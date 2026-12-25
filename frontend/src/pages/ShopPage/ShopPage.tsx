@@ -46,7 +46,7 @@ function ShopPage() {
       title="La mercerie"
       placeId="shop"
       isNight={isNight}
-      room={<ShopRoom items={items} selectedCode={selectedCode} onSelect={handleSelect} />}
+      room={<ShopRoom items={items} selectedCode={selectedCode} isNight={isNight} onSelect={handleSelect} />}
     >
       {isNight ? (
         <>

@@ -1,4 +1,5 @@
 .sewing-scene {
+  --night-light: url('../../assets/workshop/light-bench.png') 0 0 / 100% 100%;
   position: relative;
   isolation: isolate;
   flex: none;
@@ -20,7 +21,7 @@
 
 .sewing-back {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 4%;
   right: 2.5%;
   min-height: 36px;

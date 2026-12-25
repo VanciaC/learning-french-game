@@ -10,6 +10,8 @@ import './VillageMap.css'
 
 type VillageMapProps = {
   isNight: boolean
+  /** On vient de laisser tomber la nuit : elle arrive doucement, une seule fois. */
+  isNightFalling: boolean
   quests: Quest[]
   selectedId: PlaceId
   /** Le lieu que montre la flèche du tutoriel. */
@@ -17,6 +19,9 @@ type VillageMapProps = {
   walk: Walk
   onSelect: (id: PlaceId) => void
 }
+
+/** Sous les pieds du personnage quand il est devant la porte : l'étiquette ne le cache pas. */
+const NAME_BELOW_DOOR = 10
 
 const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
@@ -36,7 +41,7 @@ function getStatus(quest: Quest, isNight: boolean): string {
   return paidSeriesLeft === 1 ? 'encore 1 série' : `encore ${paidSeriesLeft} séries`
 }
 
-function VillageMap({ isNight, quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
+function VillageMap({ isNight, isNightFalling, quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
   const viewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -56,10 +61,10 @@ function VillageMap({ isNight, quests, selectedId, guidedId, walk, onSelect }: V
     <div className="village-view" ref={viewRef}>
       <div className={isNight ? 'village-land village-asleep' : 'village-land'}>
         <img className="village-image" src={mapImage} alt="" />
-        {isNight && <img className="village-image village-night" src={nightImage} alt="" />}
+        {isNight && <img className={isNightFalling ? 'village-image village-night village-night-falling' : 'village-image village-night'} src={nightImage} alt="" />}
         <PixelClock radius={8} className="academy-tower-clock" />
 
-        {PLACES.map(({ id, name, area }) => {
+        {PLACES.map(({ id, name, area, door }) => {
           const quest = quests.find((candidate) => candidate.place === id)
           const status = quest ? getStatus(quest, isNight) : isNight && id === 'shop' && 'fermée la nuit'
 
@@ -83,7 +88,7 @@ function VillageMap({ isNight, quests, selectedId, guidedId, walk, onSelect }: V
               ) : (
                 quest && (!isNight || isExam(quest)) && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
               )}
-              <span className="place-name">
+              <span className="place-name" style={{ top: `${((door.y + NAME_BELOW_DOOR - area.y) / area.height) * 100}%` }}>
                 {name}
                 {status && <small>{status}</small>}
               </span>

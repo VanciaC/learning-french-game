@@ -46,7 +46,7 @@ class CreationControllerTest extends WebTestCase
         self::assertSame([], $this->responseData()['creations']);
     }
 
-    public function testAbandonGivesTheMaterialsBack(): void
+    public function testAbandonLosesTheMaterials(): void
     {
         $this->buyMaterial('cotton', 'sage', 1);
         $this->buyMaterial('thread', 'cream', 2);
@@ -57,10 +57,10 @@ class CreationControllerTest extends WebTestCase
         $this->send('DELETE', "/api/me/creations/$id");
         self::assertResponseStatusCodeSame(204);
 
-        // Tout est revenu : on peut recommencer sans rien racheter.
+        // L'établi est libre, mais il faut racheter de quoi recommencer.
         $this->start('scarf', 'cotton', 'sage', 'cream');
-        self::assertResponseStatusCodeSame(201);
-        self::assertSame([], $this->responseData()['scores']);
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame('Il te manque du tissu, du fil ou des boutons', $this->responseData()['error']);
     }
 
     public function testAFinishedGarmentCannotBeAbandoned(): void

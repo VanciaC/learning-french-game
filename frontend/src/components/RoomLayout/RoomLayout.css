@@ -44,7 +44,8 @@
 }
 
 /* La nuit, on assombrit le décor, mais jamais le texte qu'on doit lire. Le mur d'un bureau est déjà
-   « sticky » : changer sa position le remonterait hors de la pièce. */
+   « sticky » : changer sa position le remonterait hors de la pièce.
+   Un décor qui a une lampe donne sa propre lumière dans --night-light. */
 .room-layout-night {
   background: #2b2a45;
 }
@@ -59,7 +60,8 @@
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: #6673b8;
+  background: var(--night-light, #6673b8);
+  image-rendering: pixelated;
   mix-blend-mode: multiply;
   pointer-events: none;
 }

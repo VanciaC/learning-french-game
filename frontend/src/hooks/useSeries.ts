@@ -7,6 +7,7 @@ import type { Day } from '../types/Day'
 import type { Quest } from '../types/Quest'
 import type { SeriesProgress } from '../types/Series'
 import { COURSE_CODE } from '../village/course'
+import { getLastDay, rememberDay } from '../village/lastDay'
 import type { PlaceId } from '../village/places'
 
 /** Si le village ne dit pas s'il fait nuit, on joue de jour : rien d'autre n'est bloqué. */
@@ -27,21 +28,26 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
   const [correctedId, setCorrectedId] = useState<number | null>(null)
   /** On arrive toujours à l'accueil, même avec une série en cours. */
   const [isAtWelcome, setIsAtWelcome] = useState(true)
-  const [day, setDay] = useState(DAYTIME)
+  const [day, setDay] = useState(() => getLastDay() ?? DAYTIME)
   const [hasNothingToDo, setHasNothingToDo] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
+  function updateDay(next: Day) {
+    rememberDay(next)
+    setDay(next)
+  }
+
   useEffect(() => {
     async function load() {
-      const [quests, currentDay] = await Promise.all([fetchQuests(COURSE_CODE), fetchDay(COURSE_CODE).catch(() => DAYTIME)])
+      const [quests, currentDay] = await Promise.all([fetchQuests(COURSE_CODE), fetchDay(COURSE_CODE).catch(() => getLastDay() ?? DAYTIME)])
       const found = quests.find((candidate) => candidate.place === placeId)
       if (!found) throw new Error('Aucune quête ici')
 
       const saved = await fetchSeries(found.id)
       // Une série finie appartient à la visite d'avant.
       setProgress(saved.series?.finished ? { ...saved, series: null } : saved)
-      setDay(currentDay)
+      updateDay(currentDay)
       setQuest(found)
     }
 
@@ -94,7 +100,7 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
       }
       onCoinsChange(result.coins)
       // Cette série a peut-être fini la tournée.
-      if (result.series.finished) setDay(await fetchDay(COURSE_CODE).catch(() => day))
+      if (result.series.finished) updateDay(await fetchDay(COURSE_CODE).catch(() => day))
     })
   }
 
