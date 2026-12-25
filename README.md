@@ -52,7 +52,7 @@ Charger les données de départ (parcours, activités, quêtes, outils, décorat
 docker compose exec php php bin/console doctrine:fixtures:load
 ```
 
-Sur une base qui existe déjà, mettre à jour les phrases d'exercice après les migrations, sans rien effacer d'autre. À relancer chaque fois qu'un fichier de `backend/data/exercises/` change :
+Sur une base qui existe déjà, mettre à jour les textes et les phrases d'exercice après les migrations, sans rien effacer d'autre. À relancer chaque fois qu'un fichier de `backend/data/` change :
 
 ```bash
 docker compose exec php php bin/console app:exercises:import
@@ -130,6 +130,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Pont des connecteurs : 180 phrases à compléter, tirées par séries de 6, avec une correction et sa source, `POST /api/quests/{id}/series` et `POST /api/series/{id}/answers`
 - [x] Marché aux mots : 180 mots à trouver, 120 sur les thèmes du DALF et 60 du français de tous les jours
 - [x] Café des expressions : 180 expressions idiomatiques, à comprendre ou à compléter, avec leur registre
+- [x] Bibliothèque : 30 textes à lire, avec 6 questions chacun, comme à l'épreuve écrite du DALF
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son

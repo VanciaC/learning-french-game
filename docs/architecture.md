@@ -54,7 +54,7 @@ backend/src/
 └── DataFixtures/   Les données de départ.
 ```
 
-À côté : `backend/migrations/` contient l'historique des changements de la base, `backend/data/exercises/` les phrases d'exercice, et `backend/tests/` les tests.
+À côté : `backend/migrations/` contient l'historique des changements de la base, `backend/data/exercises/` les phrases d'exercice, `backend/data/documents/` les textes à lire, et `backend/tests/` les tests.
 
 ### Front : `frontend/src`
 
@@ -103,6 +103,7 @@ erDiagram
     USER ||--o{ QUEST_COMPLETION : "termine"
     QUEST ||--o{ QUEST_COMPLETION : "est terminée dans"
     QUEST ||--o{ EXERCISE : "propose"
+    DOCUMENT |o--o{ EXERCISE : "est le texte de"
     USER ||--o{ SERIES : "joue"
     QUEST ||--o{ SERIES : "est travaillée dans"
     SERIES ||--o{ SERIES_EXERCISE : "contient"
@@ -156,6 +157,12 @@ erDiagram
         json distractors
         text explanation
         string source
+    }
+    DOCUMENT {
+        string code
+        string title
+        string genre
+        json paragraphs
     }
     SERIES {
         datetime started_at
@@ -219,7 +226,8 @@ En mots :
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
-- un **exercice** (`Exercise`) est une phrase, avec un trou ou une expression à comprendre : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
+- un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une question sur un texte : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
+- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. Six exercices le partagent. Au pont, au marché et au café, les exercices n'en ont pas ;
 - une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
@@ -274,7 +282,7 @@ Le détail du calcul et de la marche, avec un exemple complet, est dans [deplace
 
 ## Le trajet d'une requête : terminer une quête
 
-Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché et du café se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
+Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché, du café et de la bibliothèque se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
 
 ```mermaid
 sequenceDiagram
@@ -317,13 +325,13 @@ sequenceDiagram
 
 ## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -337,16 +345,29 @@ Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercise
 }
 ```
 
-**Une phrase a deux formes possibles.** Soit elle a un trou, écrit `___`, et on cherche le mot qui manque. Soit elle a une expression entre étoiles, et on cherche ce qu'elle veut dire :
+**Une phrase a trois formes possibles.** Soit elle a un trou, écrit `___`, et on cherche le mot qui manque. Soit elle a une expression entre étoiles, et on cherche ce qu'elle veut dire :
 
 ```json
 "sentence": "Depuis son divorce, il *broie du noir*.",
 "answer": "avoir des idées tristes"
 ```
 
+Soit elle n'a ni trou ni étoiles : c'est une simple question sur un texte.
+
+**Les textes ont leur propre fichier**, avec le même nom : `backend/data/documents/fr-c1/library.json`. Chaque question donne le code de son texte, dans `document` :
+
+```json
+{
+    "code": "reading-001",
+    "document": "text-01",
+    "theme": "main_idea",
+    "sentence": "Quelle est l’idée principale du texte ?"
+}
+```
+
 L'API envoie la phrase telle quelle. C'est le front qui la découpe, avec `exercises/sentence.ts` : voir [un seul fichier connaît le format des phrases](choix-techniques.md#un-seul-fichier-connaît-le-format-des-phrases).
 
-La commande `app:exercises:import` les copie en base. Le `code` ne change jamais : c'est lui qui dit s'il faut créer la phrase ou la mettre à jour. On peut donc relancer la commande sans créer de doublon, et sans toucher à l'historique des joueuses.
+La commande `app:exercises:import` les copie en base, les textes d'abord : une question a besoin de son texte. Le `code` ne change jamais : c'est lui qui dit s'il faut créer la phrase ou la mettre à jour. On peut donc relancer la commande sans créer de doublon, et sans toucher à l'historique des joueuses.
 
 ### Commencer, répondre, finir
 
@@ -370,7 +391,7 @@ sequenceDiagram
     T->>D: ouvre la transaction, verrouille la joueuse
     T->>K: pick(user, quest)
     K->>D: les phrases, et les réponses passées
-    K-->>T: six phrases mélangées
+    K-->>T: six phrases, ou les six questions d'un texte
     T->>D: enregistre la série
     C-->>H: 201, la série sans les réponses
     loop pour chaque phrase
@@ -388,8 +409,8 @@ sequenceDiagram
 
 1. **`useSeries`** demande la dernière série. Si elle n'est pas finie, la joueuse la reprend où elle s'était arrêtée.
 2. **`SeriesStarter`** vérifie que la joueuse suit le parcours et qu'elle n'a pas déjà une série en cours. Sinon, la réponse est 403 ou 409.
-3. **`ExercisePicker`** choisit six phrases, selon ce que la joueuse a déjà vu et raté.
-4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client.
+3. **`ExercisePicker`** choisit six phrases, selon ce que la joueuse a déjà vu et raté. Si la première a un texte, il prend les questions de ce texte.
+4. **`SeriesResponse`** renvoie les phrases et leurs quatre choix, mais ni la solution ni l'explication. Le thème y est aussi : au marché, il dit à quel étal va le client. À la bibliothèque, `document` contient le texte à lire.
 5. **`AnswerRecorder`** verrouille la joueuse et enregistre la réponse. Une deuxième réponse à la même phrase est refusée avec une 409.
 6. La réponse de l'API contient maintenant la solution, l'explication et la source **de cette phrase**. **`ExerciseCard`** les affiche.
 7. Après la sixième réponse, **`SeriesPricer`** calcule le gain, **`RewardPayer`** le verse, et la quête est notée comme terminée si c'était la première fois. Tout est dans la même transaction que la réponse.
