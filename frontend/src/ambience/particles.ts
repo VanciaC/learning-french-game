@@ -1,5 +1,6 @@
 export type ParticleKind =
   | 'petal' | 'leaf' | 'dust' | 'smoke' | 'steam' | 'glint' | 'firefly' | 'note' | 'butterfly' | 'flame'
+  | 'beacon' | 'bulb' | 'snore'
 
 export type Area = { x: number; y: number; width: number; height: number }
 
@@ -110,5 +111,32 @@ export const PARTICLES: Record<ParticleKind, (moment: Moment) => Pixel[]> = {
     const lean = Math.floor(time * 5 + seed * 7) % 3 - 1
 
     return [box(area.x + lean, area.y - 1, 1, 2, '#fff3c4'), box(area.x, area.y + 1, 1, 2, '#f0cf6a')]
+  },
+  /** Un feu rouge, au sommet d'une antenne. */
+  beacon: ({ time, area: { x, y } }) => {
+    if (time % 2 > 1) return []
+
+    return [box(x - 2, y - 2, 8, 8, '#e0584a', 0.3), box(x, y, 4, 4, '#ff8a70')]
+  },
+  /** Des ampoules à la file, qui s'éteignent chacune leur tour. */
+  bulb: ({ seed, time, area }) => {
+    const isOff = (Math.floor(time * 2) / 4 + seed * 2.25) % 1 < 0.25
+
+    return isOff ? [box(area.x + Math.floor(seed * 9) * 9, area.y, 2, 2, '#8a6a4a')] : []
+  },
+  /** Un petit « z » qui monte. */
+  snore: (moment) => {
+    const { area } = moment
+    const age = getAge(moment, 4)
+    const size = age < 0.5 ? 3 : 4
+    const x = area.x + age * area.width
+    const y = area.y + (1 - age) * area.height
+    const opacity = fade(age)
+
+    return [
+      box(x, y, size, 1, '#fffaf0', opacity),
+      ...Array.from({ length: size - 2 }, (_, step) => box(x + size - 2 - step, y + 1 + step, 1, 1, '#fffaf0', opacity)),
+      box(x, y + size - 1, size, 1, '#fffaf0', opacity),
+    ]
   },
 }

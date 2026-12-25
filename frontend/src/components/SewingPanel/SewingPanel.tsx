@@ -5,7 +5,6 @@ import { countSpools, getNeeds, getObstacle, hasButtons } from '../../workshop/n
 import { getPurchase } from '../../workshop/purchase'
 import { listSteps } from '../../workshop/steps'
 import ColorPicker from '../ColorPicker/ColorPicker'
-import CreationList from '../CreationList/CreationList'
 import PatternPicker from '../PatternPicker/PatternPicker'
 import Tabs from '../Tabs/Tabs'
 import './SewingPanel.css'
@@ -22,12 +21,18 @@ const PARTS: { id: Part; name: string }[] = [
 type SewingPanelProps = {
   garment: Garment
   coins: number
+  /** L'établi est plein : il faut finir ou abandonner un vêtement. */
+  isBenchFull: boolean
+  /** La nuit, la mercerie ne vend rien. */
+  isShopClosed: boolean
   onCoinsChange: (coins: number) => void
   onChange: (garment: Garment) => void
+  onStart: (creationId: number) => void
+  onOpenGarments: () => void
 }
 
-function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelProps) {
-  const { patterns, store, workbench, lastSale, error, busy, start, buyMissing, sell } = useSewing(onCoinsChange)
+function SewingPanel({ garment, coins, isBenchFull, isShopClosed, onCoinsChange, onChange, onStart, onOpenGarments }: SewingPanelProps) {
+  const { patterns, store, error, busy, start, buyMissing } = useSewing({ onCoinsChange, onStart })
   const [selectedPart, setPart] = useState<Part>('color')
 
   const materials = store?.materials ?? []
@@ -42,9 +47,8 @@ function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelPro
   const needs = getNeeds(garment, pattern, supplies)
   const sameColors = garment.color === garment.accentColor
   const purchase = pattern.lockedBy || sameColors ? null : getPurchase(needs, store, coins)
-  const unfinished = workbench.creations.filter(({ currentStep }) => currentStep !== null).length
-  const obstacle =
-    unfinished >= workbench.capacity ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
+  const purchaseObstacle = isShopClosed ? 'Mercerie fermée la nuit' : purchase?.obstacle
+  const obstacle = isBenchFull ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
     getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
 
@@ -84,10 +88,10 @@ function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelPro
           <button
             type="button"
             className="sewing-supply"
-            disabled={busy || purchase.obstacle !== null}
+            disabled={busy || purchaseObstacle != null}
             onClick={() => buyMissing(pattern.id, fabric.id, garment)}
           >
-            <span>{purchase.obstacle ?? 'Acheter ce qu’il manque'}</span>
+            <span>{purchaseObstacle ?? 'Acheter ce qu’il manque'}</span>
             <span>{purchase.cost} sous</span>
           </button>
         )}
@@ -124,10 +128,11 @@ function SewingPanel({ garment, coins, onCoinsChange, onChange }: SewingPanelPro
         >
           {obstacle ?? 'Commencer'}
         </button>
+        {isBenchFull && (
+          <button type="button" className="sewing-plain" onClick={onOpenGarments}>Voir mes vêtements en cours</button>
+        )}
         {error && <p role="alert">{error}</p>}
       </section>
-
-      <CreationList workbench={workbench} unfinished={unfinished} lastSale={lastSale} busy={busy} onSell={sell} />
     </>
   )
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import FurnitureList from '../../components/FurnitureList/FurnitureList'
+import GarmentRack from '../../components/GarmentRack/GarmentRack'
+import GarmentsPanel from '../../components/GarmentsPanel/GarmentsPanel'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import SewingPanel from '../../components/SewingPanel/SewingPanel'
 import SewingScene from '../../components/SewingScene/SewingScene'
@@ -8,12 +10,14 @@ import StoragePanel from '../../components/StoragePanel/StoragePanel'
 import Tabs from '../../components/Tabs/Tabs'
 import WallpaperPicker from '../../components/WallpaperPicker/WallpaperPicker'
 import WorkshopRoom from '../../components/WorkshopRoom/WorkshopRoom'
+import { useDay } from '../../hooks/useDay'
+import { useGarments } from '../../hooks/useGarments'
 import { useMaterials } from '../../hooks/useMaterials'
 import { useWorkshop } from '../../hooks/useWorkshop'
 import type { Garment } from '../../types/Sewing'
-import { CORNERS, type Corner } from '../../workshop/corners'
+import { CORNERS, getLinkedCorner, type Corner } from '../../workshop/corners'
 import { FREE_WALLPAPERS } from '../../workshop/wallpapers'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useMusic } from '../../sound/SoundContext'
 
 const FIRST_GARMENT: Garment = {
@@ -26,24 +30,32 @@ const FIRST_GARMENT: Garment = {
 }
 
 function WorkshopPage() {
+  const { day } = useDay()
+  const isNight = day?.isNight ?? false
+  const navigate = useNavigate()
   useMusic('workshop')
   const { user, updateCoins } = useAuth()
   const { items, wallpapers, wallpaper, error, busy, buy, move, decorate } = useWorkshop(updateCoins)
   const storage = useMaterials(updateCoins)
   const [searchParams] = useSearchParams()
-  const [corner, setCorner] = useState<Corner>(searchParams.get('coin') === 'couture' ? 'sewing' : 'decor')
+  const [corner, setCorner] = useState<Corner>(() => getLinkedCorner(searchParams.get('coin')))
   const [garment, setGarment] = useState(FIRST_GARMENT)
+  const garments = useGarments(updateCoins)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
 
-  /** Coudre utilise des matières : on relit le stock en quittant la couture. */
+  /** Coudre utilise des matières, et abandonner en rend : on relit le stock en ouvrant la réserve ou la déco. */
   function openCorner(next: Corner) {
     setCorner(next)
-    if (corner === 'sewing') storage.reload()
+    if (corner === 'sewing' || corner === 'garments') storage.reload()
   }
 
   const coins = user?.coins ?? 0
   const isSewing = corner === 'sewing'
   const isStorage = corner === 'storage'
   const isDecor = corner === 'decor'
+  const isGarments = corner === 'garments'
+  const creations = garments.workbench?.creations ?? []
+  const started = creations.filter(({ currentStep }) => currentStep !== null).length
   const ownedWallpapers = [
     ...FREE_WALLPAPERS,
     ...wallpapers.filter(({ owned }) => owned).map(({ code }) => code),
@@ -55,16 +67,18 @@ function WorkshopPage() {
       title="Mon atelier"
       placeId="workshop"
       room={
-        isSewing ? (
-          <SewingScene garment={garment} onBack={() => openCorner('decor')} />
-        ) : (
-          <WorkshopRoom
-            items={items}
-            materials={storage.store?.materials ?? []}
-            wallpaper={wallpaper}
-            onOpen={openCorner}
-          />
-        )
+        <>
+          {isSewing && <SewingScene garment={garment} onBack={() => openCorner('decor')} />}
+          {isGarments && <GarmentRack creations={creations} selectedId={selectedId} onSelect={setSelectedId} />}
+          {!isSewing && !isGarments && (
+            <WorkshopRoom
+              items={items}
+              materials={storage.store?.materials ?? []}
+              wallpaper={wallpaper}
+              onOpen={openCorner}
+            />
+          )}
+        </>
       }
     >
       <Tabs label="Coins de l’atelier" options={CORNERS} selectedId={corner} onSelect={openCorner} />
@@ -73,12 +87,29 @@ function WorkshopPage() {
         <SewingPanel
           garment={garment}
           coins={coins}
+          isBenchFull={garments.workbench !== null && started >= garments.workbench.capacity}
+          isShopClosed={isNight}
           onCoinsChange={updateCoins}
           onChange={setGarment}
+          onStart={(id) => navigate(`/atelier/creations/${id}`)}
+          onOpenGarments={() => openCorner('garments')}
+        />
+      )}
+      {isGarments && garments.error && <p role="alert">{garments.error}</p>}
+      {isGarments && garments.workbench && (
+        <GarmentsPanel
+          workbench={garments.workbench}
+          lastSale={garments.lastSale}
+          selectedId={selectedId}
+          isNight={isNight}
+          busy={garments.busy}
+          onSell={garments.sell}
+          onAbandon={garments.abandon}
+          onSew={() => openCorner('sewing')}
         />
       )}
       {isStorage && <StoragePanel storage={storage} />}
-      {!isSewing && !isStorage && (
+      {!isSewing && !isGarments && !isStorage && (
         <>
           {error && <p role="alert">{error}</p>}
           {isDecor && (
@@ -93,6 +124,7 @@ function WorkshopPage() {
             items={visibleItems}
             coins={coins}
             busy={busy}
+            isShopClosed={isNight}
             onBuy={buy}
             onMove={move}
           />

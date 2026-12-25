@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
 import { GAMES } from '../../exercises/games'
 import { useHero } from '../../hero/HeroContext'
+import type { Day } from '../../types/Day'
 import type { Quest } from '../../types/Quest'
 import { getHost } from '../../village/hosts'
-import type { Place } from '../../village/places'
+import { SHOP_CLOSED, type Place } from '../../village/places'
 import Coins from '../Coins/Coins'
 import DailyTickets from '../DailyTickets/DailyTickets'
 import Speech from '../Speech/Speech'
@@ -13,41 +14,66 @@ type DialogBoxProps = {
   place: Place
   quest?: Quest
   error: string | null
+  /** null tant qu'on ne sait pas s'il fait nuit. */
+  day: Day | null
   arrived: boolean
 }
 
-function DialogBox({ place, quest, error, arrived }: DialogBoxProps) {
+type DialogDoorProps = {
+  path?: string
+  arrived: boolean
+  /** Ce que dit la pancarte, ou null si c'est ouvert. */
+  closedLabel: string | null
+  nightLabel?: string
+}
+
+function DialogDoor({ path, arrived, closedLabel, nightLabel }: DialogDoorProps) {
+  if (!path) return null
+  if (closedLabel || !arrived) {
+    return <button type="button" className="main-button" disabled>{closedLabel ?? 'En chemin…'}</button>
+  }
+
+  return <Link className={nightLabel ? 'main-button night-button' : 'main-button'} to={path}>{nightLabel ?? 'Entrer'}</Link>
+}
+
+function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
   const { hero, portrait } = useHero()
   const speaker = getHost(place.id) ?? { name: hero.name, portrait }
   const night = GAMES.find(({ placeId }) => placeId === place.id)?.night
-  const isClosed = quest?.paidSeriesLeft === 0
+  const isNight = day?.isNight ?? false
+  const isClosed = !isNight && quest?.paidSeriesLeft === 0
+  const isShopAsleep = isNight && place.id === 'shop'
+
+  function getText(): string {
+    if (isShopAsleep) return SHOP_CLOSED
+    if (quest && night && isNight) return night.story
+
+    return quest && night && isClosed ? night.closed : place.text
+  }
 
   return (
     <section className="dialog-box" aria-live="polite">
       <div className="dialog-text">
         <h2>{quest ? quest.title : place.name}</h2>
-        <Speech {...speaker} text={isClosed && night ? night.closed : place.text} />
+        <Speech {...speaker} text={getText()} />
         {error && <p role="alert">{error}</p>}
       </div>
 
       <div className="dialog-actions">
-        {quest && !isClosed && <Coins amount={quest.rewardCoins} />}
-        {quest && !isClosed && <DailyTickets left={quest.paidSeriesLeft} />}
-
-        {isClosed && night && place.path && (
+        {quest && !isClosed && !isNight && (
           <>
-            <button type="button" className="main-button" disabled>Fermé jusqu’à demain</button>
-            {arrived && <Link className="main-button night-button" to={place.path}>{night.action}</Link>}
+            <Coins amount={quest.nextRewardCoins} />
+            <DailyTickets left={quest.paidSeriesLeft} />
           </>
         )}
+        {isClosed && <p className="dialog-night">Tu pourras t’y entraîner sans limite à la tombée de la nuit.</p>}
 
-        {!isClosed && place.path && (
-          arrived ? (
-            <Link className="main-button" to={place.path}>Entrer</Link>
-          ) : (
-            <button type="button" className="main-button" disabled>En chemin…</button>
-          )
-        )}
+        <DialogDoor
+          path={place.path}
+          arrived={arrived}
+          closedLabel={isClosed ? 'Fini pour aujourd’hui' : isShopAsleep ? 'Fermée jusqu’au matin' : null}
+          nightLabel={isNight && quest ? night?.action : undefined}
+        />
       </div>
     </section>
   )

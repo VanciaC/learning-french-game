@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\PayRate;
 use App\Repository\SeriesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -23,6 +24,10 @@ class Series
 
     #[ORM\Column(nullable: true)]
     private ?int $coinsEarned = null;
+
+    /** Retenu pour payer au même tarif une réponse réclamée après la fin. */
+    #[ORM\Column(nullable: true, enumType: PayRate::class)]
+    private ?PayRate $payRate = null;
 
     /** @var Collection<int, SeriesExercise> */
     #[ORM\OneToMany(targetEntity: SeriesExercise::class, mappedBy: 'series', cascade: ['persist'])]
@@ -58,8 +63,9 @@ class Series
         return $this->exercises->forAll(fn (int $key, SeriesExercise $item) => $item->isAnswered());
     }
 
-    public function finish(int $coinsEarned): void
+    public function finish(int $coinsEarned, PayRate $payRate = PayRate::Full): void
     {
+        $this->payRate = $payRate;
         $this->finishedAt = new \DateTimeImmutable();
         $this->coinsEarned = $coinsEarned;
     }
@@ -98,6 +104,11 @@ class Series
     public function getFinishedAt(): ?\DateTimeImmutable
     {
         return $this->finishedAt;
+    }
+
+    public function getPayRate(): ?PayRate
+    {
+        return $this->payRate;
     }
 
     public function getCoinsEarned(): ?int

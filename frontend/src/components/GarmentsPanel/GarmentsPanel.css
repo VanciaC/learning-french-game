@@ -1,3 +1,12 @@
+.creations {
+  display: grid;
+  gap: 8px;
+}
+
+.creations small {
+  font-size: 20px;
+}
+
 .creations h3,
 .creations h4 {
   margin: 0;
@@ -25,15 +34,48 @@
 .creations ul {
   display: grid;
   gap: 8px;
-  margin: 6px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.garment-card.garment-selected {
+  border-color: var(--ink);
+  background: #fbeec2;
+}
+
+.creations progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  accent-color: var(--teal);
+  appearance: none;
+}
+
+.creations progress::-webkit-progress-bar {
+  background: var(--cream);
+}
+
+.creations progress::-webkit-progress-value {
+  background: #6f9c96;
+}
+
+.creations progress::-moz-progress-bar {
+  background: #6f9c96;
+}
+
+.garment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .creations li {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
   gap: 10px;
   padding: 6px 10px 6px 6px;
   border: 3px solid var(--paper-edge);
@@ -45,7 +87,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 4px;
   padding: 2px 14px 5px;
   border: 3px solid var(--ink);
   background: var(--brick);

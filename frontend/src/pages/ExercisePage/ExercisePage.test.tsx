@@ -18,6 +18,7 @@ import { RADIO } from '../../exercises/radio'
 import { STAGE } from '../../exercises/stage'
 import { formatTime } from '../../exercises/time'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
+import type { Day } from '../../types/Day'
 import ExercisePage from './ExercisePage'
 
 const QUEST = {
@@ -27,6 +28,7 @@ const QUEST = {
   skill: 'Connecteurs logiques',
   place: 'bridge',
   rewardCoins: 20,
+  nextRewardCoins: 20,
   completed: false,
   paidSeriesLeft: 3,
 }
@@ -75,9 +77,15 @@ function renderBridge(savedSeries: Series | null, updateCoins = vi.fn(), paidSer
   return renderExercises(BRIDGE, savedSeries, updateCoins, paidSeriesLeft)
 }
 
-function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3, finished = FINISHED) {
+const DAY: Day = { isNight: false, placesLeft: ['market'] }
+const NIGHT: Day = { isNight: true, placesLeft: [] }
+
+function renderExercises(
+  game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3, finished = FINISHED, day = DAY,
+) {
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) => {
     if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: game.placeId }]))
+    if (String(url).endsWith('/day')) return new Response(JSON.stringify(day))
     if (String(url).endsWith('/answers')) return new Response(JSON.stringify({ series: finished, paidSeriesLeft, coins: 42 }))
 
     return new Response(JSON.stringify({
@@ -165,16 +173,25 @@ it('ramène à l’accueil quand on revient après une série finie', async () =
 })
 
 it('travaille de nuit, sans client, quand le lieu est fermé', async () => {
-  renderExercises(MARKET, null, vi.fn(), 0)
+  renderExercises(MARKET, null, vi.fn(), 0, FINISHED, NIGHT)
 
   expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(MARKET.night.story))
-  expect(screen.getByText('Plus de série payée aujourd’hui')).toBeInTheDocument()
+  expect(screen.queryByText(/série payée/)).not.toBeInTheDocument()
 
   await enter('Préparer l’étal de nuit')
 
   expect(await screen.findByText(/Question 1 sur 1/)).toBeInTheDocument()
   expect(document.querySelector('.room-layout-night')).toBeInTheDocument()
   expect(document.querySelector('.exercise-spoken')).not.toBeInTheDocument()
+})
+
+it('ferme le lieu sans série payée, et montre ce qu’il reste avant la nuit', async () => {
+  renderExercises(MARKET, null, vi.fn(), 0)
+
+  expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(MARKET.night.closed))
+  expect(screen.getByText('Plus de série payée aujourd’hui')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Marché aux mots' })).toHaveAttribute('href', '/marche')
+  expect(screen.queryByRole('button', { name: 'Préparer l’étal de nuit' })).not.toBeInTheDocument()
 })
 
 it('sert les clients au bon étal du marché', async () => {
@@ -414,6 +431,7 @@ it('laisse réclamer une idée après l’examen, quand la correction s’affich
   const finish = (exercise: object) => ({ ...STARTED, finished: true, coinsEarned: 0, exercises: [exercise] })
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
     if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: 'academy' }]))
+    if (String(url).endsWith('/day')) return new Response(JSON.stringify(DAY))
     const claimed = String(url).endsWith('/claims')
     const series = String(url).endsWith('/answers') ? finish(missed) : { ...STARTED, exercises: [{ ...missed, answer: null, ideas: null }] }
 
@@ -561,8 +579,8 @@ it('range chaque correction dans son cadre', async () => {
 it('ferme le lieu après la dernière série payée', async () => {
   await playToTheEnd(STARTED, FINISHED, 0)
 
-  expect(screen.getByText(/Le lieu ferme jusqu’à demain/)).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Clouer à la lanterne' })).toBeInTheDocument()
+  expect(await screen.findByText(/tu pourras laisser tomber la nuit/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /Nouveaux exercices|Clouer à la lanterne/ })).not.toBeInTheDocument()
 })
 
 it('affiche un message si l’API ne répond pas', async () => {

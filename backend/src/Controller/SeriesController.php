@@ -55,7 +55,7 @@ final class SeriesController extends AbstractController
         } catch (SeriesInProgressException) {
             return $this->json(['error' => 'Finis d’abord ta série en cours'], Response::HTTP_CONFLICT);
         } catch (PlaceClosedException) {
-            return $this->json(['error' => 'Finis d’abord ta tournée du village'], Response::HTTP_CONFLICT);
+            return $this->json(['error' => 'Ce lieu rouvre la nuit, ou demain matin'], Response::HTTP_CONFLICT);
         } catch (NoExerciseException) {
             return $this->json(['error' => 'Il n’y a pas encore d’exercice ici'], Response::HTTP_NOT_FOUND);
         }

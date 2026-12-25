@@ -47,6 +47,15 @@
   font-size: 20px;
 }
 
+/* Une petite étiquette couleur de nuit : elle dit quand le lieu rouvre. */
+.dialog-night {
+  padding: 6px 10px 8px;
+  background: #2b2a55;
+  color: var(--cream);
+  font-size: 20px;
+  text-align: center;
+}
+
 @media (max-width: 760px) {
   .dialog-box {
     inset: auto 11px 11px;

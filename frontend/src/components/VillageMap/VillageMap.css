@@ -27,6 +27,17 @@
   image-rendering: pixelated;
 }
 
+/* La nuit se pose par-dessus le jour, en quelques paliers. */
+.village-night {
+  position: absolute;
+  inset: 0;
+  animation: night-falls 2.4s steps(12);
+}
+
+.village-asleep .hero-sprite {
+  filter: brightness(0.72) saturate(0.8) hue-rotate(-12deg);
+}
+
 .place {
   position: absolute;
   padding: 0;
@@ -147,6 +158,10 @@
   50% { background-position: 100% 0; }
 }
 
+@keyframes night-falls {
+  from { opacity: 0; }
+}
+
 @keyframes marker-bob {
   to { transform: translateY(-7px); }
 }
@@ -172,6 +187,7 @@
   }
 
   .guide-arrow,
+  .village-night,
   .hero-walking .hero-sprite {
     animation: none;
   }

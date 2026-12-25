@@ -10,31 +10,3 @@
 .sale-offer .sale-loss {
   color: var(--brick);
 }
-
-.sale-choice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.sale-offer button {
-  min-height: 44px;
-  margin-top: 4px;
-  padding: 2px 12px 5px;
-  border: 3px solid var(--ink);
-  background: var(--paper);
-  font-size: 22px;
-}
-
-.sale-offer .sale-button {
-  background: var(--gold);
-}
-
-.sale-offer button:hover:enabled {
-  filter: brightness(1.06);
-}
-
-.sale-offer button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}

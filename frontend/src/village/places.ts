@@ -33,6 +33,9 @@ export const PLACES: Place[] = [
   { id: 'stage', name: 'L’estrade', text: 'Psst, {name} ! Le public s’installe, et j’ai besoin de toi sur scène. Choisis les bonnes formules pour tenir un exposé et répondre aux questions du jury.', path: '/estrade', door: { x: 590, y: LOW_STREET }, area: { x: 548, y: 191, width: 84, height: 76 } },
 ]
 
+/** Ce que dit Lucette quand la mercerie dort. */
+export const SHOP_CLOSED = 'Chut, {name}… Les volets sont tirés, et mes bobines dorment déjà. Je rouvre au lever du jour, à 4 h !'
+
 export function getPlace(id: PlaceId): Place {
   return PLACES.find((place) => place.id === id)!
 }

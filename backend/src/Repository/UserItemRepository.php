@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Item;
 use App\Entity\User;
 use App\Entity\UserItem;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -28,6 +29,12 @@ class UserItemRepository extends ServiceEntityRepository
         }
 
         return $indexed;
+    }
+
+    /** Vrai quand la joueuse possède tout le catalogue : outils, décorations et papiers peints. */
+    public function hasEverything(User $user): bool
+    {
+        return $this->count(['user' => $user]) === $this->getEntityManager()->getRepository(Item::class)->count();
     }
 
     /**

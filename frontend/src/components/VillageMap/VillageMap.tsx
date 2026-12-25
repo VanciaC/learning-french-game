@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import nightImage from '../../assets/village/map-night.png'
 import mapImage from '../../assets/village/map.png'
 import type { Quest } from '../../types/Quest'
 import { getPlace, MAP, PLACES, type PlaceId } from '../../village/places'
@@ -8,6 +9,7 @@ import PixelClock from '../PixelClock/PixelClock'
 import './VillageMap.css'
 
 type VillageMapProps = {
+  isNight: boolean
   quests: Quest[]
   selectedId: PlaceId
   /** Le lieu que montre la flèche du tutoriel. */
@@ -19,13 +21,14 @@ type VillageMapProps = {
 const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
 
-function getStatus({ paidSeriesLeft }: Quest): string {
+function getStatus({ paidSeriesLeft }: Quest, isNight: boolean): string {
+  if (isNight) return 'ouvert pour s’entraîner'
   if (paidSeriesLeft === 0) return 'fini pour aujourd’hui'
 
-  return paidSeriesLeft === 1 ? 'encore 1 série payée' : `encore ${paidSeriesLeft} séries payées`
+  return paidSeriesLeft === 1 ? 'encore 1 série' : `encore ${paidSeriesLeft} séries`
 }
 
-function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
+function VillageMap({ isNight, quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
   const viewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,13 +46,14 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
 
   return (
     <div className="village-view" ref={viewRef}>
-      <div className="village-land">
+      <div className={isNight ? 'village-land village-asleep' : 'village-land'}>
         <img className="village-image" src={mapImage} alt="" />
+        {isNight && <img className="village-image village-night" src={nightImage} alt="" />}
         <PixelClock radius={8} className="academy-tower-clock" />
 
         {PLACES.map(({ id, name, area }) => {
           const quest = quests.find((candidate) => candidate.place === id)
-          const status = quest && getStatus(quest)
+          const status = quest ? getStatus(quest, isNight) : isNight && id === 'shop' && 'fermée la nuit'
 
           return (
             <button
@@ -69,7 +73,7 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
               {id === guidedId ? (
                 <span className="guide-arrow" />
               ) : (
-                quest && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
+                quest && !isNight && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
               )}
               <span className="place-name">
                 {name}
@@ -89,7 +93,7 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
         >
           <div className={walk.facingLeft ? 'hero-sprite hero-left' : 'hero-sprite'} />
         </div>
-        <Ambience id="village" width={MAP.width} />
+        <Ambience id="village" isNight={isNight} width={MAP.width} />
       </div>
     </div>
   )

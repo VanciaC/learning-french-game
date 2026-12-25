@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import ConfirmButton from '../ConfirmButton/ConfirmButton'
 import './SaleOffer.css'
 
 type SaleOfferProps = {
@@ -18,7 +18,6 @@ function describeProfit(profit: number): string {
 
 /** Une vente est définitive : on demande une confirmation avant. */
 function SaleOffer({ price, materialsValue, hasClient, busy, onSell }: SaleOfferProps) {
-  const [isConfirming, setConfirming] = useState(false)
   const profit = price - materialsValue
 
   return (
@@ -28,25 +27,12 @@ function SaleOffer({ price, materialsValue, hasClient, busy, onSell }: SaleOffer
         <span className={profit < 0 ? 'sale-loss' : 'sale-gain'}>({describeProfit(profit)})</span>
       </p>
 
-      {isConfirming ? (
-        <div className="sale-choice">
-          <button type="button" className="sale-button" disabled={busy || !hasClient} onClick={onSell}>
-            Oui, vendre
-          </button>
-          <button type="button" className="sale-keep" onClick={() => setConfirming(false)}>
-            Garder
-          </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="sale-button"
-          disabled={busy || !hasClient}
-          onClick={() => setConfirming(true)}
-        >
-          Vendre : {price} sous
-        </button>
-      )}
+      <ConfirmButton
+        label={`Vendre : ${price} sous`}
+        confirmLabel="Oui, vendre"
+        disabled={busy || !hasClient}
+        onConfirm={onSell}
+      />
     </div>
   )
 }

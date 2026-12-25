@@ -30,7 +30,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     id: 'sell',
     title: 'Vends-le à une cliente',
-    text: 'Toujours dans l’onglet « Couture ». Une cliente arrive tous les 100 sous gagnés en français.',
+    text: 'Dans l’atelier, ouvre l’onglet « Vêtements ». Une première cliente t’attend déjà, puis une autre vient tous les 50 sous gagnés en français.',
     placeId: 'workshop',
   },
 ]

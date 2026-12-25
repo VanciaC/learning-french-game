@@ -3,6 +3,7 @@ import { useAuth } from '../../auth/AuthContext'
 import DailyTickets from '../../components/DailyTickets/DailyTickets'
 import ExerciseCard from '../../components/ExerciseCard/ExerciseCard'
 import InfoBubble from '../../components/InfoBubble/InfoBubble'
+import NightNotice from '../../components/NightNotice/NightNotice'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
@@ -22,8 +23,8 @@ function Rules({ game, rewardCoins }: RulesProps) {
     <RuleList rules={game.rules}>
       <p>Un sans-faute rapporte {rewardCoins} sous, et chaque erreur en fait perdre une part. Seule ta première réponse compte.</p>
       <p>
-        {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Après
-        3 séries dans la journée, le lieu ferme jusqu’au lendemain.
+        {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Chaque
+        ticket paie une série : la première du jour en entier, les suivantes à moitié. Sans ticket, le lieu ferme, puis rouvre la nuit pour t’entraîner sans limite.
       </p>
     </RuleList>
   )
@@ -32,18 +33,27 @@ function Rules({ game, rewardCoins }: RulesProps) {
 function ExercisePage({ game }: { game: ExerciseGame }) {
   const { placeId, title, host, night, isSpoken, door, Practice, Scene } = game
   const { updateCoins } = useAuth()
-  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, claim, next } =
+  const { quest, series, paidSeriesLeft, isAtWelcome, day, hasNothingToDo, current, error, busy, start, answer, claim, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
+
+  const { isNight } = day
+  /** Les séries du jour sont faites, et la nuit n'est pas tombée. */
+  const isClosed = !isNight && !series && paidSeriesLeft === 0
 
   useMusic(isNight ? 'night' : placeId)
 
-  const story = isNight ? night.story : game.story
   const rules = quest && <Rules game={game} rewardCoins={quest.rewardCoins} />
 
   // À l'accueil, le décor attend : on ne montre pas encore le texte d'une série en cours.
   const isPlaying = !isAtWelcome && !hasNothingToDo
   const exercises = isPlaying && series ? series.exercises : []
   const shown = isPlaying ? current : null
+
+  function getStory(): string {
+    if (isNight) return night.story
+
+    return isClosed ? night.closed : game.story
+  }
 
   function getStartLabel(): string {
     if (series) return 'Reprendre ma série'
@@ -69,11 +79,15 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
 
       {quest && isAtWelcome && !hasNothingToDo && (
         <>
-          <Speech {...host} text={story} />
-          <DailyTickets left={paidSeriesLeft} />
-          <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
-            {getStartLabel()}
-          </button>
+          <Speech {...host} text={getStory()} />
+          {!isNight && <DailyTickets left={paidSeriesLeft} />}
+          {isClosed ? (
+            <NightNotice day={day} />
+          ) : (
+            <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
+              {getStartLabel()}
+            </button>
+          )}
           {door && <Link to={door.path} className="exercise-door">{door.label}</Link>}
           <section className="exercise-rules">
             <h3 className="ribbon">Comment jouer</h3>
@@ -98,7 +112,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
       )}
 
       {isPlaying && series?.finished && !shown && (
-        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} onClaim={claim} />
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} day={day} busy={busy} onRestart={start} onClaim={claim} />
       )}
     </RoomLayout>
   )

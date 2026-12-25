@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Garment } from '../../types/Sewing'
 import SewingPanel from './SewingPanel'
-import { MemoryRouter } from 'react-router'
 
 const PATTERNS = [
   { id: 1, code: 'scarf', name: 'Écharpe', spools: 2, buttons: 0, steps: ['knitting', 'ironing'], lockedBy: null },
@@ -28,41 +27,24 @@ const SILK = { ...COTTON, id: 6, code: 'silk', name: 'Soie', stock: { sage: 1 },
 const THREAD = { ...COTTON, id: 7, code: 'thread', type: 'thread', name: 'Fil', stock: { cream: 2 } }
 const BUTTONS = { ...COTTON, id: 8, code: 'button', type: 'button', name: 'Boutons', price: 2, stock: { cherry: 4 } }
 
-const CREATION = {
-  id: 9,
-  pattern: 'scarf',
-  name: 'Écharpe',
-  fabric: 'cotton',
-  color: 'sage',
-  accentColor: null,
-  threadColor: 'cream',
-  buttonColor: null,
-  steps: ['knitting', 'ironing'],
-  scores: [],
-  currentStep: 'knitting',
-  quality: null,
-  materialsValue: 30,
-  price: null,
-}
+const CREATION = { id: 9, pattern: 'scarf' }
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
 })
 
-function mockApi(creations: object[] = []) {
+function mockApi() {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
     const path = String(url)
     if (path.endsWith('/start')) return new Response(JSON.stringify(CREATION))
-    if (path.endsWith('/sell')) return new Response(JSON.stringify({ price: 42, coins: 142, clients: 1 }))
     if (path.endsWith('/supply')) return new Response(JSON.stringify({ coins: 92 }))
     if (path.endsWith('/patterns')) return new Response(JSON.stringify(PATTERNS))
-    if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, clients: 2, coinsBeforeNextClient: 40, creations }))
     return new Response(JSON.stringify({ capacities: { fabric: 30, thread: 60, button: 50 }, materials: [THREAD, COTTON, SILK, BUTTONS] }))
   })
 }
 
-function Workbench({ coins = 100, onCoinsChange = vi.fn() }) {
+function Workbench({ coins = 100, isBenchFull = false, isShopClosed = false, onCoinsChange = vi.fn(), onStart = vi.fn(), onOpenGarments = vi.fn() }) {
   const [garment, setGarment] = useState<Garment>({
     pattern: 'scarf',
     fabric: 'cotton',
@@ -73,19 +55,27 @@ function Workbench({ coins = 100, onCoinsChange = vi.fn() }) {
   })
 
   return (
-    <MemoryRouter>
-      <SewingPanel garment={garment} coins={coins} onCoinsChange={onCoinsChange} onChange={setGarment} />
-    </MemoryRouter>
+    <SewingPanel
+      garment={garment}
+      coins={coins}
+      isBenchFull={isBenchFull}
+      isShopClosed={isShopClosed}
+      onCoinsChange={onCoinsChange}
+      onChange={setGarment}
+      onStart={onStart}
+      onOpenGarments={onOpenGarments}
+    />
   )
 }
 
-it('commence un vêtement et le pose sur l’établi', async () => {
+it('commence un vêtement et passe à sa première étape', async () => {
   const fetchMock = mockApi()
-  render(<Workbench />)
+  const onStart = vi.fn()
+  render(<Workbench onStart={onStart} />)
 
   fireEvent.click(await screen.findByRole('button', { name: 'Commencer' }))
 
-  expect(await screen.findByText('À faire : Tricot, Repassage')).toBeInTheDocument()
+  await vi.waitFor(() => expect(onStart).toHaveBeenCalledWith(9))
   expect(fetchMock).toHaveBeenCalledWith(
     '/api/patterns/1/start',
     expect.objectContaining({
@@ -169,38 +159,6 @@ it('grise les couleurs qui manquent pour la partie choisie', async () => {
   expect(screen.getByRole('button', { name: /, 2 en stock/ })).toHaveClass('color-missing')
 })
 
-it('dit que le vêtement est commencé, même si le stock ne se recharge pas', async () => {
-  const fetchMock = mockApi()
-  render(<Workbench />)
-  const button = await screen.findByRole('button', { name: 'Commencer' })
-
-  fetchMock.mockImplementation(async (url) =>
-    String(url).endsWith('/start')
-      ? new Response(JSON.stringify(CREATION))
-      : new Response('{}', { status: 500 }),
-  )
-  fireEvent.click(button)
-
-  expect(await screen.findByRole('alert')).toHaveTextContent('Le vêtement est commencé')
-  expect(screen.getByText('À faire : Tricot, Repassage')).toBeInTheDocument()
-})
-
-it('attend la fin du vêtement en cours avant d’en commencer un autre', async () => {
-  mockApi([CREATION])
-  render(<Workbench />)
-
-  expect(await screen.findByRole('button', { name: 'Finis d’abord un vêtement' })).toBeDisabled()
-  expect(screen.getByText('En cours : 1 / 1')).toBeInTheDocument()
-})
-
-it('ne compte pas les vêtements finis', async () => {
-  mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80, price: 42 }])
-  render(<Workbench />)
-
-  expect(await screen.findByRole('button', { name: 'Commencer' })).toBeEnabled()
-  expect(screen.getByText('En cours : 0 / 1')).toBeInTheDocument()
-})
-
 it('achète d’un coup ce qu’il manque', async () => {
   const fetchMock = mockApi()
   const onCoinsChange = vi.fn()
@@ -225,18 +183,22 @@ it('dit combien de sous il manque pour tout acheter', async () => {
   expect(screen.getByRole('button', { name: /Il te manque 3 sous/ })).toBeDisabled()
 })
 
-it('vend un vêtement fini à une cliente', async () => {
-  const fetchMock = mockApi([{ ...CREATION, scores: [80, 80], currentStep: null, quality: 80, price: 42 }])
-  const onCoinsChange = vi.fn()
-  render(<Workbench onCoinsChange={onCoinsChange} />)
+it('attend la fin d’un vêtement quand l’établi est plein', async () => {
+  mockApi()
+  const onOpenGarments = vi.fn()
+  render(<Workbench isBenchFull onOpenGarments={onOpenGarments} />)
 
-  expect(await screen.findByText(/2 clientes attendent/)).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: 'Vendre : 42 sous' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Oui, vendre' }))
+  expect(await screen.findByRole('button', { name: 'Finis d’abord un vêtement' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Voir mes vêtements en cours' }))
 
-  expect(await screen.findByRole('status')).toHaveTextContent('Écharpe : vendu 42 sous !')
-  expect(screen.getByText(/Une cliente attend/)).toBeInTheDocument()
-  expect(screen.getByText('Rien sur l’établi pour l’instant.')).toBeInTheDocument()
-  expect(onCoinsChange).toHaveBeenCalledWith(142)
-  expect(fetchMock).toHaveBeenCalledWith('/api/me/creations/9/sell', expect.objectContaining({ method: 'POST' }))
+  expect(onOpenGarments).toHaveBeenCalled()
+})
+
+it('n’achète rien la nuit', async () => {
+  mockApi()
+  render(<Workbench isShopClosed />)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Gilet' }))
+
+  expect(screen.getByRole('button', { name: /Mercerie fermée la nuit/ })).toBeDisabled()
 })

@@ -17,7 +17,7 @@ export type Host = {
   portrait: string
 }
 
-/** Après les séries payées du jour, le lieu ferme. On peut encore s'y entraîner, sans gagner de sous. */
+/** Après les séries payées du jour, le lieu ferme. La nuit, il rouvre pour s'entraîner, sans gagner de sous. */
 export type Night = {
   /** Ce que dit l'hôte devant la porte fermée. */
   closed: string

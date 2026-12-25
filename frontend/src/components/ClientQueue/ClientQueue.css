@@ -28,3 +28,12 @@
 .client-face-3 {
   background-position-x: -132px;
 }
+
+.client-night {
+  padding: 8px 12px 10px;
+  background: #2b2a55;
+}
+
+.creations .client-night {
+  color: var(--cream);
+}

@@ -47,6 +47,7 @@ it('affiche la qualité d’un vêtement fini', async () => {
   expect(await screen.findByText('C’est fini ! Qualité : 88 %')).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Superbe' })).toBeInTheDocument()
   expect(screen.getByText(/Tu peux le vendre 42 sous/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Voir mes vêtements' })).toHaveAttribute('href', '/atelier?coin=vetements')
 })
 
 it('lance le mini-jeu de l’étape en cours', async () => {

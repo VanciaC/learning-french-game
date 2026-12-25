@@ -20,9 +20,13 @@ afterEach(() => {
   localStorage.clear()
 })
 
+const DEFAULTS: Record<string, { status: number; body: unknown }> = {
+  '/api/courses/fr-c1/day': { status: 200, body: { isNight: false, placesLeft: ['gazette'] } },
+}
+
 function mockApi(responses: Record<string, { status: number; body: unknown }>) {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
-    const { status, body } = responses[String(url)] ?? { status: 200, body: [] }
+    const { status, body } = responses[String(url)] ?? DEFAULTS[String(url)] ?? { status: 200, body: [] }
     return new Response(JSON.stringify(body), { status })
   })
 }
@@ -113,7 +117,7 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
   })
   renderApp('/')
 
-  expect(await screen.findByRole('button', { name: 'La gazette, encore 1 série payée' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'La gazette, encore 1 série' })).toBeInTheDocument()
 })
 
 it('met les sorties d’un lieu dans la barre du haut', async () => {

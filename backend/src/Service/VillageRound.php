@@ -6,18 +6,22 @@ use App\Entity\Course;
 use App\Entity\Quest;
 use App\Entity\User;
 use App\Enum\Place;
+use App\Exception\RoundNotFinishedException;
 use App\Repository\QuestRepository;
+use App\Repository\SeriesRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * La tournée du jour : passer dans tous les lieux du village. Quand elle est finie, la nuit tombe.
+ * La tournée du jour : une série finie dans chaque lieu du village. Ensuite, la joueuse peut laisser tomber la nuit.
  */
 final readonly class VillageRound
 {
     public function __construct(
         private VillageDay $day,
-        private SeriesAllowance $allowance,
+        private SeriesRepository $series,
         private QuestRepository $quests,
         private PickerSelector $pickers,
+        private EntityManagerInterface $em,
     ) {
     }
 
@@ -30,26 +34,27 @@ final readonly class VillageRound
             return [];
         }
 
-        $quests = $this->quests->findByCourse($course);
-        $seriesLeft = $this->allowance->countLeftByQuest($user, $quests);
+        $finished = $this->series->countFinishedSince($user, $this->day->getStart());
 
         $waiting = array_filter(
-            $quests,
-            fn (Quest $quest) => $seriesLeft[$quest->getId()] > 0 && $this->hasWork($user, $quest),
+            $this->quests->findByCourse($course),
+            fn (Quest $quest) => !isset($finished[$quest->getId()]) && $this->hasWork($user, $quest),
         );
 
         return array_values(array_map(fn (Quest $quest) => $quest->getActivity()->getPlace(), $waiting));
     }
 
     /**
-     * À appeler après chaque série finie. La nuit tombée reste tombée : une erreur faite pendant
-     * l'entraînement ne fait pas revenir le jour.
+     * C'est la joueuse qui décide : la nuit, plus rien n'est payé, et il lui reste peut-être des séries de jour.
      */
-    public function endDayIfDone(User $user, Course $course): void
+    public function endDay(User $user, Course $course): void
     {
-        if (!$this->day->isNightFor($user) && [] === $this->findPlacesLeft($user, $course)) {
-            $user->letNightFall();
+        if ([] !== $this->findPlacesLeft($user, $course)) {
+            throw new RoundNotFinishedException();
         }
+
+        $user->letNightFall();
+        $this->em->flush();
     }
 
     /** Sans erreur à reprendre, le champ des révisions ne retient personne. */

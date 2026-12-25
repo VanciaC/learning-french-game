@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
+import { fetchDay } from '../api/day'
 import { fetchQuests } from '../api/quests'
 import { answerExercise, claimAnswer, fetchSeries, startSeries } from '../api/series'
 import { useSound } from '../sound/SoundContext'
+import type { Day } from '../types/Day'
 import type { Quest } from '../types/Quest'
 import type { SeriesProgress } from '../types/Series'
 import { COURSE_CODE } from '../village/course'
 import type { PlaceId } from '../village/places'
+
+/** Si le village ne dit pas s'il fait nuit, on joue de jour : rien d'autre n'est bloqué. */
+const DAYTIME: Day = { isNight: false, placesLeft: [] }
 
 type SeriesOptions = {
   placeId: PlaceId
@@ -22,22 +27,21 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
   const [correctedId, setCorrectedId] = useState<number | null>(null)
   /** On arrive toujours à l'accueil, même avec une série en cours. */
   const [isAtWelcome, setIsAtWelcome] = useState(true)
-  /** Ne change pas pendant une série : la nuit tombe seulement à la suivante. */
-  const [isNight, setIsNight] = useState(false)
+  const [day, setDay] = useState(DAYTIME)
   const [hasNothingToDo, setHasNothingToDo] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     async function load() {
-      const quests = await fetchQuests(COURSE_CODE)
+      const [quests, currentDay] = await Promise.all([fetchQuests(COURSE_CODE), fetchDay(COURSE_CODE).catch(() => DAYTIME)])
       const found = quests.find((candidate) => candidate.place === placeId)
       if (!found) throw new Error('Aucune quête ici')
 
       const saved = await fetchSeries(found.id)
       // Une série finie appartient à la visite d'avant.
       setProgress(saved.series?.finished ? { ...saved, series: null } : saved)
-      setIsNight(saved.paidSeriesLeft === 0)
+      setDay(currentDay)
       setQuest(found)
     }
 
@@ -73,7 +77,6 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
       if (!started) return
 
       setProgress(started)
-      setIsNight(started.paidSeriesLeft === 0)
       setIsAtWelcome(false)
     })
   }
@@ -90,6 +93,8 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
         setCorrectedId(exerciseId)
       }
       onCoinsChange(result.coins)
+      // Cette série a peut-être fini la tournée.
+      if (result.series.finished) setDay(await fetchDay(COURSE_CODE).catch(() => day))
     })
   }
 
@@ -114,7 +119,7 @@ export function useSeries({ placeId, showsCorrections, onCoinsChange }: SeriesOp
     series,
     paidSeriesLeft,
     isAtWelcome,
-    isNight,
+    day,
     hasNothingToDo,
     current,
     error,

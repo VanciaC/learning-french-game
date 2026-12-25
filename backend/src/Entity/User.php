@@ -44,7 +44,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Hero $hero = null;
 
-    /** La dernière fois que la tournée du village a été finie. */
+    /** La dernière fois que la joueuse a laissé tomber la nuit. */
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $nightFellAt = null;
 

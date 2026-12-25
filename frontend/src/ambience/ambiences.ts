@@ -50,10 +50,33 @@ export const AMBIENCES: Record<AmbienceId, Emitter[]> = {
   workshop: [{ kind: 'dust', count: 9, area: area(100, 120, 90, 90) }],
 }
 
+/** De nuit, le village a sa propre vie : les lumières clignotent, et ceux qui dorment ronflent. */
+const VILLAGE_NIGHT: Emitter[] = [
+  { kind: 'smoke', count: 4, area: area(102, 38, 6, 26) },
+  { kind: 'glint', count: 9, area: area(250, 20, 28, 370) },
+  { kind: 'firefly', count: 10, area: area(10, 300, 210, 90) },
+  { kind: 'firefly', count: 8, area: area(330, 300, 370, 90) },
+  { kind: 'firefly', count: 4, area: area(14, 206, 92, 56) },
+  // Des papillons de nuit autour des lanternes.
+  { kind: 'firefly', count: 2, area: area(122, 144, 10, 10) },
+  { kind: 'firefly', count: 2, area: area(478, 144, 10, 10) },
+  // L'antenne de la radio, et les ampoules de l'estrade.
+  { kind: 'beacon', count: 1, area: area(440, 34, 4, 4) },
+  { kind: 'bulb', count: 9, area: area(556, 209, 81, 1) },
+  { kind: 'note', count: 1, area: area(350, 180, 14, 22) },
+  { kind: 'flame', count: 1, area: area(272, 141, 1, 1) },
+  // La mercerie et les moutons dorment.
+  { kind: 'snore', count: 2, area: area(176, 56, 16, 26) },
+  { kind: 'snore', count: 1, area: area(438, 318, 12, 18) },
+  { kind: 'snore', count: 1, area: area(494, 314, 12, 18) },
+]
+
 /** De nuit, les lucioles sortent près des lieux en plein air. */
 const OUTDOORS: AmbienceId[] = ['bridge', 'market', 'mill', 'field']
 const FIREFLIES: Emitter = { kind: 'firefly', count: 9, area: area(20, 60, 280, 180) }
 
 export function getEmitters(id: AmbienceId, isNight: boolean): Emitter[] {
+  if (isNight && id === 'village') return VILLAGE_NIGHT
+
   return isNight && OUTDOORS.includes(id) ? [...AMBIENCES[id], FIREFLIES] : AMBIENCES[id]
 }

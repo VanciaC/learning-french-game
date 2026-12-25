@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\Quest;
 use App\Entity\User;
+use App\Enum\PayRate;
 use App\Repository\SeriesRepository;
 
 final readonly class SeriesAllowance
@@ -34,16 +35,31 @@ final readonly class SeriesAllowance
      */
     public function countLeftByQuest(User $user, array $quests): array
     {
-        $isNight = $this->day->isNightFor($user);
+        if ($this->day->isNightFor($user)) {
+            return array_fill_keys(array_map(fn (Quest $quest) => $quest->getId(), $quests), 0);
+        }
+
         $finished = $this->series->countFinishedSince($user, $this->day->getStart());
 
         $left = [];
         foreach ($quests as $quest) {
-            $left[$quest->getId()] = $isNight
-                ? 0
-                : max(0, self::PAID_SERIES_PER_DAY - ($finished[$quest->getId()] ?? 0));
+            $left[$quest->getId()] = max(0, self::PAID_SERIES_PER_DAY - ($finished[$quest->getId()] ?? 0));
         }
 
         return $left;
+    }
+
+    public function getPayRate(User $user, Quest $quest): PayRate
+    {
+        return $this->findPayRate($this->countLeft($user, $quest));
+    }
+
+    public function findPayRate(int $seriesLeft): PayRate
+    {
+        return match ($seriesLeft) {
+            0 => PayRate::None,
+            self::PAID_SERIES_PER_DAY => PayRate::Full,
+            default => PayRate::Half,
+        };
     }
 }

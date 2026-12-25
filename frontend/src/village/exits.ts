@@ -1,3 +1,4 @@
+import { GARMENTS_PATH } from '../workshop/corners'
 import { PLACES, type PlaceId } from './places'
 
 export type Exit = {
@@ -21,7 +22,7 @@ export function getExits(pathname: string): Exit[] {
   if (!place) return []
 
   const isSewing = place.path === WORKSHOP && pathname !== WORKSHOP
-  const shortcut = isSewing ? { path: `${WORKSHOP}?coin=couture`, label: 'Atelier' } : SHORTCUTS[pathname]
+  const shortcut = isSewing ? { path: GARMENTS_PATH, label: 'Mes vêtements' } : SHORTCUTS[pathname]
   const village: Exit = { path: '/', label: 'Village', from: place.id }
 
   return shortcut ? [village, shortcut] : [village]

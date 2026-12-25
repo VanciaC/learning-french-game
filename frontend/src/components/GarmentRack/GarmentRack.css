@@ -1,0 +1,61 @@
+.garment-rack {
+  position: relative;
+  isolation: isolate;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  box-shadow: 0 0 0 3px var(--ink);
+  background: url('../../assets/sewing/wardrobe.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.rack-garment {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Les cintres sont tous les 71 pixels, les tapis de coupe tous les 62, sur un décor de 320. */
+.rack-hanger {
+  top: 14.5%;
+  left: calc(5.625% + 22.19% * var(--place));
+  width: 22.5%;
+}
+
+.rack-mat {
+  top: 68%;
+  left: calc(2.8% + 19.375% * var(--place));
+  width: 17%;
+}
+
+.rack-garment:hover {
+  transform: translateY(-3%);
+}
+
+.rack-garment[aria-pressed='true'] .garment-icon,
+.rack-garment[aria-pressed='true'] .garment-preview {
+  filter: drop-shadow(0 0 0 var(--gold)) drop-shadow(0 3px 0 var(--gold)) drop-shadow(0 -3px 0 var(--gold));
+}
+
+/* Les étoiles et les mouches sont placées pour le grand écran de couture : on garde la même échelle. */
+.rack-garment .quality-effect {
+  inset: -32% auto auto -61%;
+  width: 222%;
+  aspect-ratio: 320 / 270;
+}
+
+.rack-more {
+  position: absolute;
+  top: 3.5%;
+  right: 8%;
+  padding: 1px 8px 3px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  line-height: 1;
+}
+
+@media (max-width: 860px) {
+  .garment-rack {
+    width: 100%;
+  }
+}

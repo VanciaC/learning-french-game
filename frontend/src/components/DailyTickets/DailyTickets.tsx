@@ -8,7 +8,9 @@ const TICKETS = 3
 function getText(left: number): string {
   if (left === 0) return 'Plus de série payée aujourd’hui'
 
-  return left === 1 ? 'Encore 1 série payée aujourd’hui' : `Encore ${left} séries payées aujourd’hui`
+  if (left === TICKETS) return `Encore ${left} séries payées aujourd’hui`
+
+  return left === 1 ? 'Encore 1 série, payée moitié' : `Encore ${left} séries, payées moitié`
 }
 
 /** Un ticket par série payée du jour. Un ticket utilisé devient gris. */
