@@ -134,6 +134,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Gazette : 30 dossiers de deux documents à croiser, en suivant les étapes d'une synthèse
 - [x] Moulin à idées : 180 questions pour préparer l'essai, du verbe juste au raisonnement qui ne tient pas
 - [x] Estrade : 180 questions pour préparer l'exposé et le débat, des formules aux fautes qui s'entendent
+- [x] Radio du village : 30 émissions à écouter, lues par la voix du navigateur, avec 6 questions chacune
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
