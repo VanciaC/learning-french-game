@@ -128,6 +128,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Décorations et papiers peints en vente à la mercerie
 - [x] Vente des vêtements à des clientes, avec un prix selon la qualité, et l'effet du mannequin, `POST /api/me/creations/{id}/sell`
 - [x] Pont des connecteurs : 180 phrases à compléter, tirées par séries de 6, avec une correction et sa source, `POST /api/quests/{id}/series` et `POST /api/series/{id}/answers`
+- [x] Marché aux mots : 180 mots à trouver, 120 sur les thèmes du DALF et 60 du français de tous les jours
+- [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son
 - [ ] Correction des textes écrits par IA
