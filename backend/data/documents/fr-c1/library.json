@@ -1,0 +1,302 @@
+[
+    {
+        "code": "text-01",
+        "title": "Le bureau, malgré tout",
+        "genre": "Chronique",
+        "paragraphs": [
+            "On nous l’avait promis : le télétravail allait libérer les salariés. Plus de trajets, plus de néons, plus de réunions subies. Et, de fait, qui voudrait revenir au temps où l’on perdait deux heures par jour dans les transports ?",
+            "Pourtant, quelque chose s’est défait. Les nouveaux venus apprennent leur métier devant un écran, sans jamais surprendre la conversation qui leur aurait tout expliqué. Les désaccords, qu’un café aurait dissipés, s’enveniment par messages interposés. Quant à la frontière entre le travail et le repos, elle tient désormais à la fermeture d’un ordinateur que l’on ne ferme pas.",
+            "Il ne s’agit pas de sonner la fin de la récréation. Mais peut-être avons-nous posé la mauvaise question. On a demandé où l’on travaillait le mieux ; il aurait fallu se demander ce que l’on ne peut faire qu’ensemble."
+        ]
+    },
+    {
+        "code": "text-02",
+        "title": "La poubelle bien rangée",
+        "genre": "Tribune",
+        "paragraphs": [
+            "Nous avons appris à trier. Le verre ici, le papier là, les épluchures au compost. Nous en tirons même une certaine fierté, et l’on montre volontiers ses bacs de couleur à ses invités.",
+            "Or le tri a un effet secondaire dont on parle peu : il nous console. Le yaourt jeté sans avoir été ouvert dérange moins si son pot va dans le bon bac. La salade oubliée devient presque une bonne action, puisqu’elle nourrira la terre.",
+            "Je ne plaide pas contre le tri, bien entendu. Mais jeter proprement, c’est encore jeter. Avant d’arriver dans notre cuisine, cette salade a demandé de l’eau, du carburant, du travail. Aucun compost ne nous les rendra. Le seul geste qui compte vraiment se fait plus tôt, devant le rayon du magasin, au moment où la main hésite : en ai-je besoin ?"
+        ]
+    },
+    {
+        "code": "text-03",
+        "title": "La machine qui répond trop vite",
+        "genre": "Billet",
+        "paragraphs": [
+            "Une professeure de français me racontait récemment qu’elle avait reçu vingt-huit dissertations impeccables. Pas une faute, pas une hésitation, pas une idée non plus. Ses élèves avaient délégué.",
+            "Faut-il interdire ces outils ? Elle a essayé : autant interdire la pluie. Elle a donc changé d’exercice. Désormais, c’est la machine qui rédige, et la classe qui corrige. Les élèves traquent les généralités, réclament des preuves, relèvent les erreurs dites avec aplomb. À sa grande surprise, les plus silencieux sont devenus les plus féroces.",
+            "L’expérience ne prouve rien, elle le reconnaît volontiers. Elle montre seulement que l’effort n’a pas disparu : il s’est déplacé. On n’apprend pas à penser en obtenant une réponse, mais en se demandant si elle tient debout. Encore faut-il, pour cela, en savoir assez pour douter."
+        ]
+    },
+    {
+        "code": "text-04",
+        "title": "Le prix d’un tee-shirt",
+        "genre": "Tribune",
+        "paragraphs": [
+            "Il coûte moins cher qu’un sandwich. On l’achète sans réfléchir, on le porte trois fois, on l’oublie. Le tee-shirt à bas prix est devenu un objet étrange : assez joli pour qu’on le désire, trop fragile pour qu’on s’y attache.",
+            "On accuse volontiers les jeunes acheteuses. C’est commode. Ce sont pourtant les marques qui renouvellent leurs rayons sans relâche, et la publicité qui transforme l’ennui en besoin. Reprocher à une étudiante sans argent de mal s’habiller, au sens moral du terme, relève d’une singulière hypocrisie.",
+            "Cela ne nous dispense pas d’agir. Ma grand-mère possédait peu de robes, mais elle en connaissait chaque couture. Elle savait ce que coûtait une heure d’aiguille. C’est peut-être ce savoir qui nous manque le plus : non pas la vertu, mais la mémoire du geste."
+        ]
+    },
+    {
+        "code": "text-05",
+        "title": "Voir Venise et la laisser tranquille",
+        "genre": "Chronique",
+        "paragraphs": [
+            "Chacun déteste les touristes, à commencer par les touristes. Nous nous plaignons de la foule comme si nous n’en faisions pas partie, et nous cherchons « l’endroit authentique » que dix mille autres cherchent aussi.",
+            "Certaines villes ont décidé de réagir : entrées payantes, quotas, limites sur les locations. Leurs habitants, las de voir leurs boulangeries devenir des boutiques de souvenirs, applaudissent. D’autres redoutent, non sans raison, de scier la branche sur laquelle ils sont assis.",
+            "Le débat bute sur une question délicate. Si l’on régule par le prix, on ne réduit pas l’envie de voyager : on la réserve. Le voyage redeviendrait ce qu’il fut longtemps, un privilège. Entre la foule et le club fermé, il doit bien exister un chemin. Partir moins souvent, rester plus longtemps, par exemple. Mais qui commencera ?"
+        ]
+    },
+    {
+        "code": "text-06",
+        "title": "Le doute n’est pas une opinion",
+        "genre": "Éditorial",
+        "paragraphs": [
+            "« Je ne crois plus rien », me disait un voisin, avec la satisfaction de celui qui a tout compris. Il ne lisait plus les journaux, tous vendus selon lui. En revanche, il m’a transmis dans la foulée une vidéo anonyme qui, elle, disait la vérité.",
+            "Voilà le paradoxe. Nous imaginons les victimes de la désinformation comme des naïfs. Ce sont souvent des méfiants. À force de soupçonner tout ce qui est vérifié, on finit par croire tout ce qui ne l’est pas.",
+            "Douter est pourtant une belle chose, à condition de le faire jusqu’au bout. Qui parle ? D’où le sait-il ? Qui d’autre le confirme ? Ce doute-là demande du temps et de la modestie. L’autre, celui de mon voisin, n’est qu’une certitude déguisée."
+        ]
+    },
+    {
+        "code": "text-07",
+        "title": "Le docteur du mardi",
+        "genre": "Reportage",
+        "paragraphs": [
+            "Le mardi, la salle des fêtes de Sainte-Aube devient un cabinet. Deux paravents, une table, une balance. Le docteur Rey y consulte depuis qu’aucun confrère n’a repris le cabinet du bourg, fermé il y a trois ans. À huit heures, la file atteint déjà la porte.",
+            "« Je ne soigne pas seulement des gorges », dit-elle en rangeant ses affaires. Beaucoup viennent surtout parler. Faute de médecin proche, ils ont laissé traîner une douleur, puis deux. « Ce qui se réglait en dix minutes finit à l’hôpital. »",
+            "La mairie a tout tenté : logement offert, local rénové, affiches souriantes. Deux candidats sont venus, un seul a rappelé, pour décliner. On leur parle de paysages, ils demandent une école et un emploi pour leur conjoint. Le désert, remarque le maire, avait commencé bien avant le départ du médecin."
+        ]
+    },
+    {
+        "code": "text-08",
+        "title": "Le banc d’en bas",
+        "genre": "Chronique",
+        "paragraphs": [
+            "On a retiré le banc au pied de mon immeuble. Trop de bruit, disait la pétition. Trop de jeunes le soir, trop de miettes le matin. La décision fut votée à main levée, en six minutes.",
+            "Depuis, c’est vrai, tout est calme. Madame Lopes, du deuxième, ne descend plus attendre l’heure du pain. Elle n’attendait rien, d’ailleurs, nous le savions tous : elle s’asseyait pour qu’on lui dise bonjour. Le banc lui fournissait un prétexte.",
+            "On dépense beaucoup pour lutter contre l’isolement. On forme des bénévoles, on imagine des applications, on lance des numéros verts. Je ne doute pas de leur utilité. Mais j’observe que la solitude se fabrique aussi ainsi, sans méchanceté, à coups de petites décisions raisonnables."
+        ]
+    },
+    {
+        "code": "text-09",
+        "title": "Baisse la tête quand je te parle",
+        "genre": "Billet",
+        "paragraphs": [
+            "« Lâche ton téléphone ! » La phrase est lancée d’un bout à l’autre du salon, sans quitter des yeux, bien sûr, son propre écran. L’enfant obéit, soupire et observe. Il apprend beaucoup, dans ces moments-là.",
+            "Le débat sur les écrans tourne en général autour des plus jeunes. À quel âge ? Combien de temps ? Ces questions sont légitimes, et les spécialistes y répondent mieux que moi. Mais elles ont un avantage discret : elles parlent des enfants, jamais de nous.",
+            "Or un enfant n’écoute guère ce qu’on lui dit ; il imite ce qu’on fait. Le jour où mon fils m’a demandé si mon téléphone était malade, « parce que tu le regardes tout le temps », j’ai rangé mes conseils. J’ai aussi, pour être honnête, rangé l’appareil. Une heure, au moins."
+        ]
+    },
+    {
+        "code": "text-10",
+        "title": "Ce que disait ma grand-mère",
+        "genre": "Témoignage",
+        "paragraphs": [
+            "Ma grand-mère parlait breton aux poules et français aux enfants. Longtemps, j’ai trouvé cela drôle. J’ai compris plus tard qu’elle nous protégeait. À l’école, on l’avait punie pour quelques mots de trop, et elle n’avait pas voulu que nous héritions de sa honte.",
+            "Je suis donc un Breton sans breton. Aujourd’hui, mes enfants suivent des cours le mercredi, et ils me corrigent. Mes amis s’étonnent : à quoi bon une langue que presque personne ne parle ? Pourquoi pas l’anglais, ou le chinois ?",
+            "Je n’ai pas d’argument économique à leur opposer. Une langue n’est pas seulement un outil, c’est une manière de découper le monde. Quand mes enfants ont salué les poules de leur voisin, dans la langue de ma grand-mère, il m’a semblé qu’on rouvrait une fenêtre."
+        ]
+    },
+    {
+        "code": "text-11",
+        "title": "La rue rendue",
+        "genre": "Tribune",
+        "paragraphs": [
+            "Le premier samedi, les commerçants ont fait grise mine. Privée de voitures, leur rue semblait nue. L’un d’eux avait même collé sur sa vitrine : « Fermeture prochaine, merci la mairie. »",
+            "Un an après, l’affiche a disparu, et le commerçant est toujours là. Il ne chante pas victoire pour autant. Ses clients du centre viennent plus volontiers ; ceux des villages, qui n’ont pas d’autobus, ne viennent plus du tout. « On a rendu la rue, dit-il, mais pas à tout le monde. »",
+            "La formule mérite qu’on s’y arrête. Une ville apaisée est une promesse magnifique pour ceux qui y habitent. Pour les autres, elle peut ressembler à une porte fermée. Tant que l’on n’aura pas pensé au trajet avant de penser au trottoir, les plus beaux projets garderont un goût d’entre-soi."
+        ]
+    },
+    {
+        "code": "text-12",
+        "title": "Lire pour rien",
+        "genre": "Essai",
+        "paragraphs": [
+            "On ne cesse de recommander la lecture comme on recommande les légumes. Lire enrichit le vocabulaire, réduit le stress, améliore les notes. Tout cela est sans doute vrai, et parfaitement décourageant.",
+            "Je n’ai jamais ouvert un roman pour ma santé. J’ai lu la nuit, sous la couverture, parce qu’on me l’interdisait. J’ai lu de mauvais livres avec passion et des chefs-d’œuvre avec ennui. Personne ne m’interrogeait ensuite sur le caractère du héros.",
+            "À vouloir prouver que lire est utile, nous avons fini par en faire un devoir, et l’on s’étonne ensuite que les adolescents s’en détournent. Rendons-leur plutôt le droit de sauter des pages, de ne pas finir, de préférer les histoires de vampires. Le goût vient rarement à ceux qu’on force à manger."
+        ]
+    },
+    {
+        "code": "text-13",
+        "title": "La question qu’on ne pose pas",
+        "genre": "Éditorial",
+        "paragraphs": [
+            "Demandez à un collègue sa religion, son vote ou son poids : il vous répondra peut-être. Demandez-lui son salaire, et le silence tombera. En France, l’argent se devine ; il ne se dit pas.",
+            "Cette pudeur passe pour de la délicatesse. Elle a pourtant une conséquence bien concrète : celles qui sont moins payées que leurs voisins de bureau l’ignorent. Comment réclamer un écart que l’on ne voit pas ? Le secret, présenté comme une protection de chacun, protège surtout l’inégalité.",
+            "Certains objecteront que la transparence éveillera les jalousies. C’est possible. Mais une différence qui se justifie peut s’expliquer, et celle qui ne s’explique pas n’a guère de raison d’être. Entre une gêne passagère et une injustice durable, le choix ne devrait pas nous retenir longtemps."
+        ]
+    },
+    {
+        "code": "text-14",
+        "title": "Donner son temps, garder son nom",
+        "genre": "Portrait",
+        "paragraphs": [
+            "Karim, vingt-deux ans, ne se dit pas engagé. Le mot le fait rire. « Engagé, c’est pour les gens qui font des discours. » Lui, le jeudi soir, il porte des cagettes, trie des carottes et sert des repas derrière la gare.",
+            "Les associations se plaignent souvent du manque de jeunes. Elles cherchent des trésoriers, des présidents, des gens capables de promettre trois ans de réunions. Karim, lui, promet jeudi. L’autre jour, il a aidé à repeindre un local ; la semaine suivante, il a organisé un tournoi. Il n’a signé aucune carte.",
+            "Faut-il s’en désoler ? Une génération qui se méfie des étiquettes n’est pas forcément une génération égoïste. À trop chercher les jeunes là où nous étions à leur âge, on passe à côté d’eux."
+        ]
+    },
+    {
+        "code": "text-15",
+        "title": "L’homme aux tournevis",
+        "genre": "Reportage",
+        "paragraphs": [
+            "Sur la table, un grille-pain attend son verdict. « Rien de grave, tranche Henri, un fil à deux sous. » Sa propriétaire n’en revient pas : le vendeur lui avait conseillé d’en acheter un neuf, « plus simple ».",
+            "Dans cet atelier associatif, on répare de tout, mais on ne répare pas pour les gens : on répare avec eux. C’est la règle. Certains repartent un peu vexés, avec un tournevis dans la main. La plupart reviennent.",
+            "Henri ne se fait pas d’illusions. Beaucoup d’appareils sont collés au lieu d’être vissés, et leurs pièces restent introuvables. « On ne peut pas réparer ce qui a été conçu pour être jeté. » Il a pourtant gardé la phrase d’une fillette, écrite au feutre au-dessus de l’établi : « Cassé, ça veut dire pas fini. »"
+        ]
+    },
+    {
+        "code": "text-16",
+        "title": "Dormir est un métier",
+        "genre": "Chronique",
+        "paragraphs": [
+            "Il existe désormais des montres qui notent nos nuits. Au réveil, avant même de savoir si l’on est reposé, on consulte sa note. Soixante-douze sur cent : voilà une journée gâchée.",
+            "J’ai porté l’une de ces montres pendant un mois. Je me couchais avec l’application d’un élève la veille d’un examen, et, comme lui, je ne fermais pas l’œil. Mon score baissait, je m’en inquiétais, il baissait encore.",
+            "Que l’on prenne enfin le sommeil au sérieux, tant mieux : on l’a trop longtemps traité comme du temps perdu. Mais nous l’avons aussitôt transformé en performance. Il ne suffisait plus de réussir ses journées. La montre est au fond d’un tiroir, et j’ignore tout de mes nuits. Je dors très bien, je crois."
+        ]
+    },
+    {
+        "code": "text-17",
+        "title": "Le vendredi vide",
+        "genre": "Reportage",
+        "paragraphs": [
+            "Dans cette petite imprimerie, les machines se taisent le jeudi soir. Depuis un an, on y travaille quatre jours par semaine, pour le même salaire. Les heures, elles, n’ont pas diminué : elles se sont tassées.",
+            "Nadia, qui élève seule deux garçons, a gagné un vendredi et perdu quatre soirées. « Je fais mes courses sans courir, mais je ne vois plus mes fils le mardi. » Son collègue Paul, sans enfant, ne reviendrait en arrière pour rien au monde. Il apprend l’ébénisterie.",
+            "La directrice, elle, se garde bien de crier au miracle. Les absences ont reculé, la fatigue s’est déplacée. « On me demande si la semaine de quatre jours marche. Je réponds : pour qui ? » C’est peut-être la seule bonne façon de poser le problème."
+        ]
+    },
+    {
+        "code": "text-18",
+        "title": "Un meeting, please",
+        "genre": "Billet",
+        "paragraphs": [
+            "Dans mon bureau, on ne se réunit plus : on fait des « meetings ». On n’a plus de tâches, mais des « to-do », et personne n’est en retard, on est « short ». Les mots changent, la réunion reste longue.",
+            "Je n’ai rien contre les mots venus d’ailleurs. Le français leur doit une partie de sa richesse, et ceux qui rêvent d’une langue pure n’ont jamais ouvert un dictionnaire. « Abricot », « piano » et « redingote » ont voyagé avant nous.",
+            "Ce qui me gêne n’est pas l’emprunt, c’est l’usage que l’on en fait. Ces mots-là ne comblent aucun manque : ils servent à dire que l’on en est. Qui ne les comprend pas se tait, et rougit. Une langue peut accueillir ou exclure. Le jour où un mot sert surtout à humilier son voisin, il cesse d’être moderne."
+        ]
+    },
+    {
+        "code": "text-19",
+        "title": "Une clé, trois générations",
+        "genre": "Portrait",
+        "paragraphs": [
+            "Marthe a quatre-vingt-un ans, une grande maison et le sommeil léger. Lina en a vingt, peu d’argent et des examens. Depuis septembre, la seconde habite chez la première, contre un loyer modeste et quelques soirées partagées.",
+            "On imagine sans peine le conte : la grand-mère d’adoption, la soupe, les confidences. La réalité est plus rugueuse. Il y eut la querelle du chauffage, celle de la musique, et une porte claquée en novembre. « On a failli arrêter, avoue Lina. Et puis elle m’a appris à faire un ourlet. »",
+            "La formule ne réglera pas à elle seule la crise du logement, et l’association qui les a présentées le sait bien. Mais Marthe a cessé de laisser la radio allumée toute la nuit. Elle dit que c’est pour l’électricité."
+        ]
+    },
+    {
+        "code": "text-20",
+        "title": "Trois secondes devant un chef-d’œuvre",
+        "genre": "Essai",
+        "paragraphs": [
+            "J’ai chronométré, par jeu. Devant le tableau le plus célèbre du musée, les visiteurs restaient en moyenne le temps de lever un téléphone. Puis ils s’en allaient, satisfaits, vérifier la photo.",
+            "Il serait facile de ricaner. Je préfère me souvenir de ma première visite : j’avais neuf ans, les pieds en feu, et la conviction que l’on me cachait quelque chose. Tout le monde semblait savoir quoi regarder. J’ai fait semblant.",
+            "Peut-être photographions-nous pour la même raison : parce que nous ne savons que faire de nous-mêmes devant la beauté. On nous a ouvert les portes, et c’est heureux. On a oublié de nous dire que l’on pouvait n’aimer qu’un seul tableau, s’asseoir devant, et repartir sans avoir vu le reste."
+        ]
+    },
+    {
+        "code": "text-21",
+        "title": "Le compte-gouttes",
+        "genre": "Tribune",
+        "paragraphs": [
+            "Chaque été, la même scène. Un arrêté interdit d’arroser les pelouses, un voisin arrose la nuit, un autre le photographie. On se dispute pour quelques mètres carrés de gazon, et l’on se croit au cœur du problème.",
+            "Loin de moi l’idée d’excuser le voisin. Mais nos petites guerres de clôture nous évitent une conversation plus rude : qui a besoin de l’eau, et pour quoi faire ? L’agriculteur, l’usine, le golf, la baignoire, la rivière elle-même ont tous de bonnes raisons. C’est précisément ce qui rend l’affaire difficile.",
+            "Partager suppose de renoncer, et personne ne renonce volontiers le premier. Il faudra pourtant s’asseoir autour d’une table, avant la prochaine sécheresse plutôt que pendant. On discute mal quand on a soif."
+        ]
+    },
+    {
+        "code": "text-22",
+        "title": "Que veux-tu faire plus tard ?",
+        "genre": "Tribune",
+        "paragraphs": [
+            "À quinze ans, Mehdi aimait les mathématiques et les moteurs. On lui a parlé des moteurs. Chloé, dans un autre quartier, mêmes notes, mêmes goûts, s’est vu proposer une école d’ingénieurs. Personne ne pensait à mal.",
+            "C’est ce qui rend ces histoires si difficiles à raconter. Il n’y a ni coupable ni complot, seulement des conseils donnés de bonne foi, et des familles qui savent, ou non, à quelle porte frapper. On appelle cela un choix.",
+            "Soyons clairs : réparer un moteur vaut bien dessiner un pont, et la question n’est pas là. Elle est de savoir qui choisit vraiment. Un projet n’est libre que si l’on connaît les autres. À défaut, l’école ne fait que traduire en vœux ce que l’adresse avait déjà écrit."
+        ]
+    },
+    {
+        "code": "text-23",
+        "title": "Le loup et la brebis",
+        "genre": "Chronique",
+        "paragraphs": [
+            "En ville, le loup est un poster. On l’aime comme on aime les étoiles, de loin. Dans la vallée où vit mon frère, il a une odeur, des horaires et onze brebis sur la conscience.",
+            "Mon frère n’a rien d’un tueur. Il est même le premier à dire que la montagne serait plus triste sans le loup. Mais il dort dehors depuis juin, et les leçons de nature venues d’un appartement chauffé l’agacent prodigieusement.",
+            "De part et d’autre, on se lance des mots qui ferment : barbares, rêveurs. Je me garderai de trancher. Je remarque seulement que ceux qui réclament la cohabitation ne sont pas ceux qui cohabitent. Commencer par payer le prix ensemble serait peut-être une façon de parler la même langue."
+        ]
+    },
+    {
+        "code": "text-24",
+        "title": "Rien à vendre",
+        "genre": "Essai",
+        "paragraphs": [
+            "J’ai passé une semaine dans une ville sans affiches. Au début, je n’ai rien remarqué. Le troisième jour, j’ai compris ce qui manquait : personne ne me demandait d’être plus mince, plus riche ou plus pressé.",
+            "La publicité paie, on le sait, une partie de ce qui nous semble gratuit. La supprimer partout aurait un coût, et ceux qui le nient sont des rêveurs. Mais son coût actuel, lui, ne figure sur aucune facture. Combien vaut une minute d’attention ? Qui nous rend celles qu’on nous prend au feu rouge ?",
+            "Je ne rêve pas de murs vides. Je voudrais seulement pouvoir choisir. Un journal, on peut le refermer. Une rue, non."
+        ]
+    },
+    {
+        "code": "text-25",
+        "title": "Dix mille paires d’yeux",
+        "genre": "Reportage",
+        "paragraphs": [
+            "Tous les matins, avant d’ouvrir sa boulangerie, Sylvain compte les oiseaux. Deux mésanges, un rouge-gorge. Il l’inscrit sur son téléphone, puis allume le four. Quelque part, une chercheuse recevra ses deux mésanges avec dix mille autres.",
+            "« Aucun laboratoire ne pourrait payer autant d’yeux », reconnaît-elle. Au début, certains de ses confrères faisaient la moue : des amateurs, des erreurs. Elle ne le nie pas. Mais une erreur isolée se noie dans le nombre, et les plus grosses se repèrent vite.",
+            "Ce que les chiffres ne disent pas, c’est ce qui arrive aux compteurs. Sylvain connaît maintenant le nom de ses visiteurs, s’alarme quand ils tardent, a laissé pousser un coin de haie. On croyait enrôler des bénévoles au service de la science. On fabriquait aussi des voisins attentifs."
+        ]
+    },
+    {
+        "code": "text-26",
+        "title": "Le dernier choisi",
+        "genre": "Témoignage",
+        "paragraphs": [
+            "Je sais exactement quel bruit fait un ballon que l’on n’attrape pas. Pendant sept ans, j’ai été le dernier choisi. Deux capitaines, une file, et moi, au bout, qui étudiais mes lacets.",
+            "On me répétait que le sport enseigne la solidarité. J’ai surtout appris à tomber malade le jeudi. J’ai compris à trente ans, en suivant une amie dans un club de marche, que mon corps ne me détestait pas : on nous avait simplement mal présentés.",
+            "On s’inquiète, à juste titre, de voir les jeunes bouger moins. Alors on réclame davantage d’heures. Je n’y suis pas opposé. Mais dix heures de honte ne valent pas une heure de plaisir, et l’on ne court pas longtemps vers ce que l’on a appris à fuir."
+        ]
+    },
+    {
+        "code": "text-27",
+        "title": "La statue du square",
+        "genre": "Éditorial",
+        "paragraphs": [
+            "Pendant soixante ans, personne n’a regardé la statue du square. Les pigeons, à la rigueur. Puis une lycéenne a cherché qui était cet homme à la moustache, et le conseil municipal n’a plus dormi.",
+            "Il avait construit l’hôpital. Il s’était aussi enrichi dans un commerce dont on ne parlait pas. Les uns veulent l’abattre, les autres crient que l’on efface l’histoire. Curieuse histoire, que l’on n’avait jamais pris la peine de lire.",
+            "Une statue n’est pas un livre : elle n’explique pas, elle honore. C’est bien pour cela qu’elle fait débat. Quel que soit le sort de celle-ci, la ville aura gagné quelque chose. Depuis un mois, on s’arrête, on lit, on se dispute au pied d’un bronze que l’on ne voyait plus."
+        ]
+    },
+    {
+        "code": "text-28",
+        "title": "Les mains de la terre",
+        "genre": "Portrait",
+        "paragraphs": [
+            "Jeanne n’est pas fille de paysans, et on le lui a fait sentir. À trente-quatre ans, elle a quitté un poste de comptable pour quatre hectares de légumes. « Au village, ils ont pris les paris. On me donnait jusqu’à Noël. »",
+            "C’était il y a cinq ans. Elle ne raconte pas d’épopée. Elle parle de reins, de factures, de limaces. Son ancien métier, dit-elle en riant, lui sert davantage que le nouveau : c’est en comptant qu’on survit.",
+            "Autour d’elle, les fermes se vendent et s’agrandissent, faute de repreneurs. On célèbre volontiers ces citadins qui reviennent à la terre ; on oublie de compter ceux qui en repartent. L’enthousiasme fait lever tôt, observe Jeanne. Pour tenir, il faut un prix."
+        ]
+    },
+    {
+        "code": "text-29",
+        "title": "Se parler après",
+        "genre": "Reportage",
+        "paragraphs": [
+            "Il y a une table, de l’eau, une boîte de mouchoirs. D’un côté, une femme dont l’appartement a été cambriolé. De l’autre, un homme condamné pour un cambriolage, pas le sien. Ils ne se connaissent pas. C’est le principe.",
+            "« Je voulais savoir pourquoi moi, raconte-t-elle. Il m’a répondu : pour rien. Une fenêtre ouverte. » Curieusement, ce « pour rien » l’a soulagée. Depuis deux ans, elle se cherchait une faute.",
+            "Cette rencontre n’efface pas la peine, et ne la remplace pas non plus. L’animatrice insiste : personne n’est tenu de pardonner. « On nous croit naïfs. Mais demander à quelqu’un de regarder en face ce qu’il a fait n’a rien d’une faveur. » L’homme, lui, est resté longtemps silencieux. Il a demandé si la fenêtre était réparée."
+        ]
+    },
+    {
+        "code": "text-30",
+        "title": "Dix-neuf degrés",
+        "genre": "Chronique",
+        "paragraphs": [
+            "On a longtemps su qu’une maison était riche à ce qu’il y faisait chaud. Mon oncle recevait en chemise au mois de janvier, et ses invités comprenaient. Aujourd’hui, le même oncle vous accueille en pull, l’air sévère, en citant son thermostat.",
+            "La sobriété est devenue une élégance. Tant mieux pour elle. Mais je pense à ma voisine, qui vit à seize degrés sans l’avoir choisi, et que l’on félicite pour ses économies. Le même chiffre peut être une vertu ou une privation.",
+            "Il faut consommer moins, nul n’en doute sérieusement. Seulement, on ne demande pas à tout le monde le même effort quand on demande à tout le monde le même geste. Baisser d’un degré n’a de sens que pour ceux qui en ont de trop."
+        ]
+    }
+]

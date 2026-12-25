@@ -1,0 +1,2522 @@
+[
+    {
+        "code": "reading-001",
+        "document": "text-01",
+        "theme": "main_idea",
+        "sentence": "Quelle est la thèse de l’auteur ?",
+        "answer": "Il faut réfléchir à ce qui exige vraiment d’être ensemble",
+        "distractors": [
+            "Le télétravail doit être supprimé au plus vite",
+            "Les salariés travaillent moins bien chez eux",
+            "Il faut ramener les salariés au bureau pour gagner en efficacité"
+        ],
+        "explanation": "La dernière phrase donne la thèse : « se demander ce que l’on ne peut faire qu’ensemble ». L’auteur ne condamne pas le télétravail.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "reading-002",
+        "document": "text-01",
+        "theme": "detail",
+        "sentence": "Selon le texte, que perdent les nouveaux salariés ?",
+        "answer": "Les échanges informels qui apprennent le métier",
+        "distractors": [
+            "Le droit de choisir leurs horaires",
+            "Une partie de leur salaire",
+            "Le matériel dont ils ont besoin"
+        ],
+        "explanation": "Le texte dit qu’ils apprennent « sans jamais surprendre la conversation qui leur aurait tout expliqué ».",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "reading-003",
+        "document": "text-01",
+        "theme": "implicit",
+        "sentence": "Que sous-entend l’ordinateur « que l’on ne ferme pas » ?",
+        "answer": "Le travail déborde sur la vie privée",
+        "distractors": [
+            "Les salariés oublient d’économiser l’énergie",
+            "Le matériel est trop compliqué",
+            "Les salariés jouent le soir"
+        ],
+        "explanation": "C’est la frontière « entre le travail et le repos » qui disparaît : on continue de travailler le soir.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "reading-004",
+        "document": "text-01",
+        "theme": "tone",
+        "sentence": "Quel est le ton de l’auteur ?",
+        "answer": "Nuancé et interrogatif",
+        "distractors": [
+            "Indigné et accusateur",
+            "Franchement enthousiaste",
+            "Neutre, comme dans un rapport"
+        ],
+        "explanation": "Il reconnaît les avantages (« qui voudrait revenir… ? »), puis il pose une question sans imposer de réponse.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "reading-005",
+        "document": "text-01",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « s’enveniment » ?",
+        "answer": "S’aggravent",
+        "distractors": [
+            "Se règlent",
+            "Se répètent",
+            "S’oublient"
+        ],
+        "explanation": "« S’envenimer » vient de « venin ». Un conflit qui s’envenime devient plus grave.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2036"
+    },
+    {
+        "code": "reading-006",
+        "document": "text-01",
+        "theme": "structure",
+        "sentence": "À quoi sert le mot « Pourtant » au début du deuxième paragraphe ?",
+        "answer": "À passer des avantages aux limites",
+        "distractors": [
+            "À donner un exemple",
+            "À rapporter les paroles d’un salarié",
+            "À annoncer une cause"
+        ],
+        "explanation": "Le premier paragraphe rappelle les avantages. « Pourtant » introduit l’opposition, donc les limites.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "reading-007",
+        "document": "text-02",
+        "theme": "main_idea",
+        "sentence": "Quelle idée l’auteur défend-il ?",
+        "answer": "Mieux vaut éviter de gaspiller que de bien trier",
+        "distractors": [
+            "Le tri est inutile et doit cesser",
+            "Il faut apprendre à trier plus soigneusement les restes de repas",
+            "Les magasins sont seuls responsables"
+        ],
+        "explanation": "« Jeter proprement, c’est encore jeter » : l’effort doit se faire avant, au moment de l’achat.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "reading-008",
+        "document": "text-02",
+        "theme": "detail",
+        "sentence": "Quel « effet secondaire » du tri l’auteur regrette-t-il ?",
+        "answer": "Il nous donne trop facilement bonne conscience",
+        "distractors": [
+            "Il coûte cher aux communes",
+            "Il décourage les habitants, qui trouvent les consignes trop compliquées",
+            "Il est mal compris des invités"
+        ],
+        "explanation": "L’auteur écrit : « il nous console ». On se pardonne plus facilement d’avoir jeté.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "reading-009",
+        "document": "text-02",
+        "theme": "implicit",
+        "sentence": "Que suggère la phrase « La salade oubliée devient presque une bonne action » ?",
+        "answer": "Nous nous trouvons des excuses",
+        "distractors": [
+            "Le compost remplace les engrais",
+            "Les salades se conservent mal",
+            "Il faut donner ses restes"
+        ],
+        "explanation": "Le mot « presque » est ironique : l’auteur se moque de notre façon de nous justifier.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "reading-010",
+        "document": "text-02",
+        "theme": "tone",
+        "sentence": "Comment l’auteur parle-t-il de ses lecteurs ?",
+        "answer": "Il s’inclut, avec une légère ironie",
+        "distractors": [
+            "Il les accuse sans détour",
+            "Il les félicite sincèrement",
+            "Il s’adresse surtout aux spécialistes"
+        ],
+        "explanation": "Il dit « nous » partout, et sourit de notre « certaine fierté ».",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "reading-011",
+        "document": "text-02",
+        "theme": "vocabulary",
+        "sentence": "Dans « je ne plaide pas contre le tri », que veut dire « plaider contre » ?",
+        "answer": "Argumenter contre",
+        "distractors": [
+            "Porter plainte contre",
+            "Se fatiguer de",
+            "Se moquer de"
+        ],
+        "explanation": "Au tribunal, l’avocat plaide. Au sens figuré, « plaider pour » ou « contre », c’est défendre ou combattre une idée.",
+        "source": "https://www.cnrtl.fr/definition/plaider"
+    },
+    {
+        "code": "reading-012",
+        "document": "text-02",
+        "theme": "structure",
+        "sentence": "Quel est le rôle de « bien entendu » dans le dernier paragraphe ?",
+        "answer": "Écarter un malentendu possible",
+        "distractors": [
+            "Introduire une preuve",
+            "Marquer un doute",
+            "Résumer le texte"
+        ],
+        "explanation": "C’est une concession : l’auteur précise qu’il n’attaque pas le tri, avant son « Mais ».",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "reading-013",
+        "document": "text-03",
+        "theme": "main_idea",
+        "sentence": "Que montre l’expérience de cette professeure ?",
+        "answer": "L’outil peut servir à exercer l’esprit critique",
+        "distractors": [
+            "Les élèves ne savent plus écrire",
+            "Les professeurs vont disparaître",
+            "L’interdiction de ces outils reste la meilleure solution en classe"
+        ],
+        "explanation": "La classe corrige la machine : l’effort « s’est déplacé » vers la critique de la réponse.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "reading-014",
+        "document": "text-03",
+        "theme": "detail",
+        "sentence": "Que reproche-t-on aux vingt-huit dissertations ?",
+        "answer": "Elles ne contiennent aucune idée personnelle",
+        "distractors": [
+            "Elles sont pleines de fautes",
+            "Elles ont été rendues en retard",
+            "Elles se contredisent"
+        ],
+        "explanation": "« Pas une faute, pas une hésitation, pas une idée non plus » : elles sont parfaites et vides.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "reading-015",
+        "document": "text-03",
+        "theme": "implicit",
+        "sentence": "Que veut dire « autant interdire la pluie » ?",
+        "answer": "L’interdiction serait impossible à faire respecter",
+        "distractors": [
+            "L’outil est aussi utile que l’eau",
+            "L’interdiction viendra naturellement, il suffit d’attendre un peu",
+            "Le problème finira par passer seul"
+        ],
+        "explanation": "On ne peut pas empêcher la pluie : la comparaison montre que l’interdiction est vaine.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "reading-016",
+        "document": "text-03",
+        "theme": "tone",
+        "sentence": "Quelle est l’attitude de la professeure face à sa propre expérience ?",
+        "answer": "Elle reste prudente sur sa portée",
+        "distractors": [
+            "Elle la présente comme une preuve",
+            "Elle la regrette",
+            "Elle refuse d’en parler"
+        ],
+        "explanation": "« L’expérience ne prouve rien, elle le reconnaît volontiers. »",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "reading-017",
+        "document": "text-03",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « avec aplomb » ?",
+        "answer": "Avec beaucoup d’assurance",
+        "distractors": [
+            "Avec maladresse",
+            "Avec lourdeur",
+            "Avec politesse"
+        ],
+        "explanation": "L’« aplomb » est l’équilibre, puis l’assurance, parfois excessive. Une erreur dite avec aplomb semble vraie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2122"
+    },
+    {
+        "code": "reading-018",
+        "document": "text-03",
+        "theme": "structure",
+        "sentence": "Quelle nuance apporte la dernière phrase, « Encore faut-il… » ?",
+        "answer": "Une condition nécessaire",
+        "distractors": [
+            "Une conséquence heureuse de cette nouvelle méthode",
+            "Un exemple de plus",
+            "Une répétition"
+        ],
+        "explanation": "« Encore faut-il » introduit une condition : sans connaissances, on ne peut pas douter utilement.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "reading-019",
+        "document": "text-04",
+        "theme": "main_idea",
+        "sentence": "Selon l’auteur, qui est d’abord responsable de la mode jetable ?",
+        "answer": "Les marques et la publicité",
+        "distractors": [
+            "Les pouvoirs publics",
+            "Les couturières",
+            "Les jeunes acheteuses, qui renouvellent sans cesse leurs tenues"
+        ],
+        "explanation": "L’auteur écrit que ce sont « pourtant les marques » et « la publicité » qui créent le besoin.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "reading-020",
+        "document": "text-04",
+        "theme": "detail",
+        "sentence": "Que dit le texte de la grand-mère ?",
+        "answer": "Elle connaissait la valeur du travail de couture",
+        "distractors": [
+            "Elle vendait ses robes",
+            "Elle suivait la mode de près",
+            "Elle regrettait de n’avoir pas pu suivre la mode de son époque"
+        ],
+        "explanation": "« Elle savait ce que coûtait une heure d’aiguille » : elle mesurait l’effort caché dans un vêtement.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "reading-021",
+        "document": "text-04",
+        "theme": "implicit",
+        "sentence": "Pourquoi l’auteur précise-t-il « C’est commode » ?",
+        "answer": "Pour dire que cette accusation évite le vrai problème",
+        "distractors": [
+            "Pour féliciter les jeunes acheteuses",
+            "Pour vanter le confort du tee-shirt",
+            "Pour approuver cette critique"
+        ],
+        "explanation": "« Commode » est ironique : accuser les clientes permet de ne pas parler des marques.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "reading-022",
+        "document": "text-04",
+        "theme": "tone",
+        "sentence": "Quel sentiment domine dans le dernier paragraphe ?",
+        "answer": "Une nostalgie qui invite à agir",
+        "distractors": [
+            "Une colère contre les générations qui ont trop consommé",
+            "Une joie sans réserve",
+            "Une indifférence amusée"
+        ],
+        "explanation": "Le souvenir de la grand-mère sert de modèle, après « Cela ne nous dispense pas d’agir ».",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "reading-023",
+        "document": "text-04",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « sans relâche » ?",
+        "answer": "Sans s’arrêter",
+        "distractors": [
+            "Sans réfléchir",
+            "Sans soin",
+            "Sans bénéfice"
+        ],
+        "explanation": "« Relâche » désigne une interruption, un repos. « Sans relâche » veut donc dire sans s’arrêter.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R1449"
+    },
+    {
+        "code": "reading-024",
+        "document": "text-04",
+        "theme": "structure",
+        "sentence": "Comment le texte est-il construit ?",
+        "answer": "Un constat, une critique, puis une piste",
+        "distractors": [
+            "Un récit dans l’ordre du temps",
+            "Une liste de conseils pratiques",
+            "Une question et sa réponse chiffrée"
+        ],
+        "explanation": "Le tee-shirt (constat), les marques (critique), puis la « mémoire du geste » (piste).",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "reading-025",
+        "document": "text-05",
+        "theme": "main_idea",
+        "sentence": "Quel problème l’auteur met-il en avant ?",
+        "answer": "Limiter le tourisme sans en faire un privilège",
+        "distractors": [
+            "Trouver des lieux encore inconnus",
+            "Convaincre les habitants d’accueillir davantage de visiteurs",
+            "Faire baisser le prix des voyages"
+        ],
+        "explanation": "« Entre la foule et le club fermé, il doit bien exister un chemin » résume la difficulté.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "reading-026",
+        "document": "text-05",
+        "theme": "detail",
+        "sentence": "Pourquoi certains habitants craignent-ils les limites ?",
+        "answer": "Ils vivent en partie du tourisme",
+        "distractors": [
+            "Ils aiment la foule",
+            "Ils voyagent beaucoup eux-mêmes",
+            "Ils ne veulent pas payer l’entrée"
+        ],
+        "explanation": "« Scier la branche sur laquelle on est assis », c’est détruire ce dont on vit.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "reading-027",
+        "document": "text-05",
+        "theme": "implicit",
+        "sentence": "Que révèle la phrase « Chacun déteste les touristes, à commencer par les touristes » ?",
+        "answer": "Nous critiquons un comportement que nous partageons",
+        "distractors": [
+            "Les touristes sont mal accueillis partout",
+            "Les voyageurs se disputent souvent",
+            "Les habitants ne voyagent jamais"
+        ],
+        "explanation": "L’auteur montre notre contradiction : on se plaint de la foule « comme si nous n’en faisions pas partie ».",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "reading-028",
+        "document": "text-05",
+        "theme": "tone",
+        "sentence": "Quel est l’effet de la dernière question, « Mais qui commencera ? » ?",
+        "answer": "Elle montre un doute sur notre volonté de changer",
+        "distractors": [
+            "Elle demande un renseignement",
+            "Elle demande au lecteur le nom de la première ville concernée",
+            "Elle accuse les villes"
+        ],
+        "explanation": "C’est une question rhétorique : la solution existe, mais personne ne veut faire le premier effort.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "reading-029",
+        "document": "text-05",
+        "theme": "vocabulary",
+        "sentence": "Dans « Leurs habitants, las de voir », que veut dire « las » ?",
+        "answer": "Fatigués",
+        "distractors": [
+            "Heureux",
+            "Surpris",
+            "Curieux"
+        ],
+        "explanation": "« Las » (féminin « lasse ») est un mot soutenu : fatigué, qui n’en peut plus.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0373"
+    },
+    {
+        "code": "reading-030",
+        "document": "text-05",
+        "theme": "structure",
+        "sentence": "À quoi servent « entrées payantes, quotas, limites sur les locations » ?",
+        "answer": "À donner des exemples de mesures",
+        "distractors": [
+            "À prouver que les villes ont déjà résolu le problème",
+            "À comparer trois pays",
+            "À contredire les habitants"
+        ],
+        "explanation": "Après les deux-points, l’auteur énumère des exemples de la réaction des villes.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "reading-031",
+        "document": "text-06",
+        "theme": "main_idea",
+        "sentence": "Quelle distinction l’auteur établit-il ?",
+        "answer": "Entre un doute méthodique et une méfiance générale",
+        "distractors": [
+            "Entre les jeunes et les anciens",
+            "Entre la presse, toujours fiable, et les vidéos, toujours fausses",
+            "Entre la vérité et la politesse"
+        ],
+        "explanation": "Le bon doute pose des questions « jusqu’au bout » ; celui du voisin est « une certitude déguisée ».",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "reading-032",
+        "document": "text-06",
+        "theme": "detail",
+        "sentence": "Que fait le voisin juste après avoir dit qu’il ne croit plus rien ?",
+        "answer": "Il partage une vidéo sans auteur connu",
+        "distractors": [
+            "Il achète un journal",
+            "Il vérifie une information",
+            "Il conseille à l’auteur de vérifier ses informations"
+        ],
+        "explanation": "Il transmet « une vidéo anonyme qui, elle, disait la vérité ». Le « elle » souligne l’ironie.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "reading-033",
+        "document": "text-06",
+        "theme": "implicit",
+        "sentence": "Pourquoi l’auteur parle-t-il de « paradoxe » ?",
+        "answer": "Les plus méfiants se laissent souvent tromper",
+        "distractors": [
+            "Les journaux ne se vendent plus",
+            "Les naïfs disent la vérité",
+            "Les vidéos remplacent les livres"
+        ],
+        "explanation": "On attend des victimes naïves, « ce sont souvent des méfiants ».",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "reading-034",
+        "document": "text-06",
+        "theme": "tone",
+        "sentence": "Comment l’auteur présente-t-il son voisin ?",
+        "answer": "Avec ironie",
+        "distractors": [
+            "Avec admiration",
+            "Avec peur",
+            "Avec tendresse seulement"
+        ],
+        "explanation": "« Avec la satisfaction de celui qui a tout compris » : l’auteur se moque de son assurance.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "reading-035",
+        "document": "text-06",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « dans la foulée » ?",
+        "answer": "Aussitôt après",
+        "distractors": [
+            "En courant",
+            "Avec la foule",
+            "Par erreur"
+        ],
+        "explanation": "La « foulée » est le pas du coureur. « Dans la foulée » : tout de suite après, dans le même élan.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1390"
+    },
+    {
+        "code": "reading-036",
+        "document": "text-06",
+        "theme": "structure",
+        "sentence": "À quoi servent les trois questions du dernier paragraphe ?",
+        "answer": "À montrer comment douter avec méthode",
+        "distractors": [
+            "À exprimer l’embarras de l’auteur face à son voisin",
+            "À interroger le voisin",
+            "À annoncer un autre sujet"
+        ],
+        "explanation": "« Qui parle ? D’où le sait-il ? Qui d’autre le confirme ? » : c’est la méthode proposée.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "reading-037",
+        "document": "text-07",
+        "theme": "main_idea",
+        "sentence": "Que montre ce reportage ?",
+        "answer": "Le manque de médecins révèle un abandon plus large",
+        "distractors": [
+            "Les médecins de campagne travaillent moins que leurs confrères",
+            "Les habitants consultent trop souvent",
+            "La mairie n’a rien fait"
+        ],
+        "explanation": "Le maire conclut : « Le désert avait commencé bien avant le départ du médecin. »",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "reading-038",
+        "document": "text-07",
+        "theme": "detail",
+        "sentence": "Que demandent les candidats qui visitent le bourg ?",
+        "answer": "Une école et un emploi pour leur conjoint",
+        "distractors": [
+            "Un logement gratuit",
+            "Un local plus grand",
+            "Un cabinet mieux équipé et une secrétaire à plein temps"
+        ],
+        "explanation": "« On leur parle de paysages, ils demandent une école et un emploi pour leur conjoint. »",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "reading-039",
+        "document": "text-07",
+        "theme": "implicit",
+        "sentence": "Que veut dire le docteur Rey par « Ce qui se réglait en dix minutes finit à l’hôpital » ?",
+        "answer": "Des soins trop tardifs aggravent les maladies",
+        "distractors": [
+            "L’hôpital est plus rapide",
+            "L’hôpital soigne mieux les patients que les médecins de village",
+            "Les patients préfèrent l’hôpital"
+        ],
+        "explanation": "Sans médecin proche, on attend, et un petit problème devient grave.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "reading-040",
+        "document": "text-07",
+        "theme": "tone",
+        "sentence": "Quel effet produit l’expression « affiches souriantes » ?",
+        "answer": "Elle souligne avec ironie un effort un peu vain",
+        "distractors": [
+            "Elle montre la joie des habitants",
+            "Elle critique le docteur Rey",
+            "Elle décrit la salle des fêtes"
+        ],
+        "explanation": "Les affiches sourient, mais personne ne vient : le contraste est ironique.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "reading-041",
+        "document": "text-07",
+        "theme": "vocabulary",
+        "sentence": "Dans « un seul a rappelé, pour décliner », que veut dire « décliner » ?",
+        "answer": "Refuser poliment",
+        "distractors": [
+            "Accepter",
+            "Demander un délai",
+            "Se plaindre"
+        ],
+        "explanation": "« Décliner » une offre, c’est la refuser, avec politesse. C’est un mot soigné.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0514"
+    },
+    {
+        "code": "reading-042",
+        "document": "text-07",
+        "theme": "structure",
+        "sentence": "Pourquoi le texte commence-t-il par décrire la salle des fêtes ?",
+        "answer": "Pour montrer la situation avant de l’expliquer",
+        "distractors": [
+            "Pour faire comprendre que le docteur Rey travaille mal",
+            "Pour annoncer une fête",
+            "Pour comparer deux villages"
+        ],
+        "explanation": "Un reportage part souvent d’une scène concrète, puis élargit vers les causes.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "reading-043",
+        "document": "text-08",
+        "theme": "main_idea",
+        "sentence": "Quelle est l’idée principale de cette chronique ?",
+        "answer": "De petits choix ordinaires peuvent isoler les gens",
+        "distractors": [
+            "Les jeunes font trop de bruit",
+            "Les applications remplacent bien les voisins",
+            "Il faut voter plus souvent"
+        ],
+        "explanation": "La dernière phrase le dit : la solitude se fabrique « à coups de petites décisions raisonnables ».",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "reading-044",
+        "document": "text-08",
+        "theme": "detail",
+        "sentence": "Pourquoi Madame Lopes s’asseyait-elle sur le banc ?",
+        "answer": "Pour croiser des gens",
+        "distractors": [
+            "Pour surveiller les jeunes",
+            "Pour attendre un taxi",
+            "Pour nourrir les oiseaux"
+        ],
+        "explanation": "« Elle s’asseyait pour qu’on lui dise bonjour. » L’heure du pain n’était qu’un prétexte.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "reading-045",
+        "document": "text-08",
+        "theme": "implicit",
+        "sentence": "Que suggère la précision « en six minutes » ?",
+        "answer": "On n’a pas réfléchi aux conséquences",
+        "distractors": [
+            "Le vote était très bien organisé",
+            "Tout le monde était pressé de rentrer",
+            "La réunion a été annulée"
+        ],
+        "explanation": "Le temps très court montre que personne n’a pensé à celle qui utilisait le banc.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "reading-046",
+        "document": "text-08",
+        "theme": "tone",
+        "sentence": "Comment l’auteur juge-t-il ses voisins ?",
+        "answer": "Sans les croire méchants, mais avec regret",
+        "distractors": [
+            "Avec une grande violence",
+            "Avec fierté",
+            "Avec colère, car il les croit volontairement cruels"
+        ],
+        "explanation": "Il parle de décisions « sans méchanceté », mais il en montre le résultat.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "reading-047",
+        "document": "text-08",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, qu’est-ce qu’un « prétexte » ?",
+        "answer": "Une raison donnée pour cacher la vraie",
+        "distractors": [
+            "Un texte court",
+            "Un endroit pour s’asseoir",
+            "Une permission officielle"
+        ],
+        "explanation": "Un prétexte est une fausse raison, qui en cache une autre : ici, l’envie de parler.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4237"
+    },
+    {
+        "code": "reading-048",
+        "document": "text-08",
+        "theme": "structure",
+        "sentence": "Que fait l’auteur avec « Je ne doute pas de leur utilité. Mais… » ?",
+        "answer": "Une concession avant sa critique",
+        "distractors": [
+            "Une définition",
+            "Un résumé du récit",
+            "Un résumé des actions menées contre l’isolement"
+        ],
+        "explanation": "Il accorde un point (les actions sont utiles), puis « Mais » amène son idée.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "reading-049",
+        "document": "text-09",
+        "theme": "main_idea",
+        "sentence": "Que veut faire comprendre l’auteur ?",
+        "answer": "Les adultes doivent d’abord donner l’exemple",
+        "distractors": [
+            "Les parents doivent limiter plus sévèrement le temps d’écran",
+            "Les spécialistes se trompent",
+            "Les écrans rendent malade"
+        ],
+        "explanation": "« Un enfant n’écoute guère ce qu’on lui dit ; il imite ce qu’on fait. »",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "reading-050",
+        "document": "text-09",
+        "theme": "detail",
+        "sentence": "Quelle question le fils pose-t-il ?",
+        "answer": "Si le téléphone de son parent est malade",
+        "distractors": [
+            "S’il peut avoir un téléphone",
+            "Si son parent accepterait de lui prêter son téléphone",
+            "Pourquoi il faut obéir"
+        ],
+        "explanation": "Il croit qu’on veille sur le téléphone comme sur un malade, « parce que tu le regardes tout le temps ».",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "reading-051",
+        "document": "text-09",
+        "theme": "implicit",
+        "sentence": "Quel est « l’avantage discret » des questions habituelles ?",
+        "answer": "Elles évitent aux adultes de se remettre en cause",
+        "distractors": [
+            "Elles sont faciles à comprendre",
+            "Elles rassurent les enfants",
+            "Elles intéressent les médecins"
+        ],
+        "explanation": "Elles parlent « des enfants, jamais de nous » : c’est confortable pour les parents.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "reading-052",
+        "document": "text-09",
+        "theme": "tone",
+        "sentence": "Quel est le ton de la dernière phrase, « Une heure, au moins » ?",
+        "answer": "De l’autodérision",
+        "distractors": [
+            "De la colère",
+            "De la tristesse",
+            "De l’orgueil"
+        ],
+        "explanation": "L’auteur se moque de sa propre faiblesse : son effort n’a pas duré longtemps.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "reading-053",
+        "document": "text-09",
+        "theme": "vocabulary",
+        "sentence": "Dans « n’écoute guère », que veut dire « guère » ?",
+        "answer": "Pas beaucoup",
+        "distractors": [
+            "Toujours",
+            "Pas encore",
+            "Avec plaisir"
+        ],
+        "explanation": "« Ne… guère » est une négation soutenue : pas beaucoup, presque pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1662"
+    },
+    {
+        "code": "reading-054",
+        "document": "text-09",
+        "theme": "structure",
+        "sentence": "Quel est le rôle de la scène du premier paragraphe ?",
+        "answer": "Montrer une contradiction avant de l’analyser",
+        "distractors": [
+            "Donner un conseil aux parents",
+            "Raconter un souvenir d’enfance",
+            "Présenter les résultats d’une étude menée dans des familles"
+        ],
+        "explanation": "L’adulte interdit l’écran sans quitter le sien : toute l’analyse part de là.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "reading-055",
+        "document": "text-10",
+        "theme": "main_idea",
+        "sentence": "Pourquoi l’auteur tient-il à ce que ses enfants apprennent le breton ?",
+        "answer": "Pour renouer avec une part de leur histoire",
+        "distractors": [
+            "Pour leur donner une langue utile à leur futur métier",
+            "Pour contredire ses amis",
+            "Pour remplacer le français"
+        ],
+        "explanation": "Il n’a « pas d’argument économique » : il parle d’une fenêtre qu’on rouvre.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "reading-056",
+        "document": "text-10",
+        "theme": "detail",
+        "sentence": "Pourquoi la grand-mère parlait-elle français aux enfants ?",
+        "answer": "Pour leur éviter la honte qu’elle avait connue",
+        "distractors": [
+            "Parce qu’elle avait oublié le breton",
+            "Parce qu’ils le demandaient",
+            "Pour les préparer à voyager"
+        ],
+        "explanation": "Elle avait été punie à l’école, et ne voulait pas « que nous héritions de sa honte ».",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "reading-057",
+        "document": "text-10",
+        "theme": "implicit",
+        "sentence": "Que veut dire « un Breton sans breton » ?",
+        "answer": "Quelqu’un de la région qui n’en parle pas la langue",
+        "distractors": [
+            "Quelqu’un qui a quitté sa région",
+            "Quelqu’un qui refuse de parler français",
+            "Quelqu’un qui vit seul"
+        ],
+        "explanation": "Avec une majuscule, c’est la personne ; sans majuscule, c’est la langue.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "reading-058",
+        "document": "text-10",
+        "theme": "tone",
+        "sentence": "Quel sentiment exprime la dernière phrase ?",
+        "answer": "L’émotion",
+        "distractors": [
+            "L’amertume",
+            "L’ennui",
+            "La moquerie"
+        ],
+        "explanation": "« Il m’a semblé qu’on rouvrait une fenêtre » : l’image est douce et pleine d’espoir.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "reading-059",
+        "document": "text-10",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « à quoi bon » ?",
+        "answer": "Quelle est l’utilité de",
+        "distractors": [
+            "Quelle est la qualité de",
+            "À quel prix",
+            "De quel droit"
+        ],
+        "explanation": "« À quoi bon » suivi d’un nom ou d’un infinitif sert à demander si une chose vaut la peine.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1516"
+    },
+    {
+        "code": "reading-060",
+        "document": "text-10",
+        "theme": "structure",
+        "sentence": "Comment l’auteur répond-il à l’objection de ses amis ?",
+        "answer": "Il change de terrain au lieu de la contester",
+        "distractors": [
+            "Il refuse de leur parler",
+            "Il leur donne raison",
+            "Il leur prouve, chiffres à l’appui, que cette langue est utile"
+        ],
+        "explanation": "Il admet n’avoir aucun « argument économique », puis parle de vision du monde.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "reading-061",
+        "document": "text-11",
+        "theme": "main_idea",
+        "sentence": "Quelle critique l’auteur formule-t-il ?",
+        "answer": "On oublie ceux qui habitent loin du centre",
+        "distractors": [
+            "On écoute trop les commerçants, qui refusent tout changement",
+            "Les voitures doivent revenir partout",
+            "Les trottoirs sont trop étroits"
+        ],
+        "explanation": "« On a rendu la rue, mais pas à tout le monde » : les habitants des villages sont exclus.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "reading-062",
+        "document": "text-11",
+        "theme": "detail",
+        "sentence": "Que s’est-il passé pour le commerçant au bout d’un an ?",
+        "answer": "Une partie de sa clientèle a changé",
+        "distractors": [
+            "Il a fermé son magasin",
+            "Il est parti dans un village",
+            "Il a gagné un procès"
+        ],
+        "explanation": "Les clients du centre viennent davantage, ceux des villages ne viennent plus.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "reading-063",
+        "document": "text-11",
+        "theme": "implicit",
+        "sentence": "Que veut dire « penser au trajet avant de penser au trottoir » ?",
+        "answer": "Prévoir des transports avant de fermer la rue",
+        "distractors": [
+            "Élargir les trottoirs pour accueillir davantage de promeneurs",
+            "Interdire la marche en ville",
+            "Demander l’avis des touristes"
+        ],
+        "explanation": "Sans autobus, fermer la rue aux voitures revient à la fermer aux villageois.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "reading-064",
+        "document": "text-11",
+        "theme": "tone",
+        "sentence": "Comment l’auteur juge-t-il le projet ?",
+        "answer": "Il l’approuve, mais avec une réserve sérieuse",
+        "distractors": [
+            "Il le rejette entièrement",
+            "Il l’admire sans critique",
+            "Il refuse de se prononcer"
+        ],
+        "explanation": "Il parle de « promesse magnifique », puis d’une « porte fermée » pour les autres.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "reading-065",
+        "document": "text-11",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « faire grise mine » ?",
+        "answer": "Montrer son mécontentement",
+        "distractors": [
+            "Tomber malade",
+            "Se maquiller",
+            "Travailler tard"
+        ],
+        "explanation": "« Faire grise mine », c’est montrer un visage peu content. La « mine » est l’aspect du visage.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2220"
+    },
+    {
+        "code": "reading-066",
+        "document": "text-11",
+        "theme": "structure",
+        "sentence": "Quel est le rôle de « pour autant » dans « Il ne chante pas victoire pour autant » ?",
+        "answer": "Corriger une conclusion trop rapide",
+        "distractors": [
+            "Donner la raison pour laquelle le commerçant est resté",
+            "Indiquer une durée",
+            "Ajouter un exemple"
+        ],
+        "explanation": "On pourrait croire que tout va bien : « pour autant » vient limiter cette idée.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "reading-067",
+        "document": "text-12",
+        "theme": "main_idea",
+        "sentence": "Que reproche l’auteur aux discours sur la lecture ?",
+        "answer": "Ils en font une obligation au lieu d’un plaisir",
+        "distractors": [
+            "Ils mentent sur ses effets",
+            "Ils défendent de mauvais livres",
+            "Ils exagèrent les effets de la lecture sur la santé et les notes"
+        ],
+        "explanation": "« À vouloir prouver que lire est utile, nous avons fini par en faire un devoir. »",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "reading-068",
+        "document": "text-12",
+        "theme": "detail",
+        "sentence": "Comment l’auteur lisait-il enfant ?",
+        "answer": "En cachette",
+        "distractors": [
+            "Avec ses professeurs",
+            "Pour avoir de bonnes notes",
+            "Seulement des chefs-d’œuvre"
+        ],
+        "explanation": "« J’ai lu la nuit, sous la couverture, parce qu’on me l’interdisait. »",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "reading-069",
+        "document": "text-12",
+        "theme": "implicit",
+        "sentence": "Pourquoi l’auteur compare-t-il la lecture aux légumes ?",
+        "answer": "Parce qu’on en vante les bienfaits, pas le goût",
+        "distractors": [
+            "Parce qu’elle coûte peu cher",
+            "Parce qu’il n’aime pas lire",
+            "Parce qu’elle fait grandir"
+        ],
+        "explanation": "On dit « c’est bon pour toi », jamais « c’est bon ». La dernière phrase reprend cette image.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "reading-070",
+        "document": "text-12",
+        "theme": "tone",
+        "sentence": "Quel est le ton de « parfaitement décourageant » ?",
+        "answer": "Provocateur et drôle",
+        "distractors": [
+            "Triste et résigné",
+            "Froid et scientifique",
+            "Respectueux et timide"
+        ],
+        "explanation": "Placer « décourageant » après une liste de bienfaits crée une surprise comique.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "reading-071",
+        "document": "text-12",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « s’en détournent » ?",
+        "answer": "S’en éloignent",
+        "distractors": [
+            "Y reviennent",
+            "S’en moquent",
+            "S’en souviennent"
+        ],
+        "explanation": "« Se détourner de » quelque chose, c’est s’en éloigner, l’abandonner.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2128"
+    },
+    {
+        "code": "reading-072",
+        "document": "text-12",
+        "theme": "structure",
+        "sentence": "Que propose le dernier paragraphe ?",
+        "answer": "Une cause, puis une solution",
+        "distractors": [
+            "Deux exemples opposés",
+            "Un résumé de roman",
+            "Une définition de la lecture, suivie d’une citation"
+        ],
+        "explanation": "D’abord la cause (« en faire un devoir »), puis la solution (« Rendons-leur plutôt… »).",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "reading-073",
+        "document": "text-13",
+        "theme": "main_idea",
+        "sentence": "Que défend l’auteur ?",
+        "answer": "La transparence des salaires",
+        "distractors": [
+            "Le respect de la vie privée de chaque salarié",
+            "La baisse des impôts",
+            "La fin des primes"
+        ],
+        "explanation": "Pour l’auteur, le secret « protège surtout l’inégalité » : il faut donc le lever.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "reading-074",
+        "document": "text-13",
+        "theme": "detail",
+        "sentence": "Quelle est la conséquence du silence sur les salaires ?",
+        "answer": "Des femmes ignorent qu’elles sont moins payées",
+        "distractors": [
+            "Les salariés changent souvent d’entreprise",
+            "Les salaires augmentent plus vite",
+            "Les collègues finissent par se disputer entre eux au bureau"
+        ],
+        "explanation": "« Celles qui sont moins payées que leurs voisins de bureau l’ignorent. »",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "reading-075",
+        "document": "text-13",
+        "theme": "implicit",
+        "sentence": "Que suggère l’expression « passe pour de la délicatesse » ?",
+        "answer": "Ce n’en est pas vraiment",
+        "distractors": [
+            "C’est une qualité rare",
+            "Tout le monde l’admire avec raison",
+            "C’est une vieille habitude disparue"
+        ],
+        "explanation": "« Passer pour » veut dire « être considéré comme », souvent à tort.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "reading-076",
+        "document": "text-13",
+        "theme": "tone",
+        "sentence": "Comment l’auteur traite-t-il l’objection sur les jalousies ?",
+        "answer": "Il l’admet, puis il la dépasse",
+        "distractors": [
+            "Il s’en moque méchamment",
+            "Il l’ignore",
+            "Il change d’avis"
+        ],
+        "explanation": "« C’est possible. Mais… » : il accepte le risque, et montre que l’injustice est plus grave.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "reading-077",
+        "document": "text-13",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « pudeur » ?",
+        "answer": "Une réserve, une gêne à parler",
+        "distractors": [
+            "Une grande colère",
+            "Un manque de courage physique",
+            "Une habitude de mentir"
+        ],
+        "explanation": "La « pudeur » est une retenue. Ici, on n’ose pas parler d’argent.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P5005"
+    },
+    {
+        "code": "reading-078",
+        "document": "text-13",
+        "theme": "structure",
+        "sentence": "Comment l’auteur ouvre-t-il son texte ?",
+        "answer": "Par une situation que chacun peut reconnaître",
+        "distractors": [
+            "Par un chiffre officiel",
+            "Par une définition précise de la notion de salaire",
+            "Par une citation célèbre"
+        ],
+        "explanation": "Il s’adresse directement au lecteur : « Demandez à un collègue… »",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "reading-079",
+        "document": "text-14",
+        "theme": "main_idea",
+        "sentence": "Quelle idée ce portrait illustre-t-il ?",
+        "answer": "Les jeunes s’engagent, mais autrement",
+        "distractors": [
+            "Les jeunes ne pensent qu’à eux",
+            "Les associations ont trop de bénévoles",
+            "Il faut payer les bénévoles"
+        ],
+        "explanation": "Karim agit chaque semaine sans carte ni titre : l’engagement a changé de forme.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "reading-080",
+        "document": "text-14",
+        "theme": "detail",
+        "sentence": "Que cherchent surtout les associations, selon le texte ?",
+        "answer": "Des gens qui s’engagent sur la durée",
+        "distractors": [
+            "Des jeunes capables de porter des charges lourdes",
+            "Des salariés à mi-temps",
+            "Des peintres"
+        ],
+        "explanation": "Elles cherchent des gens « capables de promettre trois ans de réunions ».",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "reading-081",
+        "document": "text-14",
+        "theme": "implicit",
+        "sentence": "Que veut dire « Karim, lui, promet jeudi » ?",
+        "answer": "Il s’engage pour une action précise et proche",
+        "distractors": [
+            "Il préfère remettre le travail à plus tard",
+            "Il oublie souvent de venir aux réunions qu’il a promises",
+            "Il refuse de venir"
+        ],
+        "explanation": "L’opposition avec « trois ans de réunions » montre un engagement court, mais réel.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "reading-082",
+        "document": "text-14",
+        "theme": "tone",
+        "sentence": "Quel regard l’auteur porte-t-il sur Karim ?",
+        "answer": "Bienveillant",
+        "distractors": [
+            "Méfiant",
+            "Moqueur",
+            "Déçu"
+        ],
+        "explanation": "Il le défend : « Une génération qui se méfie des étiquettes n’est pas forcément une génération égoïste. »",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "reading-083",
+        "document": "text-14",
+        "theme": "vocabulary",
+        "sentence": "Dans « se méfie des étiquettes », que sont les « étiquettes » ?",
+        "answer": "Les catégories où l’on range les gens",
+        "distractors": [
+            "Les prix des produits",
+            "Les règles de politesse",
+            "Les affiches des associations"
+        ],
+        "explanation": "Au sens figuré, une « étiquette » est la catégorie dans laquelle on classe quelqu’un.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2926"
+    },
+    {
+        "code": "reading-084",
+        "document": "text-14",
+        "theme": "structure",
+        "sentence": "À quoi répond la question « Faut-il s’en désoler ? » ?",
+        "answer": "À une inquiétude possible du lecteur",
+        "distractors": [
+            "À une demande de Karim",
+            "À une question des associations",
+            "À un résultat d’enquête"
+        ],
+        "explanation": "L’auteur devine ce que le lecteur peut penser, puis il lui répond « non ».",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "reading-085",
+        "document": "text-15",
+        "theme": "main_idea",
+        "sentence": "Quel est le but de cet atelier ?",
+        "answer": "Apprendre aux gens à réparer eux-mêmes",
+        "distractors": [
+            "Vendre moins cher des appareils remis à neuf par des bénévoles",
+            "Former des vendeurs",
+            "Recycler des métaux"
+        ],
+        "explanation": "« On ne répare pas pour les gens : on répare avec eux. C’est la règle. »",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "reading-086",
+        "document": "text-15",
+        "theme": "detail",
+        "sentence": "Quel obstacle Henri rencontre-t-il ?",
+        "answer": "Des appareils fabriqués sans penser à la réparation",
+        "distractors": [
+            "Des bénévoles trop peu nombreux",
+            "Un local trop petit",
+            "Des clients malhonnêtes"
+        ],
+        "explanation": "Les appareils sont « collés au lieu d’être vissés », avec des pièces introuvables.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "reading-087",
+        "document": "text-15",
+        "theme": "implicit",
+        "sentence": "Que laisse entendre le conseil du vendeur, « plus simple » ?",
+        "answer": "Vendre du neuf l’arrange davantage",
+        "distractors": [
+            "Le grille-pain était devenu dangereux pour sa propriétaire",
+            "La réparation est interdite",
+            "La cliente est maladroite"
+        ],
+        "explanation": "Les guillemets montrent la distance : c’est surtout plus simple, et plus rentable, pour le vendeur.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "reading-088",
+        "document": "text-15",
+        "theme": "tone",
+        "sentence": "Sur quelle note le reportage se termine-t-il ?",
+        "answer": "Une note d’espoir",
+        "distractors": [
+            "Une note de colère",
+            "Une menace",
+            "Un regret sans issue"
+        ],
+        "explanation": "« Cassé, ça veut dire pas fini » : la phrase d’enfant ouvre une possibilité.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "reading-089",
+        "document": "text-15",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « n’en revient pas » ?",
+        "answer": "Est très étonnée",
+        "distractors": [
+            "Ne rentre pas chez elle",
+            "N’est pas d’accord",
+            "Ne reviendra plus"
+        ],
+        "explanation": "« Ne pas en revenir », c’est être très surpris. Attention : rien à voir avec un retour !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2376"
+    },
+    {
+        "code": "reading-090",
+        "document": "text-15",
+        "theme": "structure",
+        "sentence": "Que marque « pourtant » dans la dernière phrase ?",
+        "answer": "Un contraste entre le découragement et l’espoir",
+        "distractors": [
+            "Une conséquence de la panne",
+            "Un ordre chronologique",
+            "Une cause technique"
+        ],
+        "explanation": "Henri est lucide sur les limites, « pourtant » il garde la phrase de la fillette.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "reading-091",
+        "document": "text-16",
+        "theme": "main_idea",
+        "sentence": "Que critique l’auteur ?",
+        "answer": "L’envie de tout mesurer, même le repos",
+        "distractors": [
+            "Le manque d’intérêt de la société pour le sommeil",
+            "Le prix des montres",
+            "Le travail de nuit"
+        ],
+        "explanation": "« Nous l’avons aussitôt transformé en performance » : c’est la mesure permanente qui est visée.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "reading-092",
+        "document": "text-16",
+        "theme": "detail",
+        "sentence": "Que s’est-il passé pendant le mois d’essai ?",
+        "answer": "L’inquiétude a rendu son sommeil plus mauvais",
+        "distractors": [
+            "Il a enfin bien dormi",
+            "La montre est tombée en panne",
+            "Il a raté un examen"
+        ],
+        "explanation": "« Mon score baissait, je m’en inquiétais, il baissait encore » : un cercle vicieux.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "reading-093",
+        "document": "text-16",
+        "theme": "implicit",
+        "sentence": "Que signifie « voilà une journée gâchée » ?",
+        "answer": "On laisse un chiffre décider de son humeur",
+        "distractors": [
+            "On découvre trop tard que la montre s’est trompée",
+            "Il a plu toute la journée",
+            "On a trop de travail ce jour-là"
+        ],
+        "explanation": "On se croit fatigué à cause de la note, sans même écouter son corps.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "reading-094",
+        "document": "text-16",
+        "theme": "tone",
+        "sentence": "Quel est le ton de la dernière phrase ?",
+        "answer": "Amusé",
+        "distractors": [
+            "Inquiet",
+            "Solennel",
+            "Agressif"
+        ],
+        "explanation": "« Je dors très bien, je crois » : sans mesure, il n’en est pas sûr, et il en sourit.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "reading-095",
+        "document": "text-16",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « ne pas fermer l’œil » ?",
+        "answer": "Ne pas dormir",
+        "distractors": [
+            "Surveiller quelqu’un",
+            "Avoir mal aux yeux",
+            "Lire toute la nuit"
+        ],
+        "explanation": "« Ne pas fermer l’œil (de la nuit) », c’est ne pas réussir à dormir.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0219"
+    },
+    {
+        "code": "reading-096",
+        "document": "text-16",
+        "theme": "structure",
+        "sentence": "Quel est le rôle de « tant mieux » dans le dernier paragraphe ?",
+        "answer": "Accorder un point avant de critiquer",
+        "distractors": [
+            "Fêter une victoire",
+            "Donner un ordre",
+            "Terminer le récit"
+        ],
+        "explanation": "L’auteur approuve l’intérêt pour le sommeil, puis « Mais » introduit sa réserve.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "reading-097",
+        "document": "text-17",
+        "theme": "main_idea",
+        "sentence": "Que retient-on de ce reportage ?",
+        "answer": "La semaine de quatre jours ne convient pas à tous de la même façon",
+        "distractors": [
+            "Elle est un échec complet",
+            "Elle devrait être obligatoire",
+            "La semaine de quatre jours rend tous les salariés plus heureux qu’avant"
+        ],
+        "explanation": "La question de la directrice, « pour qui ? », résume le reportage.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "reading-098",
+        "document": "text-17",
+        "theme": "detail",
+        "sentence": "Que veut dire « les heures se sont tassées » ?",
+        "answer": "On fait autant d’heures en moins de jours",
+        "distractors": [
+            "On travaille moins d’heures",
+            "On ne compte plus ses heures",
+            "On finit plus tôt chaque jour"
+        ],
+        "explanation": "Le texte précise que les heures « n’ont pas diminué ». Les journées sont donc plus longues.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "reading-099",
+        "document": "text-17",
+        "theme": "implicit",
+        "sentence": "Pourquoi l’auteur oppose-t-il Nadia et Paul ?",
+        "answer": "Pour montrer que tout dépend de la situation de chacun",
+        "distractors": [
+            "Pour prouver que les salariés sans enfant travaillent davantage",
+            "Pour raconter une dispute",
+            "Pour critiquer les parents"
+        ],
+        "explanation": "La même mesure aide l’un et complique la vie de l’autre.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "reading-100",
+        "document": "text-17",
+        "theme": "tone",
+        "sentence": "Quelle est l’attitude de la directrice ?",
+        "answer": "Prudente",
+        "distractors": [
+            "Triomphante",
+            "Découragée",
+            "Indifférente"
+        ],
+        "explanation": "Elle « se garde bien de crier au miracle » : elle évite de trop promettre.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "reading-101",
+        "document": "text-17",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « se garder de » faire une chose ?",
+        "answer": "Éviter de la faire",
+        "distractors": [
+            "La faire en secret",
+            "Continuer à la faire",
+            "Être obligé de la faire"
+        ],
+        "explanation": "« Se garder de » suivi de l’infinitif : s’abstenir, éviter par prudence. Tour soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0255"
+    },
+    {
+        "code": "reading-102",
+        "document": "text-17",
+        "theme": "structure",
+        "sentence": "Comment la dernière phrase est-elle liée au reste ?",
+        "answer": "L’auteur donne discrètement son avis",
+        "distractors": [
+            "Il cite un collègue",
+            "Il annonce un nouveau reportage",
+            "Il contredit la directrice"
+        ],
+        "explanation": "« C’est peut-être la seule bonne façon… » : après les témoignages, l’auteur prend position.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "reading-103",
+        "document": "text-18",
+        "theme": "main_idea",
+        "sentence": "Que reproche l’auteur à certains anglicismes ?",
+        "answer": "Ils servent à exclure ceux qui ne les comprennent pas",
+        "distractors": [
+            "Ils remplacent peu à peu des mots français bien plus anciens",
+            "Ils sont difficiles à écrire",
+            "Ils raccourcissent les réunions"
+        ],
+        "explanation": "« Ce qui me gêne n’est pas l’emprunt, c’est l’usage que l’on en fait. »",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "reading-104",
+        "document": "text-18",
+        "theme": "detail",
+        "sentence": "Pourquoi l’auteur cite-t-il « abricot » et « piano » ?",
+        "answer": "Pour rappeler que le français a toujours emprunté",
+        "distractors": [
+            "Pour montrer des erreurs",
+            "Pour se moquer des musiciens",
+            "Pour regretter que ces mots étrangers soient entrés dans la langue"
+        ],
+        "explanation": "Ces mots « ont voyagé avant nous » : l’emprunt est ancien et normal.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "reading-105",
+        "document": "text-18",
+        "theme": "implicit",
+        "sentence": "Que sous-entend « Les mots changent, la réunion reste longue » ?",
+        "answer": "Ce vocabulaire n’améliore rien",
+        "distractors": [
+            "Les réunions sont mieux organisées",
+            "L’anglais est une langue lente",
+            "Personne ne parle pendant la réunion"
+        ],
+        "explanation": "Le mot moderne donne une impression de nouveauté, mais la réalité est la même.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "reading-106",
+        "document": "text-18",
+        "theme": "tone",
+        "sentence": "Comment qualifier le début du texte ?",
+        "answer": "Moqueur",
+        "distractors": [
+            "Tragique",
+            "Neutre",
+            "Admiratif"
+        ],
+        "explanation": "L’auteur accumule les exemples, puis conclut par une chute ironique.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "reading-107",
+        "document": "text-18",
+        "theme": "vocabulary",
+        "sentence": "Dans « dire que l’on en est », que veut dire « en être » ?",
+        "answer": "Faire partie du groupe",
+        "distractors": [
+            "Être en avance",
+            "Être d’accord",
+            "Être fatigué"
+        ],
+        "explanation": "« En être », c’est appartenir à un groupe, participer. Ici : montrer qu’on est du bon côté.",
+        "source": "https://www.cnrtl.fr/definition/%C3%AAtre"
+    },
+    {
+        "code": "reading-108",
+        "document": "text-18",
+        "theme": "structure",
+        "sentence": "Quel est le rôle du deuxième paragraphe ?",
+        "answer": "Montrer que l’auteur n’est pas contre les emprunts",
+        "distractors": [
+            "Donner la conclusion",
+            "Raconter une réunion",
+            "Présenter la thèse adverse sans y répondre"
+        ],
+        "explanation": "C’est une concession : elle évite qu’on le prenne pour un défenseur de la « langue pure ».",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "reading-109",
+        "document": "text-19",
+        "theme": "main_idea",
+        "sentence": "Que montre ce portrait ?",
+        "answer": "Une vie à deux imparfaite, mais bénéfique",
+        "distractors": [
+            "Une solution idéale, que toutes les villes devraient imiter",
+            "Un conflit sans fin",
+            "Une vieille dame trop exigeante"
+        ],
+        "explanation": "Le texte refuse « le conte », mais montre ce que chacune y gagne.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "reading-110",
+        "document": "text-19",
+        "theme": "detail",
+        "sentence": "Qu’est-ce que Lina offre en échange de sa chambre ?",
+        "answer": "Un petit loyer et du temps",
+        "distractors": [
+            "Des cours de couture",
+            "Tous les repas",
+            "Des courses et du ménage"
+        ],
+        "explanation": "« Contre un loyer modeste et quelques soirées partagées ». C’est Marthe qui enseigne l’ourlet.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "reading-111",
+        "document": "text-19",
+        "theme": "implicit",
+        "sentence": "Pourquoi Marthe éteint-elle désormais la radio la nuit ?",
+        "answer": "Elle se sent moins seule",
+        "distractors": [
+            "Elle entend mal",
+            "Sa radio est cassée",
+            "Elle veut laisser Lina réviser ses examens au calme"
+        ],
+        "explanation": "« Elle dit que c’est pour l’électricité » : on comprend que la vraie raison est ailleurs.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "reading-112",
+        "document": "text-19",
+        "theme": "tone",
+        "sentence": "Quel est le ton de l’ensemble ?",
+        "answer": "Tendre et lucide",
+        "distractors": [
+            "Dramatique",
+            "Sévère",
+            "Publicitaire"
+        ],
+        "explanation": "L’auteur montre les disputes sans les cacher, avec beaucoup d’affection.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "reading-113",
+        "document": "text-19",
+        "theme": "vocabulary",
+        "sentence": "Dans « la réalité est plus rugueuse », que veut dire « rugueuse » ?",
+        "answer": "Moins douce, moins facile",
+        "distractors": [
+            "Plus ancienne",
+            "Plus belle",
+            "Moins chère"
+        ],
+        "explanation": "Une surface « rugueuse » est rude au toucher. Au sens figuré : difficile, sans douceur.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3195"
+    },
+    {
+        "code": "reading-114",
+        "document": "text-19",
+        "theme": "structure",
+        "sentence": "Quel est l’effet du contraste entre « le conte » et « la réalité » ?",
+        "answer": "Il évite une vision trop idéale",
+        "distractors": [
+            "Il annonce une fin triste",
+            "Il montre que Lina ment",
+            "Il rappelle une histoire célèbre"
+        ],
+        "explanation": "L’auteur prévient l’attente du lecteur, puis la corrige.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "reading-115",
+        "document": "text-20",
+        "theme": "main_idea",
+        "sentence": "Selon l’auteur, pourquoi photographie-t-on les tableaux ?",
+        "answer": "Parce qu’on ne sait pas comment les regarder",
+        "distractors": [
+            "Parce qu’on veut prouver à ses amis que l’on aime l’art",
+            "Parce que le musée l’exige",
+            "Parce qu’on les aime trop"
+        ],
+        "explanation": "« Nous ne savons que faire de nous-mêmes devant la beauté. »",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "reading-116",
+        "document": "text-20",
+        "theme": "detail",
+        "sentence": "Que faisait l’auteur à neuf ans au musée ?",
+        "answer": "Il faisait semblant de comprendre",
+        "distractors": [
+            "Il prenait des photos",
+            "Il dessinait les tableaux",
+            "Il guidait les autres"
+        ],
+        "explanation": "« Tout le monde semblait savoir quoi regarder. J’ai fait semblant. »",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "reading-117",
+        "document": "text-20",
+        "theme": "implicit",
+        "sentence": "Que propose l’auteur, sans le dire directement ?",
+        "answer": "Se sentir libre de voir peu, mais bien",
+        "distractors": [
+            "Interdire les téléphones",
+            "Fermer les musées aux enfants",
+            "Visiter plus vite"
+        ],
+        "explanation": "Il regrette qu’on ait « oublié de nous dire » qu’un seul tableau peut suffire.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "reading-118",
+        "document": "text-20",
+        "theme": "tone",
+        "sentence": "Quelle attitude l’auteur adopte-t-il envers les visiteurs ?",
+        "answer": "De la compréhension",
+        "distractors": [
+            "Du mépris",
+            "De la jalousie",
+            "De la crainte"
+        ],
+        "explanation": "« Il serait facile de ricaner. Je préfère me souvenir… » : il se reconnaît en eux.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "reading-119",
+        "document": "text-20",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « ricaner » ?",
+        "answer": "Rire avec mépris",
+        "distractors": [
+            "Pleurer en silence",
+            "Rire aux éclats",
+            "Parler tout bas"
+        ],
+        "explanation": "« Ricaner », c’est rire à moitié, pour se moquer.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2589"
+    },
+    {
+        "code": "reading-120",
+        "document": "text-20",
+        "theme": "structure",
+        "sentence": "Pourquoi l’auteur raconte-t-il un souvenir d’enfance ?",
+        "answer": "Pour expliquer le geste des visiteurs de l’intérieur",
+        "distractors": [
+            "Pour montrer que les musées étaient plus agréables autrefois",
+            "Pour changer de sujet",
+            "Pour critiquer ses parents"
+        ],
+        "explanation": "Le souvenir permet le « Peut-être… pour la même raison » du paragraphe suivant.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "reading-121",
+        "document": "text-21",
+        "theme": "main_idea",
+        "sentence": "Que demande l’auteur ?",
+        "answer": "Un débat collectif sur l’usage de l’eau",
+        "distractors": [
+            "Des amendes plus lourdes pour ceux qui arrosent la nuit",
+            "L’arrosage libre",
+            "La fin de l’agriculture"
+        ],
+        "explanation": "« Il faudra pourtant s’asseoir autour d’une table » pour décider qui a besoin de l’eau.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "reading-122",
+        "document": "text-21",
+        "theme": "detail",
+        "sentence": "Pourquoi le partage de l’eau est-il si difficile ?",
+        "answer": "Chaque usage peut se justifier",
+        "distractors": [
+            "Il n’y a pas de loi",
+            "Les voisins ne se parlent pas",
+            "L’eau coûte trop cher"
+        ],
+        "explanation": "Tous « ont de bonnes raisons. C’est précisément ce qui rend l’affaire difficile. »",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "reading-123",
+        "document": "text-21",
+        "theme": "implicit",
+        "sentence": "À quoi servent, au fond, les disputes entre voisins ?",
+        "answer": "À éviter la vraie question",
+        "distractors": [
+            "À faire respecter la loi",
+            "À économiser beaucoup d’eau",
+            "À créer des liens"
+        ],
+        "explanation": "« Nos petites guerres de clôture nous évitent une conversation plus rude. »",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "reading-124",
+        "document": "text-21",
+        "theme": "tone",
+        "sentence": "Que produit la dernière phrase, « On discute mal quand on a soif » ?",
+        "answer": "Un avertissement avec une pointe d’humour",
+        "distractors": [
+            "Une plainte personnelle",
+            "Une explication scientifique",
+            "Une invitation à boire"
+        ],
+        "explanation": "Elle est drôle, mais sérieuse : dans l’urgence, on décide mal.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "reading-125",
+        "document": "text-21",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « Loin de moi l’idée de » ?",
+        "answer": "Je ne veux surtout pas",
+        "distractors": [
+            "J’ai oublié de",
+            "Je suis trop loin pour",
+            "J’aimerais bien"
+        ],
+        "explanation": "Cette formule sert à écarter une intention qu’on pourrait nous prêter. Utile à l’examen.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1155"
+    },
+    {
+        "code": "reading-126",
+        "document": "text-21",
+        "theme": "structure",
+        "sentence": "Que fait l’auteur en nommant « l’agriculteur, l’usine, le golf, la baignoire, la rivière » ?",
+        "answer": "Il élargit le problème au-delà des voisins",
+        "distractors": [
+            "Il cite ceux qui ont déjà réduit leur consommation",
+            "Il dresse la liste des principaux responsables du gaspillage",
+            "Il donne la solution"
+        ],
+        "explanation": "On passe du gazon à toute la société : le vrai sujet apparaît.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "reading-127",
+        "document": "text-22",
+        "theme": "main_idea",
+        "sentence": "Quelle injustice l’auteur dénonce-t-il ?",
+        "answer": "L’origine sociale oriente les choix des élèves",
+        "distractors": [
+            "Les professeurs notent plus sévèrement les élèves des quartiers pauvres",
+            "Les filles sont moins bien notées",
+            "Les professeurs sont malhonnêtes"
+        ],
+        "explanation": "« Ce que l’adresse avait déjà écrit » : le lieu de vie pèse plus que les goûts.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "reading-128",
+        "document": "text-22",
+        "theme": "detail",
+        "sentence": "Qu’ont en commun Mehdi et Chloé ?",
+        "answer": "Leurs notes et leurs goûts",
+        "distractors": [
+            "Leur âge",
+            "Leur envie de devenir professeurs",
+            "Leurs parents et leur milieu"
+        ],
+        "explanation": "« Mêmes notes, mêmes goûts » : la seule différence est ailleurs, et c’est tout le problème.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "reading-129",
+        "document": "text-22",
+        "theme": "implicit",
+        "sentence": "Que sous-entend « On appelle cela un choix » ?",
+        "answer": "Ce n’est pas un vrai choix",
+        "distractors": [
+            "C’est un très bon choix",
+            "Le mot est mal traduit",
+            "Les élèves choisissent trop tôt"
+        ],
+        "explanation": "L’auteur prend ses distances avec le mot « choix ». La suite le confirme.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "reading-130",
+        "document": "text-22",
+        "theme": "tone",
+        "sentence": "Comment l’auteur parle-t-il des conseillers ?",
+        "answer": "Il ne les accuse pas de mauvaise volonté",
+        "distractors": [
+            "Il les insulte",
+            "Il les admire sans réserve",
+            "Il se moque de leurs erreurs"
+        ],
+        "explanation": "« Personne ne pensait à mal », « des conseils donnés de bonne foi ».",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "reading-131",
+        "document": "text-22",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « de bonne foi » ?",
+        "answer": "Avec une intention honnête",
+        "distractors": [
+            "Avec beaucoup de religion",
+            "Avec retard",
+            "Avec insistance"
+        ],
+        "explanation": "Agir « de bonne foi », c’est être sincère, même si l’on se trompe.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1113"
+    },
+    {
+        "code": "reading-132",
+        "document": "text-22",
+        "theme": "structure",
+        "sentence": "À quoi sert « Soyons clairs » dans le dernier paragraphe ?",
+        "answer": "À éviter une mauvaise interprétation",
+        "distractors": [
+            "À donner un conseil précis aux futurs élèves ingénieurs",
+            "À avouer une erreur",
+            "À raconter la suite"
+        ],
+        "explanation": "L’auteur précise qu’il ne méprise pas les métiers manuels, avant de reformuler sa question.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "reading-133",
+        "document": "text-23",
+        "theme": "main_idea",
+        "sentence": "Quelle idée l’auteur défend-il ?",
+        "answer": "Le coût de la présence du loup doit être partagé",
+        "distractors": [
+            "Il faut tuer tous les loups",
+            "Les bergers exagèrent",
+            "Les bergers doivent apprendre à vivre avec le loup sans se plaindre"
+        ],
+        "explanation": "« Commencer par payer le prix ensemble » : c’est sa proposition finale.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "reading-134",
+        "document": "text-23",
+        "theme": "detail",
+        "sentence": "Que pense le frère de l’auteur du loup ?",
+        "answer": "Il reconnaît sa place, malgré les dégâts",
+        "distractors": [
+            "Il le déteste depuis toujours",
+            "Il veut l’apprivoiser",
+            "Il n’en a jamais vu"
+        ],
+        "explanation": "Il est « le premier à dire que la montagne serait plus triste sans le loup ».",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "reading-135",
+        "document": "text-23",
+        "theme": "implicit",
+        "sentence": "Que veut dire « En ville, le loup est un poster » ?",
+        "answer": "On n’en connaît qu’une image agréable",
+        "distractors": [
+            "On en a peur, parce qu’on n’en a jamais vu de près",
+            "On y voit souvent des loups",
+            "On voudrait le chasser"
+        ],
+        "explanation": "En ville, on l’aime « de loin », sans en vivre les conséquences.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "reading-136",
+        "document": "text-23",
+        "theme": "tone",
+        "sentence": "Comment l’auteur se situe-t-il dans le débat ?",
+        "answer": "Il refuse de choisir un camp",
+        "distractors": [
+            "Il soutient les chasseurs",
+            "Il insulte les citadins",
+            "Il ne s’y intéresse pas"
+        ],
+        "explanation": "« Je me garderai de trancher. »",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "reading-137",
+        "document": "text-23",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « trancher » ?",
+        "answer": "Décider entre deux positions",
+        "distractors": [
+            "Couper du pain",
+            "Se fâcher",
+            "Se taire"
+        ],
+        "explanation": "« Trancher » une question, c’est prendre une décision nette. Verbe très utile à l’examen.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1835"
+    },
+    {
+        "code": "reading-138",
+        "document": "text-23",
+        "theme": "structure",
+        "sentence": "Quel procédé ouvre le texte ?",
+        "answer": "Une opposition entre la ville et la vallée",
+        "distractors": [
+            "Une question au lecteur",
+            "Une définition du loup, tirée d’un livre de sciences",
+            "Un dialogue"
+        ],
+        "explanation": "« En ville… » puis « Dans la vallée… » : deux regards sur le même animal.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "reading-139",
+        "document": "text-24",
+        "theme": "main_idea",
+        "sentence": "Quel argument l’auteur avance-t-il contre l’affichage ?",
+        "answer": "On ne peut pas y échapper dans la rue",
+        "distractors": [
+            "Il est trop laid",
+            "Il ne fait rien vendre",
+            "Il donne envie d’acheter des choses dont on n’a pas besoin"
+        ],
+        "explanation": "« Un journal, on peut le refermer. Une rue, non. »",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "reading-140",
+        "document": "text-24",
+        "theme": "detail",
+        "sentence": "Que reconnaît l’auteur au sujet de la publicité ?",
+        "answer": "Elle finance des services qui semblent gratuits",
+        "distractors": [
+            "Elle rend les rues plus vivantes et plus colorées qu’avant",
+            "Elle est toujours honnête",
+            "Elle a disparu partout"
+        ],
+        "explanation": "« La publicité paie, on le sait, une partie de ce qui nous semble gratuit. »",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "reading-141",
+        "document": "text-24",
+        "theme": "implicit",
+        "sentence": "De quel « coût actuel » l’auteur parle-t-il ?",
+        "answer": "Le temps et l’attention qu’elle nous prend",
+        "distractors": [
+            "Le prix des affiches",
+            "Les impôts de la ville",
+            "Le salaire des publicitaires"
+        ],
+        "explanation": "Il ne « figure sur aucune facture » : ce sont nos minutes d’attention.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "reading-142",
+        "document": "text-24",
+        "theme": "tone",
+        "sentence": "Que révèle la phrase « personne ne me demandait d’être plus mince… » ?",
+        "answer": "Un soulagement",
+        "distractors": [
+            "Une déception",
+            "Un ennui",
+            "Une inquiétude"
+        ],
+        "explanation": "Sans affiches, l’auteur ne se sent plus poussé à changer.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "reading-143",
+        "document": "text-24",
+        "theme": "vocabulary",
+        "sentence": "Dans « ceux qui le nient », que veut dire « nier » ?",
+        "answer": "Affirmer que ce n’est pas vrai",
+        "distractors": [
+            "Accepter",
+            "Ignorer par hasard",
+            "Regretter"
+        ],
+        "explanation": "« Nier » un fait, c’est dire qu’il n’est pas vrai. Le contraire : reconnaître, admettre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0435"
+    },
+    {
+        "code": "reading-144",
+        "document": "text-24",
+        "theme": "structure",
+        "sentence": "Comment l’auteur renforce-t-il sa conclusion ?",
+        "answer": "Par des phrases très courtes et opposées",
+        "distractors": [
+            "Par une explication détaillée du prix de la publicité",
+            "Par une citation",
+            "Par un retour au voyage"
+        ],
+        "explanation": "« Un journal, on peut le refermer. Une rue, non. » : la brièveté donne de la force.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "reading-145",
+        "document": "text-25",
+        "theme": "main_idea",
+        "sentence": "Quel est le double effet de ces comptages ?",
+        "answer": "Ils aident la recherche et changent les participants",
+        "distractors": [
+            "Ils permettent aux chercheurs de travailler moins et de gagner plus",
+            "Ils coûtent cher et ne servent à rien",
+            "Ils protègent les fours et les jardins"
+        ],
+        "explanation": "Les données servent à la science, et l’on fabrique « aussi des voisins attentifs ».",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "reading-146",
+        "document": "text-25",
+        "theme": "detail",
+        "sentence": "Comment la chercheuse répond-elle à la critique sur les erreurs ?",
+        "answer": "Le grand nombre de données les rend peu gênantes",
+        "distractors": [
+            "Les amateurs ne se trompent jamais",
+            "Elle recompte tout elle-même",
+            "Elle ne garde que ses propres chiffres"
+        ],
+        "explanation": "« Une erreur isolée se noie dans le nombre. »",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "reading-147",
+        "document": "text-25",
+        "theme": "implicit",
+        "sentence": "Que montre le « coin de haie » laissé par Sylvain ?",
+        "answer": "Il agit désormais pour les oiseaux",
+        "distractors": [
+            "Il espère que les oiseaux attireront de nouveaux clients",
+            "Il veut cacher sa boulangerie",
+            "Il obéit à la chercheuse"
+        ],
+        "explanation": "Compter les oiseaux lui a donné envie de les protéger.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "reading-148",
+        "document": "text-25",
+        "theme": "tone",
+        "sentence": "Quel regard le reportage porte-t-il sur Sylvain ?",
+        "answer": "Chaleureux",
+        "distractors": [
+            "Condescendant",
+            "Soupçonneux",
+            "Froid"
+        ],
+        "explanation": "Le récit de sa routine et de ses inquiétudes le rend attachant.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "reading-149",
+        "document": "text-25",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « faire la moue » ?",
+        "answer": "Montrer qu’on n’est pas convaincu",
+        "distractors": [
+            "Sourire largement",
+            "Faire la cuisine",
+            "Se mettre en colère"
+        ],
+        "explanation": "La « moue » est une grimace des lèvres qui montre le doute ou le mécontentement.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2976"
+    },
+    {
+        "code": "reading-150",
+        "document": "text-25",
+        "theme": "structure",
+        "sentence": "Quel est l’effet des deux dernières phrases ?",
+        "answer": "Elles opposent ce qu’on croyait à ce qui s’est passé",
+        "distractors": [
+            "Elles annoncent un échec",
+            "Elles résument la vie des oiseaux",
+            "Elles rappellent les erreurs que commettent souvent les amateurs"
+        ],
+        "explanation": "« On croyait… On fabriquait aussi… » : la seconde phrase complète et dépasse la première.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "reading-151",
+        "document": "text-26",
+        "theme": "main_idea",
+        "sentence": "Quelle est la thèse de l’auteur ?",
+        "answer": "Il faut donner le goût du sport plutôt qu’ajouter des heures",
+        "distractors": [
+            "Il faut supprimer le sport à l’école",
+            "Les jeunes doivent bouger moins",
+            "Il faut augmenter les heures de sport pour lutter contre la sédentarité"
+        ],
+        "explanation": "« Dix heures de honte ne valent pas une heure de plaisir. »",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "reading-152",
+        "document": "text-26",
+        "theme": "detail",
+        "sentence": "Quand l’auteur a-t-il découvert le plaisir de bouger ?",
+        "answer": "À trente ans, dans un club de marche",
+        "distractors": [
+            "À l’école, avec ses capitaines",
+            "Le jeudi, pendant ses maladies",
+            "Dans une équipe de ballon"
+        ],
+        "explanation": "C’est « en suivant une amie dans un club de marche ».",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "reading-153",
+        "document": "text-26",
+        "theme": "implicit",
+        "sentence": "Que faut-il comprendre par « J’ai appris à tomber malade le jeudi » ?",
+        "answer": "Il inventait des excuses pour éviter le sport",
+        "distractors": [
+            "Il avait une santé fragile",
+            "Il détestait le médecin",
+            "Il se blessait souvent à force de jouer avec trop d’énergie"
+        ],
+        "explanation": "Le jeudi était sans doute le jour du sport : il faisait semblant d’être malade.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "reading-154",
+        "document": "text-26",
+        "theme": "tone",
+        "sentence": "Comment l’auteur raconte-t-il son enfance ?",
+        "answer": "Avec humour, malgré la blessure",
+        "distractors": [
+            "Avec haine",
+            "Avec un grand orgueil",
+            "Avec une totale froideur"
+        ],
+        "explanation": "« Moi, au bout, qui étudiais mes lacets » : l’image est drôle et triste à la fois.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "reading-155",
+        "document": "text-26",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « à juste titre » ?",
+        "answer": "Avec raison",
+        "distractors": [
+            "Par erreur",
+            "Sans droit",
+            "En secret"
+        ],
+        "explanation": "« À juste titre » : à bon droit, avec raison. Très utile pour une concession.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1308"
+    },
+    {
+        "code": "reading-156",
+        "document": "text-26",
+        "theme": "structure",
+        "sentence": "Que veut montrer la phrase « Je n’y suis pas opposé. Mais… » ?",
+        "answer": "L’auteur nuance une solution qu’il juge insuffisante",
+        "distractors": [
+            "L’auteur reconnaît que son expérience n’a aucune valeur pour les autres",
+            "Il pose une question",
+            "Il cite un ministre"
+        ],
+        "explanation": "Il accepte plus d’heures, mais la vraie question est la façon d’enseigner.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "reading-157",
+        "document": "text-27",
+        "theme": "main_idea",
+        "sentence": "Que pense l’auteur de cette polémique ?",
+        "answer": "Elle a le mérite de réveiller l’intérêt pour l’histoire",
+        "distractors": [
+            "Elle est inutile et ridicule",
+            "Elle doit être interdite",
+            "Elle montre qu’il vaut mieux ne pas remuer le passé d’une ville"
+        ],
+        "explanation": "« Quel que soit le sort de celle-ci, la ville aura gagné quelque chose. »",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "reading-158",
+        "document": "text-27",
+        "theme": "detail",
+        "sentence": "Pourquoi l’homme de la statue est-il discuté ?",
+        "answer": "Il a fait du bien, mais sa fortune est douteuse",
+        "distractors": [
+            "Il n’a jamais existé",
+            "Il a détruit l’hôpital",
+            "Il a refusé que la ville construise un hôpital sur ses terres"
+        ],
+        "explanation": "Il « avait construit l’hôpital », mais « s’était aussi enrichi dans un commerce dont on ne parlait pas ».",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "reading-159",
+        "document": "text-27",
+        "theme": "implicit",
+        "sentence": "Que vise la phrase « Curieuse histoire, que l’on n’avait jamais pris la peine de lire » ?",
+        "answer": "Ceux qui défendent une histoire qu’ils ignoraient",
+        "distractors": [
+            "La lycéenne trop curieuse",
+            "Les auteurs de livres",
+            "Les touristes pressés"
+        ],
+        "explanation": "Ils crient qu’on « efface l’histoire », alors que personne ne s’y intéressait.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "reading-160",
+        "document": "text-27",
+        "theme": "tone",
+        "sentence": "Quel est le ton de « Les pigeons, à la rigueur » ?",
+        "answer": "Humoristique",
+        "distractors": [
+            "Solennel",
+            "Inquiet",
+            "Colérique"
+        ],
+        "explanation": "L’image comique montre combien la statue était oubliée.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "reading-161",
+        "document": "text-27",
+        "theme": "vocabulary",
+        "sentence": "Dans le texte, que veut dire « abattre » la statue ?",
+        "answer": "La faire tomber",
+        "distractors": [
+            "La nettoyer",
+            "La vendre",
+            "La déplacer avec soin"
+        ],
+        "explanation": "« Abattre », c’est faire tomber : un arbre, un mur, une statue.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0033"
+    },
+    {
+        "code": "reading-162",
+        "document": "text-27",
+        "theme": "structure",
+        "sentence": "À quoi sert la phrase « elle n’explique pas, elle honore » ?",
+        "answer": "À définir le vrai problème posé par une statue",
+        "distractors": [
+            "À rappeler que l’homme a aussi écrit plusieurs livres",
+            "À raconter la vie de l’homme",
+            "À féliciter la mairie"
+        ],
+        "explanation": "Cette définition explique pourquoi « elle fait débat » : garder une statue, c’est rendre hommage.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "reading-163",
+        "document": "text-28",
+        "theme": "main_idea",
+        "sentence": "Que veut montrer ce portrait ?",
+        "answer": "La passion ne suffit pas pour vivre de la terre",
+        "distractors": [
+            "Les citadins réussissent mieux que les paysans grâce à leurs études",
+            "Le village a eu raison",
+            "Les légumes rapportent beaucoup"
+        ],
+        "explanation": "« L’enthousiasme fait lever tôt. Pour tenir, il faut un prix. » : il faut pouvoir en vivre.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "reading-164",
+        "document": "text-28",
+        "theme": "detail",
+        "sentence": "Comment le village a-t-il d’abord réagi ?",
+        "answer": "Il a douté qu’elle réussisse",
+        "distractors": [
+            "Il l’a encouragée en lui achetant ses légumes",
+            "Il lui a vendu ses fermes",
+            "Il a ignoré son arrivée"
+        ],
+        "explanation": "« Ils ont pris les paris. On me donnait jusqu’à Noël. »",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "reading-165",
+        "document": "text-28",
+        "theme": "implicit",
+        "sentence": "Que sous-entend « on oublie de compter ceux qui en repartent » ?",
+        "answer": "Les échecs sont passés sous silence",
+        "distractors": [
+            "Les citadins comptent mal",
+            "Personne ne quitte la terre",
+            "Les villages se remplissent"
+        ],
+        "explanation": "On montre les réussites, jamais les abandons : l’image est donc trompeuse.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "reading-166",
+        "document": "text-28",
+        "theme": "tone",
+        "sentence": "Comment Jeanne parle-t-elle de sa vie ?",
+        "answer": "Avec réalisme et humour",
+        "distractors": [
+            "Avec amertume",
+            "Avec grandiloquence",
+            "Avec honte"
+        ],
+        "explanation": "« Elle ne raconte pas d’épopée. Elle parle de reins, de factures, de limaces. »",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "reading-167",
+        "document": "text-28",
+        "theme": "vocabulary",
+        "sentence": "Qu’est-ce qu’une « épopée » ?",
+        "answer": "Un récit héroïque",
+        "distractors": [
+            "Une longue maladie",
+            "Une bonne récolte",
+            "Une ancienne ferme"
+        ],
+        "explanation": "Une « épopée » est un long récit d’exploits. Jeanne refuse de se présenter en héroïne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2329"
+    },
+    {
+        "code": "reading-168",
+        "document": "text-28",
+        "theme": "structure",
+        "sentence": "Quel est le rôle du troisième paragraphe ?",
+        "answer": "Élargir du cas de Jeanne à une situation générale",
+        "distractors": [
+            "Raconter son enfance",
+            "Expliquer comment Jeanne a convaincu les habitants du village",
+            "Répondre au village"
+        ],
+        "explanation": "« Autour d’elle… » : on passe du portrait au manque de repreneurs.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "reading-169",
+        "document": "text-29",
+        "theme": "main_idea",
+        "sentence": "À quoi sert cette rencontre ?",
+        "answer": "À permettre un dialogue qui aide chacun à avancer",
+        "distractors": [
+            "À réduire la peine du condamné",
+            "À obtenir du condamné qu’il rembourse enfin sa victime",
+            "À retrouver le voleur"
+        ],
+        "explanation": "Elle ne remplace pas la peine, et n’impose pas le pardon : elle ouvre une parole.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "reading-170",
+        "document": "text-29",
+        "theme": "detail",
+        "sentence": "Qui est l’homme assis en face de la femme ?",
+        "answer": "L’auteur d’un autre cambriolage",
+        "distractors": [
+            "L’homme qui a cambriolé son appartement",
+            "Un policier",
+            "Un voisin"
+        ],
+        "explanation": "« Un homme condamné pour un cambriolage, pas le sien. Ils ne se connaissent pas. »",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "reading-171",
+        "document": "text-29",
+        "theme": "implicit",
+        "sentence": "Pourquoi la réponse « pour rien » soulage-t-elle la femme ?",
+        "answer": "Elle comprend qu’elle n’est pas responsable",
+        "distractors": [
+            "Elle apprend le nom du voleur",
+            "Elle retrouve ses affaires",
+            "Elle voit que l’homme ment"
+        ],
+        "explanation": "« Depuis deux ans, elle se cherchait une faute » : elle se croyait coupable.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "reading-172",
+        "document": "text-29",
+        "theme": "tone",
+        "sentence": "Quel effet produit la dernière phrase ?",
+        "answer": "Une émotion discrète",
+        "distractors": [
+            "Un effet comique",
+            "Une colère soudaine",
+            "Un doute sur l’enquête"
+        ],
+        "explanation": "Sa question toute simple montre qu’il pense enfin à la personne en face.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "reading-173",
+        "document": "text-29",
+        "theme": "vocabulary",
+        "sentence": "Que veut dire « personne n’est tenu de pardonner » ?",
+        "answer": "Personne n’y est obligé",
+        "distractors": [
+            "Personne n’en est capable",
+            "Personne n’en a le droit",
+            "Personne ne le regrette"
+        ],
+        "explanation": "« Être tenu de » suivi de l’infinitif : être obligé de. Tour soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0726"
+    },
+    {
+        "code": "reading-174",
+        "document": "text-29",
+        "theme": "structure",
+        "sentence": "Pourquoi le texte commence-t-il par une liste d’objets ?",
+        "answer": "Pour installer la scène avec sobriété",
+        "distractors": [
+            "Pour décrire le butin",
+            "Pour donner une consigne",
+            "Pour résumer le procès"
+        ],
+        "explanation": "La table, l’eau, les mouchoirs : quelques objets suffisent à faire sentir l’émotion.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "reading-175",
+        "document": "text-30",
+        "theme": "main_idea",
+        "sentence": "Sur quoi l’auteur veut-il attirer l’attention ?",
+        "answer": "La sobriété ne pèse pas également sur tous",
+        "distractors": [
+            "Il fait trop chaud chez les riches",
+            "Les ménages modestes devraient faire davantage d’efforts pour économiser",
+            "Son oncle est de mauvaise foi"
+        ],
+        "explanation": "« Le même chiffre peut être une vertu ou une privation. »",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "reading-176",
+        "document": "text-30",
+        "theme": "detail",
+        "sentence": "Dans quelle situation se trouve la voisine ?",
+        "answer": "Elle a froid faute de moyens",
+        "distractors": [
+            "Elle chauffe trop",
+            "Elle donne des conseils",
+            "Elle a choisi de vivre simplement"
+        ],
+        "explanation": "Elle « vit à seize degrés sans l’avoir choisi ».",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "reading-177",
+        "document": "text-30",
+        "theme": "implicit",
+        "sentence": "Que comprenaient les invités de l’oncle, autrefois ?",
+        "answer": "Qu’il avait de l’argent",
+        "distractors": [
+            "Qu’il était malade",
+            "Qu’il fallait partir",
+            "Qu’il manquait de vêtements"
+        ],
+        "explanation": "Être en chemise en janvier montrait qu’il pouvait payer beaucoup de chauffage.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "reading-178",
+        "document": "text-30",
+        "theme": "tone",
+        "sentence": "Quel est le ton de « La sobriété est devenue une élégance. Tant mieux pour elle » ?",
+        "answer": "Ironique",
+        "distractors": [
+            "Admiratif",
+            "Désespéré",
+            "Scientifique"
+        ],
+        "explanation": "L’auteur se moque d’une mode, avant de rappeler ceux qui la subissent.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "reading-179",
+        "document": "text-30",
+        "theme": "vocabulary",
+        "sentence": "Dans « nul n’en doute », que veut dire « nul » ?",
+        "answer": "Personne",
+        "distractors": [
+            "Chacun",
+            "Quelqu’un",
+            "Un incapable"
+        ],
+        "explanation": "« Nul… ne » est un pronom soutenu : personne ne.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0806"
+    },
+    {
+        "code": "reading-180",
+        "document": "text-30",
+        "theme": "structure",
+        "sentence": "Quel est le rôle de « Seulement » dans « Seulement, on ne demande pas… » ?",
+        "answer": "Introduire une réserve, comme « mais »",
+        "distractors": [
+            "Insister sur l’effort demandé à tout le monde",
+            "Donner une date",
+            "Exprimer une cause"
+        ],
+        "explanation": "En tête de phrase, « seulement » a le sens de « mais, toutefois ».",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    }
+]

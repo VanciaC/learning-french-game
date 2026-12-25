@@ -35,6 +35,10 @@ class Exercise
     #[ORM\Column(length: 255)]
     private string $source;
 
+    /** Le texte à lire avant de répondre, s'il y en a un. */
+    #[ORM\ManyToOne]
+    private ?Document $document = null;
+
     public function __construct(
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(nullable: false)]
@@ -54,6 +58,7 @@ class Exercise
         $this->distractors = $content->distractors;
         $this->explanation = $content->explanation;
         $this->source = $content->source;
+        $this->document = $content->document;
     }
 
     /**
@@ -107,5 +112,10 @@ class Exercise
     public function getSource(): string
     {
         return $this->source;
+    }
+
+    public function getDocument(): ?Document
+    {
+        return $this->document;
     }
 }

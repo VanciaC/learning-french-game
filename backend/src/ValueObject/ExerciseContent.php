@@ -2,6 +2,8 @@
 
 namespace App\ValueObject;
 
+use App\Entity\Document;
+
 final readonly class ExerciseContent
 {
     /**
@@ -14,6 +16,7 @@ final readonly class ExerciseContent
         public array $distractors,
         public string $explanation,
         public string $source,
+        public ?Document $document = null,
     ) {
     }
 }
