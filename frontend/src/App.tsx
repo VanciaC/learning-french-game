@@ -4,11 +4,13 @@ import Topbar from './components/Topbar/Topbar'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import VillagePage from './pages/VillagePage/VillagePage'
+import LessonsPage from './pages/LessonsPage/LessonsPage'
 import ShopPage from './pages/ShopPage/ShopPage'
 import WorkshopPage from './pages/WorkshopPage/WorkshopPage'
 import SewingGamePage from './pages/SewingGamePage'
 import { GAMES } from './exercises/games'
 import ExercisePage from './pages/ExercisePage/ExercisePage'
+import { LESSONS_PATH } from './lessons/lessons'
 import { getPlace } from './village/places'
 
 function App() {
@@ -22,6 +24,7 @@ function App() {
             <Route path="/mercerie" element={<ShopPage />} />
             <Route path="/atelier" element={<WorkshopPage />} />
             <Route path="/atelier/creations/:id" element={<SewingGamePage />} />
+            <Route path={LESSONS_PATH} element={<LessonsPage />} />
             {GAMES.map((game) => (
               <Route
                 key={game.placeId}

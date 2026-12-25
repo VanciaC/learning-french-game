@@ -1,4 +1,5 @@
 import seraphine from '../assets/hosts/seraphine.png'
+import SpeakAloud from '../components/SpeakAloud/SpeakAloud'
 import StageScene from '../components/StageScene/StageScene'
 import type { ExerciseGame } from './ExerciseGame'
 
@@ -11,6 +12,7 @@ export const STAGE: ExerciseGame = {
   rules: [
     'Tout ce qu’il faut pour l’exposé du DALF et le débat avec le jury : ouvrir, relier ses idées, nuancer, répondre poliment, éviter les fautes qui s’entendent.',
     'Tu trouves aussi des phrases entre amis, à comprendre ou à redire comme devant un jury.',
+    'Une fois la réponse donnée, un micro s’allume : redis-la à voix haute et réécoute-toi. Rien n’est noté ni envoyé.',
     'Chaque réponse s’adresse à une personne du public. Bonne réponse, elle applaudit. Erreur, elle s’endort, et tu lis pourquoi.',
   ],
   night: {
@@ -24,5 +26,6 @@ export const STAGE: ExerciseGame = {
     hard: 'Ça ronfle un peu dans la salle… Relis les corrections, et on remonte sur scène ensemble.',
   },
   isSpoken: false,
+  Practice: SpeakAloud,
   Scene: StageScene,
 }

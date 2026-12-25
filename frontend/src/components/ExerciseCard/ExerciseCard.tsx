@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import { getPlace } from '../../village/places'
@@ -19,6 +20,8 @@ type ExerciseCardProps = {
   /** La correction n'a pas reconnu une idée pourtant écrite. */
   onClaim: () => void
   onNext: () => void
+  /** Ce que le lieu propose après la correction. */
+  practice?: ReactNode
 }
 
 function getVerdict({ correct, ideas, solution }: SeriesExercise): string {
@@ -27,7 +30,7 @@ function getVerdict({ correct, ideas, solution }: SeriesExercise): string {
   return ideas ? 'Il manque quelque chose' : `C’était « ${solution} »`
 }
 
-function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onClaim, onNext }: ExerciseCardProps) {
+function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onClaim, onNext, practice }: ExerciseCardProps) {
   const { ideasNeeded, ideas } = exercise
   const isAnswered = exercise.answer !== null
   const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
@@ -71,6 +74,7 @@ function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, o
               </>
             )}
             <Explanation exercise={exercise} />
+            {practice}
             <button type="button" className="main-button" onClick={onNext}>
               {position === total ? 'Voir le résultat' : 'Question suivante'}
             </button>

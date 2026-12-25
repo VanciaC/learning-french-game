@@ -1,0 +1,63 @@
+.speak-aloud {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 3px var(--paper-edge);
+}
+
+.speak-aloud h4 {
+  margin: 0;
+  color: var(--brick);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.speak-aloud small {
+  color: var(--teal-dark);
+  font-size: 18px;
+}
+
+.speak-aloud audio {
+  width: 100%;
+}
+
+.speak-button {
+  justify-self: start;
+  padding: 6px 16px 9px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  box-shadow: inset 0 -4px 0 var(--teal-dark);
+  color: var(--cream);
+}
+
+.speak-button::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  background: #e5533d;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.speak-recording {
+  background: var(--brick);
+  box-shadow: inset 0 -4px 0 var(--brick-dark);
+}
+
+.speak-recording::before {
+  background: var(--cream);
+  animation: speak-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes speak-blink {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speak-recording::before {
+    animation: none;
+  }
+}

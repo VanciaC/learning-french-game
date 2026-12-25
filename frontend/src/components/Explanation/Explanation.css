@@ -26,3 +26,30 @@
 .explanation a:hover {
   text-decoration-thickness: 3px;
 }
+
+/* Le sens des autres réponses : on apprend quatre mots au lieu d'un. */
+.explanation-others {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 3px dashed;
+  font-size: 20px;
+}
+
+.explanation-others dt,
+.explanation-others dd {
+  display: inline;
+  margin: 0;
+}
+
+.explanation-others dt {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.explanation-others dt::after {
+  content: '\a0: ';
+  display: inline-block;
+  white-space: pre;
+}

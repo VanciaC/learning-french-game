@@ -2338,5 +2338,1760 @@
         ],
         "explanation": "Ce proverbe dit qu’il ne faut pas se fier aux apparences. Courant.",
         "source": "https://www.dictionnaire-academie.fr/article/A9H0017"
+    },
+    {
+        "code": "expression-181",
+        "theme": "culture",
+        "sentence": "Les mathématiques, c’est *son talon d’Achille*.",
+        "answer": "son point faible",
+        "distractors": [
+            "son meilleur atout",
+            "sa grande passion",
+            "son dernier recours"
+        ],
+        "explanation": "Achille, héros grec, ne pouvait être blessé qu’au talon. L’expression parle donc d’une faiblesse chez quelqu’un de fort, pas d’un atout. Courant et soigné.",
+        "source": "https://www.cnrtl.fr/definition/talon"
+    },
+    {
+        "code": "expression-182",
+        "theme": "culture",
+        "sentence": "Autoriser une seule exception, c’est *ouvrir la boîte de Pandore*.",
+        "answer": "provoquer une série de malheurs",
+        "distractors": [
+            "faire une très belle surprise à tous",
+            "révéler un secret de famille",
+            "trouver enfin la solution"
+        ],
+        "explanation": "Dans la mythologie, Pandore ouvre une boîte d’où sortent tous les maux. Il ne s’agit donc jamais d’une bonne surprise. Soigné, très utile dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/bo%C3%AEte"
+    },
+    {
+        "code": "expression-183",
+        "theme": "culture",
+        "sentence": "La taxe est devenue *la pomme de discorde* entre les deux villes.",
+        "answer": "le sujet de la dispute",
+        "distractors": [
+            "le signe de l’accord",
+            "le projet commun",
+            "la preuve d’amitié"
+        ],
+        "explanation": "Une pomme d’or lancée entre trois déesses les a brouillées, et la guerre de Troie a suivi. « Discorde » veut dire désaccord. Soigné, courant dans la presse.",
+        "source": "https://www.cnrtl.fr/definition/pomme"
+    },
+    {
+        "code": "expression-184",
+        "theme": "culture",
+        "sentence": "Rembourser cette dette, c’est *le tonneau des Danaïdes*.",
+        "answer": "une tâche sans fin",
+        "distractors": [
+            "une fête bien arrosée",
+            "une affaire rentable",
+            "un travail d’équipe"
+        ],
+        "explanation": "Aux Enfers, les Danaïdes remplissent un tonneau percé. On verse toujours, et rien ne reste. Soutenu, à l’écrit surtout.",
+        "source": "https://www.cnrtl.fr/definition/dana%C3%AFde"
+    },
+    {
+        "code": "expression-185",
+        "theme": "culture",
+        "sentence": "En signant cette lettre, le ministre *a franchi le Rubicon*.",
+        "answer": "prendre une décision sans retour",
+        "distractors": [
+            "partir vivre à l’étranger",
+            "traverser une rivière à la nage",
+            "demander pardon à tous"
+        ],
+        "explanation": "En passant cette rivière avec son armée, César déclarait la guerre à Rome : plus moyen de reculer. Soigné, fréquent dans la presse.",
+        "source": "https://www.cnrtl.fr/definition/rubicon"
+    },
+    {
+        "code": "expression-186",
+        "theme": "culture",
+        "sentence": "Cette question est *le fil d’Ariane* de tout le roman.",
+        "answer": "ce qui guide du début à la fin",
+        "distractors": [
+            "la partie la plus ennuyeuse à relire",
+            "le secret le mieux gardé",
+            "la dernière page"
+        ],
+        "explanation": "Ariane a donné un fil à Thésée pour qu’il retrouve la sortie du labyrinthe. On suit une idée comme on suit ce fil. Soigné, et bien trouvé pour une couturière !",
+        "source": "https://www.cnrtl.fr/definition/fil"
+    },
+    {
+        "code": "expression-187",
+        "theme": "culture",
+        "sentence": "Refaire ce dossier chaque semaine, c’est *la toile de Pénélope*.",
+        "answer": "un ouvrage toujours recommencé",
+        "distractors": [
+            "un métier réservé aux reines",
+            "un travail payé à la pièce",
+            "un chef-d’œuvre de patience"
+        ],
+        "explanation": "En attendant Ulysse, Pénélope défaisait la nuit la toile tissée le jour. Le travail ne finit donc jamais. Soutenu.",
+        "source": "https://www.cnrtl.fr/definition/toile"
+    },
+    {
+        "code": "expression-188",
+        "theme": "culture",
+        "sentence": "Depuis qu’il a vendu son entreprise, il est *riche comme Crésus*.",
+        "answer": "extrêmement riche",
+        "distractors": [
+            "riche, mais avare",
+            "riche en apparence",
+            "riche depuis peu"
+        ],
+        "explanation": "Crésus était un roi connu pour son or. L’expression mesure la fortune, elle ne dit rien du caractère. Courant.",
+        "source": "https://www.cnrtl.fr/definition/cr%C3%A9sus"
+    },
+    {
+        "code": "expression-189",
+        "theme": "culture",
+        "sentence": "Ce chercheur vit *dans sa tour d’ivoire*.",
+        "answer": "loin des réalités",
+        "distractors": [
+            "dans un quartier chic",
+            "au milieu de ses élèves",
+            "dans un vieux château"
+        ],
+        "explanation": "On s’enferme dans sa pensée ou dans son art, sans voir le monde. C’est un reproche. Soigné, utile pour critiquer des experts trop éloignés du terrain.",
+        "source": "https://www.cnrtl.fr/definition/ivoire"
+    },
+    {
+        "code": "expression-190",
+        "theme": "culture",
+        "sentence": "À cette réunion, chacun parlait sa langue, c’était *une vraie tour de Babel*.",
+        "answer": "un lieu où l’on ne se comprend pas",
+        "distractors": [
+            "un immeuble trop haut",
+            "un endroit très silencieux",
+            "une école de traduction"
+        ],
+        "explanation": "Dans la Bible, Dieu mélange les langues de ceux qui bâtissent la tour. L’image parle de confusion, pas de hauteur. Courant.",
+        "source": "https://www.cnrtl.fr/definition/babel"
+    },
+    {
+        "code": "expression-191",
+        "theme": "culture",
+        "sentence": "Après sa défaite, elle a connu *une longue traversée du désert*.",
+        "answer": "une période où tout le monde l’oublie",
+        "distractors": [
+            "un voyage plein d’aventures",
+            "une maladie très grave",
+            "des vacances bien méritées"
+        ],
+        "explanation": "On le dit d’une personnalité qui n’a plus de rôle avant, parfois, de revenir. Courant dans la presse politique.",
+        "source": "https://www.cnrtl.fr/definition/d%C3%A9sert"
+    },
+    {
+        "code": "expression-192",
+        "theme": "culture",
+        "sentence": "Le directeur *s’en lave les mains*.",
+        "answer": "refuser d’en être responsable",
+        "distractors": [
+            "avouer sa faute",
+            "s’en occuper avec beaucoup de soin",
+            "être très propre"
+        ],
+        "explanation": "Dans l’Évangile, Ponce Pilate se lave les mains avant une condamnation qu’il laisse faire. Celui qui le dit ne s’occupe donc de rien. Courant.",
+        "source": "https://www.cnrtl.fr/definition/main"
+    },
+    {
+        "code": "expression-193",
+        "theme": "culture",
+        "sentence": "Pour entrer dans ce club, il faut *montrer patte blanche*.",
+        "answer": "prouver qu’on a le droit d’entrer",
+        "distractors": [
+            "avoir les mains propres",
+            "payer très cher",
+            "porter des vêtements blancs et propres"
+        ],
+        "explanation": "Dans une fable, le chevreau demande au loup de montrer une patte blanche avant d’ouvrir. Il s’agit d’une preuve, pas de propreté. Courant.",
+        "source": "https://www.cnrtl.fr/definition/patte"
+    },
+    {
+        "code": "expression-194",
+        "theme": "culture",
+        "sentence": "Dans ce contrat, la banque s’est réservé *la part du lion*.",
+        "answer": "la plus grosse part",
+        "distractors": [
+            "la part la plus risquée",
+            "la part la plus juste",
+            "la part des employés"
+        ],
+        "explanation": "Dans la fable, le lion partage la chasse… et garde tout. Ce partage-là n’a rien de juste. Courant, utile en économie.",
+        "source": "https://www.cnrtl.fr/definition/lion"
+    },
+    {
+        "code": "expression-195",
+        "theme": "culture",
+        "sentence": "Trop taxer les touristes, c’est *tuer la poule aux œufs d’or*.",
+        "answer": "détruire ce qui rapporte",
+        "distractors": [
+            "faire une bonne affaire",
+            "protéger la nature",
+            "partager les bénéfices"
+        ],
+        "explanation": "Dans la fable de La Fontaine, un avare ouvre sa poule pour y trouver un trésor, et perd tout. Courant, excellent argument dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/poule"
+    },
+    {
+        "code": "expression-196",
+        "theme": "culture",
+        "sentence": "Il a pris tous les risques, et c’est son associé qu’on a payé : il *a tiré les marrons du feu*.",
+        "answer": "prendre des risques au profit d’un autre",
+        "distractors": [
+            "gagner beaucoup d’argent en peu de temps",
+            "faire la cuisine pour ses associés",
+            "arriver trop tard"
+        ],
+        "explanation": "Dans la fable de La Fontaine, le chat se brûle pour sortir les marrons, et le singe les mange. Attention, beaucoup de gens l’emploient à l’envers, pour celui qui profite. Courant.",
+        "source": "https://www.cnrtl.fr/definition/marron"
+    },
+    {
+        "code": "expression-197",
+        "theme": "culture",
+        "sentence": "Tout cela est intéressant, mais *revenons à nos moutons*.",
+        "answer": "reprenons notre sujet",
+        "distractors": [
+            "rentrons à la maison",
+            "parlons d’agriculture",
+            "comptons nos économies"
+        ],
+        "explanation": "La phrase vient d’une farce du Moyen Âge, où un juge perd le fil d’un procès sur des moutons. Courant et souriant, même à l’oral d’un examen.",
+        "source": "https://www.cnrtl.fr/definition/mouton"
+    },
+    {
+        "code": "expression-198",
+        "theme": "culture",
+        "sentence": "Ils ont tous acheté ce téléphone, de vrais *moutons de Panurge*.",
+        "answer": "des gens qui imitent sans réfléchir",
+        "distractors": [
+            "des gens très généreux",
+            "des clients difficiles qui se plaignent",
+            "des personnes très timides"
+        ],
+        "explanation": "Chez Rabelais, un mouton saute à la mer et tout le troupeau le suit. On critique donc l’imitation. Courant et soigné.",
+        "source": "https://www.cnrtl.fr/definition/mouton"
+    },
+    {
+        "code": "expression-199",
+        "theme": "culture",
+        "sentence": "La presse et les réseaux *ont croisé le fer* pendant des semaines.",
+        "answer": "s’affronter",
+        "distractors": [
+            "s’unir",
+            "s’ignorer",
+            "se copier"
+        ],
+        "explanation": "Croiser le fer, c’est croiser les épées. Il s’agit d’un combat, au sens propre ou en paroles. Soigné, fréquent dans la presse.",
+        "source": "https://www.cnrtl.fr/definition/fer"
+    },
+    {
+        "code": "expression-200",
+        "theme": "culture",
+        "sentence": "Il dépense tout et se dit : *après moi le déluge* !",
+        "answer": "peu importe ce qui arrivera ensuite",
+        "distractors": [
+            "il va bientôt pleuvoir",
+            "il faut penser à l’avenir des enfants",
+            "je reviendrai plus tard"
+        ],
+        "explanation": "On prête ce mot à l’entourage de Louis XV. Il montre un égoïsme complet, le contraire de la prévoyance. Courant, utile pour parler de l’écologie.",
+        "source": "https://www.cnrtl.fr/definition/d%C3%A9luge"
+    },
+    {
+        "code": "expression-201",
+        "theme": "culture",
+        "sentence": "On parle de ce nouveau pont depuis dix ans, *c’est l’Arlésienne*.",
+        "answer": "on l’attend et il ne vient jamais",
+        "distractors": [
+            "il est magnifique",
+            "il est trop cher pour notre commune",
+            "il est dans le sud"
+        ],
+        "explanation": "Dans la pièce de Daudet, on parle sans cesse de l’Arlésienne, mais elle n’apparaît pas sur scène. Rien à voir avec la région du pont. Soigné.",
+        "source": "https://www.cnrtl.fr/definition/arl%C3%A9sienne"
+    },
+    {
+        "code": "expression-202",
+        "theme": "culture",
+        "sentence": "Il refusait le vélo, puis il *a trouvé son chemin de Damas*.",
+        "answer": "changer brusquement d’opinion",
+        "distractors": [
+            "se perdre en route et faire demi-tour",
+            "acheter une carte",
+            "partir en pèlerinage"
+        ],
+        "explanation": "Sur la route de Damas, saint Paul s’est converti d’un seul coup. On le dit d’une conversion, pas d’un trajet. Soutenu.",
+        "source": "https://www.cnrtl.fr/definition/chemin"
+    },
+    {
+        "code": "expression-203",
+        "theme": "culture",
+        "sentence": "Dans cette affaire, le stagiaire a servi de *bouc émissaire*.",
+        "answer": "personne qu’on accuse à la place des autres",
+        "distractors": [
+            "messager envoyé d’un service à un autre bureau",
+            "modèle à suivre",
+            "témoin principal"
+        ],
+        "explanation": "Dans la Bible, un bouc chargé des fautes de tous est chassé dans le désert. « Émissaire » ne veut pas dire ici « messager ». Courant, très utile à l’écrit.",
+        "source": "https://www.cnrtl.fr/definition/bouc"
+    },
+    {
+        "code": "expression-204",
+        "theme": "feelings",
+        "sentence": "Avant l’examen, elle *avait une boule dans la gorge*.",
+        "answer": "être très angoissée",
+        "distractors": [
+            "avoir avalé de travers",
+            "avoir pris froid",
+            "avoir envie de rire"
+        ],
+        "explanation": "Courant. L’angoisse serre la gorge, comme si quelque chose y restait coincé. Elle n’est pas malade.",
+        "source": "https://www.cnrtl.fr/definition/boule"
+    },
+    {
+        "code": "expression-205",
+        "theme": "feelings",
+        "sentence": "Depuis la rentrée, il *a le moral à zéro*.",
+        "answer": "être déprimé",
+        "distractors": [
+            "être de bonne humeur",
+            "être très sérieux",
+            "avoir eu une mauvaise note"
+        ],
+        "explanation": "Familier. Le « moral » est l’état d’esprit. À zéro, il n’y a plus de courage du tout. Le contraire : « avoir bon moral ».",
+        "source": "https://www.cnrtl.fr/definition/moral"
+    },
+    {
+        "code": "expression-206",
+        "theme": "feelings",
+        "sentence": "Il a démissionné *la mort dans l’âme*.",
+        "answer": "à regret",
+        "distractors": [
+            "avec joie",
+            "par surprise",
+            "sans explication"
+        ],
+        "explanation": "Courant et soigné. On fait la chose parce qu’il le faut, mais on en souffre. Personne n’est mort.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A2me"
+    },
+    {
+        "code": "expression-207",
+        "theme": "feelings",
+        "sentence": "Ce matin, elle *est de mauvais poil*.",
+        "answer": "être de mauvaise humeur",
+        "distractors": [
+            "être mal coiffée le matin",
+            "être malade",
+            "être pressée"
+        ],
+        "explanation": "Familier. Le poil n’a rien à voir avec la coiffure : on parle de l’humeur. Le contraire est « de bon poil ».",
+        "source": "https://www.cnrtl.fr/definition/poil"
+    },
+    {
+        "code": "expression-208",
+        "theme": "feelings",
+        "sentence": "Ce film m’*a donné la chair de poule*.",
+        "answer": "me faire frissonner",
+        "distractors": [
+            "me donner envie de manger",
+            "m’endormir",
+            "me faire rire"
+        ],
+        "explanation": "Courant. De peur, de froid ou d’émotion, la peau ressemble à celle d’une poule plumée.",
+        "source": "https://www.cnrtl.fr/definition/chair"
+    },
+    {
+        "code": "expression-209",
+        "theme": "feelings",
+        "sentence": "Le paysage *m’a coupé le souffle*.",
+        "answer": "m’étonner par sa beauté",
+        "distractors": [
+            "me fatiguer après la montée",
+            "me rendre malade",
+            "me décevoir"
+        ],
+        "explanation": "Courant, et possible à l’écrit. On est si surpris qu’on oublie de respirer. Personne n’est essoufflé.",
+        "source": "https://www.cnrtl.fr/definition/souffle"
+    },
+    {
+        "code": "expression-210",
+        "theme": "feelings",
+        "sentence": "À cette nouvelle, il *ne se sentait plus de joie*.",
+        "answer": "être fou de bonheur",
+        "distractors": [
+            "avoir perdu le moral",
+            "être endormi",
+            "avoir honte de lui"
+        ],
+        "explanation": "Soigné. La phrase vient de La Fontaine : le corbeau, flatté, en ouvre son bec. « Ne plus se sentir » veut dire ici perdre la tête.",
+        "source": "https://www.cnrtl.fr/definition/joie"
+    },
+    {
+        "code": "expression-211",
+        "theme": "feelings",
+        "sentence": "Avec tout ce bruit, elle *est à cran*.",
+        "answer": "être très énervée",
+        "distractors": [
+            "être très courageuse",
+            "être en retard",
+            "être à la mode"
+        ],
+        "explanation": "Familier. « À cran » veut dire prêt à exploser. Mais « avoir du cran », c’est être courageux : ne pas confondre.",
+        "source": "https://www.cnrtl.fr/definition/cran"
+    },
+    {
+        "code": "expression-212",
+        "theme": "feelings",
+        "sentence": "Malgré l’incendie, la gardienne *a gardé son sang-froid*.",
+        "answer": "rester calme",
+        "distractors": [
+            "avoir très froid",
+            "se mettre en colère",
+            "prendre la fuite"
+        ],
+        "explanation": "Courant, et tout à fait possible à l’écrit. Le « sang-froid » est la maîtrise de soi, pas la température.",
+        "source": "https://www.cnrtl.fr/definition/sang-froid"
+    },
+    {
+        "code": "expression-213",
+        "theme": "feelings",
+        "sentence": "Au premier rendez-vous, il *suait à grosses gouttes*.",
+        "answer": "transpirer beaucoup",
+        "distractors": [
+            "pleurer longtemps",
+            "boire trop vite",
+            "saigner du nez"
+        ],
+        "explanation": "Courant. « Suer » veut dire transpirer, par chaleur ou par peur.",
+        "source": "https://www.cnrtl.fr/definition/goutte"
+    },
+    {
+        "code": "expression-214",
+        "theme": "feelings",
+        "sentence": "En lisant sa lettre, j’avais *la gorge nouée*.",
+        "answer": "envie de pleurer",
+        "distractors": [
+            "un gros rhume",
+            "une écharpe trop serrée",
+            "très soif"
+        ],
+        "explanation": "Courant et soigné. L’émotion empêche de parler. Il n’est pas question de maladie.",
+        "source": "https://www.cnrtl.fr/definition/gorge"
+    },
+    {
+        "code": "expression-215",
+        "theme": "feelings",
+        "sentence": "Au milieu du discours, on a eu *un fou rire*.",
+        "answer": "un rire qu’on n’arrête pas",
+        "distractors": [
+            "un rire méchant et moqueur",
+            "une dispute",
+            "un moment de folie"
+        ],
+        "explanation": "Courant et neutre. Le rire est « fou » parce qu’on ne le contrôle plus.",
+        "source": "https://www.cnrtl.fr/definition/fou"
+    },
+    {
+        "code": "expression-216",
+        "theme": "feelings",
+        "sentence": "Depuis qu’il l’a rencontrée, il est *au septième ciel*.",
+        "answer": "au comble du bonheur",
+        "distractors": [
+            "en voyage",
+            "au dernier étage",
+            "à l’hôpital"
+        ],
+        "explanation": "Courant. Autrefois, on imaginait sept ciels, le plus haut étant le plus parfait.",
+        "source": "https://www.cnrtl.fr/definition/ciel"
+    },
+    {
+        "code": "expression-217",
+        "theme": "character",
+        "sentence": "Méfie-toi de ce qu’il dit, il est *pince-sans-rire*.",
+        "answer": "drôle en gardant l’air sérieux",
+        "distractors": [
+            "incapable de dire une plaisanterie",
+            "toujours de bonne humeur",
+            "très avare"
+        ],
+        "explanation": "Courant. Il fait bel et bien de l’humour, mais son visage ne le montre pas.",
+        "source": "https://www.cnrtl.fr/definition/pince"
+    },
+    {
+        "code": "expression-218",
+        "theme": "character",
+        "sentence": "Il n’offre jamais rien, il *est près de ses sous*.",
+        "answer": "être avare",
+        "distractors": [
+            "être banquier",
+            "être très pauvre",
+            "être toujours pressé"
+        ],
+        "explanation": "Familier. Il reste tout près de son argent pour le surveiller. Il en a donc, il n’est pas pauvre. À l’écrit : « avare » ou « économe ».",
+        "source": "https://www.cnrtl.fr/definition/sou"
+    },
+    {
+        "code": "expression-219",
+        "theme": "character",
+        "sentence": "Tu ne m’écoutes pas, tu *es dans la lune* !",
+        "answer": "être distrait",
+        "distractors": [
+            "être de nuit",
+            "être très heureux",
+            "être orgueilleux"
+        ],
+        "explanation": "Courant. L’esprit est ailleurs, très loin. On le dit souvent aux enfants rêveurs.",
+        "source": "https://www.cnrtl.fr/definition/lune"
+    },
+    {
+        "code": "expression-220",
+        "theme": "character",
+        "sentence": "Mon voisin est gentil, mais c’est *un ours mal léché*.",
+        "answer": "quelqu’un de peu aimable",
+        "distractors": [
+            "quelqu’un de très fort",
+            "quelqu’un de très sale",
+            "quelqu’un de paresseux"
+        ],
+        "explanation": "Courant. On croyait que l’ourse formait ses petits en les léchant. Il s’agit donc de mauvaises manières, pas de saleté.",
+        "source": "https://www.cnrtl.fr/definition/ours"
+    },
+    {
+        "code": "expression-221",
+        "theme": "character",
+        "sentence": "Il connaît par cœur les règles, mais il est *bête comme ses pieds*.",
+        "answer": "très bête",
+        "distractors": [
+            "très lent",
+            "très grand",
+            "très fatigué"
+        ],
+        "explanation": "Familier. Les pieds passent pour la partie du corps la plus éloignée de la tête.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A2ne"
+    },
+    {
+        "code": "expression-222",
+        "theme": "character",
+        "sentence": "Elle ne dira rien, elle est *muette comme une carpe*.",
+        "answer": "totalement silencieuse",
+        "distractors": [
+            "très timide",
+            "un peu triste",
+            "très discrète à table"
+        ],
+        "explanation": "Courant. La carpe est un poisson, et un poisson ne parle pas. On décrit un silence, pas un caractère.",
+        "source": "https://www.cnrtl.fr/definition/muet"
+    },
+    {
+        "code": "expression-223",
+        "theme": "character",
+        "sentence": "Ce gamin est *malin comme un singe*.",
+        "answer": "très rusé",
+        "distractors": [
+            "très agité",
+            "très drôle",
+            "très laid"
+        ],
+        "explanation": "Courant. C’est l’intelligence rapide que l’on souligne, plutôt avec sympathie.",
+        "source": "https://www.cnrtl.fr/definition/malin"
+    },
+    {
+        "code": "expression-224",
+        "theme": "character",
+        "sentence": "Avec son nouveau costume, il est *fier comme un coq*.",
+        "answer": "très content de lui",
+        "distractors": [
+            "très élégant et chic",
+            "très matinal",
+            "très bruyant"
+        ],
+        "explanation": "Courant. Le coq se promène la tête haute. On se moque un peu de celui qui se montre trop.",
+        "source": "https://www.cnrtl.fr/definition/fier"
+    },
+    {
+        "code": "expression-225",
+        "theme": "character",
+        "sentence": "Pendant tout le trajet, le petit a été *sage comme une image*.",
+        "answer": "très calme",
+        "distractors": [
+            "très joli",
+            "très savant",
+            "très immobile de peur"
+        ],
+        "explanation": "Courant. Une image ne bouge pas et ne crie pas. On le dit surtout d’un enfant obéissant.",
+        "source": "https://www.cnrtl.fr/definition/sage"
+    },
+    {
+        "code": "expression-226",
+        "theme": "character",
+        "sentence": "Elle est *bavarde comme une pie*.",
+        "answer": "qui parle sans arrêt",
+        "distractors": [
+            "qui vole des bijoux",
+            "qui chante très bien",
+            "qui se moque de tous"
+        ],
+        "explanation": "Courant. La pie est un oiseau très bruyant. On dit aussi qu’elle est voleuse, mais c’est une autre expression.",
+        "source": "https://www.cnrtl.fr/definition/bavard"
+    },
+    {
+        "code": "expression-227",
+        "theme": "character",
+        "sentence": "Avec lui, tout est clair : il est *franc comme l’or*.",
+        "answer": "parfaitement sincère",
+        "distractors": [
+            "vraiment riche",
+            "très généreux",
+            "assez naïf"
+        ],
+        "explanation": "Courant et un peu vieilli. L’or pur ne trompe pas, un homme franc non plus. Il n’est pas question d’argent.",
+        "source": "https://www.cnrtl.fr/definition/franc"
+    },
+    {
+        "code": "expression-228",
+        "theme": "character",
+        "sentence": "Elle se dispute avec tout le monde, elle *a un caractère de cochon*.",
+        "answer": "avoir mauvais caractère",
+        "distractors": [
+            "être sale et mal habillée",
+            "être très gourmande",
+            "avoir de la chance"
+        ],
+        "explanation": "Familier. L’image parle d’humeur difficile, pas de saleté. À l’écrit : « avoir un caractère difficile ».",
+        "source": "https://www.cnrtl.fr/definition/caract%C3%A8re"
+    },
+    {
+        "code": "expression-229",
+        "theme": "character",
+        "sentence": "Regarde comme il coupe les tomates : il est *gauche*.",
+        "answer": "maladroit",
+        "distractors": [
+            "gaucher",
+            "de mauvaise humeur",
+            "trop rapide"
+        ],
+        "explanation": "Courant et soigné. « Gauche » veut dire ici maladroit. Celui qui se sert de sa main gauche est « gaucher ».",
+        "source": "https://www.cnrtl.fr/definition/gauche"
+    },
+    {
+        "code": "expression-230",
+        "theme": "character",
+        "sentence": "Elle avait prévu la crise, elle *a du flair*.",
+        "answer": "deviner les choses avant les autres",
+        "distractors": [
+            "avoir un grand nez",
+            "aimer les parfums",
+            "avoir toujours de la chance au jeu"
+        ],
+        "explanation": "Familier. Comme un bon chien qui sent la piste. Ce n’est pas de la chance, c’est de l’intuition.",
+        "source": "https://www.cnrtl.fr/definition/flair"
+    },
+    {
+        "code": "expression-231",
+        "theme": "character",
+        "sentence": "On peut lui faire confiance, il *n’a qu’une parole*.",
+        "answer": "tenir ses promesses",
+        "distractors": [
+            "être peu bavard",
+            "parler une seule langue",
+            "se répéter souvent"
+        ],
+        "explanation": "Courant et soigné. Ce qu’il a dit, il le fait. On ne compte pas ses mots.",
+        "source": "https://www.cnrtl.fr/definition/parole"
+    },
+    {
+        "code": "expression-232",
+        "theme": "speech",
+        "sentence": "Ses explications étaient *claires comme de l’eau de roche*.",
+        "answer": "très faciles à comprendre",
+        "distractors": [
+            "vraiment trop courtes",
+            "assez froides",
+            "difficiles à croire"
+        ],
+        "explanation": "Courant. L’eau qui sort de la roche est transparente. S’emploie parfois avec ironie, quand rien n’est clair.",
+        "source": "https://www.cnrtl.fr/definition/eau"
+    },
+    {
+        "code": "expression-233",
+        "theme": "speech",
+        "sentence": "Je n’ai pas dormi, mais je t’écoute, je *suis tout ouïe*.",
+        "answer": "écouter avec attention",
+        "distractors": [
+            "ne rien entendre",
+            "être d’accord",
+            "parler à voix basse"
+        ],
+        "explanation": "Courant et souriant. « L’ouïe » est le sens qui permet d’entendre.",
+        "source": "https://www.cnrtl.fr/definition/oreille"
+    },
+    {
+        "code": "expression-234",
+        "theme": "speech",
+        "sentence": "Il va se marier, mais *c’est un secret de Polichinelle*.",
+        "answer": "tout le monde le sait déjà",
+        "distractors": [
+            "personne ne le saura jamais",
+            "c’est une plaisanterie",
+            "c’est un mensonge"
+        ],
+        "explanation": "Polichinelle, au théâtre de marionnettes, ne sait pas tenir sa langue. Le secret n’en est donc plus un. Courant.",
+        "source": "https://www.cnrtl.fr/definition/secret"
+    },
+    {
+        "code": "expression-235",
+        "theme": "speech",
+        "sentence": "Il lui *a cassé du sucre sur le dos* toute la soirée.",
+        "answer": "dire du mal d’elle en son absence",
+        "distractors": [
+            "lui faire des compliments très sucrés",
+            "lui préparer un dessert",
+            "lui demander un service"
+        ],
+        "explanation": "Familier. Le sucre ne doit pas tromper : on critique. À l’écrit : « médire de quelqu’un ».",
+        "source": "https://www.cnrtl.fr/definition/sucre"
+    },
+    {
+        "code": "expression-236",
+        "theme": "speech",
+        "sentence": "Avec ses parents, elle a *toujours le dernier mot*.",
+        "answer": "gagner toutes les discussions",
+        "distractors": [
+            "parler en dernier par politesse",
+            "oublier la fin des phrases",
+            "connaître beaucoup de mots"
+        ],
+        "explanation": "Courant. Celui qui a le dernier mot impose son avis. Ce n’est pas de la politesse !",
+        "source": "https://www.cnrtl.fr/definition/mot"
+    },
+    {
+        "code": "expression-237",
+        "theme": "speech",
+        "sentence": "Tu as raison, *je n’y vais pas par quatre chemins* : c’est non.",
+        "answer": "je le dis franchement",
+        "distractors": [
+            "je me suis perdu",
+            "je prends mon temps",
+            "je change souvent d’avis"
+        ],
+        "explanation": "Courant, à l’oral. On prend le chemin le plus court, donc on parle sans détour.",
+        "source": "https://www.cnrtl.fr/definition/chemin"
+    },
+    {
+        "code": "expression-238",
+        "theme": "speech",
+        "sentence": "Elle parle sans savoir, elle *a parlé à tort et à travers*.",
+        "answer": "parler sans réfléchir",
+        "distractors": [
+            "parler contre quelqu’un",
+            "parler plusieurs langues",
+            "parler trop bas"
+        ],
+        "explanation": "Courant. On dit n’importe quoi, sur tout. À éviter devant un jury.",
+        "source": "https://www.cnrtl.fr/definition/tort"
+    },
+    {
+        "code": "expression-239",
+        "theme": "speech",
+        "sentence": "Elle *riait comme une baleine*.",
+        "answer": "rire la bouche grande ouverte",
+        "distractors": [
+            "rire en silence",
+            "rire sous l’eau",
+            "se moquer méchamment"
+        ],
+        "explanation": "Familier. La baleine ouvre une immense bouche. C’est un rire bruyant et sans gêne.",
+        "source": "https://www.cnrtl.fr/definition/baleine"
+    },
+    {
+        "code": "expression-240",
+        "theme": "speech",
+        "sentence": "Pendant le discours du maire, ils *riaient sous cape*.",
+        "answer": "rire en se cachant",
+        "distractors": [
+            "rire très fort",
+            "faire semblant de rire",
+            "rire de froid"
+        ],
+        "explanation": "Courant et soigné. On cachait autrefois son rire sous son manteau, la « cape ».",
+        "source": "https://www.cnrtl.fr/definition/cape"
+    },
+    {
+        "code": "expression-241",
+        "theme": "speech",
+        "sentence": "Sur le prix, le vendeur est *resté évasif*.",
+        "answer": "ne pas répondre clairement",
+        "distractors": [
+            "baisser le tarif",
+            "partir sans un mot",
+            "mentir ouvertement"
+        ],
+        "explanation": "Courant et soigné. Il répond, mais de façon vague. Il ne ment pas vraiment, et il n’est pas parti.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A9vasif"
+    },
+    {
+        "code": "expression-242",
+        "theme": "speech",
+        "sentence": "Je lui ai dit *ses quatre vérités*.",
+        "answer": "ce que je lui reproche, en face",
+        "distractors": [
+            "quatre secrets que je gardais pour moi",
+            "de gentils compliments",
+            "des proverbes utiles"
+        ],
+        "explanation": "Courant. Le chiffre ne compte pas : on dit franchement à quelqu’un tout ce qu’on pense de mal.",
+        "source": "https://www.cnrtl.fr/definition/v%C3%A9rit%C3%A9"
+    },
+    {
+        "code": "expression-243",
+        "theme": "speech",
+        "sentence": "Il a tout expliqué *de A à Z*.",
+        "answer": "du début à la fin",
+        "distractors": [
+            "dans l’ordre du dictionnaire",
+            "trop rapidement",
+            "en faisant l’appel"
+        ],
+        "explanation": "Courant. A est la première lettre, Z la dernière : rien ne manque.",
+        "source": "https://www.cnrtl.fr/definition/z"
+    },
+    {
+        "code": "expression-244",
+        "theme": "speech",
+        "sentence": "La nouvelle nous a laissés *bouche bée*.",
+        "answer": "sans voix, très étonnés",
+        "distractors": [
+            "affamés",
+            "fatigués",
+            "prêts à répondre"
+        ],
+        "explanation": "Courant, et possible à l’écrit. « Bée » veut dire ouverte. De surprise, on ne trouve plus ses mots.",
+        "source": "https://www.cnrtl.fr/definition/bouche"
+    },
+    {
+        "code": "expression-245",
+        "theme": "difficulty",
+        "sentence": "Il a perdu les billets, on est *dans le pétrin*.",
+        "answer": "dans une situation difficile",
+        "distractors": [
+            "dans l’arrière-salle d’une boulangerie",
+            "dans un grand magasin",
+            "dans la bonne direction"
+        ],
+        "explanation": "Familier. Le pétrin est le bac où le boulanger travaille la pâte : on y reste collé. À l’écrit : « en difficulté ».",
+        "source": "https://www.cnrtl.fr/definition/p%C3%A9trin"
+    },
+    {
+        "code": "expression-246",
+        "theme": "difficulty",
+        "sentence": "Après trois mois, les discussions sont *dans l’impasse*.",
+        "answer": "sans aucune issue",
+        "distractors": [
+            "presque terminées",
+            "tenues secrètes",
+            "très animées"
+        ],
+        "explanation": "Courant et neutre, parfait dans un essai. Une impasse est une rue fermée au bout.",
+        "source": "https://www.cnrtl.fr/definition/impasse"
+    },
+    {
+        "code": "expression-247",
+        "theme": "difficulty",
+        "sentence": "En changeant de banque, il *est tombé de Charybde en Scylla*.",
+        "answer": "passer d’un problème à un pire",
+        "distractors": [
+            "faire un long voyage",
+            "tomber dans l’escalier",
+            "trouver une bonne solution"
+        ],
+        "explanation": "Dans la mythologie, éviter le tourbillon Charybde menait au monstre Scylla. Soutenu.",
+        "source": "https://www.cnrtl.fr/definition/charybde"
+    },
+    {
+        "code": "expression-248",
+        "theme": "difficulty",
+        "sentence": "Depuis cet échec, *le torchon brûle* entre les associés.",
+        "answer": "la dispute est proche",
+        "distractors": [
+            "la cuisine est en feu",
+            "le travail avance très vite",
+            "l’amitié grandit"
+        ],
+        "explanation": "Courant. Le feu, c’est la colère qui monte. On le dit de deux personnes, d’un couple ou d’un gouvernement.",
+        "source": "https://www.cnrtl.fr/definition/torchon"
+    },
+    {
+        "code": "expression-249",
+        "theme": "difficulty",
+        "sentence": "Avec lui, on *marche sur des œufs*.",
+        "answer": "agir avec beaucoup de prudence",
+        "distractors": [
+            "avancer très vite sans regarder",
+            "faire une grosse bêtise",
+            "manger dehors"
+        ],
+        "explanation": "Courant. Un faux pas et tout casse. On le dit d’un sujet délicat ou d’une personne susceptible.",
+        "source": "https://www.cnrtl.fr/definition/%C5%93uf"
+    },
+    {
+        "code": "expression-250",
+        "theme": "difficulty",
+        "sentence": "Sans aucun document, le notaire *y perd son latin*.",
+        "answer": "ne plus rien y comprendre",
+        "distractors": [
+            "oublier une langue",
+            "perdre son argent",
+            "se tromper de lettre"
+        ],
+        "explanation": "Courant. Le latin était la langue des savants : même un savant ne comprend plus.",
+        "source": "https://www.cnrtl.fr/definition/latin"
+    },
+    {
+        "code": "expression-251",
+        "theme": "difficulty",
+        "sentence": "Après cette nuit, elle est *au bout du rouleau*.",
+        "answer": "à bout de forces",
+        "distractors": [
+            "à la fin de son livre",
+            "sur le point de réussir",
+            "au fond de la salle"
+        ],
+        "explanation": "Familier. Il ne reste plus rien, ni énergie, ni patience.",
+        "source": "https://www.cnrtl.fr/definition/bout"
+    },
+    {
+        "code": "expression-252",
+        "theme": "difficulty",
+        "sentence": "Dix courriels à la fois : il *se noie dans un verre d’eau*.",
+        "answer": "être bloqué par un petit problème",
+        "distractors": [
+            "boire trop vite quand il fait chaud",
+            "travailler énormément",
+            "avoir très soif"
+        ],
+        "explanation": "Courant. Un verre, c’est très peu d’eau. On critique quelqu’un que la moindre difficulté arrête.",
+        "source": "https://www.cnrtl.fr/definition/noyer"
+    },
+    {
+        "code": "expression-253",
+        "theme": "difficulty",
+        "sentence": "Cette histoire *n’a ni queue ni tête*.",
+        "answer": "n’avoir aucun sens",
+        "distractors": [
+            "être très courte",
+            "être sans personnage",
+            "faire très peur"
+        ],
+        "explanation": "Courant. On ne trouve ni le début ni la fin. Se dit d’un récit ou d’un raisonnement incohérent.",
+        "source": "https://www.cnrtl.fr/definition/queue"
+    },
+    {
+        "code": "expression-254",
+        "theme": "difficulty",
+        "sentence": "L’annonce de la fermeture *lui a coupé les jambes*.",
+        "answer": "lui enlever toute force",
+        "distractors": [
+            "le faire courir très vite",
+            "le rendre plus petit",
+            "lui donner envie"
+        ],
+        "explanation": "Courant. Une émotion ou une mauvaise nouvelle peut couper les jambes : on ne tient plus debout.",
+        "source": "https://www.cnrtl.fr/definition/jambe"
+    },
+    {
+        "code": "expression-255",
+        "theme": "difficulty",
+        "sentence": "Ses larmes m’ont touchée : *je ne suis pas de bois*.",
+        "answer": "j’ai des sentiments, comme tout le monde",
+        "distractors": [
+            "je suis en bonne santé",
+            "je ne travaille pas dans la forêt, moi",
+            "je n’ai pas froid"
+        ],
+        "explanation": "Courant. Le bois ne sent rien. Dire « je ne suis pas de bois », c’est rappeler qu’on est sensible.",
+        "source": "https://www.cnrtl.fr/definition/bois"
+    },
+    {
+        "code": "expression-256",
+        "theme": "difficulty",
+        "sentence": "Le magasin *bat de l’aile*.",
+        "answer": "aller mal",
+        "distractors": [
+            "ouvrir plus tôt",
+            "avoir beaucoup de clients",
+            "changer de propriétaire"
+        ],
+        "explanation": "Courant. Un oiseau blessé bat de l’aile et vole mal. Se dit d’une entreprise ou d’un couple.",
+        "source": "https://www.cnrtl.fr/definition/aile"
+    },
+    {
+        "code": "expression-257",
+        "theme": "difficulty",
+        "sentence": "Le manque d’argent, voilà *le nœud du problème*.",
+        "answer": "le point essentiel",
+        "distractors": [
+            "la solution",
+            "le début",
+            "un détail"
+        ],
+        "explanation": "Courant, très utile dans un essai. Quand on défait le nœud, tout se défait. Une expression de tricoteuse !",
+        "source": "https://www.cnrtl.fr/definition/n%C5%93ud"
+    },
+    {
+        "code": "expression-258",
+        "theme": "difficulty",
+        "sentence": "Il *a mené sa barque* tout seul, et il a réussi.",
+        "answer": "diriger ses affaires",
+        "distractors": [
+            "partir en mer",
+            "se perdre",
+            "pêcher"
+        ],
+        "explanation": "Courant. La barque, c’est sa vie ou son entreprise. On dit souvent « bien mener sa barque ».",
+        "source": "https://www.cnrtl.fr/definition/barque"
+    },
+    {
+        "code": "expression-259",
+        "theme": "relations",
+        "sentence": "Entre les deux sœurs, *le courant passe*.",
+        "answer": "elles s’entendent tout de suite",
+        "distractors": [
+            "elles ont froid près de la fenêtre",
+            "il fait très froid",
+            "elles se parlent rarement"
+        ],
+        "explanation": "Courant. L’image vient de l’électricité. Le contraire : « le courant ne passe pas ».",
+        "source": "https://www.cnrtl.fr/definition/courant"
+    },
+    {
+        "code": "expression-260",
+        "theme": "relations",
+        "sentence": "Ces deux voisins s’entendent *comme chien et chat*.",
+        "answer": "très mal",
+        "distractors": [
+            "très bien",
+            "sans se parler",
+            "depuis toujours"
+        ],
+        "explanation": "Courant. Le chien et le chat passent pour des ennemis. Ne pas se laisser tromper par le verbe « s’entendre ».",
+        "source": "https://www.cnrtl.fr/definition/chat"
+    },
+    {
+        "code": "expression-261",
+        "theme": "relations",
+        "sentence": "Ces deux-là *s’entendent comme larrons en foire*.",
+        "answer": "s’entendre à merveille",
+        "distractors": [
+            "se voler sans cesse",
+            "se détester",
+            "se ressembler beaucoup"
+        ],
+        "explanation": "Courant et amusant. Un « larron » est un voleur : deux voleurs dans une foire travaillent main dans la main.",
+        "source": "https://www.cnrtl.fr/definition/larron"
+    },
+    {
+        "code": "expression-262",
+        "theme": "relations",
+        "sentence": "Ces jumeaux se ressemblent *comme deux gouttes d’eau*.",
+        "answer": "en tout point",
+        "distractors": [
+            "un tout petit peu",
+            "seulement de loin",
+            "de moins en moins"
+        ],
+        "explanation": "Courant. Impossible de distinguer une goutte d’une autre.",
+        "source": "https://www.cnrtl.fr/definition/goutte"
+    },
+    {
+        "code": "expression-263",
+        "theme": "relations",
+        "sentence": "Pour sa belle-mère, il *a déroulé le tapis rouge*.",
+        "answer": "la recevoir avec beaucoup d’honneurs",
+        "distractors": [
+            "faire le grand ménage avant son arrivée",
+            "lui offrir un tapis",
+            "lui fermer la porte"
+        ],
+        "explanation": "Courant. On déroule un tapis rouge pour les chefs d’État et les vedettes.",
+        "source": "https://www.cnrtl.fr/definition/tapis"
+    },
+    {
+        "code": "expression-264",
+        "theme": "relations",
+        "sentence": "Tout le monde lui *a tourné le dos*.",
+        "answer": "l’abandonner",
+        "distractors": [
+            "le soutenir",
+            "le suivre",
+            "le surprendre"
+        ],
+        "explanation": "Courant, et possible à l’écrit. Celui qui tourne le dos ne veut plus voir l’autre.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A9paule"
+    },
+    {
+        "code": "expression-265",
+        "theme": "relations",
+        "sentence": "Son frère lui *a coupé l’herbe sous le pied*.",
+        "answer": "prendre l’avantage avant lui",
+        "distractors": [
+            "l’aider au jardin",
+            "le faire tomber dans le jardin",
+            "lui rendre service"
+        ],
+        "explanation": "Courant, fréquent dans la presse. On enlève à quelqu’un ce qu’il allait obtenir.",
+        "source": "https://www.cnrtl.fr/definition/herbe"
+    },
+    {
+        "code": "expression-266",
+        "theme": "relations",
+        "sentence": "Quand il a demandé une aide, il *a trouvé porte close*.",
+        "answer": "ne trouver personne pour l’aider",
+        "distractors": [
+            "entrer sans frapper",
+            "perdre ses clés",
+            "obtenir un accord"
+        ],
+        "explanation": "Courant et soigné. Au sens propre, il n’y a personne. Au sens figuré, on refuse de vous écouter.",
+        "source": "https://www.cnrtl.fr/definition/porte"
+    },
+    {
+        "code": "expression-267",
+        "theme": "relations",
+        "sentence": "Depuis son mariage, il *a pris la grosse voix* avec ses enfants.",
+        "answer": "parler d’un ton sévère",
+        "distractors": [
+            "chanter beaucoup plus fort",
+            "tomber malade",
+            "changer d’accent"
+        ],
+        "explanation": "Familier. On fait la grosse voix pour impressionner, sans être forcément fâché.",
+        "source": "https://www.cnrtl.fr/definition/voix"
+    },
+    {
+        "code": "expression-268",
+        "theme": "relations",
+        "sentence": "Après la dispute, il est parti *en lui faussant compagnie*.",
+        "answer": "en la quittant sans prévenir",
+        "distractors": [
+            "en l’accompagnant",
+            "en lui mentant sur son métier",
+            "en fermant son entreprise"
+        ],
+        "explanation": "Courant et soigné. « Fausser compagnie à quelqu’un », c’est s’en aller sans le dire. Il n’y a pas de mensonge.",
+        "source": "https://www.cnrtl.fr/definition/faux"
+    },
+    {
+        "code": "expression-269",
+        "theme": "relations",
+        "sentence": "Le nouveau et l’ancien directeur *ne font pas bon ménage*.",
+        "answer": "ne pas s’entendre",
+        "distractors": [
+            "ne rien nettoyer",
+            "ne pas être mariés",
+            "ne pas se connaître"
+        ],
+        "explanation": "Courant, et possible à l’écrit, même pour des idées : « vitesse et prudence ne font pas bon ménage ».",
+        "source": "https://www.cnrtl.fr/definition/m%C3%A9nage"
+    },
+    {
+        "code": "expression-270",
+        "theme": "relations",
+        "sentence": "Leur fils *a fait faux bond* au dernier moment.",
+        "answer": "ne pas venir comme promis",
+        "distractors": [
+            "arriver en sautant",
+            "faire une erreur",
+            "amener un ami"
+        ],
+        "explanation": "Courant. On comptait sur lui, et il n’est pas là. Entre amis, on dit « poser un lapin ».",
+        "source": "https://www.cnrtl.fr/definition/bond"
+    },
+    {
+        "code": "expression-271",
+        "theme": "time_money",
+        "sentence": "J’ai eu ces places de théâtre *à l’œil*.",
+        "answer": "gratuitement",
+        "distractors": [
+            "par chance",
+            "très vite",
+            "au premier rang"
+        ],
+        "explanation": "Familier. On n’a rien payé. À l’écrit : « gratuitement » ou « à titre gracieux ».",
+        "source": "https://www.cnrtl.fr/definition/%C5%93il"
+    },
+    {
+        "code": "expression-272",
+        "theme": "time_money",
+        "sentence": "Je ne peux pas t’aider, je *n’ai plus un radis*.",
+        "answer": "ne plus avoir d’argent",
+        "distractors": [
+            "ne plus avoir faim",
+            "ne plus avoir le temps",
+            "ne plus avoir d’idées"
+        ],
+        "explanation": "Familier. On dit aussi « ne plus avoir un sou ». Voilà qui parlera à l’atelier !",
+        "source": "https://www.cnrtl.fr/definition/radis"
+    },
+    {
+        "code": "expression-273",
+        "theme": "time_money",
+        "sentence": "Elle a cédé sa boutique *à prix d’or*.",
+        "answer": "très cher",
+        "distractors": [
+            "contre des bijoux",
+            "à perte",
+            "au juste prix"
+        ],
+        "explanation": "Courant. Aussi cher que de l’or. Le contraire est « pour une bouchée de pain ».",
+        "source": "https://www.cnrtl.fr/definition/prix"
+    },
+    {
+        "code": "expression-274",
+        "theme": "time_money",
+        "sentence": "Venez ce soir, on mangera *à la bonne franquette*.",
+        "answer": "simplement, sans cérémonie",
+        "distractors": [
+            "dans un très bon restaurant",
+            "à la mode ancienne",
+            "à volonté"
+        ],
+        "explanation": "Familier et chaleureux. « Franquette » vient de « franc » : on reçoit sans façon.",
+        "source": "https://www.cnrtl.fr/definition/franquette"
+    },
+    {
+        "code": "expression-275",
+        "theme": "time_money",
+        "sentence": "Il a acheté cette voiture *de seconde main*.",
+        "answer": "d’occasion",
+        "distractors": [
+            "neuve",
+            "à deux",
+            "à crédit"
+        ],
+        "explanation": "Courant et neutre. Elle a déjà appartenu à quelqu’un. Se dit aussi d’une information indirecte.",
+        "source": "https://www.cnrtl.fr/definition/main"
+    },
+    {
+        "code": "expression-276",
+        "theme": "time_money",
+        "sentence": "Il m’a téléphoné *à une heure indue*.",
+        "answer": "à un moment où l’on ne dérange pas les gens",
+        "distractors": [
+            "exactement une heure plus tôt que le jour précédent",
+            "à l’heure exacte",
+            "à la même heure que d’habitude"
+        ],
+        "explanation": "Soigné. « Indu » veut dire contraire à l’usage. On téléphone ou on rentre « à une heure indue ».",
+        "source": "https://www.cnrtl.fr/definition/heure"
+    },
+    {
+        "code": "expression-277",
+        "theme": "time_money",
+        "sentence": "Elle met un peu d’argent de côté : elle *garde une poire pour la soif*.",
+        "answer": "faire des réserves pour plus tard",
+        "distractors": [
+            "suivre un régime à base de fruits",
+            "ne rien partager",
+            "cultiver son jardin"
+        ],
+        "explanation": "Courant. La poire est pleine d’eau : on la garde pour le moment où l’on en aura besoin.",
+        "source": "https://www.cnrtl.fr/definition/poire"
+    },
+    {
+        "code": "expression-278",
+        "theme": "time_money",
+        "sentence": "Il vit *au jour le jour*.",
+        "answer": "sans penser au lendemain",
+        "distractors": [
+            "seulement en été",
+            "avec un emploi du temps strict",
+            "depuis peu de temps"
+        ],
+        "explanation": "Courant, et possible à l’écrit. On s’occupe d’aujourd’hui, par choix ou par manque d’argent.",
+        "source": "https://www.cnrtl.fr/definition/jour"
+    },
+    {
+        "code": "expression-279",
+        "theme": "time_money",
+        "sentence": "Tiens, Paul ! *Ça fait un bail* !",
+        "answer": "ça fait longtemps",
+        "distractors": [
+            "ça coûte cher",
+            "c’est une surprise",
+            "c’est chez moi"
+        ],
+        "explanation": "Familier. Un « bail » est un contrat de location, qui dure des années.",
+        "source": "https://www.cnrtl.fr/definition/bail"
+    },
+    {
+        "code": "expression-280",
+        "theme": "time_money",
+        "sentence": "Il a arrêté de fumer *il y a belle lurette*.",
+        "answer": "il y a longtemps",
+        "distractors": [
+            "il y a peu",
+            "l’été dernier",
+            "avec une amie"
+        ],
+        "explanation": "Familier. « Belle lurette » vient de « belle heurette », une bonne petite heure. Ce n’est pas une dame !",
+        "source": "https://www.cnrtl.fr/definition/lurette"
+    },
+    {
+        "code": "expression-281",
+        "theme": "time_money",
+        "sentence": "Il faudra payer *tôt ou tard*.",
+        "answer": "un jour ou l’autre",
+        "distractors": [
+            "jamais",
+            "le matin ou le soir",
+            "avant midi"
+        ],
+        "explanation": "Courant et neutre. Le moment est inconnu, mais la chose est certaine.",
+        "source": "https://www.cnrtl.fr/definition/tard"
+    },
+    {
+        "code": "expression-282",
+        "theme": "time_money",
+        "sentence": "Avec ses primes, il *a fait sa pelote*.",
+        "answer": "économiser peu à peu",
+        "distractors": [
+            "apprendre le tricot",
+            "tout dépenser",
+            "se bagarrer"
+        ],
+        "explanation": "Un peu vieilli, mais joli : la pelote grossit tour après tour, comme l’argent. Une expression d’atelier.",
+        "source": "https://www.cnrtl.fr/definition/nid"
+    },
+    {
+        "code": "expression-283",
+        "theme": "success",
+        "sentence": "Depuis son diplôme, elle *vole de ses propres ailes*.",
+        "answer": "être indépendante",
+        "distractors": [
+            "voyager beaucoup",
+            "être très rapide",
+            "piloter un avion"
+        ],
+        "explanation": "Courant. Comme un jeune oiseau qui quitte le nid.",
+        "source": "https://www.cnrtl.fr/definition/aile"
+    },
+    {
+        "code": "expression-284",
+        "theme": "success",
+        "sentence": "Ce sauvetage, il l’a réussi *haut la main*.",
+        "answer": "avec une grande facilité",
+        "distractors": [
+            "en levant le bras droit",
+            "de justesse",
+            "avec de l’aide"
+        ],
+        "explanation": "Courant. Le contraire : « de justesse ».",
+        "source": "https://www.cnrtl.fr/definition/main"
+    },
+    {
+        "code": "expression-285",
+        "theme": "success",
+        "sentence": "Il était perdu, mais il *est né sous une bonne étoile*.",
+        "answer": "avoir de la chance",
+        "distractors": [
+            "être né la nuit",
+            "aimer l’astronomie",
+            "devenir célèbre"
+        ],
+        "explanation": "Courant. On croyait que les étoiles décidaient de la vie. Être une « étoile », c’est autre chose.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A9toile"
+    },
+    {
+        "code": "expression-286",
+        "theme": "success",
+        "sentence": "Pour son retard, il *en a pris pour son grade*.",
+        "answer": "se faire sévèrement critiquer",
+        "distractors": [
+            "obtenir une belle promotion",
+            "changer de métier",
+            "recevoir une prime"
+        ],
+        "explanation": "Familier. Un « grade » est un rang dans l’armée, mais on n’en gagne aucun : on se fait gronder.",
+        "source": "https://www.cnrtl.fr/definition/grade"
+    },
+    {
+        "code": "expression-287",
+        "theme": "success",
+        "sentence": "Dès dix heures, il *est parti en flèche*.",
+        "answer": "démarrer très vite",
+        "distractors": [
+            "se perdre",
+            "tirer à l’arc",
+            "s’en aller fâché"
+        ],
+        "explanation": "Courant. On dit aussi que les prix « montent en flèche » : utile pour commenter des chiffres.",
+        "source": "https://www.cnrtl.fr/definition/fl%C3%A8che"
+    },
+    {
+        "code": "expression-288",
+        "theme": "success",
+        "sentence": "Ses gâteaux *se vendent comme des petits pains*.",
+        "answer": "se vendre très vite",
+        "distractors": [
+            "coûter très peu",
+            "être faits maison",
+            "ressembler à du pain"
+        ],
+        "explanation": "Courant, bien pour parler de commerce. Ce n’est pas une question de prix, mais de succès.",
+        "source": "https://www.cnrtl.fr/definition/pain"
+    },
+    {
+        "code": "expression-289",
+        "theme": "success",
+        "sentence": "Sa tentative de réforme *a fait long feu*.",
+        "answer": "échouer",
+        "distractors": [
+            "durer longtemps",
+            "brûler la maison",
+            "plaire à tous"
+        ],
+        "explanation": "Courant, mais piège ! Une cartouche qui « fait long feu » brûle sans partir. Et « ne pas faire long feu » veut dire ne pas durer.",
+        "source": "https://www.cnrtl.fr/definition/feu"
+    },
+    {
+        "code": "expression-290",
+        "theme": "success",
+        "sentence": "Il croyait gagner, il *est resté le bec dans l’eau*.",
+        "answer": "ne rien obtenir",
+        "distractors": [
+            "aller nager",
+            "boire un verre",
+            "garder le silence"
+        ],
+        "explanation": "Familier. On attendait quelque chose, et rien ne vient.",
+        "source": "https://www.cnrtl.fr/definition/bec"
+    },
+    {
+        "code": "expression-291",
+        "theme": "success",
+        "sentence": "En changeant d’avis, elle *a tiré le gros lot*.",
+        "answer": "avoir une grande chance",
+        "distractors": [
+            "jouer aux cartes",
+            "payer pour les autres",
+            "porter une charge"
+        ],
+        "explanation": "Courant. Au sens propre, on gagne à la loterie. Se dit parfois avec ironie.",
+        "source": "https://www.cnrtl.fr/definition/lot"
+    },
+    {
+        "code": "expression-292",
+        "theme": "success",
+        "sentence": "Sur ce projet, on lui *laisse la bride sur le cou*.",
+        "answer": "le laisser libre d’agir",
+        "distractors": [
+            "le surveiller de près",
+            "lui demander de se presser",
+            "le remplacer"
+        ],
+        "explanation": "Courant. Le cavalier lâche la bride, et le cheval va où il veut. Le contraire : « tenir la bride haute ».",
+        "source": "https://www.cnrtl.fr/definition/bride"
+    },
+    {
+        "code": "expression-293",
+        "theme": "success",
+        "sentence": "Le voilà directeur : il *a gravi les échelons*.",
+        "answer": "monter peu à peu dans la hiérarchie",
+        "distractors": [
+            "escalader un mur sans être attaché",
+            "faire du sport",
+            "acheter l’entreprise"
+        ],
+        "explanation": "Courant, bien dans une lettre ou un essai. Les échelons sont les barres d’une échelle.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A9chelon"
+    },
+    {
+        "code": "expression-294",
+        "theme": "success",
+        "sentence": "Avec cette invention, elle *a apporté sa pierre à l’édifice*.",
+        "answer": "contribuer à une œuvre commune",
+        "distractors": [
+            "construire sa maison en pierre",
+            "gêner le projet",
+            "inventer seule"
+        ],
+        "explanation": "Courant et soigné, très bon dans une conclusion. Chacun pose une pierre, et le bâtiment s’élève.",
+        "source": "https://www.cnrtl.fr/definition/pierre"
+    },
+    {
+        "code": "expression-295",
+        "theme": "gaps",
+        "sentence": "Beaucoup de bruit pour ___, finalement.",
+        "answer": "rien",
+        "distractors": [
+            "tous",
+            "moi",
+            "demain"
+        ],
+        "explanation": "« Beaucoup de bruit pour rien » : tant d’agitation, et rien d’important. C’est aussi le titre français d’une pièce de Shakespeare.",
+        "source": "https://www.cnrtl.fr/definition/bruit"
+    },
+    {
+        "code": "expression-296",
+        "theme": "gaps",
+        "sentence": "Un seul bon résultat ne suffit pas : une hirondelle ne fait pas le ___.",
+        "answer": "printemps",
+        "distractors": [
+            "nid",
+            "bonheur",
+            "soleil"
+        ],
+        "explanation": "Ce proverbe rappelle qu’un exemple ne prouve pas une règle. Parfait pour répondre à une généralisation.",
+        "source": "https://www.cnrtl.fr/definition/hirondelle"
+    },
+    {
+        "code": "expression-297",
+        "theme": "gaps",
+        "sentence": "On n’est jamais si bien ___ que par soi-même.",
+        "answer": "servi",
+        "distractors": [
+            "vêtu",
+            "payé",
+            "nourri"
+        ],
+        "explanation": "Ce proverbe conseille de faire les choses soi-même si l’on veut être content du résultat. Courant.",
+        "source": "https://www.cnrtl.fr/definition/servir"
+    },
+    {
+        "code": "expression-298",
+        "theme": "gaps",
+        "sentence": "C’est en ___ qu’on devient forgeron.",
+        "answer": "forgeant",
+        "distractors": [
+            "frappant",
+            "brûlant",
+            "regardant"
+        ],
+        "explanation": "On apprend en pratiquant. Le proverbe répète le même mot : « forger », « forgeron ». Parfait avant le DALF !",
+        "source": "https://www.cnrtl.fr/definition/forgeron"
+    },
+    {
+        "code": "expression-299",
+        "theme": "gaps",
+        "sentence": "Paris ne s’est pas fait en un ___.",
+        "answer": "jour",
+        "distractors": [
+            "mois",
+            "siècle",
+            "matin"
+        ],
+        "explanation": "Ce proverbe conseille la patience : les grandes choses demandent du temps. Courant.",
+        "source": "https://www.cnrtl.fr/definition/jour"
+    },
+    {
+        "code": "expression-300",
+        "theme": "gaps",
+        "sentence": "Il n’y a pas de fumée sans ___.",
+        "answer": "feu",
+        "distractors": [
+            "bois",
+            "air",
+            "bruit"
+        ],
+        "explanation": "Ce proverbe dit qu’une rumeur a toujours une cause. À nuancer dans un essai : une rumeur peut être fausse !",
+        "source": "https://www.cnrtl.fr/definition/fum%C3%A9e"
+    },
+    {
+        "code": "expression-301",
+        "theme": "gaps",
+        "sentence": "Il faut battre le ___ pendant qu’il est chaud.",
+        "answer": "fer",
+        "distractors": [
+            "pain",
+            "lait",
+            "linge"
+        ],
+        "explanation": "Il faut agir au bon moment. Le forgeron ne peut plus travailler un métal froid. Courant.",
+        "source": "https://www.cnrtl.fr/definition/fer"
+    },
+    {
+        "code": "expression-302",
+        "theme": "gaps",
+        "sentence": "Des goûts et des ___, on ne discute pas.",
+        "answer": "couleurs",
+        "distractors": [
+            "odeurs",
+            "douleurs",
+            "fleurs"
+        ],
+        "explanation": "Ce proverbe dit que chacun a ses préférences. À l’atelier, on en discute quand même.",
+        "source": "https://www.cnrtl.fr/definition/go%C3%BBt"
+    },
+    {
+        "code": "expression-303",
+        "theme": "gaps",
+        "sentence": "Il a sauté dans le train sans crier ___.",
+        "answer": "gare",
+        "distractors": [
+            "feu",
+            "stop",
+            "train"
+        ],
+        "explanation": "« Sans crier gare » veut dire sans prévenir. « Gare ! » voulait dire « attention ! », rien à voir avec les trains. Courant.",
+        "source": "https://www.cnrtl.fr/definition/gare"
+    },
+    {
+        "code": "expression-304",
+        "theme": "gaps",
+        "sentence": "Méfie-toi de l’eau qui ___.",
+        "answer": "dort",
+        "distractors": [
+            "coule",
+            "chauffe",
+            "brille"
+        ],
+        "explanation": "Ce proverbe met en garde contre les gens trop calmes : ils peuvent surprendre. Courant.",
+        "source": "https://www.cnrtl.fr/definition/eau"
+    },
+    {
+        "code": "expression-305",
+        "theme": "gaps",
+        "sentence": "Pierre qui roule n’amasse pas ___.",
+        "answer": "mousse",
+        "distractors": [
+            "poussière",
+            "neige",
+            "sable"
+        ],
+        "explanation": "Ce proverbe dit qu’en changeant sans cesse de vie, on ne devient pas riche. Courant, facile à discuter dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/rouler"
+    },
+    {
+        "code": "expression-306",
+        "theme": "gaps",
+        "sentence": "L’avenir appartient à ceux qui se lèvent ___.",
+        "answer": "tôt",
+        "distractors": [
+            "tard",
+            "vite",
+            "seuls"
+        ],
+        "explanation": "Ce proverbe encourage à commencer sans attendre. Courant.",
+        "source": "https://www.cnrtl.fr/definition/avenir"
+    },
+    {
+        "code": "expression-307",
+        "theme": "gaps",
+        "sentence": "L’argent ne fait pas le ___.",
+        "answer": "bonheur",
+        "distractors": [
+            "moine",
+            "travail",
+            "succès"
+        ],
+        "explanation": "Ce proverbe revient souvent dans les débats sur la richesse. « Moine » vient d’un autre proverbe, « l’habit ne fait pas le moine ».",
+        "source": "https://www.cnrtl.fr/definition/argent"
+    },
+    {
+        "code": "expression-308",
+        "theme": "gaps",
+        "sentence": "L’union fait la ___.",
+        "answer": "force",
+        "distractors": [
+            "fête",
+            "paix",
+            "loi"
+        ],
+        "explanation": "À plusieurs, on est plus fort. Utile pour conclure sur la solidarité.",
+        "source": "https://www.cnrtl.fr/definition/union"
+    },
+    {
+        "code": "expression-309",
+        "theme": "gaps",
+        "sentence": "Mieux vaut prévenir que ___.",
+        "answer": "guérir",
+        "distractors": [
+            "mourir",
+            "punir",
+            "souffrir"
+        ],
+        "explanation": "Il vaut mieux empêcher un mal que le réparer. Un proverbe parfait pour parler de santé ou de climat.",
+        "source": "https://www.cnrtl.fr/definition/prudence"
+    },
+    {
+        "code": "expression-310",
+        "theme": "gaps",
+        "sentence": "Quand on veut, on ___.",
+        "answer": "peut",
+        "distractors": [
+            "gagne",
+            "doit",
+            "court"
+        ],
+        "explanation": "La volonté permettrait tout. Un proverbe à discuter : que dire de ceux qui n’ont pas les moyens ?",
+        "source": "https://www.cnrtl.fr/definition/vouloir"
+    },
+    {
+        "code": "expression-311",
+        "theme": "gaps",
+        "sentence": "Les absents ont toujours ___.",
+        "answer": "tort",
+        "distractors": [
+            "raison",
+            "faim",
+            "peur"
+        ],
+        "explanation": "Celui qui n’est pas là ne peut pas se défendre, alors on l’accuse. Courant.",
+        "source": "https://www.cnrtl.fr/definition/absent"
+    },
+    {
+        "code": "expression-312",
+        "theme": "gaps",
+        "sentence": "Mieux vaut tard que ___.",
+        "answer": "jamais",
+        "distractors": [
+            "demain",
+            "tôt",
+            "rien"
+        ],
+        "explanation": "On le dit à celui qui arrive en retard… ou qui s’excuse longtemps après. Courant.",
+        "source": "https://www.cnrtl.fr/definition/retard"
+    },
+    {
+        "code": "expression-313",
+        "theme": "gaps",
+        "sentence": "L’appétit vient en ___.",
+        "answer": "mangeant",
+        "distractors": [
+            "cuisinant",
+            "marchant",
+            "dormant"
+        ],
+        "explanation": "Plus on a, plus on veut. Se dit de la nourriture, mais aussi de l’argent ou du pouvoir. Courant.",
+        "source": "https://www.cnrtl.fr/definition/app%C3%A9tit"
+    },
+    {
+        "code": "expression-314",
+        "theme": "gaps",
+        "sentence": "Attention, les murs ont des ___.",
+        "answer": "oreilles",
+        "distractors": [
+            "yeux",
+            "langues",
+            "trous"
+        ],
+        "explanation": "Quelqu’un peut nous entendre : mieux vaut parler bas. Courant.",
+        "source": "https://www.cnrtl.fr/definition/mur"
+    },
+    {
+        "code": "expression-315",
+        "theme": "gaps",
+        "sentence": "Une fois n’est pas ___.",
+        "answer": "coutume",
+        "distractors": [
+            "costume",
+            "rancune",
+            "fortune"
+        ],
+        "explanation": "On peut faire une exception sans que cela devienne une habitude, une « coutume ». Courant.",
+        "source": "https://www.cnrtl.fr/definition/coutume"
     }
 ]

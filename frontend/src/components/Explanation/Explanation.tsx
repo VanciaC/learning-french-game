@@ -22,11 +22,39 @@ function getSourceLabel(source: string): string {
   return SOURCE_LABELS[hostname] ?? `En savoir plus sur ce thème : ${hostname.replace('www.', '')}`
 }
 
+/** Dans une explication, une ligne qui commence ainsi dit pourquoi une autre réponse ne va pas : « ✗ réponse : raison ». */
+const OTHER_ANSWER = '✗ '
+const SEPARATOR = '\u00a0: '
+
+type OtherAnswer = {
+  answer: string
+  reason: string
+}
+
+function readOtherAnswer(line: string): OtherAnswer {
+  const [answer, ...reason] = line.slice(OTHER_ANSWER.length).split(SEPARATOR)
+
+  return { answer, reason: reason.join(SEPARATOR) }
+}
+
 /** L'explication d'une phrase : verte si la réponse était juste, orange sinon. */
 function Explanation({ exercise }: ExplanationProps) {
+  const lines = exercise.explanation?.split('\n') ?? []
+  const otherAnswers = lines.filter((line) => line.startsWith(OTHER_ANSWER)).map(readOtherAnswer)
+
   return (
     <div className={exercise.correct ? 'explanation explanation-correct' : 'explanation explanation-wrong'}>
-      <p>{exercise.explanation}</p>
+      {lines.filter((line) => !line.startsWith(OTHER_ANSWER)).map((line) => <p key={line}>{line}</p>)}
+      {otherAnswers.length > 0 && (
+        <dl className="explanation-others">
+          {otherAnswers.map(({ answer, reason }) => (
+            <div key={answer}>
+              <dt>{answer}</dt>
+              <dd>{reason}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {exercise.source && (
         <a href={exercise.source} target="_blank" rel="noreferrer">
           {getSourceLabel(exercise.source)} ↗

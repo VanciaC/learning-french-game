@@ -101,15 +101,43 @@
         "code": "synthesis-008",
         "document": "file-01",
         "theme": "rewording",
-        "sentence": "Comment reformuler « il y a ceux à qui l’on fait confiance et ceux que l’on pointe à l’entrée » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « il y a ceux à qui l’on fait confiance et ceux que l’on pointe à l’entrée ».",
         "answer": "Le degré d’autonomie varie selon le poste occupé",
-        "distractors": [
-            "Certains salariés sont malheureusement traités comme des enfants",
-            "Il y a ceux à qui on fait confiance et ceux qu’on pointe",
-            "Les ouvriers arrivent plus souvent en retard que les cadres"
-        ],
-        "explanation": "La synthèse garde l’idée (des salariés plus libres que d’autres), change les mots et reste neutre. « Malheureusement » donne ton avis, la troisième phrase recopie le texte, et la dernière invente une information : pointer ne veut pas dire être en retard.",
-        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+        "distractors": [],
+        "explanation": "La synthèse garde l’idée (des salariés plus libres que d’autres), change les mots et reste neutre. Écrire « certains sont malheureusement traités comme des enfants » donnerait ton avis. Dire que les ouvriers arrivent en retard inventerait une information : pointer ne veut pas dire être en retard.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tous les salariés ne sont pas logés à la même enseigne",
+                    "clues": [
+                        "autres",
+                        "certain",
+                        "different",
+                        "inegal",
+                        "meme ",
+                        "ne pas tous",
+                        "pas les memes",
+                        "pas tous",
+                        "selon",
+                        "varie"
+                    ]
+                },
+                {
+                    "label": "Ce qui change, c’est la liberté, la confiance ou le contrôle",
+                    "clues": [
+                        "autonom",
+                        "confian",
+                        "control",
+                        "horaire",
+                        "libert",
+                        "libre",
+                        "surveill"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-009",
@@ -269,15 +297,41 @@
         "code": "synthesis-020",
         "document": "file-02",
         "theme": "rewording",
-        "sentence": "Comment reformuler « on nous transmet aussi un problème » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « on nous transmet aussi un problème ».",
         "answer": "Les dons imposent des contraintes à ceux qui les reçoivent",
-        "distractors": [
-            "Les magasins se débarrassent honteusement de leurs ordures",
-            "Les associations reçoivent des problèmes de la part des magasins",
-            "Les dons sont désormais trop nombreux pour être utiles"
-        ],
-        "explanation": "L’idée est qu’un don demande du tri, du froid et du temps. « Honteusement » est un jugement, et Rachida Meunier n’est pas si dure. « Recevoir des problèmes » reste trop proche du texte et peu clair. « Trop nombreux pour être utiles » va plus loin qu’elle.",
-        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+        "distractors": [],
+        "explanation": "L’idée est qu’un don demande du tri, du froid et du temps. Parler de magasins qui se débarrassent « honteusement » de leurs restes serait un jugement, et Rachida Meunier n’est pas si dure.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Un don a un coût ou crée une difficulté",
+                    "clues": [
+                        "charge",
+                        "complique",
+                        "contraint",
+                        "cout",
+                        "demande",
+                        "difficult",
+                        "effort",
+                        "embarras",
+                        "pese",
+                        "travail"
+                    ]
+                },
+                {
+                    "label": "Tu dis pour qui : les associations, ceux qui reçoivent",
+                    "clues": [
+                        "associat",
+                        "beneficiair",
+                        "benevol",
+                        "recev",
+                        "recoi"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-021",
@@ -437,15 +491,46 @@
         "code": "synthesis-032",
         "document": "file-03",
         "theme": "rewording",
-        "sentence": "Comment reformuler « bien parler et dire vrai sont deux choses différentes » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « bien parler et dire vrai sont deux choses différentes ».",
         "answer": "Un discours fluide n’est pas toujours exact",
-        "distractors": [
-            "Les machines mentent pour tromper les élèves",
-            "Il faut parler correctement pour être cru",
-            "Bien parler est plus important que dire vrai"
-        ],
-        "explanation": "« Fluide » reprend « bien parler » et « exact » reprend « dire vrai » : l’idée est là, les mots ont changé. Dire que les machines mentent leur prête une intention que le texte n’évoque pas. Les deux dernières phrases changent le sens.",
-        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+        "distractors": [],
+        "explanation": "« Fluide » reprend « bien parler » et « exact » reprend « dire vrai » : l’idée est là, les mots ont changé. Évite de dire que les machines « mentent » : ce serait leur prêter une intention que le texte n’évoque pas.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles de la forme : l’aisance, le style",
+                    "clues": [
+                        "aisance",
+                        "bien dit",
+                        "bien ecrit",
+                        "convainc",
+                        "discours",
+                        "elegan",
+                        "eloquen",
+                        "fluide",
+                        "forme",
+                        "s'exprim",
+                        "style"
+                    ]
+                },
+                {
+                    "label": "Tu parles du fond : l’exactitude",
+                    "clues": [
+                        "erreur",
+                        "exact",
+                        "fausse",
+                        "faux",
+                        "fiable",
+                        "fond",
+                        "juste",
+                        "verite",
+                        "vrai"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-033",
@@ -605,15 +690,41 @@
         "code": "synthesis-044",
         "document": "file-04",
         "theme": "rewording",
-        "sentence": "Comment reformuler « la mode jetable ne répond pas à un besoin, elle le fabrique » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « la mode jetable ne répond pas à un besoin, elle le fabrique ».",
         "answer": "Ce secteur crée la demande dont il profite",
-        "distractors": [
-            "Ce secteur répond aux vrais besoins des clients",
-            "Ce secteur scandaleux manipule les pauvres gens",
-            "Ce secteur fabrique ses vêtements selon les besoins"
-        ],
-        "explanation": "« Créer la demande » reprend « fabriquer le besoin ». La deuxième phrase dit le contraire du texte. « Scandaleux » et « pauvres gens » jugent. La dernière garde le mot « fabrique » mais en change le sens.",
-        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+        "distractors": [],
+        "explanation": "« Créer la demande » reprend « fabriquer le besoin ». Des mots comme « scandaleux » ou « manipuler » jugent : garde-les pour l’essai.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "C’est la mode, le secteur ou les marques qui agissent",
+                    "clues": [
+                        "entreprise",
+                        "industrie",
+                        "marque",
+                        "mode",
+                        "secteur",
+                        "vetement"
+                    ]
+                },
+                {
+                    "label": "Le besoin est créé de toutes pièces",
+                    "clues": [
+                        "artificiel",
+                        "cree",
+                        "creer",
+                        "demande",
+                        "envie",
+                        "invent",
+                        "pousse",
+                        "provoqu",
+                        "suscit"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-045",
@@ -773,15 +884,38 @@
         "code": "synthesis-056",
         "document": "file-05",
         "theme": "rewording",
-        "sentence": "Comment reformuler « un paysage ne paie pas un salaire. Un touriste, si » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « un paysage ne paie pas un salaire. Un touriste, si ».",
         "answer": "L’économie locale dépend des visiteurs",
-        "distractors": [
-            "Les paysages n’ont aucune valeur",
-            "Les touristes versent des salaires aux habitants",
-            "Heureusement, les touristes sauvent le village"
-        ],
-        "explanation": "L’image devient une idée claire : ce sont les visiteurs qui font vivre l’endroit. La deuxième phrase caricature l’auteur, la troisième prend l’image au pied de la lettre, la dernière ajoute un jugement avec « heureusement ».",
-        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+        "distractors": [],
+        "explanation": "L’image devient une idée claire : ce sont les visiteurs qui font vivre l’endroit. Ne la prends pas au pied de la lettre : les touristes ne versent pas de salaires. Et « heureusement » serait déjà un avis.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu nommes les visiteurs ou le tourisme",
+                    "clues": [
+                        "touris",
+                        "vacancier",
+                        "visiteur",
+                        "voyageur"
+                    ]
+                },
+                {
+                    "label": "Tu dis qu’ils font vivre l’économie locale",
+                    "clues": [
+                        "argent",
+                        "depend",
+                        "econom",
+                        "emploi",
+                        "rapport",
+                        "ressource",
+                        "revenu",
+                        "vivre"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-057",
@@ -941,15 +1075,44 @@
         "code": "synthesis-068",
         "document": "file-06",
         "theme": "rewording",
-        "sentence": "Comment reformuler « Personne ne fait circuler une bonne nouvelle ennuyeuse » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « Personne ne fait circuler une bonne nouvelle ennuyeuse ».",
         "answer": "Les démentis suscitent peu d’intérêt",
-        "distractors": [
-            "Les bonnes nouvelles sont toujours fausses",
-            "Les gens sont trop bêtes pour lire la vérité",
-            "Personne ne partage une nouvelle ennuyeuse"
-        ],
-        "explanation": "La « bonne nouvelle ennuyeuse », c’est ici le rectificatif : l’hôpital ne ferme pas. Il faut donc comprendre l’image avant de la reformuler. La troisième phrase insulte, la quatrième recopie, la deuxième se trompe de sens.",
-        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+        "distractors": [],
+        "explanation": "La « bonne nouvelle ennuyeuse », c’est ici le rectificatif : l’hôpital ne ferme pas. Il faut donc comprendre l’image avant de la reformuler, et ne pas insulter ceux qui partagent.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles des bonnes nouvelles, des démentis ou des rectificatifs",
+                    "clues": [
+                        "bonne nouvelle",
+                        "bonnes nouvelles",
+                        "correct",
+                        "dementi",
+                        "information vraie",
+                        "informations positives",
+                        "rassur",
+                        "rectif",
+                        "verite"
+                    ]
+                },
+                {
+                    "label": "Elles n’intéressent pas, donc elles circulent peu",
+                    "clues": [
+                        "attention",
+                        "circul",
+                        "diffus",
+                        "interess",
+                        "interet",
+                        "partag",
+                        "peu",
+                        "propag",
+                        "relay"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-069",
@@ -1109,15 +1272,41 @@
         "code": "synthesis-080",
         "document": "file-07",
         "theme": "rewording",
-        "sentence": "Comment reformuler « un médecin forcé compte les mois jusqu’à son départ » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « un médecin forcé compte les mois jusqu’à son départ ».",
         "answer": "Une installation imposée risque de ne pas durer",
-        "distractors": [
-            "Un médecin forcé attend son départ avec impatience",
-            "Les jeunes médecins sont incapables de s’engager",
-            "Une installation dure quelques mois au maximum"
-        ],
-        "explanation": "L’idée est que la contrainte ne fixe personne. « Risque de » garde la prudence de l’auteur, qui donne un avis et pas une preuve. La deuxième phrase colle trop au texte. La troisième juge. La quatrième change l’image en information précise.",
-        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+        "distractors": [],
+        "explanation": "L’idée est que la contrainte ne fixe personne. « Risque de » garde la prudence de l’auteur, qui donne un avis et pas une preuve. Dire que les jeunes médecins ne savent pas s’engager serait un jugement.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "L’installation est imposée",
+                    "clues": [
+                        "contrain",
+                        "contrainte",
+                        "contre son gre",
+                        "force",
+                        "impos",
+                        "oblig"
+                    ]
+                },
+                {
+                    "label": "Elle ne durera pas",
+                    "clues": [
+                        "depart",
+                        "dure",
+                        "durer",
+                        "longtemps",
+                        "partir",
+                        "provisoire",
+                        "quitt",
+                        "repart",
+                        "rest"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-081",
@@ -1277,15 +1466,43 @@
         "code": "synthesis-092",
         "document": "file-08",
         "theme": "rewording",
-        "sentence": "Comment reformuler « Mis bout à bout, ils effacent toutes les petites conversations » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « Mis bout à bout, ils effacent toutes les petites conversations ».",
         "answer": "L’accumulation de ces changements réduit les échanges quotidiens",
-        "distractors": [
-            "Ces changements absurdes ont détruit toute vie sociale",
-            "Bout à bout, ces changements effacent les conversations",
-            "Les gens d’aujourd’hui n’ont plus aucune envie de se parler au quotidien"
-        ],
-        "explanation": "« Mis bout à bout » devient « l’accumulation », « petites conversations » devient « échanges quotidiens ». « Absurdes » et « détruit toute » exagèrent, alors que Marianne admet que chaque changement « a une bonne raison ». La dernière phrase accuse les gens, pas elle.",
-        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+        "distractors": [],
+        "explanation": "« Mis bout à bout » devient « l’accumulation », « petites conversations » devient « échanges quotidiens ». Des mots comme « absurdes » ou « détruit » exagèrent : Marianne admet que chaque changement « a une bonne raison ».",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Les changements s’additionnent",
+                    "clues": [
+                        "accumul",
+                        "addition",
+                        "ajout",
+                        "cumul",
+                        "ensemble",
+                        "l'ensemble",
+                        "somme",
+                        "total",
+                        "tous ces"
+                    ]
+                },
+                {
+                    "label": "Les échanges du quotidien disparaissent",
+                    "clues": [
+                        "contact",
+                        "dialogue",
+                        "discussion",
+                        "echange",
+                        "lien",
+                        "parle",
+                        "parler",
+                        "rencontr"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-093",
@@ -1445,15 +1662,38 @@
         "code": "synthesis-104",
         "document": "file-09",
         "theme": "rewording",
-        "sentence": "Comment reformuler « Un minuteur ne remplace pas une conversation » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « Un minuteur ne remplace pas une conversation ».",
         "answer": "Limiter la durée ne dispense pas de dialoguer",
-        "distractors": [
-            "Les parents parlent malheureusement trop peu",
-            "Il faut remplacer les minuteurs par des téléphones",
-            "Les minuteurs ne servent absolument à rien"
-        ],
-        "explanation": "« Ne dispense pas de » garde l’équilibre : le temps compte, le dialogue aussi. « Absolument à rien » est trop fort. « Malheureusement trop peu » ajoute un reproche que la pédiatre ne fait pas ici.",
-        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+        "distractors": [],
+        "explanation": "« Ne dispense pas de » garde l’équilibre : le temps compte, le dialogue aussi. Dire que les minuteurs ne servent à rien irait trop loin, et reprocher aux parents de peu parler ajouterait une idée absente du texte.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Limiter le temps d’écran ne suffit pas",
+                    "clues": [
+                        "chronom",
+                        "compter",
+                        "duree",
+                        "limit",
+                        "suffi",
+                        "temps"
+                    ]
+                },
+                {
+                    "label": "Il faut parler avec l’enfant",
+                    "clues": [
+                        "dialog",
+                        "discussion",
+                        "discut",
+                        "echang",
+                        "explique",
+                        "parler"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-105",
@@ -1613,15 +1853,40 @@
         "code": "synthesis-116",
         "document": "file-10",
         "theme": "rewording",
-        "sentence": "Comment reformuler « On n’entre pas dans la lecture par la grande porte » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « On n’entre pas dans la lecture par la grande porte ».",
         "answer": "Les premières lectures sont souvent modestes",
-        "distractors": [
-            "Les librairies ont des entrées trop étroites",
-            "Les grands livres sont réservés à une élite",
-            "Il ne faut jamais commencer par lire des classiques"
-        ],
-        "explanation": "La « grande porte », c’est le prestige. L’auteure dit que l’on commence souvent par des livres simples. Elle constate, elle n’interdit rien : « jamais » serait de trop. Et prendre l’image au pied de la lettre, avec une vraie porte, serait un contresens.",
-        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+        "distractors": [],
+        "explanation": "La « grande porte », c’est le prestige. L’auteure dit que l’on commence souvent par des livres simples. Elle constate, elle n’interdit rien. Et il n’est évidemment pas question d’une vraie porte.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles des débuts d’un lecteur",
+                    "clues": [
+                        "commenc",
+                        "d'abord",
+                        "debut",
+                        "entre",
+                        "premi"
+                    ]
+                },
+                {
+                    "label": "Ces livres sont simples ou peu prestigieux",
+                    "clues": [
+                        "classique",
+                        "facile",
+                        "grand",
+                        "humble",
+                        "modest",
+                        "petit",
+                        "populaire",
+                        "prestig",
+                        "simple"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-117",
@@ -1781,15 +2046,42 @@
         "code": "synthesis-128",
         "document": "file-11",
         "theme": "rewording",
-        "sentence": "Comment reformuler « ces mots ont un effet très concret : ils trient » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « ces mots ont un effet très concret : ils trient ».",
         "answer": "Ce vocabulaire crée une inégalité entre collègues",
-        "distractors": [
-            "Ce vocabulaire aide à classer les dossiers",
-            "Ces mots ont un effet concret, celui de trier",
-            "Ce vocabulaire est ridicule et prétentieux"
-        ],
-        "explanation": "Ici, « trier » veut dire séparer des personnes : ceux qui savent, ceux qui n’osent pas. La deuxième phrase prend le mot au sens propre, la troisième recopie, la quatrième insulte. La reformulation demande de comprendre avant de remplacer.",
-        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+        "distractors": [],
+        "explanation": "Ici, « trier » veut dire séparer des personnes : ceux qui savent, ceux qui n’osent pas. Rien à voir avec des dossiers. Traiter ce vocabulaire de ridicule serait un jugement.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles du vocabulaire ou de ces mots",
+                    "clues": [
+                        "anglicism",
+                        "expression",
+                        "jargon",
+                        "langage",
+                        "mot",
+                        "terme",
+                        "vocabul"
+                    ]
+                },
+                {
+                    "label": "Ils séparent ceux qui comprennent des autres",
+                    "clues": [
+                        "a part",
+                        "compren",
+                        "discrimin",
+                        "distingu",
+                        "divis",
+                        "ecart",
+                        "exclu",
+                        "inegal",
+                        "separ"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-129",
@@ -1949,15 +2241,37 @@
         "code": "synthesis-140",
         "document": "file-12",
         "theme": "rewording",
-        "sentence": "Comment reformuler « on leur demande un projet, comme on demanderait un passeport » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « on leur demande un projet, comme on demanderait un passeport ».",
         "answer": "Avoir un projet est devenu une condition obligatoire",
-        "distractors": [
-            "Les élèves ont besoin d’un passeport pour s’orienter",
-            "Les élèves sont traités comme des criminels",
-            "On demande un projet comme on demande un passeport"
-        ],
-        "explanation": "Sans passeport, on ne passe pas la frontière ; sans projet, on n’avance pas à l’école. Voilà l’idée. La deuxième phrase prend l’image au premier degré, la troisième exagère, la dernière recopie.",
-        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+        "distractors": [],
+        "explanation": "Sans passeport, on ne passe pas la frontière ; sans projet, on n’avance pas à l’école. Voilà l’idée derrière l’image. Le passeport, lui, ne doit plus apparaître dans ta phrase.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles du projet de l’élève",
+                    "clues": [
+                        "avenir",
+                        "orientation",
+                        "projet"
+                    ]
+                },
+                {
+                    "label": "Il est devenu obligatoire pour avancer",
+                    "clues": [
+                        "condition",
+                        "exig",
+                        "faut",
+                        "impos",
+                        "indispens",
+                        "necess",
+                        "oblig",
+                        "sans quoi"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-141",
@@ -2117,15 +2431,40 @@
         "code": "synthesis-152",
         "document": "file-13",
         "theme": "rewording",
-        "sentence": "Comment reformuler « des terres que l’on partage au lieu de les additionner » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « des terres que l’on partage au lieu de les additionner ».",
         "answer": "Mieux répartir les terres plutôt que d’agrandir les fermes",
-        "distractors": [
-            "Partager les terres au lieu de les additionner",
-            "Obliger les riches fermiers à donner une partie de leurs terres",
-            "Compter les terres disponibles dans chaque commune"
-        ],
-        "explanation": "« Répartir » remplace « partager », « agrandir » remplace « additionner ». La deuxième phrase recopie. La troisième ajoute une obligation et un jugement. La quatrième prend « additionner » pour un simple calcul.",
-        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+        "distractors": [],
+        "explanation": "« Répartir » remplace « partager », « agrandir » remplace « additionner ». N’ajoute pas d’obligation : l’auteur ne parle pas de forcer les riches fermiers à donner leurs terres.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Les terres doivent être mieux partagées",
+                    "clues": [
+                        "attribu",
+                        "distribu",
+                        "installer",
+                        "partag",
+                        "redistribu",
+                        "repart"
+                    ]
+                },
+                {
+                    "label": "Au lieu de rendre les fermes toujours plus grandes",
+                    "clues": [
+                        "accumul",
+                        "agrand",
+                        "au lieu",
+                        "concentr",
+                        "cumul",
+                        "grand",
+                        "plutot",
+                        "taille"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-153",
@@ -2285,15 +2624,44 @@
         "code": "synthesis-164",
         "document": "file-14",
         "theme": "rewording",
-        "sentence": "Comment reformuler « Le loup n’est ni un monstre ni une peluche » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « Le loup n’est ni un monstre ni une peluche ».",
         "answer": "Il faut éviter de diaboliser l’animal comme de l’idéaliser",
-        "distractors": [
-            "Le loup est un animal dangereux et il faut le craindre",
-            "Le loup n’est pas un monstre, ce n’est pas une peluche non plus",
-            "Les enfants devraient arrêter de jouer avec des loups en peluche"
-        ],
-        "explanation": "« Diaboliser » correspond au monstre, « idéaliser » à la peluche : deux verbes utiles pour l’examen. La deuxième phrase ne garde qu’un côté, la troisième recopie, la quatrième se trompe d’objet.",
-        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+        "distractors": [],
+        "explanation": "« Diaboliser » correspond au monstre, « idéaliser » à la peluche : deux verbes utiles pour l’examen. Garde bien les deux côtés, sinon ta phrase prend parti.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu écartes l’image du monstre",
+                    "clues": [
+                        "crain",
+                        "cruel",
+                        "danger",
+                        "diabol",
+                        "feroce",
+                        "mechant",
+                        "menace",
+                        "peur",
+                        "redout"
+                    ]
+                },
+                {
+                    "label": "Tu écartes aussi l’image trop douce",
+                    "clues": [
+                        "ador",
+                        "angel",
+                        "attendri",
+                        "doux",
+                        "gentil",
+                        "ideal",
+                        "innoc",
+                        "inoffens",
+                        "mignon"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-165",
@@ -2453,15 +2821,42 @@
         "code": "synthesis-176",
         "document": "file-15",
         "theme": "rewording",
-        "sentence": "Comment reformuler « Il coûte de l’attention » ?",
+        "sentence": "Reformule avec tes mots, sans donner ton avis : « Il coûte de l’attention ».",
         "answer": "Les bénévoles ont besoin d’être accompagnés et remerciés",
-        "distractors": [
-            "Les bénévoles coûtent trop cher aux associations",
-            "Les bénévoles manquent d’attention dans leur travail",
-            "Les bénévoles coûtent de l’attention aux associations"
-        ],
-        "explanation": "« Coûter » est une image : on ne paie pas en argent, on paie en accueil et en remerciements. La deuxième phrase parle d’argent, la troisième accuse les bénévoles d’être distraits, la dernière garde les mots du texte.",
-        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+        "distractors": [],
+        "explanation": "« Coûter » est une image : on ne paie pas en argent, on paie en accueil et en remerciements. Attention au contresens : ce ne sont pas les bénévoles qui manquent d’attention.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "Tu parles des bénévoles",
+                    "clues": [
+                        "benevol",
+                        "engag",
+                        "volontaire"
+                    ]
+                },
+                {
+                    "label": "Il faut s’occuper d’eux",
+                    "clues": [
+                        "accompagn",
+                        "accueil",
+                        "accueill",
+                        "consider",
+                        "ecout",
+                        "encadr",
+                        "reconnai",
+                        "reconnu",
+                        "remerci",
+                        "souten",
+                        "soutien",
+                        "suivi",
+                        "temps"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-177",

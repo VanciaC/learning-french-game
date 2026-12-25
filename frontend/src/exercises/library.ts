@@ -1,5 +1,6 @@
 import colette from '../assets/hosts/colette.png'
 import LibraryScene from '../components/LibraryScene/LibraryScene'
+import { LESSONS_PATH } from '../lessons/lessons'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const LIBRARY: ExerciseGame = {
@@ -25,5 +26,6 @@ export const LIBRARY: ExerciseGame = {
     hard: 'Ce texte-là était coriace. Relis-le tranquillement avec les corrections : la seconde lecture dit toujours plus.',
   },
   isSpoken: false,
+  door: { path: LESSONS_PATH, label: 'Le rayon des leçons' },
   Scene: LibraryScene,
 }
