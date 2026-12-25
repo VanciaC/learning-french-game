@@ -6,7 +6,6 @@ import HeroPortrait from '../../components/HeroPortrait/HeroPortrait'
 import Speech from '../../components/Speech/Speech'
 import { FIRST_LOOKS } from '../../hero/looks'
 import { NAME_RULES } from '../../hero/name'
-import { personalize } from '../../hero/personalize'
 import { useMusic } from '../../sound/SoundContext'
 import { GUIDE } from '../../tutorial/guide'
 import { ASK_LOOK, ASK_NAME, FAREWELL, WELCOME_LINES } from '../../tutorial/welcome'
@@ -59,7 +58,7 @@ function WelcomePage({ onArrive }: { onArrive: (hero: Hero) => void }) {
     if (hero) {
       return (
         <>
-          <Speech {...GUIDE} text={personalize(FAREWELL, hero)} />
+          <Speech {...GUIDE} text={FAREWELL} listener={hero} />
           <button type="button" className="main-button" onClick={() => onArrive(hero)}>Entrer au village</button>
         </>
       )
@@ -68,7 +67,7 @@ function WelcomePage({ onArrive }: { onArrive: (hero: Hero) => void }) {
     if (isNamed) {
       return (
         <>
-          <Speech {...GUIDE} text={personalize(ASK_LOOK, { name, gender: 'woman' })} />
+          <Speech {...GUIDE} text={ASK_LOOK} listener={{ name, gender: gender ?? 'woman' }} />
           <section className="welcome-genders">
             {GENDERS.map(({ id, name: label }) => (
               <button key={id} type="button" aria-pressed={id === gender} onClick={() => chooseGender(id)}>

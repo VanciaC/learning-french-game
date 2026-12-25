@@ -26,7 +26,6 @@ export function useTypewriter(text: string) {
 
   return {
     said: text.slice(0, length),
-    unsaid: text.slice(length),
     isTalking,
     finish: () => setTyped({ text, length: text.length }),
   }

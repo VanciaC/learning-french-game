@@ -144,7 +144,8 @@ it('fait connaissance avec Lucette avant d’ouvrir le village', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'En pics' }))
   fireEvent.click(screen.getByRole('button', { name: /C’est bien moi/ }))
 
-  expect(await screen.findByText(/Te voilà arrivé chez toi, Sam/)).toBeInTheDocument()
+  expect(await screen.findByText('Sam')).toHaveClass('hero-name')
+  expect(screen.getByRole('figure')).toHaveTextContent(/Te voilà arrivé chez toi, Sam/)
   expect(fetch).toHaveBeenCalledWith('/api/me/hero', expect.objectContaining({
     method: 'POST',
     body: JSON.stringify({ ...hero, look: { ...hero.look, haircut: 'spiky' } }),

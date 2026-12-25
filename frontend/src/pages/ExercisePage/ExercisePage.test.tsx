@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
-import { personalize } from '../../hero/personalize'
+import { joinPieces, personalize } from '../../hero/personalize'
 import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
 import { ACADEMY } from '../../exercises/academy'
@@ -64,7 +64,7 @@ afterEach(() => {
 })
 
 /** Sans HeroProvider, les habitants parlent au personnage par défaut. */
-const sayToHero = (text: string) => personalize(text, { name: 'Camille', gender: 'woman' })
+const sayToHero = (text: string) => joinPieces(personalize(text, { name: 'Camille', gender: 'woman' }))
 
 function renderBridge(savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3) {
   return renderExercises(BRIDGE, savedSeries, updateCoins, paidSeriesLeft)
@@ -162,7 +162,7 @@ it('ramène à l’accueil quand on revient après une série finie', async () =
 it('travaille de nuit, sans client, quand le lieu est fermé', async () => {
   renderExercises(MARKET, null, vi.fn(), 0)
 
-  expect(await screen.findByText(sayToHero(MARKET.night.story))).toBeInTheDocument()
+  expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(MARKET.night.story))
   expect(screen.getByText('Plus de série payée aujourd’hui')).toBeInTheDocument()
 
   await enter('Préparer l’étal de nuit')
@@ -196,8 +196,8 @@ it.each(GAMES)('raconte l’histoire du lieu avant de commencer ($title)', async
     </AuthContext>,
   )
 
-  // Le texte a des espaces insécables : on le compare tel quel.
-  expect(await screen.findByText(sayToHero(game.story), { normalizer: (text) => text })).toBeInTheDocument()
+  // Le prénom est dans sa propre balise : on compare le texte de toute la bulle.
+  expect((await screen.findByRole('figure')).textContent).toContain(sayToHero(game.story))
   expect(screen.getByText(new RegExp(game.host.name))).toBeInTheDocument()
 })
 

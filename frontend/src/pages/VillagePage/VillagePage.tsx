@@ -46,7 +46,7 @@ function VillagePage() {
         )}
         <InfoBubble title="Comment marche le village" portrait={GUIDE.portrait}>
           <p>
-            Besoin d’un rappel, {hero.name}&nbsp;? Ici, les sous se gagnent en français. Chaque lieu a son jeu et son habitant, et tous préparent au DALF C1.
+            Besoin d’un rappel, <strong className="hero-name">{hero.name}</strong>&nbsp;? Ici, les sous se gagnent en français. Chaque lieu a son jeu et son habitant, et tous préparent au DALF C1.
           </p>
           <p>
             Avec tes sous, tu achètes chez moi de quoi coudre, et tu vends ce que tu as cousu.
