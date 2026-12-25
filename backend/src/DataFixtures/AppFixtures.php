@@ -36,7 +36,7 @@ class AppFixtures extends Fixture
             [Place::Radio, 'Compréhension orale', 20, Difficulty::Practice, 30],
             [Place::Library, 'Compréhension écrite', 15, Difficulty::Practice, 20],
             [Place::Stage, 'Exposé', 60, Difficulty::Practice, 12],
-            [Place::Gazette, 'Synthèse', 75, Difficulty::Practice, 12],
+            [Place::Gazette, 'Synthèse', 15, Difficulty::Practice, 12],
             [Place::Mill, 'Essai argumenté', 75, Difficulty::Practice, 12],
             [Place::Academy, 'Examen blanc complet', 330, Difficulty::Exam, 4],
         ];
@@ -50,7 +50,7 @@ class AppFixtures extends Fixture
 
         $quests = [
             [Place::Bridge, 'Les connecteurs logiques', 'Complète 6 phrases avec le bon connecteur.'],
-            [Place::Gazette, 'Synthèse express', 'Rédige une synthèse de 220 à 240 mots.'],
+            [Place::Gazette, 'Synthèse express', 'Croise deux documents en 6 questions.'],
             [Place::Stage, 'Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.'],
             [Place::Market, 'Le mot juste', 'Trouve le mot qui manque à 6 clients du marché.'],
             [Place::Cafe, 'Les habitués du café', 'Comprends les expressions de 6 habitués.'],

@@ -19,3 +19,9 @@
 .document-genre {
   color: var(--teal-dark);
 }
+
+@media (max-width: 860px) {
+  .document-page {
+    padding: 12px 14px 16px;
+  }
+}

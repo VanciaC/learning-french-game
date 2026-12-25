@@ -29,18 +29,18 @@ class QuestCompletionControllerTest extends WebTestCase
 
     public function testCompletePaysTheReward(): void
     {
-        $quest = $this->questAt('gazette');
+        $quest = $this->questAt('stage');
 
         $this->send('POST', '/api/quests/'.$quest['id'].'/complete');
 
         self::assertResponseStatusCodeSame(201);
-        self::assertSame(['coinsEarned' => 150, 'coins' => 150], $this->responseData());
-        self::assertTrue($this->questAt('gazette')['completed']);
+        self::assertSame(['coinsEarned' => 120, 'coins' => 120], $this->responseData());
+        self::assertTrue($this->questAt('stage')['completed']);
     }
 
     public function testCompleteTwicePaysOnlyOnce(): void
     {
-        $uri = '/api/quests/'.$this->questAt('gazette')['id'].'/complete';
+        $uri = '/api/quests/'.$this->questAt('stage')['id'].'/complete';
 
         $this->send('POST', $uri);
         $this->send('POST', $uri);
@@ -48,7 +48,7 @@ class QuestCompletionControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(409);
 
         $this->send('GET', '/api/me');
-        self::assertSame(150, $this->responseData()['coins']);
+        self::assertSame(120, $this->responseData()['coins']);
     }
 
     public function testQuestWithExercisesCannotBeCompletedByHand(): void
@@ -67,7 +67,7 @@ class QuestCompletionControllerTest extends WebTestCase
 
     public function testCompleteRequiresEnrollment(): void
     {
-        $quest = $this->questAt('gazette');
+        $quest = $this->questAt('stage');
 
         static::getContainer()->get(EntityManagerInterface::class)
             ->createQuery('DELETE FROM '.Enrollment::class.' e')

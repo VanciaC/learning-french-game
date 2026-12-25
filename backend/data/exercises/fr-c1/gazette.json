@@ -1,0 +1,2522 @@
+[
+    {
+        "code": "synthesis-001",
+        "document": "file-01",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment concilier travail à distance et vie d’équipe ?",
+        "distractors": [
+            "Faut-il interdire à tous les salariés de travailler chez eux ?",
+            "Pourquoi les jeunes salariés apprennent-ils si lentement ?",
+            "Comment mieux dormir quand on a des enfants ?"
+        ],
+        "explanation": "Les deux documents parlent des gains du télétravail et de ce qu’il fait perdre au groupe.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-002",
+        "document": "file-01",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "À distance, l’entraide entre collègues diminue",
+        "distractors": [
+            "À distance, les salariés produisent moins qu’au bureau",
+            "Le bureau devrait être obligatoire toute la semaine",
+            "Les responsables communiquent mal par messages avec leurs équipes"
+        ],
+        "explanation": "La salariée règle ses problèmes « seule » ; le responsable voit que les jeunes « apprennent moins vite ».",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-003",
+        "document": "file-01",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une parle de son confort, l’autre de la transmission",
+        "distractors": [
+            "L’une aime son métier, l’autre veut absolument le quitter",
+            "L’une travaille beaucoup, l’autre ne travaille presque plus",
+            "L’une refuse le télétravail, l’autre le défend sans réserve"
+        ],
+        "explanation": "Le premier document est un témoignage personnel. Le second prend le point de vue de l’équipe.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-004",
+        "document": "file-01",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le chat de la salariée a grossi",
+        "distractors": [
+            "Les jeunes apprennent moins vite",
+            "Le travail est rendu à l’heure",
+            "Deux jours de présence sont demandés"
+        ],
+        "explanation": "C’est un détail amusant, sans lien avec la problématique. Une synthèse garde les idées essentielles.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-005",
+        "document": "file-01",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « un responsable ne peut pas transmettre un métier par messages » sans donner ton avis ?",
+        "answer": "Apprendre un métier demande des échanges directs",
+        "distractors": [
+            "Les responsables devraient écrire de meilleurs messages",
+            "Selon moi, les messages sont une perte de temps",
+            "Un métier s’apprend heureusement très bien à distance"
+        ],
+        "explanation": "On garde l’idée, on change les mots, et on n’ajoute ni « selon moi » ni jugement.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-006",
+        "document": "file-01",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Les bénéfices pour chacun, puis les limites pour l’équipe",
+        "distractors": [
+            "Le document 1 en entier, puis le document 2 en entier",
+            "La vie de famille, le sommeil, puis les animaux",
+            "Mon expérience personnelle, puis les solutions que je propose"
+        ],
+        "explanation": "Une synthèse croise les documents autour d’idées. Elle ne les résume pas l’un après l’autre.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+    },
+    {
+        "code": "synthesis-007",
+        "document": "file-02",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Qui doit agir pour réduire le gaspillage alimentaire ?",
+        "distractors": [
+            "Comment améliorer la qualité des repas dans les cantines ?",
+            "Pourquoi les enfants refusent-ils de finir leur assiette ?",
+            "Faut-il acheter ses fruits directement au producteur ?"
+        ],
+        "explanation": "Le premier document montre une action locale, le second élargit la responsabilité aux professionnels.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-008",
+        "document": "file-02",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Changer ses habitudes peut réduire les pertes",
+        "distractors": [
+            "Les familles sont les premières responsables du gaspillage",
+            "Les dates sur les produits sont faciles à comprendre",
+            "Les adultes gaspillent toujours plus que les enfants"
+        ],
+        "explanation": "La cantine le prouve, et le second auteur écrit que « changer nos habitudes est utile ».",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-009",
+        "document": "file-02",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un croit aux petits gestes, l’autre les juge insuffisants",
+        "distractors": [
+            "L’un parle des fruits, l’autre ne parle que des légumes",
+            "L’un accuse les magasins, l’autre accuse surtout les enfants",
+            "L’un défend le gaspillage, l’autre veut le punir par la loi"
+        ],
+        "explanation": "Le second document prévient que, seuls, ces gestes « resteront une goutte d’eau ».",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-010",
+        "document": "file-02",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La couleur de la toque du cuisinier",
+        "distractors": [
+            "La réduction des portions servies",
+            "Le rôle des producteurs",
+            "Les dates mal comprises"
+        ],
+        "explanation": "La toque bleue n’apporte rien à la question du gaspillage.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-011",
+        "document": "file-02",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « ces gestes resteront une goutte d’eau » sans donner ton avis ?",
+        "answer": "Ces gestes auront peu d’effet à eux seuls",
+        "distractors": [
+            "Ces gestes permettront surtout d’économiser l’eau",
+            "Ces gestes sont malheureusement ridicules à mon avis",
+            "Ces gestes suffiront à changer les choses"
+        ],
+        "explanation": "« Une goutte d’eau (dans l’océan) » veut dire très peu de chose. On explique l’image sans la recopier.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-012",
+        "document": "file-02",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des gestes efficaces au quotidien, puis des changements en amont",
+        "distractors": [
+            "Les enfants d’abord, puis les adultes, puis les cuisiniers",
+            "Les avantages et les inconvénients de manger à la cantine",
+            "L’histoire de la louche, puis celle des fruits abîmés"
+        ],
+        "explanation": "Ce plan va du local au général, et chaque partie peut utiliser les deux documents.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+    },
+    {
+        "code": "synthesis-013",
+        "document": "file-03",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "À quelles conditions l’IA peut-elle aider à apprendre ?",
+        "distractors": [
+            "Faut-il remplacer les professeurs par des machines ?",
+            "Pourquoi les élèves trichent-ils toujours aux contrôles ?",
+            "Comment apprendre à coder après quarante ans ?"
+        ],
+        "explanation": "L’enseignant et le parent s’interrogent tous deux sur l’usage, et non sur l’outil lui-même.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-014",
+        "document": "file-03",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "L’outil demande un accompagnement",
+        "distractors": [
+            "L’outil devrait être interdit dans toutes les écoles",
+            "L’outil améliore les notes aux contrôles",
+            "L’outil fait gagner du temps à tous les parents"
+        ],
+        "explanation": "« Si le maître reste dans la pièce », dit l’un. L’autre regrette qu’on n’ait pas d’abord formé les enfants.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-015",
+        "document": "file-03",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un montre un usage guidé, l’autre un usage sans contrôle",
+        "distractors": [
+            "L’un parle de l’école, l’autre parle seulement du travail",
+            "L’un refuse le progrès, l’autre l’accepte avec enthousiasme",
+            "L’un critique ses élèves, l’autre félicite sa fille"
+        ],
+        "explanation": "En classe, l’enseignant encadre. À la maison, la fille « demande » sans chercher.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-016",
+        "document": "file-03",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le parent a appris à coder à quarante ans",
+        "distractors": [
+            "Les élèves repèrent les erreurs de l’outil",
+            "Les contrôles de la fille sont ratés",
+            "Le professeur trie les propositions"
+        ],
+        "explanation": "Cette précision prouve que le parent n’est pas contre le progrès, mais elle n’éclaire pas le sujet.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-017",
+        "document": "file-03",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Ma fille ne cherche plus : elle demande » sans donner ton avis ?",
+        "answer": "L’outil peut décourager l’effort de recherche",
+        "distractors": [
+            "Les filles posent plus de questions que les garçons",
+            "Il est honteux que les enfants ne cherchent plus",
+            "L’outil apprend aux enfants à poser de bonnes questions"
+        ],
+        "explanation": "On passe du cas particulier à l’idée générale, sans exprimer d’indignation.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-018",
+        "document": "file-03",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Ce que l’outil apporte, ce qu’il menace, ce qu’il exige",
+        "distractors": [
+            "Les professeurs, les parents, puis les élèves et leurs notes",
+            "Pour l’interdiction, puis contre l’interdiction de l’outil",
+            "Le document le plus convaincant, puis le moins convaincant"
+        ],
+        "explanation": "Trois idées, nourries chacune par les deux documents : c’est ce qu’on attend d’une synthèse.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+    },
+    {
+        "code": "synthesis-019",
+        "document": "file-04",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Une mode durable est-elle accessible à tous ?",
+        "distractors": [
+            "Comment ouvrir un atelier de couture dans son quartier ?",
+            "Pourquoi les étudiantes suivent-elles toujours la mode ?",
+            "Les vêtements d’occasion sont-ils toujours de qualité ?"
+        ],
+        "explanation": "La couturière défend la durée, l’étudiante rappelle la question du prix.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-020",
+        "document": "file-04",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Un vêtement de qualité coûte plus cher",
+        "distractors": [
+            "Les étudiantes n’aiment que les vêtements neufs",
+            "Les vêtements bon marché durent assez longtemps",
+            "Il faut interdire les vêtements vendus à bas prix"
+        ],
+        "explanation": "La couturière explique ce prix, l’étudiante le constate : c’est « hors de ma portée ».",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-021",
+        "document": "file-04",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une juge selon la durée, l’autre selon ses moyens",
+        "distractors": [
+            "L’une aime la couture, l’autre déteste les vêtements d’occasion",
+            "L’une vend très cher, l’autre vend à tout petit prix",
+            "L’une critique les étudiantes, l’autre critique les couturières"
+        ],
+        "explanation": "Chacune part de sa situation : l’une fabrique, l’autre doit acheter avec peu.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-022",
+        "document": "file-04",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "L’atelier donne sur une cour pavée",
+        "distractors": [
+            "Une robe demande deux jours de travail",
+            "L’occasion est devenue plus chère",
+            "Le budget des étudiants est limité"
+        ],
+        "explanation": "C’est un détail de décor. Il est joli, mais inutile dans une synthèse.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-023",
+        "document": "file-04",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « je lui montre l’envers : les ourlets, les renforts, tout ce qui dure » sans donner ton avis ?",
+        "answer": "Elle justifie son prix par la solidité du travail",
+        "distractors": [
+            "Elle cache soigneusement les défauts de ses vêtements",
+            "Elle a bien raison de montrer son savoir-faire",
+            "Elle répare gratuitement les vêtements de ses clientes"
+        ],
+        "explanation": "On garde l’idée principale (la qualité explique le prix), sans détail ni avis personnel.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-024",
+        "document": "file-04",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "La valeur du travail, puis l’obstacle du prix",
+        "distractors": [
+            "La couturière et ses clientes, puis l’étudiante et ses amies",
+            "Les ourlets, les tissus, puis les retouches de vêtements",
+            "Les défauts de la mode, puis ma façon de m’habiller"
+        ],
+        "explanation": "Chaque partie porte une idée, et non un document ou un avis personnel.",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+    },
+    {
+        "code": "synthesis-025",
+        "document": "file-05",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment voyager sans nuire aux lieux que l’on visite ?",
+        "distractors": [
+            "Pourquoi les habitants des îles n’aiment-ils pas les voyageurs ?",
+            "Comment trouver un logement moins cher pendant les vacances ?",
+            "Le train est-il plus rapide que le bateau en été ?"
+        ],
+        "explanation": "L’élue régule sur place, le voyageur change sa façon de partir : même question, deux réponses.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-026",
+        "document": "file-05",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Le tourisme a du bon, mais sa forme doit changer",
+        "distractors": [
+            "Le tourisme devrait disparaître des petites îles",
+            "Les commerçants sont responsables de tous les excès",
+            "Les voyages en été sont les plus enrichissants"
+        ],
+        "explanation": "L’une dit que « sans lui, l’école aurait fermé », l’autre qu’il a beaucoup appris. Tous deux limitent les excès.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-027",
+        "document": "file-05",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une agit par des règles, l’autre par ses propres choix",
+        "distractors": [
+            "L’une veut plus de touristes, l’autre n’en veut plus aucun",
+            "L’une voyage souvent, l’autre n’a jamais quitté son île",
+            "L’une défend les commerçants, l’autre défend l’école"
+        ],
+        "explanation": "Action collective d’un côté, responsabilité individuelle de l’autre.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-028",
+        "document": "file-05",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Un commerçant ne salue plus l’élue",
+        "distractors": [
+            "L’eau manque au mois d’août",
+            "Le nombre de bateaux est limité",
+            "Le voyageur part hors saison"
+        ],
+        "explanation": "L’anecdote montre une tension, mais c’est un cas isolé : on la laisse de côté.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-029",
+        "document": "file-05",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « mes enfants ne trouvent plus à se loger » sans donner ton avis ?",
+        "answer": "Les habitants ont du mal à se loger sur place",
+        "distractors": [
+            "Les enfants de l’île refusent de quitter leurs parents",
+            "Il est scandaleux que les jeunes ne trouvent rien",
+            "Les touristes ne trouvent plus d’hôtel en été"
+        ],
+        "explanation": "On généralise l’exemple, dans un ton neutre. « Il est scandaleux » serait un jugement.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-030",
+        "document": "file-05",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un apport réel, des excès, des solutions à deux niveaux",
+        "distractors": [
+            "L’île, le train, le bateau, puis la boulangerie du village",
+            "Les avantages du voyage, puis mes meilleurs souvenirs",
+            "Le témoignage de l’élue, puis celui du voyageur"
+        ],
+        "explanation": "Le plan avance d’une idée à l’autre, et mêle les deux documents dans chaque partie.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+    },
+    {
+        "code": "synthesis-031",
+        "document": "file-06",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment lutter contre les fausses informations ?",
+        "distractors": [
+            "Comment créer un bon journal dans un collège ?",
+            "Pourquoi les rumeurs sur la cantine sont-elles si fréquentes ?",
+            "Les journalistes sont-ils trop lents pour les réseaux ?"
+        ],
+        "explanation": "Une enseignante et un vérificateur proposent chacun une façon de lutter.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-032",
+        "document": "file-06",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "L’éducation des jeunes est nécessaire",
+        "distractors": [
+            "Les réseaux sociaux devraient être fermés aux jeunes",
+            "Les démentis circulent plus vite que les rumeurs",
+            "Les journaux scolaires publient trop de rumeurs"
+        ],
+        "explanation": "L’enseignante la met en pratique, et le second auteur la dit « indispensable ».",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-033",
+        "document": "file-06",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un forme les lecteurs, l’autre vise aussi les plateformes",
+        "distractors": [
+            "L’un croit aux rumeurs, l’autre ne croit que les journaux",
+            "L’un travaille vite, l’autre préfère prendre son temps",
+            "L’un accuse les élèves, l’autre accuse leurs professeurs"
+        ],
+        "explanation": "Pour le second auteur, former « ne dispense pas les plateformes » d’agir.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-034",
+        "document": "file-06",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La machine à café est en panne",
+        "distractors": [
+            "Vérifier demande du temps",
+            "Un démenti attire moins l’attention",
+            "Les élèves tiennent un journal"
+        ],
+        "explanation": "Aucun rapport avec l’information : c’est une touche d’humour, à laisser de côté.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-035",
+        "document": "file-06",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « un démenti ennuie » sans donner ton avis ?",
+        "answer": "La correction attire moins que la fausse nouvelle",
+        "distractors": [
+            "Les démentis sont mal écrits par les journalistes",
+            "Il est triste que personne ne lise les démentis",
+            "Les gens préfèrent ne lire aucune information"
+        ],
+        "explanation": "On garde la comparaison du texte, sans ajouter de regret personnel.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-036",
+        "document": "file-06",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Former au doute, corriger, responsabiliser les plateformes",
+        "distractors": [
+            "Le collège, la cantine, puis les réseaux sociaux en général",
+            "Les bons journalistes, puis les mauvais journalistes",
+            "Mon opinion sur les médias, puis des exemples tirés des textes"
+        ],
+        "explanation": "Trois niveaux d’action, du lecteur aux plateformes : le plan répond à la problématique.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+    },
+    {
+        "code": "synthesis-037",
+        "document": "file-07",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment attirer des médecins là où ils manquent ?",
+        "distractors": [
+            "Pourquoi les études de médecine sont-elles si longues ?",
+            "Les médecins de campagne sont-ils meilleurs que les autres ?",
+            "Comment organiser ses vacances quand on est médecin ?"
+        ],
+        "explanation": "L’un raconte une installation réussie, l’autre discute l’idée d’une obligation.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-038",
+        "document": "file-07",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "La seule bonne volonté ne suffit pas",
+        "distractors": [
+            "L’obligation est la meilleure des solutions",
+            "Les jeunes médecins refusent toujours la campagne",
+            "Les habitants devraient moins consulter"
+        ],
+        "explanation": "La médecin dit que « seule », elle n’aurait pas tenu. L’autre auteur refuse qu’on attende « leur bonne volonté ».",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-039",
+        "document": "file-07",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une montre une réussite, l’autre expose un dilemme",
+        "distractors": [
+            "L’une aime la campagne, l’autre conseille de la quitter",
+            "L’une est malade, l’autre est un étudiant en médecine",
+            "L’une veut une obligation, l’autre veut la supprimer"
+        ],
+        "explanation": "Le premier texte est un témoignage positif ; le second pèse le pour et le contre sans trancher.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-040",
+        "document": "file-07",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La médecin reconnaît les champignons",
+        "distractors": [
+            "Elle exerce avec deux confrères",
+            "Les habitants approuvent l’obligation",
+            "Les étudiants menacent de changer de voie"
+        ],
+        "explanation": "C’est un détail personnel, sans rapport avec l’installation des médecins.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-041",
+        "document": "file-07",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « on ne soigne bien personne à contrecœur » sans donner ton avis ?",
+        "answer": "Un médecin forcé risque de moins bien soigner",
+        "distractors": [
+            "Les médecins soignent mal les maladies du cœur",
+            "Heureusement, les médecins aiment tous leur métier",
+            "Un médecin ne devrait soigner que ses proches"
+        ],
+        "explanation": "« À contrecœur » veut dire malgré soi. Attention, rien à voir avec le cœur malade !",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-042",
+        "document": "file-07",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des conditions qui attirent, puis les limites de la contrainte",
+        "distractors": [
+            "La maison de santé, la secrétaire, puis les vacances",
+            "Pour les médecins, puis contre les médecins",
+            "Une médecin heureuse, puis des étudiants en colère"
+        ],
+        "explanation": "Chaque partie répond à la question « comment attirer ? », et non à « qui parle ? ».",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+    },
+    {
+        "code": "synthesis-043",
+        "document": "file-08",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment rompre l’isolement ?",
+        "distractors": [
+            "Comment devenir l’ami d’une personne plus âgée ?",
+            "Pourquoi les étudiants sortent-ils de moins en moins ?",
+            "Les bénévoles devraient-ils recevoir un salaire ?"
+        ],
+        "explanation": "La bénévole et le chercheur parlent tous deux de moyens de lutter contre la solitude.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-044",
+        "document": "file-08",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les appels des bénévoles font du bien",
+        "distractors": [
+            "Les personnes âgées sont les seules à souffrir",
+            "Les villes offrent assez de lieux de rencontre",
+            "Il est facile d’avouer que l’on se sent seul"
+        ],
+        "explanation": "La bénévole le vit, et le chercheur écrit que ces appels « soulagent ».",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-045",
+        "document": "file-08",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une parle d’un lien, l’autre de l’organisation de la ville",
+        "distractors": [
+            "L’une est isolée, l’autre a beaucoup trop d’amis",
+            "L’une critique les associations, l’autre veut les fermer",
+            "L’une aime cuisiner, l’autre préfère aller au restaurant"
+        ],
+        "explanation": "Une relation personnelle d’un côté, une réponse collective de l’autre.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-046",
+        "document": "file-08",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La recette de tarte est excellente",
+        "distractors": [
+            "La solitude touche aussi les jeunes",
+            "Le lien profite aux deux personnes",
+            "Les lieux où se croiser sont importants"
+        ],
+        "explanation": "La tarte rend le témoignage vivant, mais n’explique rien sur l’isolement.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-047",
+        "document": "file-08",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « je croyais lui rendre service » sans donner ton avis ?",
+        "answer": "Elle pensait être la seule à donner",
+        "distractors": [
+            "Elle regrettait beaucoup d’avoir accepté ce service",
+            "Elle rend service à toutes les personnes âgées",
+            "Elle a eu tort de vouloir l’aider"
+        ],
+        "explanation": "Le texte montre ensuite que l’aide est réciproque : « c’est elle qui a appelé ».",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-048",
+        "document": "file-08",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un mal répandu, l’aide des bénévoles, le rôle de la ville",
+        "distractors": [
+            "Yvonne, la bénévole, puis le chercheur et ses étudiants",
+            "Les personnes âgées d’abord, puis la cuisine, puis la ville",
+            "Pourquoi j’appelle Yvonne, puis pourquoi j’aime ma ville"
+        ],
+        "explanation": "On va du constat aux solutions, de la plus proche à la plus large.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+    },
+    {
+        "code": "synthesis-049",
+        "document": "file-09",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment encadrer l’usage des écrans en famille ?",
+        "distractors": [
+            "Comment occuper ses enfants le soir après vingt heures ?",
+            "Les adolescentes regardent-elles trop de films la nuit ?",
+            "Les jeux de cartes sont-ils meilleurs que les écrans ?"
+        ],
+        "explanation": "Une mère fixe une règle de temps, une spécialiste préfère regarder l’usage.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-050",
+        "document": "file-09",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les adultes doivent s’intéresser au sujet",
+        "distractors": [
+            "Les écrans rendent toujours les enfants malheureux",
+            "La durée est le seul critère qui compte",
+            "Les enfants doivent se débrouiller seuls"
+        ],
+        "explanation": "La mère s’impose la même règle, la spécialiste invite à poser des questions : dans les deux cas, l’adulte s’implique.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-051",
+        "document": "file-09",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une limite la durée, l’autre regarde le contenu",
+        "distractors": [
+            "L’une aime les écrans, l’autre les interdit complètement",
+            "L’une a des enfants, l’autre refuse d’en avoir",
+            "L’une parle du matin, l’autre parle du soir"
+        ],
+        "explanation": "Pour la seconde, « compter les minutes » ne « dit pas grand-chose ».",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-052",
+        "document": "file-09",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le panier vient du marché",
+        "distractors": [
+            "La règle vaut aussi pour la mère",
+            "Deux usages peuvent être très différents",
+            "Les débuts ont été difficiles"
+        ],
+        "explanation": "D’où vient le panier importe peu : c’est un détail.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-053",
+        "document": "file-09",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Compter les minutes rassure les parents, mais ne dit pas grand-chose » sans donner ton avis ?",
+        "answer": "La durée seule ne suffit pas pour juger",
+        "distractors": [
+            "Les parents ne savent pas compter les minutes",
+            "Il est ridicule de mesurer le temps d’écran",
+            "Les parents ont raison de surveiller la durée"
+        ],
+        "explanation": "On garde la réserve de l’auteur, sans la rendre plus dure (« ridicule ») ni l’inverser.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-054",
+        "document": "file-09",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Fixer un cadre commun, puis s’interroger sur les usages",
+        "distractors": [
+            "Les enfants sages, puis les enfants difficiles à élever",
+            "Le soir, la nuit, puis le week-end en famille",
+            "Ce que je fais chez moi, puis ce que font les autres"
+        ],
+        "explanation": "Les deux idées se complètent : la règle, puis la qualité de l’usage.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+    },
+    {
+        "code": "synthesis-055",
+        "document": "file-10",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment garder vivantes les langues régionales ?",
+        "distractors": [
+            "Pourquoi les adultes apprennent-ils moins vite ?",
+            "Faut-il supprimer la télévision en français ?",
+            "Comment organiser une fête dans une langue régionale ?"
+        ],
+        "explanation": "L’enseignante et le militant veulent tous deux que la langue vive, par des moyens différents.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-056",
+        "document": "file-10",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Une langue doit servir au quotidien",
+        "distractors": [
+            "Une langue doit être parlée sans aucune faute",
+            "Les cours du soir suffisent à sauver une langue",
+            "Les langues régionales ont déjà disparu"
+        ],
+        "explanation": "« Une langue vit quand on s’en sert », dit l’une. L’autre veut l’entendre « à la récréation ».",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-057",
+        "document": "file-10",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une valorise les cours d’adultes, l’autre mise sur l’école",
+        "distractors": [
+            "L’une parle bien la langue, l’autre ne l’a jamais apprise",
+            "L’une veut des gâteaux, l’autre préfère les chansons",
+            "L’une défend le français, l’autre défend le basque"
+        ],
+        "explanation": "Pour le second, les cours sont « sympathiques », mais l’essentiel se joue chez les enfants.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-058",
+        "document": "file-10",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Les cours finissent par des gâteaux",
+        "distractors": [
+            "Les motivations des élèves sont variées",
+            "Les enfants doivent parler la langue",
+            "La langue risque de devenir un souvenir"
+        ],
+        "explanation": "Les gâteaux sont un détail agréable, pas une idée.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-059",
+        "document": "file-10",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « je refuse qu’on se raconte des histoires » sans donner ton avis ?",
+        "answer": "Il appelle à être réaliste",
+        "distractors": [
+            "Il n’aime pas les contes de sa région",
+            "Il a tort de se montrer si pessimiste",
+            "Il refuse d’enseigner la littérature"
+        ],
+        "explanation": "« Se raconter des histoires », c’est se faire des illusions. On traduit l’image en langage neutre.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-060",
+        "document": "file-10",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Faire aimer la langue, puis lui donner une vraie place",
+        "distractors": [
+            "Les adultes, le grand-père, puis les amoureux du basque",
+            "Les langues utiles, puis les langues inutiles",
+            "Mon attachement aux langues, puis un appel aux lecteurs"
+        ],
+        "explanation": "Une synthèse n’exprime ni attachement personnel ni appel : elle organise les idées des documents.",
+        "source": "https://www.education.gouv.fr/bo/21/Hebdo47/MENE2136384C.htm"
+    },
+    {
+        "code": "synthesis-061",
+        "document": "file-11",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment apaiser la ville sans gêner ceux qui y travaillent ?",
+        "distractors": [
+            "Comment ouvrir un café sur une place piétonne ?",
+            "Pourquoi les infirmières marchent-elles autant ?",
+            "Faut-il interdire toutes les livraisons en ville ?"
+        ],
+        "explanation": "Le cafetier et l’infirmière parlent des effets d’une rue sans voitures sur leur métier.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-062",
+        "document": "file-11",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Il faut consulter les professionnels",
+        "distractors": [
+            "Il faut rouvrir la place aux voitures",
+            "Le calme n’a aucune importance en ville",
+            "Les travaux ont été beaucoup trop longs"
+        ],
+        "explanation": "« À condition qu’on m’écoute », dit l’un ; « avant les travaux et non après », dit l’autre.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-063",
+        "document": "file-11",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un y gagne des clients, l’autre y perd du temps",
+        "distractors": [
+            "L’un habite en ville, l’autre vit à la campagne",
+            "L’un aime marcher, l’autre préfère les fontaines",
+            "L’un refuse le projet, l’autre le soutient sans réserve"
+        ],
+        "explanation": "La même mesure a des effets opposés selon le métier.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-064",
+        "document": "file-11",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La spécialité du café est la tarte aux noix",
+        "distractors": [
+            "Les livraisons arrivent à l’aube",
+            "L’infirmière voit moins de patients",
+            "La place est devenue plus calme"
+        ],
+        "explanation": "Un bon dessert, mais aucun lien avec la circulation !",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-065",
+        "document": "file-11",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Je signerais de nouveau, à condition qu’on m’écoute sur les horaires » sans donner ton avis ?",
+        "answer": "Il reste favorable au projet, sous une condition",
+        "distractors": [
+            "Il regrette d’avoir accepté de signer ce projet",
+            "Il a raison d’exiger de nouveaux horaires",
+            "Il refuse de signer avant d’être payé"
+        ],
+        "explanation": "« À condition que » exprime une réserve : on la garde, sans donner raison ni tort.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-066",
+        "document": "file-11",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des bénéfices visibles, des gênes, un besoin de concertation",
+        "distractors": [
+            "Le café, la fontaine, puis les patients de l’infirmière",
+            "Les gens heureux, puis les gens malheureux de la ville",
+            "La vie sans voitures, puis mon avis sur la question"
+        ],
+        "explanation": "La troisième partie s’appuie sur le point d’accord entre les deux documents.",
+        "source": "https://anct.gouv.fr/projets/pietonniser-la-rue-principale-de-cilaos"
+    },
+    {
+        "code": "synthesis-067",
+        "document": "file-12",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment donner aux jeunes le goût de lire ?",
+        "distractors": [
+            "Comment choisir la vitrine d’une librairie ?",
+            "Pourquoi les romans d’amour ont-ils du succès ?",
+            "Faut-il supprimer les textes difficiles à l’école ?"
+        ],
+        "explanation": "Libraire et professeur cherchent tous deux à amener les jeunes vers les livres.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-068",
+        "document": "file-12",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Il est heureux que les jeunes lisent",
+        "distractors": [
+            "Il faut commencer par les textes difficiles",
+            "Les vidéos éloignent les jeunes de la lecture",
+            "Les adolescents n’aiment que les bandes dessinées"
+        ],
+        "explanation": "L’une les accueille sans juger, l’autre dit : « je me réjouis qu’ils lisent ».",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-069",
+        "document": "file-12",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une part de leurs choix, l’autre veut les dépasser",
+        "distractors": [
+            "L’une vend des livres, l’autre refuse d’en acheter",
+            "L’une aime les romans, l’autre préfère les vidéos",
+            "L’une se moque des jeunes, l’autre les admire"
+        ],
+        "explanation": "La libraire suit leurs envies. Le professeur propose « ce qu’ils ne choisiraient pas ».",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-070",
+        "document": "file-12",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La vitrine change une fois par mois",
+        "distractors": [
+            "Certains jeunes découvrent un livre en vidéo",
+            "La lecture en groupe aide à comprendre",
+            "Un premier livre peut mener loin"
+        ],
+        "explanation": "C’est l’organisation du magasin, et non une idée sur la lecture.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-071",
+        "document": "file-12",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Je ne fais jamais la grimace » sans donner ton avis ?",
+        "answer": "Elle ne juge pas les choix des jeunes",
+        "distractors": [
+            "Elle sourit toujours beaucoup à ses clients",
+            "Elle devrait conseiller de meilleurs livres",
+            "Elle n’aime pas la nourriture qu’on lui offre"
+        ],
+        "explanation": "« Faire la grimace », c’est montrer son mécontentement. Ici : elle respecte leurs goûts.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-072",
+        "document": "file-12",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Accueillir tous les goûts, puis accompagner vers l’exigence",
+        "distractors": [
+            "La bande dessinée, le roman, puis le théâtre à l’école",
+            "Les bons livres d’abord, puis les mauvais livres",
+            "La libraire a raison, puis le professeur a tort"
+        ],
+        "explanation": "Les deux démarches se complètent : le plan les relie au lieu de les opposer de force.",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+    },
+    {
+        "code": "synthesis-073",
+        "document": "file-13",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment réduire les écarts entre femmes et hommes ?",
+        "distractors": [
+            "Comment améliorer l’ambiance dans une entreprise ?",
+            "Pourquoi les affiches sont-elles mal imprimées ?",
+            "Les mères travaillent-elles plus que les pères ?"
+        ],
+        "explanation": "Un salarié raconte une mesure, une sociologue en montre les limites.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-074",
+        "document": "file-13",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Des écarts existent entre femmes et hommes",
+        "distractors": [
+            "L’affichage des salaires règle tout le problème",
+            "Les métiers féminins sont maintenant bien payés",
+            "Les salariés se disputent toute l’année"
+        ],
+        "explanation": "Les erreurs corrigées concernaient surtout des femmes ; la sociologue parle de métiers « moins bien payés ».",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-075",
+        "document": "file-13",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un croit à la transparence, l’autre vise des causes profondes",
+        "distractors": [
+            "L’un est mal payé, l’autre gagne très bien sa vie",
+            "L’un défend les hommes, l’autre défend les entreprises",
+            "L’un veut cacher les salaires, l’autre veut les afficher"
+        ],
+        "explanation": "Pour la seconde, afficher « ne règle pas le fond ».",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-076",
+        "document": "file-13",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "L’affiche est de couleur jaune",
+        "distractors": [
+            "Des erreurs ont été corrigées",
+            "Les mères réduisent leurs horaires",
+            "L’ambiance a d’abord été mauvaise"
+        ],
+        "explanation": "La couleur de l’affiche n’apporte aucune information utile.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-077",
+        "document": "file-13",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « l’ambiance fut glaciale » sans donner ton avis ?",
+        "answer": "Les relations ont d’abord été tendues",
+        "distractors": [
+            "Le chauffage de l’entreprise était en panne",
+            "Les collègues ont eu tort de mal réagir",
+            "Les salariés ont été contents du changement"
+        ],
+        "explanation": "« Glaciale » est une image : les gens étaient froids entre eux, pas la pièce !",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-078",
+        "document": "file-13",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un outil utile, puis des inégalités plus profondes",
+        "distractors": [
+            "Les hommes d’abord, puis les femmes, puis les mères",
+            "L’affiche, l’ambiance, puis les erreurs dans les salaires",
+            "Mon salaire, puis celui de mes collègues de bureau"
+        ],
+        "explanation": "On part de la solution présentée, et l’on en montre les limites.",
+        "source": "https://entreprendre.service-public.gouv.fr/actualites/A19060"
+    },
+    {
+        "code": "synthesis-079",
+        "document": "file-14",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment les associations peuvent-elles s’adapter aux nouveaux bénévoles ?",
+        "distractors": [
+            "Comment devenir président d’un club de quartier ?",
+            "Pourquoi les réunions ont-elles lieu le mardi ?",
+            "Combien d’associations peut-on aider en un an ?"
+        ],
+        "explanation": "Un président cherche de la durée, une bénévole préfère des missions courtes.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-080",
+        "document": "file-14",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les gens restent prêts à donner du temps",
+        "distractors": [
+            "Les missions courtes suffisent à faire vivre un club",
+            "Les fêtes de quartier sont devenues inutiles",
+            "Personne ne veut plus aider les associations"
+        ],
+        "explanation": "« Les volontaires ne manquent pas », dit le président ; la bénévole a aidé six fois.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-081",
+        "document": "file-14",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un a besoin de durée, l’autre préfère des actions brèves",
+        "distractors": [
+            "L’un est jeune, l’autre est à la retraite depuis longtemps",
+            "L’un aime les fêtes, l’autre aime faire les comptes",
+            "L’un aide six clubs, l’autre n’en aide aucun"
+        ],
+        "explanation": "Le président parle de ce qui « fait tenir » l’association, la bénévole de ce qui est visible.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-082",
+        "document": "file-14",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le bureau est au fond du couloir",
+        "distractors": [
+            "Personne ne veut remplacer le président",
+            "La bénévole choisit des missions courtes",
+            "Les tâches administratives sont nombreuses"
+        ],
+        "explanation": "L’emplacement du bureau n’a aucun intérêt pour le lecteur.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-083",
+        "document": "file-14",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « On me dit que ce n’est pas un vrai engagement » sans donner ton avis ?",
+        "answer": "Cette forme d’engagement est parfois critiquée",
+        "distractors": [
+            "Cette personne ne s’engage pas vraiment",
+            "Les critiques qu’elle reçoit sont très injustes",
+            "Elle avoue elle-même manquer de sérieux"
+        ],
+        "explanation": "On rapporte la critique, sans l’approuver ni la condamner.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-084",
+        "document": "file-14",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Une envie d’aider intacte, un besoin de durée, un accord à trouver",
+        "distractors": [
+            "Le président, la bénévole, puis les six associations",
+            "La fête, les comptes, puis les assurances du club",
+            "Les vrais bénévoles, puis les faux bénévoles"
+        ],
+        "explanation": "On part de l’accord, on expose la tension, on ouvre sur une solution.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+    },
+    {
+        "code": "synthesis-085",
+        "document": "file-15",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Qu’est-ce qui empêche encore de réparer ses appareils ?",
+        "distractors": [
+            "Comment laver le linge de deux jeunes enfants ?",
+            "Pourquoi les fabricants baissent-ils leurs prix ?",
+            "Les appareils anciens étaient-ils plus solides ?"
+        ],
+        "explanation": "Le client décrit l’attente et le coût, la fabricante parle de pièces et de formation.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-086",
+        "document": "file-15",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Réparer vaut la peine, malgré les obstacles",
+        "distractors": [
+            "Réparer coûte toujours moins cher qu’acheter",
+            "Les réparateurs sont assez nombreux partout",
+            "Les clients préfèrent toujours acheter du neuf"
+        ],
+        "explanation": "« Je ne regrette rien », dit l’un ; l’autre n’a pas vu ses ventes baisser.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-087",
+        "document": "file-15",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un vit les difficultés, l’autre agit sur la fabrication",
+        "distractors": [
+            "L’un répare lui-même, l’autre jette ses appareils",
+            "L’un vend des machines, l’autre refuse d’en acheter",
+            "L’un critique sa voisine, l’autre critique ses clients"
+        ],
+        "explanation": "L’un est client, l’autre conçoit les produits : les points de vue se complètent.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-088",
+        "document": "file-15",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le réparateur sifflait en travaillant",
+        "distractors": [
+            "La réparation a pris trois semaines",
+            "Les réparateurs formés sont rares",
+            "La facture était élevée"
+        ],
+        "explanation": "C’est un souvenir plaisant, mais il n’explique rien.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-089",
+        "document": "file-15",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « une facture qui valait la moitié d’un neuf » sans donner ton avis ?",
+        "answer": "La réparation est restée coûteuse",
+        "distractors": [
+            "Le réparateur a triché sur le prix demandé",
+            "Le lave-linge neuf était en promotion",
+            "Il est anormal de payer aussi cher"
+        ],
+        "explanation": "On garde l’information (un coût élevé), sans accuser ni s’indigner.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-090",
+        "document": "file-15",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "L’intérêt de réparer, les freins actuels, les conditions du changement",
+        "distractors": [
+            "Le lave-linge, la voisine, puis les deux bébés",
+            "Les clients patients, puis les clients pressés",
+            "La réparation, puis les appareils que je possède"
+        ],
+        "explanation": "Les deux documents nourrissent chaque partie : le vécu du client et l’action de la fabricante.",
+        "source": "https://www.ecologie.gouv.fr/actualites/anti-gaspillage-reparer-plutot-que-remplacer"
+    },
+    {
+        "code": "synthesis-091",
+        "document": "file-16",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Le sommeil dépend-il seulement de nos habitudes ?",
+        "distractors": [
+            "Pourquoi les infirmiers préfèrent-ils la nuit ?",
+            "Comment choisir des volets pour bien dormir ?",
+            "Les boulangers dorment-ils mieux que les autres ?"
+        ],
+        "explanation": "Le témoignage illustre ce que le second texte affirme : le sommeil dépend aussi des conditions de vie.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-092",
+        "document": "file-16",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Le travail peut abîmer le sommeil",
+        "distractors": [
+            "Les écrans sont la seule cause des mauvaises nuits",
+            "Les conseils de sommeil sont toujours efficaces",
+            "Le travail de nuit devrait être interdit"
+        ],
+        "explanation": "L’infirmier en décrit les effets, le second auteur le cite en exemple.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-093",
+        "document": "file-16",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un raconte son vécu, l’autre propose une analyse générale",
+        "distractors": [
+            "L’un dort très bien, l’autre ne dort presque jamais",
+            "L’un déteste la nuit, l’autre voudrait y travailler",
+            "L’un accuse ses amis, l’autre accuse ses voisins"
+        ],
+        "explanation": "Un témoignage à la première personne, puis une réflexion sur toute la société.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-094",
+        "document": "file-16",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Les volets sont de couleur verte",
+        "distractors": [
+            "L’infirmier digère mal",
+            "Le logement joue sur le sommeil",
+            "Le travail pèse sur le sommeil"
+        ],
+        "explanation": "La couleur des volets ne compte pas, seul le manque de sommeil importe.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-095",
+        "document": "file-16",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « je dors quand les autres vivent » sans donner ton avis ?",
+        "answer": "Son rythme est décalé par rapport aux autres",
+        "distractors": [
+            "Il dort beaucoup plus que les autres gens",
+            "Sa vie est vraiment triste et solitaire",
+            "Il préfère le sommeil à la compagnie"
+        ],
+        "explanation": "On explique le décalage, sans plaindre l’infirmier ni inventer ses goûts.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-096",
+        "document": "file-16",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des habitudes utiles, mais des contraintes qui pèsent",
+        "distractors": [
+            "Le jour, le soir, puis la nuit à l’hôpital",
+            "Les infirmiers, les boulangers, puis les voisins",
+            "Mes conseils pour bien dormir, puis un témoignage"
+        ],
+        "explanation": "Ce plan répond à la question posée : une part de choix, une part de contrainte.",
+        "source": "https://www.info.gouv.fr/actualite/sommeil-comment-en-prendre-soin"
+    },
+    {
+        "code": "synthesis-097",
+        "document": "file-17",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "La semaine de quatre jours convient-elle à tous les métiers ?",
+        "distractors": [
+            "Comment répondre aux clients pendant le week-end ?",
+            "À quel âge faut-il arrêter de porter des cartons ?",
+            "Pourquoi reçoit-on autant de candidatures ?"
+        ],
+        "explanation": "La cheffe d’entreprise y voit un atout, l’ouvrier en montre la fatigue.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-098",
+        "document": "file-17",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "La mesure demande des aménagements",
+        "distractors": [
+            "La mesure devrait être imposée à tous",
+            "La mesure fait fuir les clients et les salariés",
+            "La mesure n’intéresse que les plus jeunes"
+        ],
+        "explanation": "L’une a dû former deux équipes, l’autre veut « que chacun puisse choisir ».",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-099",
+        "document": "file-17",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une regarde l’organisation, l’autre pense à son corps",
+        "distractors": [
+            "L’une travaille le vendredi, l’autre travaille le lundi",
+            "L’une cherche un emploi, l’autre veut démissionner",
+            "L’une aime les clients, l’autre préfère les cartons"
+        ],
+        "explanation": "La dirigeante parle de recrutement, l’ouvrier de la dureté des longues journées.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-100",
+        "document": "file-17",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La plante du hall est en plastique",
+        "distractors": [
+            "Les candidatures ont augmenté",
+            "Les journées durent dix heures",
+            "Deux équipes se relaient"
+        ],
+        "explanation": "Un détail de décor, à laisser dans le hall.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-101",
+        "document": "file-17",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « À la neuvième heure, mon dos ne lit pas le planning » sans donner ton avis ?",
+        "answer": "Les longues journées fatiguent le corps",
+        "distractors": [
+            "Il ne sait pas lire le planning de l’entreprise",
+            "Il exagère beaucoup son mal de dos",
+            "Il quitte toujours son travail en avance"
+        ],
+        "explanation": "L’image est drôle, mais l’idée est sérieuse : on l’exprime clairement.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-102",
+        "document": "file-17",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des avantages réels, une organisation à revoir, un choix à laisser",
+        "distractors": [
+            "Les clients, les candidats, puis les cartons à porter",
+            "Le lundi, le mercredi, puis le vendredi",
+            "Les jeunes ont raison, puis les anciens ont tort"
+        ],
+        "explanation": "La dernière partie reprend le point d’accord : il faut adapter la mesure.",
+        "source": "https://www.bibliotheque-initiatives.fonction-publique.gouv.fr/actualites/semaine-de-4-jours-les-retours-dexperience"
+    },
+    {
+        "code": "synthesis-103",
+        "document": "file-18",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Quand faut-il préférer les mots français aux mots anglais ?",
+        "distractors": [
+            "Comment apprendre l’anglais de l’informatique ?",
+            "Pourquoi les patients ont-ils peur des médecins ?",
+            "Les ordinateurs étaient-ils plus lourds autrefois ?"
+        ],
+        "explanation": "Deux professionnels expliquent ce qui guide leur choix de mots.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-104",
+        "document": "file-18",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Le bon mot dépend de la situation",
+        "distractors": [
+            "Les mots anglais sont toujours à bannir",
+            "Les mots français arrivent toujours trop tard",
+            "Le jargon n’a aucune utilité au travail"
+        ],
+        "explanation": "L’informaticien accepte les deux langues ; la médecin change de mots selon son interlocuteur.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-105",
+        "document": "file-18",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un pense à la rapidité, l’autre à la clarté pour le patient",
+        "distractors": [
+            "L’un parle anglais, l’autre ne le comprend pas du tout",
+            "L’un soigne des gens, l’autre répare des machines",
+            "L’un invente des mots, l’autre les supprime tous"
+        ],
+        "explanation": "L’un suit l’arrivée des outils, l’autre pense à celui qui écoute.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-106",
+        "document": "file-18",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le premier ordinateur pesait douze kilos",
+        "distractors": [
+            "Le mot « logiciel » s’est imposé",
+            "Certains patients n’osent pas questionner",
+            "Traduire demande du temps"
+        ],
+        "explanation": "C’est un souvenir personnel, sans lien avec le choix des mots.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-107",
+        "document": "file-18",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « le mot français arrive parfois après la bataille » sans donner ton avis ?",
+        "answer": "La traduction est parfois proposée trop tard",
+        "distractors": [
+            "Les Français perdent toujours leurs batailles",
+            "Il est dommage de traduire aussi lentement",
+            "Le mot français est moins précis que l’anglais"
+        ],
+        "explanation": "« Arriver après la bataille », c’est arriver trop tard. On remplace l’image par l’idée.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-108",
+        "document": "file-18",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des emprunts pratiques, puis l’exigence d’être compris",
+        "distractors": [
+            "L’informatique, la médecine, puis les autres métiers",
+            "Les mots anglais, puis les mots latins et grecs",
+            "Pourquoi je préfère le français, puis des exemples"
+        ],
+        "explanation": "Le plan oppose deux besoins, et chaque document peut servir aux deux.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+    },
+    {
+        "code": "synthesis-109",
+        "document": "file-19",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "L’habitat partagé peut-il devenir une solution pour tous ?",
+        "distractors": [
+            "Comment rédiger un bon règlement d’immeuble ?",
+            "Pourquoi les voisins se disputent-ils si souvent ?",
+            "Les enfants devraient-ils avoir leur propre clé ?"
+        ],
+        "explanation": "Une habitante raconte son expérience, un urbaniste se demande comment l’élargir.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-110",
+        "document": "file-19",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Le projet a de vraies qualités, mais il est exigeant",
+        "distractors": [
+            "Le projet est facile à réaliser en quelques mois",
+            "Le projet ne convient qu’aux familles nombreuses",
+            "Le projet coûte plus cher qu’un logement ordinaire"
+        ],
+        "explanation": "L’une parle de « sept ans », l’autre du « temps des réunions », et tous deux y voient des réussites.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-111",
+        "document": "file-19",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une raconte de l’intérieur, l’autre pense à grande échelle",
+        "distractors": [
+            "L’une est propriétaire, l’autre cherche un logement",
+            "L’une aime ses voisins, l’autre préfère vivre seul",
+            "L’une critique les enfants, l’autre critique les familles"
+        ],
+        "explanation": "Expérience vécue d’un côté, analyse sociale de l’autre.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-112",
+        "document": "file-19",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La buanderie sent la lavande",
+        "distractors": [
+            "Le projet a duré sept ans",
+            "Deux familles ont abandonné",
+            "Le public reste peu varié"
+        ],
+        "explanation": "L’odeur de la buanderie n’aide pas à répondre à la question.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-113",
+        "document": "file-19",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « il réunit surtout des gens qui se ressemblent » sans donner ton avis ?",
+        "answer": "Il manque de diversité sociale",
+        "distractors": [
+            "Il réunit surtout des membres de la même famille",
+            "Ses habitants sont malheureusement fermés aux autres",
+            "Il oblige les voisins à penser la même chose"
+        ],
+        "explanation": "On traduit l’idée avec un terme précis, sans reprocher quoi que ce soit aux habitants.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-114",
+        "document": "file-19",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Une aventure enrichissante, des obstacles, des pistes pour l’étendre",
+        "distractors": [
+            "Les voisins, les enfants, puis la chambre d’amis",
+            "Les immeubles anciens, puis les immeubles modernes",
+            "Mon rêve de maison, puis les difficultés du projet"
+        ],
+        "explanation": "Du constat aux solutions : le second document fournit surtout la fin.",
+        "source": "https://www.service-public.gouv.fr/particuliers/actualites/A17667"
+    },
+    {
+        "code": "synthesis-115",
+        "document": "file-20",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment ouvrir les musées à de nouveaux publics ?",
+        "distractors": [
+            "Comment devenir gardien dans un grand musée ?",
+            "Pourquoi les visiteurs touchent-ils les tableaux ?",
+            "Les musées gratuits sont-ils de moins bonne qualité ?"
+        ],
+        "explanation": "Le gardien et l’auteure s’intéressent tous deux à ceux qui n’osent pas venir.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-116",
+        "document": "file-20",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Certains ne se sentent pas à leur place au musée",
+        "distractors": [
+            "Le prix du billet est la seule vraie difficulté",
+            "Les gardiens parlent beaucoup trop aux visiteurs",
+            "La gratuité a vidé les salles des musées"
+        ],
+        "explanation": "Ils « entrent en s’excusant », dit l’un. L’autre cite : « ce n’est pas pour nous ».",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-117",
+        "document": "file-20",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un propose l’accueil, l’autre analyse les limites de la gratuité",
+        "distractors": [
+            "L’un aime l’art, l’autre ne visite jamais les musées",
+            "L’un veut augmenter les prix, l’autre veut les baisser",
+            "L’un parle des tableaux, l’autre parle des sculptures"
+        ],
+        "explanation": "Le gardien agit sur le terrain, l’auteure évalue une politique.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-118",
+        "document": "file-20",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Les chaussures du gardien grincent",
+        "distractors": [
+            "Certains visiteurs se sentent mal à l’aise",
+            "Le public habituel profite de la gratuité",
+            "Le gardien souhaite une formation"
+        ],
+        "explanation": "Ce détail amusant n’a pas sa place dans une synthèse.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-119",
+        "document": "file-20",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « celle-là ne se supprime pas à la caisse » sans donner ton avis ?",
+        "answer": "La gratuité ne lève pas cette barrière",
+        "distractors": [
+            "La caisse du musée devrait être supprimée",
+            "Il est injuste de faire payer les visiteurs",
+            "Les caissiers ne savent pas répondre au public"
+        ],
+        "explanation": "« Celle-là » reprend l’idée que le musée « n’est pas pour nous ».",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-120",
+        "document": "file-20",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "La gratuité et ses limites, puis l’importance de l’accueil",
+        "distractors": [
+            "Les tableaux, les gardiens, puis les visiteurs du dimanche",
+            "Les gens cultivés, puis ceux qui ne le sont pas",
+            "Le meilleur document, puis le moins intéressant"
+        ],
+        "explanation": "On passe d’une réponse insuffisante à une réponse complémentaire.",
+        "source": "https://www.culture.gouv.fr/thematiques/musees"
+    },
+    {
+        "code": "synthesis-121",
+        "document": "file-21",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment réduire et répartir la consommation d’eau ?",
+        "distractors": [
+            "Comment entretenir une piscine en montagne ?",
+            "Pourquoi les légumes coûtent-ils plus cher en été ?",
+            "Faut-il interdire l’agriculture dans les régions sèches ?"
+        ],
+        "explanation": "L’un change ses pratiques, l’autre change les tarifs : deux réponses au manque d’eau.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-122",
+        "document": "file-21",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Des efforts sont possibles, mais ils ont un coût",
+        "distractors": [
+            "Les agriculteurs sont les seuls responsables",
+            "L’eau devrait être gratuite pour tout le monde",
+            "Les vacanciers économisent déjà beaucoup d’eau"
+        ],
+        "explanation": "L’un parle d’un investissement « lourd », l’autre d’un prix « plus élevé » pour certains usages.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-123",
+        "document": "file-21",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un agit sur ses techniques, l’autre sur le prix",
+        "distractors": [
+            "L’un manque d’eau, l’autre en a beaucoup trop",
+            "L’un arrose la nuit, l’autre arrose seulement le jour",
+            "L’un défend les piscines, l’autre défend les légumes"
+        ],
+        "explanation": "Un choix professionnel d’un côté, une décision publique de l’autre.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-124",
+        "document": "file-21",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le chien du maraîcher s’appelle Navet",
+        "distractors": [
+            "Le maraîcher a reçu une aide",
+            "La source a baissé",
+            "Les piscines paient l’eau plus cher"
+        ],
+        "explanation": "Un joli nom pour un chien, mais aucune information sur l’eau.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-125",
+        "document": "file-21",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « On nous montre du doigt » sans donner ton avis ?",
+        "answer": "Les agriculteurs se sentent accusés",
+        "distractors": [
+            "Les agriculteurs montrent leurs champs aux visiteurs",
+            "Il est injuste d’accuser les agriculteurs",
+            "Les agriculteurs refusent de parler aux habitants"
+        ],
+        "explanation": "« Montrer du doigt », c’est accuser publiquement. On rapporte ce sentiment sans le juger.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-126",
+        "document": "file-21",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Produire avec moins d’eau, puis faire payer selon l’usage",
+        "distractors": [
+            "Les légumes, les piscines, puis la source de montagne",
+            "Les gens raisonnables, puis les gaspilleurs",
+            "L’été, l’automne, puis l’hiver à la montagne"
+        ],
+        "explanation": "Deux leviers clairs, techniques puis politiques, pour répondre à la question.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse"
+    },
+    {
+        "code": "synthesis-127",
+        "document": "file-22",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Les élèves choisissent-ils vraiment leur orientation ?",
+        "distractors": [
+            "Comment ouvrir son propre atelier de menuiserie ?",
+            "Pourquoi les séries parlent-elles si peu des métiers ?",
+            "Les apprentis gagnent-ils mieux leur vie que les autres ?"
+        ],
+        "explanation": "La conseillère manque de temps, le menuisier a subi des préjugés : dans les deux cas, le choix est limité.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-128",
+        "document": "file-22",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les élèves connaissent mal les voies possibles",
+        "distractors": [
+            "Les élèves doivent suivre les conseils de leur famille",
+            "Les professeurs conseillent toujours bien les élèves",
+            "Le lycée général est la meilleure des voies"
+        ],
+        "explanation": "L’une veut « ajouter des portes », l’autre a découvert seul la valeur de sa voie.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-129",
+        "document": "file-22",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une décrit le manque de moyens, l’autre les préjugés",
+        "distractors": [
+            "L’une aime son métier, l’autre regrette le sien",
+            "L’une a quitté l’école, l’autre y est toujours élève",
+            "L’une travaille le bois, l’autre écrit des séries"
+        ],
+        "explanation": "Deux obstacles différents au même problème.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-130",
+        "document": "file-22",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La conseillère écrit au stylo violet",
+        "distractors": [
+            "Les entretiens durent dix minutes",
+            "Le menuisier a créé son atelier",
+            "Les élèves citent les métiers de leur famille"
+        ],
+        "explanation": "La couleur du stylo ne nous apprend rien sur l’orientation.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-131",
+        "document": "file-22",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Mon rôle est d’ajouter des portes, pas d’en fermer » sans donner ton avis ?",
+        "answer": "Elle veut élargir les choix des élèves",
+        "distractors": [
+            "Elle s’occupe des travaux dans son lycée",
+            "Elle a raison de laisser les élèves libres",
+            "Elle refuse de dire non aux élèves"
+        ],
+        "explanation": "La « porte » est une image pour une possibilité. On la remplace par l’idée.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-132",
+        "document": "file-22",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des choix mal éclairés, puis des voies à revaloriser",
+        "distractors": [
+            "La conseillère, les professeurs, puis les menuisiers",
+            "Les bons élèves, puis les élèves en difficulté",
+            "Mon parcours scolaire, puis celui des auteurs"
+        ],
+        "explanation": "Le constat d’abord, puis une piste : mieux présenter toutes les voies.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+    },
+    {
+        "code": "synthesis-133",
+        "document": "file-23",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment faire cohabiter l’élevage et le loup ?",
+        "distractors": [
+            "Comment élever trois chiens à la montagne ?",
+            "Pourquoi les naturalistes utilisent-ils des jumelles ?",
+            "Le loup est-il plus dangereux la nuit que le jour ?"
+        ],
+        "explanation": "Les deux textes cherchent les conditions d’une vie commune.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-134",
+        "document": "file-23",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Il faut tenir compte de ceux qui vivent sur place",
+        "distractors": [
+            "Il faut faire disparaître le loup de la montagne",
+            "Les aides aux bergers sont faciles à obtenir",
+            "Les bergers connaissent mal la montagne"
+        ],
+        "explanation": "Le naturaliste l’écrit nettement, et la bergère le demande.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-135",
+        "document": "file-23",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une décrit la fatigue du quotidien, l’autre le rôle du loup",
+        "distractors": [
+            "L’une veut chasser le loup, l’autre veut l’élever",
+            "L’une vit la nuit, l’autre travaille seulement le jour",
+            "L’une aime les chiens, l’autre préfère les chats"
+        ],
+        "explanation": "Le vécu d’un métier d’un côté, le regard scientifique de l’autre.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-136",
+        "document": "file-23",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le bonnet est tricoté à la main",
+        "distractors": [
+            "Les démarches sont lourdes",
+            "Le loup régule les troupeaux sauvages",
+            "La bergère dort mal"
+        ],
+        "explanation": "C’est charmant, surtout ici, mais cela n’aide pas à comprendre le débat.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-137",
+        "document": "file-23",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « le sommeil en miettes » sans donner ton avis ?",
+        "answer": "Des nuits sans cesse interrompues",
+        "distractors": [
+            "Un repas pris en pleine nuit",
+            "Une vie que personne ne devrait accepter",
+            "Un sommeil profond, mais trop court"
+        ],
+        "explanation": "L’image dit que ses nuits sont coupées en petits morceaux. On l’explique sans la plaindre.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-138",
+        "document": "file-23",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un animal utile, un métier éprouvé, un dialogue à construire",
+        "distractors": [
+            "Les loups, les chiens, puis les brebis de montagne",
+            "Les amis du loup, puis les ennemis du loup",
+            "La nuit de la bergère, puis le jour du naturaliste"
+        ],
+        "explanation": "La dernière partie s’appuie sur leur accord : écouter ceux qui vivent sur place.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+    },
+    {
+        "code": "synthesis-139",
+        "document": "file-24",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Faut-il limiter la publicité dans les villes ?",
+        "distractors": [
+            "Comment remplir une petite salle de spectacle ?",
+            "Pourquoi les stades attirent-ils tant de monde ?",
+            "Les affiches de théâtre sont-elles trop chères ?"
+        ],
+        "explanation": "La maire et le directeur de théâtre s’interrogent sur les effets d’une limitation.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-140",
+        "document": "file-24",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les petites salles ont besoin de l’affichage",
+        "distractors": [
+            "Toute publicité doit disparaître des rues",
+            "Les habitants regrettent les anciens panneaux",
+            "Les grandes marques souffrent le plus"
+        ],
+        "explanation": "La maire « hésite » pour cette raison, et le directeur le confirme.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-141",
+        "document": "file-24",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une pèse le pour et le contre, l’autre défend une exception",
+        "distractors": [
+            "L’une aime la publicité, l’autre la déteste depuis toujours",
+            "L’une vend des affiches, l’autre dirige un stade",
+            "L’une veut fermer le théâtre, l’autre veut l’agrandir"
+        ],
+        "explanation": "La maire doute encore ; le directeur propose de réserver des murs à la culture.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-142",
+        "document": "file-24",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La maire est en poste depuis mars",
+        "distractors": [
+            "La ville a perdu une recette",
+            "Les marques iront vers les téléphones",
+            "Les habitants veulent aller plus loin"
+        ],
+        "explanation": "La date de son élection n’éclaire pas la question de l’affichage.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-143",
+        "document": "file-24",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « On croit punir les géants, on fait taire les petits » sans donner ton avis ?",
+        "answer": "La mesure pénalise surtout les petites structures",
+        "distractors": [
+            "Les grandes marques sont enfin punies par la loi",
+            "La mesure est absurde et devrait être retirée",
+            "Les petites entreprises parlent trop peu"
+        ],
+        "explanation": "On garde l’opposition entre grands et petits, dans un vocabulaire neutre.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-144",
+        "document": "file-24",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un espace apaisé, des effets inattendus, une règle plus fine",
+        "distractors": [
+            "La mairie, le théâtre, puis le stade de la ville",
+            "Les belles affiches, puis les affiches trop laides",
+            "L’avis de la maire, puis celui du directeur"
+        ],
+        "explanation": "Le plan mène vers la solution proposée : distinguer les types d’affiches.",
+        "source": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-publicite-exterieure-enseignes-preenseignes"
+    },
+    {
+        "code": "synthesis-145",
+        "document": "file-25",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Quelle place donner aux citoyens dans la recherche ?",
+        "distractors": [
+            "Comment reconnaître douze espèces de papillons ?",
+            "Pourquoi les chercheurs manquent-ils de carnets ?",
+            "Les bénévoles font-ils plus d’erreurs en été ?"
+        ],
+        "explanation": "Une participante et une chercheuse décrivent l’intérêt et les limites de ces programmes.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-146",
+        "document": "file-25",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les données des bénévoles sont utiles",
+        "distractors": [
+            "Les bénévoles peuvent remplacer les laboratoires",
+            "Les erreurs rendent les résultats inutilisables",
+            "Les chercheurs communiquent déjà très bien"
+        ],
+        "explanation": "Même l’absence est « une information », et la chercheuse parle de données « inespérées ».",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-147",
+        "document": "file-25",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une découvre et doute, l’autre pose des conditions",
+        "distractors": [
+            "L’une aime la pluie, l’autre reste au laboratoire",
+            "L’une est payée, l’autre travaille gratuitement",
+            "L’une refuse de participer, l’autre l’encourage"
+        ],
+        "explanation": "La bénévole raconte ; la chercheuse avertit sur les moyens et le retour aux participants.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-148",
+        "document": "file-25",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le carnet a pris la pluie",
+        "distractors": [
+            "La bénévole craint de se tromper",
+            "Les postes de recherche restent nécessaires",
+            "Les résultats doivent être partagés"
+        ],
+        "explanation": "Ce petit accident n’a pas d’importance pour le sujet.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-149",
+        "document": "file-25",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « nous devons leur rendre quelque chose » sans donner ton avis ?",
+        "answer": "Les participants doivent profiter des résultats",
+        "distractors": [
+            "Les chercheurs ont volé les données des bénévoles",
+            "Les participants devraient évidemment être payés",
+            "Il faut rembourser les carnets abîmés"
+        ],
+        "explanation": "La suite l’explique : « des résultats clairs ». On ne va pas plus loin que le texte.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-150",
+        "document": "file-25",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Un apport précieux, des limites, des devoirs envers les participants",
+        "distractors": [
+            "Les papillons, les noms, puis les carnets des bénévoles",
+            "Les vrais savants, puis les simples amateurs",
+            "Mon été, puis les programmes de recherche"
+        ],
+        "explanation": "Trois idées qui avancent, et qui utilisent les deux documents.",
+        "source": "https://www.vigienature.fr/fr/observatoire-des-oiseaux-des-jardins"
+    },
+    {
+        "code": "synthesis-151",
+        "document": "file-26",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Quelle place donner à la compétition dans le sport scolaire ?",
+        "distractors": [
+            "Comment organiser une sortie en forêt avec une classe ?",
+            "Pourquoi les élèves timides n’aiment-ils pas danser ?",
+            "À quel âge faut-il commencer le sport de haut niveau ?"
+        ],
+        "explanation": "L’une évalue les progrès, l’autre défend le défi : la compétition est au centre.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-152",
+        "document": "file-26",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Il faut penser aussi aux élèves les moins à l’aise",
+        "distractors": [
+            "Il faut garder un classement pour tous les élèves",
+            "Les meilleurs élèves devraient être mieux notés",
+            "La danse est plus utile que les sports d’équipe"
+        ],
+        "explanation": "La professeure a changé ses cours pour eux ; la sportive « comprend que l’on protège les plus timides ».",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-153",
+        "document": "file-26",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une écarte la compétition, l’autre y voit une école de vie",
+        "distractors": [
+            "L’une aime gagner, l’autre préfère toujours perdre",
+            "L’une enseigne la danse, l’autre enseigne l’escalade",
+            "L’une choisit les équipes, l’autre refuse d’en faire"
+        ],
+        "explanation": "La seconde a « appris à perdre », et veut garder cette possibilité.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-154",
+        "document": "file-26",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "Le sifflet est perdu depuis janvier",
+        "distractors": [
+            "Les progrès sont notés",
+            "Les élèves mis à l’écart prennent confiance",
+            "Deux groupes pourraient coexister"
+        ],
+        "explanation": "Amusant, mais inutile pour la synthèse.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-155",
+        "document": "file-26",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « La compétition m’a construite » sans donner ton avis ?",
+        "answer": "La compétition a formé son caractère",
+        "distractors": [
+            "La compétition lui a permis de construire un stade",
+            "La compétition est la meilleure des écoles",
+            "La compétition l’a rendue très autoritaire"
+        ],
+        "explanation": "« Construire quelqu’un », c’est former sa personnalité. On ne transforme pas son cas en règle générale.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-156",
+        "document": "file-26",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Donner confiance à tous, garder le goût du défi, laisser le choix",
+        "distractors": [
+            "La forêt, la danse, puis les sports d’équipe",
+            "Les élèves forts, puis les élèves faibles",
+            "Le sport à mon époque, puis le sport aujourd’hui"
+        ],
+        "explanation": "La dernière partie dépasse l’opposition grâce à la proposition du second document.",
+        "source": "https://www.education.gouv.fr/le-sport-l-ecole-un-enjeu-d-education-de-sante-et-de-cohesion-457833"
+    },
+    {
+        "code": "synthesis-157",
+        "document": "file-27",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Que faire des hommages devenus contestés ?",
+        "distractors": [
+            "Comment trouver le nom d’une nouvelle rue ?",
+            "Pourquoi les classes visitent-elles les statues ?",
+            "Les historiens devraient-ils gouverner les villes ?"
+        ],
+        "explanation": "Une rue pour l’un, une statue pour l’autre : c’est le sort des hommages publics.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-158",
+        "document": "file-27",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Il faut revenir aux faits historiques",
+        "distractors": [
+            "Il faut retirer toutes les statues discutées",
+            "Le passé ne concerne plus les habitants",
+            "Une bonne décision satisfait tout le monde"
+        ],
+        "explanation": "L’un conseille d’« ouvrir les documents », l’autre a ajouté « un texte qui dit tout ».",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-159",
+        "document": "file-27",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un propose une méthode, l’autre raconte une décision",
+        "distractors": [
+            "L’un aime les statues, l’autre préfère les plaques",
+            "L’un est en colère, l’autre refuse d’en parler",
+            "L’un écrit l’histoire, l’autre veut l’effacer"
+        ],
+        "explanation": "L’historien donne des conseils généraux, l’élue décrit un choix déjà fait.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-160",
+        "document": "file-27",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "L’historien habite rue des Lilas",
+        "distractors": [
+            "Des élèves étudient la statue",
+            "Certains habitants restent déçus",
+            "Une rue est une forme d’hommage"
+        ],
+        "explanation": "Son adresse est un clin d’œil, pas un argument.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-161",
+        "document": "file-27",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Aucune solution ne contentera tout le monde » sans donner ton avis ?",
+        "answer": "Tout choix laissera des mécontents",
+        "distractors": [
+            "Toutes les solutions proposées sont mauvaises",
+            "Il est inutile de chercher une solution",
+            "Les habitants ne sont jamais contents"
+        ],
+        "explanation": "La phrase constate une limite. Elle ne dit pas que toute solution est mauvaise.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-162",
+        "document": "file-27",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Le sens d’un hommage, puis les façons d’en décider",
+        "distractors": [
+            "Les rues, les statues, puis les plaques des villes",
+            "Les grands hommes, puis les hommes oubliés",
+            "L’avis d’un historien, puis l’avis d’une élue"
+        ],
+        "explanation": "On définit d’abord le problème, puis on compare les méthodes.",
+        "source": "https://memoire-esclavage.org/table-ronde-esclavage-deboulonner-ou-edifier-des-statues"
+    },
+    {
+        "code": "synthesis-163",
+        "document": "file-28",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment faciliter la transmission des fermes ?",
+        "distractors": [
+            "Comment organiser ses dimanches quand on a des vaches ?",
+            "Pourquoi les voisins veulent-ils toujours s’agrandir ?",
+            "Peut-on devenir paysan sans aimer les animaux ?"
+        ],
+        "explanation": "L’un ne trouve pas de repreneur, les autres ne trouvaient pas de ferme.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-164",
+        "document": "file-28",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "La taille et le prix des fermes sont un obstacle",
+        "distractors": [
+            "Seuls les enfants de paysans peuvent réussir",
+            "Les jeunes ne veulent plus du tout travailler la terre",
+            "Il faut vendre les fermes au voisin le plus proche"
+        ],
+        "explanation": "« Le prix d’une usine », dit l’un ; « d’immenses exploitations », disent les autres.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-165",
+        "document": "file-28",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un veut transmettre, les autres cherchaient à s’installer",
+        "distractors": [
+            "L’un a des dettes, les autres ont beaucoup d’argent",
+            "L’un aime la ville, les autres préfèrent la campagne",
+            "L’un refuse les jeunes, les autres refusent les anciens"
+        ],
+        "explanation": "Ce sont les deux côtés du même problème.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-166",
+        "document": "file-28",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La vache préférée s’appelle Duchesse",
+        "distractors": [
+            "L’éleveur n’a pas de repreneur",
+            "Les associés partagent les dettes",
+            "Diviser les terres pourrait aider"
+        ],
+        "explanation": "Duchesse est sympathique, mais la synthèse se passera d’elle.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-167",
+        "document": "file-28",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « Mes enfants ont vu mes dimanches » sans donner ton avis ?",
+        "answer": "Ses enfants ont été découragés par la dureté du métier",
+        "distractors": [
+            "Ses enfants venaient lui rendre visite chaque dimanche",
+            "Ses enfants sont ingrats de refuser la ferme",
+            "Ses enfants aimaient beaucoup la vie à la ferme"
+        ],
+        "explanation": "C’est un sous-entendu : ils l’ont vu travailler même le dimanche, et n’en veulent pas.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-168",
+        "document": "file-28",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des fermes difficiles à reprendre, puis des formes nouvelles d’installation",
+        "distractors": [
+            "Les vaches, les dettes, puis les vacances des paysans",
+            "Les vieux paysans, puis les jeunes paysans",
+            "La vie à la ferme, puis ma vie en ville"
+        ],
+        "explanation": "Les obstacles d’abord, puis les solutions : s’associer, diviser les terres.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+    },
+    {
+        "code": "synthesis-169",
+        "document": "file-29",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Que peuvent apporter les rencontres entre victimes et auteurs ?",
+        "distractors": [
+            "Comment se préparer à devenir avocate ?",
+            "Pourquoi les procès sont-ils aussi longs ?",
+            "Faut-il supprimer les peines de prison ?"
+        ],
+        "explanation": "La victime en témoigne, l’avocate en fixe les conditions.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-170",
+        "document": "file-29",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "La rencontre doit rester libre",
+        "distractors": [
+            "La rencontre doit mener au pardon de la victime",
+            "La rencontre doit remplacer le procès",
+            "La rencontre doit avoir lieu tout de suite"
+        ],
+        "explanation": "« J’ai dit non, et personne n’a insisté » ; l’avocate exige qu’elles soient « volontaires ».",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-171",
+        "document": "file-29",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’une raconte un cheminement, l’autre pose un cadre",
+        "distractors": [
+            "L’une est coupable, l’autre a été condamnée",
+            "L’une a pardonné, l’autre refuse de pardonner",
+            "L’une refuse ces rencontres, l’autre les impose"
+        ],
+        "explanation": "Un récit personnel, puis des conditions générales.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-172",
+        "document": "file-29",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "La salle avait des rideaux orange",
+        "distractors": [
+            "La victime a d’abord refusé",
+            "La peine ne doit pas être allégée",
+            "La rencontre demande une préparation"
+        ],
+        "explanation": "On remarque souvent ces détails dans un moment fort, mais ils ne servent pas la synthèse.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-173",
+        "document": "file-29",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « j’ai rendu ma peur » sans donner ton avis ?",
+        "answer": "La rencontre l’a libérée de sa peur",
+        "distractors": [
+            "La rencontre lui a fait très peur ce jour-là",
+            "La rencontre est la meilleure des solutions",
+            "La rencontre a effrayé son agresseur"
+        ],
+        "explanation": "L’image est forte : elle s’est débarrassée de la peur qu’il lui avait laissée.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-174",
+        "document": "file-29",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Une parole qui aide, puis un cadre qui protège",
+        "distractors": [
+            "La salle, les rideaux, puis les questions posées",
+            "Les victimes, les avocats, puis les juges",
+            "Le document triste, puis le document sérieux"
+        ],
+        "explanation": "L’intérêt d’abord, puis les conditions : c’est la réponse à la problématique.",
+        "source": "https://www.justice.gouv.fr/actualites/actualite/justice-restaurative-impact-positif-qui-gagne-etre-connu"
+    },
+    {
+        "code": "synthesis-175",
+        "document": "file-30",
+        "theme": "issue",
+        "sentence": "Quelle question réunit les deux documents ?",
+        "answer": "Comment réduire sa consommation d’énergie chez soi ?",
+        "distractors": [
+            "Comment choisir la couleur d’un échafaudage ?",
+            "Pourquoi les assemblées durent-elles si longtemps ?",
+            "Faut-il vivre sans chauffage pour protéger la planète ?"
+        ],
+        "explanation": "De gros travaux d’un côté, des gestes quotidiens de l’autre : même objectif.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "synthesis-176",
+        "document": "file-30",
+        "theme": "agreement",
+        "sentence": "Sur quoi les deux documents sont-ils d’accord ?",
+        "answer": "Les travaux sont efficaces contre les pertes",
+        "distractors": [
+            "Les petits gestes suffisent à régler le problème",
+            "Les propriétaires votent toujours pour les travaux",
+            "Les économies d’énergie donnent froid aux gens"
+        ],
+        "explanation": "L’un en montre le résultat ; l’autre dit que les gestes « ne remplacent pas les travaux ».",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "synthesis-177",
+        "document": "file-30",
+        "theme": "difference",
+        "sentence": "Qu’est-ce qui distingue les deux documents ?",
+        "answer": "L’un raconte un projet collectif, l’autre des gestes individuels",
+        "distractors": [
+            "L’un a froid, l’autre a toujours beaucoup trop chaud",
+            "L’un est locataire, l’autre vend des appartements",
+            "L’un aime le bruit, l’autre préfère le silence"
+        ],
+        "explanation": "Le premier dépend d’un vote ; les seconds peuvent « commencer ce soir ».",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "synthesis-178",
+        "document": "file-30",
+        "theme": "selection",
+        "sentence": "Quel détail laisserais-tu de côté dans ta synthèse ?",
+        "answer": "L’échafaudage était de couleur rouge",
+        "distractors": [
+            "Il a fallu trois assemblées",
+            "On chauffe moins depuis les travaux",
+            "Les gestes éveillent l’attention"
+        ],
+        "explanation": "La couleur de l’échafaudage n’a jamais réchauffé personne.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "synthesis-179",
+        "document": "file-30",
+        "theme": "rewording",
+        "sentence": "Quelle phrase reformule « C’est souvent par là que l’envie de travaux arrive » sans donner ton avis ?",
+        "answer": "Les gestes peuvent mener à des travaux",
+        "distractors": [
+            "Les ouvriers arrivent souvent par la même porte",
+            "Les gestes sont préférables aux travaux coûteux",
+            "Les travaux donnent envie de faire des gestes"
+        ],
+        "explanation": "Attention au sens : les gestes viennent d’abord, l’envie de travaux ensuite.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    },
+    {
+        "code": "synthesis-180",
+        "document": "file-30",
+        "theme": "plan",
+        "sentence": "Quel plan choisirais-tu pour ta synthèse ?",
+        "answer": "Des gestes immédiats, puis des travaux de fond à décider ensemble",
+        "distractors": [
+            "Le pull, la porte, puis la veille des appareils",
+            "Les locataires, puis les propriétaires absents",
+            "Le document 2 en entier, puis le document 1 en entier"
+        ],
+        "explanation": "Du plus simple au plus ambitieux, en montrant que l’un prépare l’autre.",
+        "source": "https://www.vie-publique.fr/video/286666-video-la-sobriete-energetique"
+    }
+]
