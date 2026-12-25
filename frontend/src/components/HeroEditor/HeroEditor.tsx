@@ -29,6 +29,23 @@ function HeroEditor({ gender, look, onChange }: HeroEditorProps) {
         <div className="hero-stroll">
           <span style={{ backgroundImage: `url(${sprite})` }} />
         </div>
+        <section className="option-picker">
+          <h3>Mes lunettes</h3>
+          <div className="option-dots">
+            {GLASSES.map(({ worn, name }) => (
+              <button
+                key={name}
+                type="button"
+                className="option-text"
+                aria-label={`Mes lunettes : ${name}`}
+                aria-pressed={look.glasses === worn}
+                onClick={() => change({ glasses: worn })}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
 
       <div className="hero-options">
@@ -52,23 +69,6 @@ function HeroEditor({ gender, look, onChange }: HeroEditorProps) {
             Sans
           </button>
         </OptionPicker>
-        <section className="option-picker">
-          <h3>Mes lunettes</h3>
-          <div className="option-dots">
-            {GLASSES.map(({ worn, name }) => (
-              <button
-                key={name}
-                type="button"
-                className="option-text"
-                aria-label={`Mes lunettes : ${name}`}
-                aria-pressed={look.glasses === worn}
-                onClick={() => change({ glasses: worn })}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   )

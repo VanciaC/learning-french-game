@@ -1,17 +1,19 @@
 .hero-editor {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
-  gap: 22px;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 20px;
   text-align: left;
 }
 
 .hero-mirror {
   display: grid;
+  grid-template-columns: 1fr auto;
   align-content: start;
-  gap: 16px;
+  gap: 12px;
 }
 
 .hero-frame {
+  grid-column: 1 / -1;
   margin: 3px;
   border: 6px solid var(--wood);
   box-shadow: 0 0 0 3px var(--ink);
@@ -22,7 +24,7 @@
   display: grid;
   place-items: center;
   margin: 0 3px;
-  padding: 12px 0;
+  padding: 8px 0;
   border: 3px solid var(--ink);
   background: linear-gradient(#8bb560 62%, #dcbf8c 62%);
 }
@@ -39,7 +41,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: 16px 20px;
+  gap: 14px 20px;
 }
 
 .hero-options > :first-child {
@@ -60,7 +62,7 @@
 
 .hero-haircuts button {
   min-height: 0;
-  padding: 2px 2px 7px;
+  padding: 0 2px 5px;
   border: 3px solid var(--ink);
   background: var(--cream);
   color: var(--ink);
@@ -86,7 +88,12 @@
   }
 
   .hero-mirror {
-    grid-template-columns: 128px 1fr;
+    grid-template-columns: 116px 1fr auto;
+    align-items: center;
+  }
+
+  .hero-frame {
+    grid-column: auto;
   }
 
   .hero-stroll {
@@ -97,6 +104,10 @@
 @media (max-width: 480px) {
   .hero-options {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-mirror {
+    grid-template-columns: 92px 1fr auto;
   }
 
   .hero-haircuts {

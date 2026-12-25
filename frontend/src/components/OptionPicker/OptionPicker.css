@@ -12,27 +12,27 @@
 .option-dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
 }
 
 .hero-editor .option-dot,
 .hero-editor .option-text {
   min-height: 0;
-  height: 42px;
+  height: 38px;
   padding: 0;
   border: 3px solid var(--ink);
   box-shadow: inset 0 -5px 0 rgb(0 0 0 / 25%), inset 0 4px 0 rgb(255 255 255 / 25%);
 }
 
 .hero-editor .option-dot {
-  width: 42px;
+  width: 38px;
 }
 
 .hero-editor .option-text {
-  padding: 0 14px 4px;
+  padding: 0 9px 4px;
   background: var(--cream);
   color: var(--ink);
-  font-size: 22px;
+  font-size: 21px;
   box-shadow: inset 0 -4px 0 var(--paper-edge);
 }
 

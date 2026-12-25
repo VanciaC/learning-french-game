@@ -1,6 +1,6 @@
 .hero-dialog {
   box-sizing: border-box;
-  width: min(860px, calc(100vw - 16px));
+  width: min(960px, calc(100vw - 16px));
   max-width: none;
   max-height: calc(100svh - 16px);
   padding: 3px;
