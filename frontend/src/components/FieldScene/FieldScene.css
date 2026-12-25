@@ -1,0 +1,65 @@
+.field-scene {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+}
+
+.field-ground {
+  position: relative;
+  aspect-ratio: 320 / 270;
+  background: url('../../assets/field/scene.png') 0 0 / 100% 100%;
+  box-shadow: 0 0 0 3px var(--ink);
+  image-rendering: pixelated;
+}
+
+/* Huit images : la pousse, l'herbe, puis six récoltes. */
+.field-plant {
+  position: absolute;
+  top: calc(45.2% + var(--row) * 24.44%);
+  left: calc(11.875% + var(--column) * 30.625%);
+  width: 15%;
+  aspect-ratio: 48 / 52;
+  background: url('../../assets/field/plants.png') 0 0 / 800% 100%;
+}
+
+.field-weed {
+  background-position-x: calc(100% / 7);
+}
+
+.field-harvest {
+  background-position-x: calc((var(--crop) + 2) * 100% / 7);
+  animation: field-grow 0.5s steps(5);
+}
+
+/* Le texte se pose sur le haut du décor. La rangée du bas reste visible. */
+.field-document {
+  position: absolute;
+  inset: 3% 4% auto;
+  max-height: 68%;
+  overflow-y: auto;
+  scrollbar-color: var(--wood) transparent;
+}
+
+@keyframes field-grow {
+  from { transform: translateY(20%) scale(0.6); }
+}
+
+@media (max-width: 860px) {
+  .field-scene {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+
+  .field-document {
+    position: static;
+    max-height: none;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-harvest {
+    animation: none;
+  }
+}

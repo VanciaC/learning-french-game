@@ -14,4 +14,12 @@ enum Place: string
     case Cafe = 'cafe';
     case Field = 'field';
     case Academy = 'academy';
+
+    /**
+     * Ici, réviser est le but : une bonne réponse n'est pas payée à moitié.
+     */
+    public function isMadeForReview(): bool
+    {
+        return self::Field === $this;
+    }
 }

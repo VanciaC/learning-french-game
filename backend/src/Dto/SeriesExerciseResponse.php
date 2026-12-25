@@ -20,12 +20,15 @@ final readonly class SeriesExerciseResponse
         public ?string $solution,
         public ?string $explanation,
         public ?string $source,
+        public string $place,
+        public ?DocumentResponse $document,
     ) {
     }
 
     public static function fromSeriesExercise(SeriesExercise $item): self
     {
         $exercise = $item->getExercise();
+        $document = $exercise->getDocument();
         $answered = $item->isAnswered();
 
         return new self(
@@ -39,6 +42,8 @@ final readonly class SeriesExerciseResponse
             $answered ? $exercise->getAnswer() : null,
             $answered ? $exercise->getExplanation() : null,
             $answered ? $exercise->getSource() : null,
+            $exercise->getQuest()->getActivity()->getPlace()->value,
+            $document ? DocumentResponse::fromDocument($document) : null,
         );
     }
 }

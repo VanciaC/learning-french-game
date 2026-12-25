@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { SceneProps } from '../../exercises/ExerciseGame'
 import DeskLayout from '../DeskLayout/DeskLayout'
+import GazetteFile from '../GazetteFile/GazetteFile'
 import './GazetteScene.css'
 
 const ARTICLES = 6
@@ -32,17 +33,7 @@ function GazetteScene({ exercises, document }: SceneProps) {
 
   return (
     <DeskLayout wall={newsroom} hint="Commence, et je pose un dossier sur ton bureau.">
-      {document && (
-        <article className="gazette-file" aria-label={document.title}>
-          <h3>{document.title}</h3>
-          {document.paragraphs.map((text, index) => (
-            <section key={text} className="gazette-clipping">
-              <h4>Document {index + 1}</h4>
-              <p>{text}</p>
-            </section>
-          ))}
-        </article>
-      )}
+      {document && <GazetteFile document={document} />}
     </DeskLayout>
   )
 }

@@ -7,6 +7,7 @@ import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
 import { CAFE } from '../../exercises/cafe'
 import { GAMES } from '../../exercises/games'
+import { FIELD } from '../../exercises/field'
 import { GAZETTE } from '../../exercises/gazette'
 import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
@@ -37,6 +38,8 @@ const EXERCISE: SeriesExercise = {
   solution: null,
   explanation: null,
   source: null,
+  place: 'bridge',
+  document: null,
 }
 
 const ANSWERED: SeriesExercise = {
@@ -48,8 +51,8 @@ const ANSWERED: SeriesExercise = {
   source: 'https://www.dictionnaire-academie.fr/article/A9D3028',
 }
 
-const STARTED: Series = { id: 5, finished: false, coinsEarned: null, exercises: [EXERCISE], document: null }
-const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [ANSWERED], document: null }
+const STARTED: Series = { id: 5, finished: false, coinsEarned: null, exercises: [EXERCISE] }
+const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [ANSWERED] }
 
 afterEach(() => {
   cleanup()
@@ -72,6 +75,12 @@ function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateC
     }))
   })
 
+  renderPage(game, updateCoins)
+
+  return fetchMock
+}
+
+function renderPage(game: ExerciseGame, updateCoins = vi.fn()) {
   render(
     <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
       <MemoryRouter>
@@ -79,8 +88,6 @@ function renderExercises(game: ExerciseGame, savedSeries: Series | null, updateC
       </MemoryRouter>
     </AuthContext>,
   )
-
-  return fetchMock
 }
 
 it('commence une série quand la joueuse le demande', async () => {
@@ -173,9 +180,9 @@ it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => 
 })
 
 it('garde le texte sous les yeux pendant les questions', async () => {
-  const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], solution: null }
   const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je n’ai jamais ouvert un roman pour ma santé.'] }
-  renderExercises(LIBRARY, { ...STARTED, exercises: [question], document })
+  const question = { ...EXERCISE, sentence: 'Quel est le ton ?', choices: ['Ironique', 'Triste'], place: 'library' as const, document }
+  renderExercises(LIBRARY, { ...STARTED, exercises: [question] })
 
   expect(await screen.findByRole('article')).toHaveTextContent('Je n’ai jamais ouvert un roman')
   expect(screen.getByText('Quel est le ton ?')).toBeInTheDocument()
@@ -254,6 +261,39 @@ it('donne le texte à lire si l’appareil n’a pas de voix française', () => 
 
   expect(screen.getByText('La photo est vraie.')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
+})
+
+it('fait pousser une récolte par erreur corrigée, et montre le texte de la question', () => {
+  const current = { ...EXERCISE, id: 13, place: 'library' as const }
+  const document = { title: 'Lire pour rien', genre: 'Essai', paragraphs: ['Je lis.'] }
+  const { container } = render(
+    <FIELD.Scene exercises={[{ ...ANSWERED, correct: true }, ANSWERED, current]} current={current} document={document} />,
+  )
+
+  expect(container.querySelectorAll('.field-harvest')).toHaveLength(1)
+  expect(container.querySelectorAll('.field-weed')).toHaveLength(1)
+  expect(container.querySelectorAll('.field-sprout')).toHaveLength(1)
+  expect(screen.getByRole('article')).toHaveTextContent('Lire pour rien')
+})
+
+it('dit d’où vient une erreur récoltée au champ', async () => {
+  renderExercises(FIELD, STARTED)
+
+  expect(await screen.findByText(/Question 1 sur 1 · Pont des connecteurs/)).toBeInTheDocument()
+})
+
+it('félicite la joueuse quand il ne reste aucune erreur', async () => {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) => {
+    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: 'field' }]))
+    if (options?.method === 'POST') return new Response('{}', { status: 404 })
+
+    return new Response(JSON.stringify({ series: null, paidReviewsLeft: 3 }))
+  })
+  renderPage(FIELD)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Commencer' }))
+
+  expect(await screen.findByText(/Rien à désherber/)).toBeInTheDocument()
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {

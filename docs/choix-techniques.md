@@ -85,6 +85,8 @@ $this->buttonColor = $pattern->hasButtons() ? $buttonColor : null;
 
 `MaterialNeed` est le deuxième : une matière, une couleur, une quantité. C'est une ligne de la liste de courses.
 
+`AnswerHistory` est le troisième : la dernière réponse à chaque exercice, de la plus ancienne à la plus récente. On lui demande `hasSeen()`, `getMissedIds()` ou `getSucceededIds()`. Les deux façons de tirer s'en servent, donc la règle « seule la dernière réponse compte » n'est écrite qu'une fois. Son constructeur est privé : on passe par `fromAnswers()`, qui range toujours les réponses dans le bon ordre.
+
 **La différence avec les autres objets.** Une entité a un `id` et est enregistrée en base. Un DTO transporte des données à l'entrée ou à la sortie de l'API. Un value object sert aux règles du jeu : il n'a ni `id`, ni table.
 
 Pour aller plus loin : [Value Object, par Martin Fowler](https://martinfowler.com/bliki/ValueObject.html).
@@ -288,7 +290,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade et la radio se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade, la radio et le champ se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -307,10 +309,10 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL`, `STAGE` et `RADIO` remplissent ce contrat. `exercises/games.ts` en fait une liste :
+`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL`, `STAGE`, `RADIO` et `FIELD` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
 ```ts
-export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE, RADIO]
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE, RADIO, FIELD]
 ```
 
 `App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
@@ -332,6 +334,48 @@ export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MI
 **Et la `key` ?** Il y en a deux. Celle de `Route` est demandée par React pour toute liste. Celle d'`ExercisePage` sert à autre chose : React garde l'état d'un composant quand il reste à la même place. Elle lui dit que le pont et le marché sont deux pages différentes : en passant de l'une à l'autre, on repart de zéro.
 
 **Pour ajouter un lieu** : un fichier JSON pour les phrases, une quête dans une migration et dans les fixtures, un décor, un objet `ExerciseGame`, une ligne dans `GAMES` et un `path` dans `places.ts`. `App`, `ExercisePage`, `useSeries` et l'API ne changent pas. C'est le « O » de SOLID, le principe **ouvert/fermé** : on ajoute du code, sans modifier celui qui marche déjà.
+
+### Strategy, côté serveur : une classe par façon de tirer
+
+**Le problème.** Jusqu'ici, tous les lieux tiraient leurs exercices de la même façon : on puise dans la réserve du lieu. Le champ des révisions fait autre chose : il reprend les erreurs de **tous** les lieux. Avec des `if ($place === Place::Field)` dans la même classe, les deux règles se mélangeraient, et chaque nouvelle façon de tirer rendrait la classe plus longue et plus fragile.
+
+**L'intérêt.** Chaque façon de tirer a sa classe. On la lit, on la teste et on la corrige sans toucher aux autres.
+
+**Comment ça marche ici.** Il y a trois rôles :
+
+```mermaid
+classDiagram
+    class ExercisePicker {
+        <<interface>>
+        pick(user, quest) PickedExercise[]
+    }
+    class PickerSelector {
+        select(quest) ExercisePicker
+    }
+    SeriesStarter --> PickerSelector : demande la bonne
+    PickerSelector --> ExercisePicker : choisit
+    ExercisePicker <|.. BankPicker : la réserve du lieu
+    ExercisePicker <|.. MistakePicker : les erreurs de tous les lieux
+```
+
+1. **Le contrat.** `ExercisePicker` est une interface : elle dit *quoi* faire (`pick`, composer une série), pas *comment*.
+2. **Les stratégies.** `BankPicker` puise dans la réserve du lieu. `MistakePicker` cherche les questions ratées dans tout le parcours, et prend les plus anciennes.
+3. **Le choix.** `PickerSelector` est le seul à savoir quel lieu utilise quelle stratégie :
+
+```php
+return match ($quest->getActivity()->getPlace()) {
+    Place::Field => $this->mistakes,
+    default => $this->bank,
+};
+```
+
+`SeriesStarter` ne connaît que le contrat. Il écrit `$this->pickers->select($quest)->pick($user, $quest)`, et ne sait pas quelle classe répond.
+
+**Pourquoi maintenant, et pas avant ?** Avec une seule façon de tirer, `ExercisePicker` était une simple classe : une interface aurait ajouté un fichier sans rien simplifier. Le champ est la deuxième façon. C'est le bon moment : on a deux vrais exemples, donc on sait ce qui est commun. C'est la même règle que pour [`DeskLayout`](#factoriser-au-deuxième-usage--desklayout).
+
+**La différence avec les lieux côté React.** Là-bas, une stratégie est un objet rempli de textes (`ExerciseGame`), car les lieux changent surtout de contenu. Ici, c'est une classe, car c'est la règle qui change.
+
+Pour aller plus loin : [Strategy, sur Refactoring Guru](https://refactoring.guru/fr/design-patterns/strategy).
 
 ### Fonction pure
 
@@ -395,12 +439,12 @@ La bibliothèque a 30 textes : chroniques, reportages, tribunes… Chacun a six 
 
 **L'import a deux classes.** `DocumentImporter` lit `data/documents/{parcours}/{lieu}.json` et renvoie les textes rangés par code. `ExerciseImporter` l'appelle en premier, puis relie chaque question à son texte. Une classe, un rôle : la première ne sait rien des questions. Il n'y a toujours qu'une commande à lancer.
 
-**Comment tirer une série ?** On ne peut pas mélanger les questions de six textes : il faudrait tout lire pour une seule réponse. `ExercisePicker` range donc la réserve comme d'habitude, puis `choose()` regarde le premier exercice :
+**Comment tirer une série ?** On ne peut pas mélanger les questions de six textes : il faudrait tout lire pour une seule réponse. `BankPicker` range donc la réserve comme d'habitude, puis `choose()` regarde le premier exercice :
 
 - s'il n'a pas de texte, on prend les six premiers et on les mélange, comme avant ;
 - s'il en a un, on prend toutes les questions de **ce** texte, dans l'ordre de leur code.
 
-Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis un texte où l'on s'est trompé. Un `if` suffit pour deux cas. Un pattern Strategy, avec une classe par façon de tirer, ajouterait des fichiers sans rien simplifier.
+Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis un texte où l'on s'est trompé. Un `if` suffit ici, car le tri est le même dans les deux cas : seule la fin change. Quand c'est toute la règle qui change, comme au champ, on écrit [une autre classe](#strategy-côté-serveur--une-classe-par-façon-de-tirer).
 
 **À l'écran**, `LibraryScene` montre l'étagère en haut et le texte en bas, dans `DocumentPage`. Le texte reste visible jusqu'à la dernière question : on s'entraîne à lire, pas à retenir par cœur. Une bonne réponse remet un livre debout, une erreur le laisse couché. Colette, la bibliothécaire, accueille la joueuse, et Virgule, le chat, dort devant l'étagère.
 
@@ -502,6 +546,27 @@ La radio a 30 émissions inventées : des dialogues courts, avec le français qu
 
 **Ce que les sources ne prouvent pas.** Pour trois expressions, la page ne donne pas exactement l'emploi de l'émission. « Coûter un bras » mène à « coûter les yeux de la tête », qui veut dire la même chose. « Dormir en pointillé » mène à « pointillé ». Et « mais alors » y est dans une question, pas pour renforcer un mot.
 
+### Le champ : reprendre ses erreurs
+
+Une question ratée quelque part dans le village pousse au champ. On la reprend, et une bonne réponse la fait disparaître. Une nouvelle erreur la laisse : elle reviendra.
+
+**Les plus anciennes d'abord.** Ce sont elles qu'on est en train d'oublier. `MistakePicker` en prend six au plus, puis les mélange.
+
+**Une réponse compte partout.** `findAnswers()` cherche les réponses selon la quête **de l'exercice**, pas celle de la série. Une erreur du pont corrigée au champ est donc corrigée au pont aussi : elle n'y passera plus parmi les ratées.
+
+**La série mélange les lieux.** Avant, l'API donnait un seul `document` par série. Au champ, une question peut venir de la bibliothèque et la suivante du pont. `place` et `document` sont donc maintenant sur chaque exercice. L'écran affiche le lieu à côté du numéro de la question.
+
+**Montrer le texte comme dans son lieu.** `ExerciseDocument` choisit selon le lieu : une émission à écouter, les deux témoignages de la gazette, ou un texte à lire. Pour ça, `RadioShow` et `GazetteFile` sont sortis de `RadioScene` et de `GazetteScene`. Encore une fois, on extrait au deuxième usage.
+
+**Le paiement.** Ailleurs, une phrase déjà vue rapporte moitié. Au champ, tout est déjà vu, et réviser est justement le travail demandé : c'est payé en entier. L'enum `Place` porte cette règle, avec `isMadeForReview()`. Deux protections évitent d'en abuser :
+
+- on divise le gain par six au moins. S'il ne reste qu'une erreur, la corriger rapporte 2 sous, pas 10 ;
+- la limite de trois séries payées par jour s'applique aussi.
+
+**Quand il n'y a rien à réviser**, l'API répond 404. `startSeries()` renvoie alors `null` au lieu d'une erreur, et Gaspard, le jardinier, félicite la joueuse.
+
+**À l'écran**, `FieldScene` montre une pousse par erreur. Une bonne réponse donne une récolte, une erreur laisse l'herbe pousser.
+
 ### Une table à la place des `if`
 
 **Le problème.** `Explanation` choisissait le texte du lien avec un `if` par site. L'Académie a deux sites, puis il y a eu le Trésor de la langue française, puis Larousse : un `if` de plus à chaque fois.
@@ -555,7 +620,7 @@ Larousse sert pour une seule expression, « manger son chapeau » : elle n'est n
 
 ### Une série commence par ce qu'on n'a jamais vu
 
-`ExercisePicker` range toute la réserve, puis prend les six premières phrases :
+Dans tous les lieux sauf le champ, `BankPicker` range toute la réserve, puis prend les six premières phrases :
 
 | Rang | Phrases | Pourquoi |
 | --- | --- | --- |
@@ -571,11 +636,11 @@ Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajout
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
 
-Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `ExercisePicker` range, `ThemeAnalyzer` observe, `SeriesStarter` enregistre. Le tirage se teste donc sans base de données.
+Chaque classe a un rôle : `BankPicker` range, `AnswerHistory` se souvient, `ThemeAnalyzer` observe, `SeriesStarter` enregistre. Le tirage se teste donc sans base de données.
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Le champ rapporte 10 sous pour six erreurs corrigées. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -585,7 +650,7 @@ gain = arrondi(20 × parts gagnées / 6)
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sous | 20 | 17 | 13 | 10 | 7 | 3 | 0 |
 
-Une phrase **déjà vue** vaut une demi-part : réviser reste utile, mais découvrir rapporte plus.
+Une phrase **déjà vue** vaut une demi-part, sauf [au champ](#le-champ--reprendre-ses-erreurs) : réviser reste utile, mais découvrir rapporte plus.
 
 **Trois révisions payées par jour et par lieu.** Une révision est une série qui contient au moins une phrase déjà vue. Sans limite, on pourrait gagner des sous toute la journée avec des réponses connues par cœur. Après la troisième, on peut continuer à s'entraîner, sans gagner de sous. Les phrases jamais vues, elles, sont toujours payées.
 
@@ -1549,9 +1614,11 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer`, `CreationSeller`, `ExercisePicker` et `AnswerRecorder` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer`, `CreationSeller` et `AnswerRecorder` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
-`MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
+C'est ce qui est arrivé à `ExercisePicker` : une simple classe au début, puis [une interface](#strategy-côté-serveur--une-classe-par-façon-de-tirer) quand le champ a apporté une deuxième façon de tirer.
+
+`MiniGame` en a une aussi : sept jeux existent, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
 On utilise déjà des interfaces là où elles servent, celles de Symfony et de Doctrine : `EntityManagerInterface`, `UserPasswordHasherInterface`.
 
@@ -1568,14 +1635,14 @@ PHP-CS-Fixer ne regarde que la forme. Il ne cherche pas les bugs : c'est le rôl
 | Principe | En une phrase | Dans ce projet |
 | --- | --- | --- |
 | **S** : responsabilité unique | Une classe a une seule raison de changer | `RegisterController` s'occupe du HTTP, `UserRegistration` de la règle. `Workbench` ne connaît que l'établi, `MaterialStock` que le stock, `GarmentPricer` que les prix, `Clientele` que les clientes, `ThemeAnalyzer` que les thèmes ratés |
-| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. De nouvelles phrases s'ajoutent dans un fichier JSON, et un nouveau lieu avec un objet `ExerciseGame`, sans modifier `ExercisePage`. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
-| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence |
+| **O** : ouvert / fermé | On ajoute du nouveau sans modifier l'ancien | En partie : un nouveau parcours s'ajoute avec des données, sans toucher au code de l'API. Un tissu qui demande plus de fil aussi, avec `extraSpools`. Les boutons se vendent sans avoir touché à `MaterialPurchaser`, et les papiers peints sans avoir touché à `ItemPurchaser`. De nouvelles phrases s'ajoutent dans un fichier JSON, et un nouveau lieu avec un objet `ExerciseGame`, sans modifier `ExercisePage`. Une nouvelle façon de tirer une série est une nouvelle classe, sans toucher aux autres. Un nouveau mini-jeu s'ajoute dans `GAMES`, sans modifier `MiniGameCanvas` |
+| **L** : substitution de Liskov | Une classe peut remplacer son type parent sans surprise | `MiniGameCanvas` accepte n'importe quel `MiniGame`. `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame` et `WeavingGame` y passent sans qu'il fasse la différence. `SeriesStarter` accepte de même n'importe quel `ExercisePicker` |
 | **I** : interfaces séparées | Mieux vaut plusieurs petites interfaces qu'une grosse | `MiniGame` ne contient que ce dont `MiniGameCanvas` a besoin, rien sur l'API, et `moveTo` y est facultative. Symfony le fait aussi : `UserInterface` et `PasswordAuthenticatedUserInterface` sont séparées |
-| **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface` |
+| **D** : inversion des dépendances | On dépend d'un contrat, pas d'un détail | Les services demandent `EntityManagerInterface` et `UserPasswordHasherInterface`. `SeriesStarter` se sert du contrat `ExercisePicker`, sans connaître les classes qui tirent les exercices |
 
 Deux patterns sont **prévus, mais pas encore codés** :
 
-- **Strategy**, déjà utilisé pour les mini-jeux et pour l'écran des lieux, pourra servir aussi pour la **correction** des exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
+- **Strategy**, déjà utilisé pour les mini-jeux, l'écran des lieux et le tirage des exercices, pourra servir aussi pour la **correction** des exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
 Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le navigateur pourrait jouer une note pour chaque geste du tricot, ou chaque coup de peigne, avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
@@ -1583,14 +1650,15 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 ## Limites connues
 
 - **La voix de la radio dépend de l'appareil.** Elle peut être belle ou robotique. Le jeu a été testé avec une fausse voix, il faut encore l'écouter sur de vrais appareils.
-- **Deux lieux n'ont pas encore de quête : le champ et l'académie.** On peut les choisir sur la carte. La boîte de dialogue affiche alors leur nom et leur texte, sans bouton.
+- **Un lieu n'a pas encore de quête : l'académie.** On peut la choisir sur la carte. La boîte de dialogue affiche alors son nom et son texte, sans bouton.
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
+- **Au champ, une petite série compte comme une grande.** Corriger une seule erreur rapporte 2 sous, mais utilise une des trois séries payées du jour. Mieux vaut attendre d'avoir six erreurs.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Huit lieux ont des exercices.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, et 15 dans les deux autres.
+- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1602,7 +1670,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
 - **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.

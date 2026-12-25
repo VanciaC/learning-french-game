@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 final readonly class SeriesStarter
 {
     public function __construct(
-        private ExercisePicker $picker,
+        private PickerSelector $pickers,
         private SeriesRepository $series,
         private EnrollmentRepository $enrollments,
         private EntityManagerInterface $em,
@@ -36,7 +36,7 @@ final readonly class SeriesStarter
                 throw new SeriesInProgressException();
             }
 
-            $picks = $this->picker->pick($user, $quest);
+            $picks = $this->pickers->select($quest)->pick($user, $quest);
             if ([] === $picks) {
                 throw new NoExerciseException();
             }

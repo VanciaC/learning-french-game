@@ -178,6 +178,30 @@ class SeriesControllerTest extends WebTestCase
         self::assertSame(10, $this->play($this->start())['series']['coinsEarned']);
     }
 
+    public function testMissedExercisesGrowInTheFieldUntilTheyAreCorrected(): void
+    {
+        $bridgeUri = $this->seriesUri;
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        $this->seriesUri = '/api/quests/'.array_column($quests, 'id', 'place')['field'].'/series';
+
+        self::assertSame([], $this->start());
+        self::assertResponseStatusCodeSame(404);
+
+        $series = $this->send('POST', $bridgeUri)['series'];
+        $missedId = $series['exercises'][0]['id'];
+        $this->play($series, $missedId);
+
+        $harvest = $this->start();
+        self::assertSame([$missedId], array_column($harvest['exercises'], 'id'));
+        self::assertSame('bridge', $harvest['exercises'][0]['place']);
+
+        // Une seule bonne réponse vaut un sixième des 10 sous.
+        self::assertSame(2, $this->play($harvest)['series']['coinsEarned']);
+
+        $this->start();
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testImportingTwiceDoesNotDuplicate(): void
     {
         $container = static::getContainer();
