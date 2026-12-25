@@ -1,0 +1,48 @@
+.host-speech {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  text-align: left;
+}
+
+.host-speech img {
+  width: 76px;
+  height: 76px;
+  border: 3px solid var(--ink);
+  image-rendering: pixelated;
+}
+
+.host-speech figcaption {
+  display: grid;
+  gap: 4px;
+  color: var(--teal-dark);
+  line-height: 1;
+}
+
+.host-speech strong {
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.host-speech blockquote {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+}
+
+.host-speech blockquote::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 24px;
+  width: 21px;
+  height: 15px;
+  background: url('../../assets/bubble-tail-up.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}

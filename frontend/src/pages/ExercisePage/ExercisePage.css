@@ -1,4 +1,4 @@
-.bridge-rules {
+.exercise-rules {
   display: grid;
   gap: 8px;
   padding: 12px 14px 14px;
@@ -6,8 +6,12 @@
   background: #fdf4dc;
 }
 
-.bridge-rules h3 {
+.exercise-rules h3 {
   margin: 0;
   font-size: 28px;
   font-weight: 400;
+}
+
+.exercise-story {
+  color: var(--teal-dark);
 }

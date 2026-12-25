@@ -1,15 +1,15 @@
 import { useId, type ReactNode } from 'react'
 import rulesIcon from '../../assets/rules.png'
-import portrait from '../../assets/village/portrait.png'
 import './InfoBubble.css'
 
 type InfoBubbleProps = {
   title: string
+  portrait: string
   children: ReactNode
 }
 
 /** Le navigateur ouvre et ferme la bulle tout seul (attribut popover) : clic à côté et touche Échap compris. */
-function InfoBubble({ title, children }: InfoBubbleProps) {
+function InfoBubble({ title, portrait, children }: InfoBubbleProps) {
   const id = useId()
 
   return (

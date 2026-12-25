@@ -1,11 +1,15 @@
+import type { ExerciseGame, Host } from '../../exercises/ExerciseGame'
 import type { Series } from '../../types/Series'
 import CoinPile from '../CoinPile/CoinPile'
 import Coins from '../Coins/Coins'
 import Explanation from '../Explanation/Explanation'
+import HostSpeech from '../HostSpeech/HostSpeech'
 import './SeriesResult.css'
 
 type SeriesResultProps = {
   series: Series
+  host: Host
+  comments: ExerciseGame['comments']
   paidReviewsLeft: number
   /** La série vient d'être finie : on fait tomber les pièces gagnées. */
   justFinished: boolean
@@ -13,14 +17,14 @@ type SeriesResultProps = {
   onRestart: () => void
 }
 
-function getComment(score: number, total: number): string {
-  if (score === total) return 'Un pont solide d’une rive à l’autre !'
-  if (score >= total / 2) return 'Tu es passée, malgré quelques planches rafistolées.'
+function getComment(comments: ExerciseGame['comments'], score: number, total: number): string {
+  if (score === total) return comments.perfect
+  if (score >= total / 2) return comments.good
 
-  return 'Tu es passée de justesse. Relis les corrections, elles t’aideront.'
+  return comments.hard
 }
 
-function SeriesResult({ series, paidReviewsLeft, justFinished, busy, onRestart }: SeriesResultProps) {
+function SeriesResult({ series, host, comments, paidReviewsLeft, justFinished, busy, onRestart }: SeriesResultProps) {
   const { exercises } = series
   const coins = series.coinsEarned ?? 0
   const isReview = exercises.some(({ isNew }) => !isNew)
@@ -30,7 +34,7 @@ function SeriesResult({ series, paidReviewsLeft, justFinished, busy, onRestart }
     <>
       <section className="series-result">
         <h3>{score} / {exercises.length}</h3>
-        <p>{getComment(score, exercises.length)}</p>
+        <HostSpeech host={host} text={getComment(comments, score, exercises.length)} />
         {coins > 0 ? (
           <CoinPile amount={coins} animated={justFinished} sparkling={score === exercises.length} />
         ) : (

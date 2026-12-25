@@ -4,7 +4,9 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import type { Series, SeriesExercise } from '../../types/Series'
-import BridgePage from './BridgePage'
+import { BRIDGE } from '../../exercises/bridge'
+import { MARKET } from '../../exercises/market'
+import ExercisePage from './ExercisePage'
 
 const QUEST = {
   id: 1,
@@ -19,6 +21,7 @@ const QUEST = {
 
 const EXERCISE: SeriesExercise = {
   id: 10,
+  theme: 'consequence',
   sentence: 'Il pleut, ___ je reste ici.',
   choices: ['car', 'donc', 'or', 'pourtant'],
   isNew: true,
@@ -60,7 +63,7 @@ function renderBridge(savedSeries: Series | null, updateCoins = vi.fn()) {
   render(
     <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins }}>
       <MemoryRouter>
-        <BridgePage />
+        <ExercisePage game={BRIDGE} />
       </MemoryRouter>
     </AuthContext>,
   )
@@ -116,6 +119,35 @@ it('montre le tas déjà posé quand on revient sur une série finie', async () 
   expect(document.querySelector('.coin-pile')).not.toHaveClass('coin-pile-animated')
 })
 
+it('sert les clients au bon étal du marché', async () => {
+  const served = { ...ANSWERED, id: 11, theme: 'everyday', correct: true }
+  const { container } = render(
+    <MARKET.Scene exercises={[{ ...EXERCISE, theme: 'work' }, served]} current={{ ...EXERCISE, theme: 'work' }} />,
+  )
+
+  expect(screen.getByRole('img', { name: 'Le marché : 1 sur 2 clients servis' })).toBeInTheDocument()
+  expect(container.querySelectorAll('.client-at-blue')).toHaveLength(1)
+  expect(container.querySelectorAll('.client-served .client-basket')).toHaveLength(1)
+})
+
+it.each([BRIDGE, MARKET])('raconte l’histoire du lieu avant de commencer ($title)', async (game) => {
+  const quest = { ...QUEST, place: game.placeId }
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
+    new Response(JSON.stringify(String(url).endsWith('/quests') ? [quest] : { series: null, paidReviewsLeft: 3 })),
+  )
+  render(
+    <AuthContext value={{ user: null, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn() }}>
+      <MemoryRouter>
+        <ExercisePage game={game} />
+      </MemoryRouter>
+    </AuthContext>,
+  )
+
+  // Le texte a des espaces insécables : on le compare tel quel.
+  expect(await screen.findByText(game.story, { normalizer: (text) => text })).toBeInTheDocument()
+  expect(screen.getByText(new RegExp(game.host.name))).toBeInTheDocument()
+})
+
 it('ne demande de nouveaux exercices que si la joueuse clique', async () => {
   const fetchMock = renderBridge(FINISHED)
 
@@ -151,7 +183,7 @@ it('affiche un message si l’API ne répond pas', async () => {
   vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network error'))
   render(
     <MemoryRouter>
-      <BridgePage />
+      <ExercisePage game={BRIDGE} />
     </MemoryRouter>,
     {
       wrapper: ({ children }) => (

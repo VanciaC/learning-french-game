@@ -1,14 +1,10 @@
-import type { SeriesExercise } from '../../types/Series'
+import type { SceneProps } from '../../exercises/ExerciseGame'
 import './BridgeScene.css'
-
-type BridgeSceneProps = {
-  exercises: SeriesExercise[]
-}
 
 const SPANS = 6
 
 /** Une réponse pose un morceau de pont : solide si elle est juste, rafistolé sinon. */
-function BridgeScene({ exercises }: BridgeSceneProps) {
+function BridgeScene({ exercises }: SceneProps) {
   const answered = exercises.filter(({ answer }) => answer !== null)
   const progress = exercises.length === 0 ? 0 : answered.length / exercises.length
   const isCrossed = progress === 1

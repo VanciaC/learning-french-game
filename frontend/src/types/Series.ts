@@ -1,5 +1,6 @@
 export type SeriesExercise = {
   id: number
+  theme: string
   sentence: string
   choices: string[]
   isNew: boolean

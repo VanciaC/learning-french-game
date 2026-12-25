@@ -1,0 +1,23 @@
+import odette from '../assets/hosts/odette.png'
+import MarketScene from '../components/MarketScene/MarketScene'
+import type { ExerciseGame } from './ExerciseGame'
+
+export const MARKET: ExerciseGame = {
+  placeId: 'market',
+  title: 'Marché aux mots',
+  host: { name: 'Odette', job: 'marchande de mots', portrait: odette },
+  story:
+    'Ah, tu tombes bien, ma belle ! Un coup de vent a mélangé toutes mes ardoises, et je ne retrouve plus mes mots. Ici, on vient chercher le mot juste comme on vient chercher ses pommes. Tu veux bien servir mes clients pendant que je range ?',
+  rules: [
+    'Chaque client te dit une phrase, mais il lui manque un mot. Choisis la bonne ardoise.',
+    'À l’étal bleu, on parle des grands thèmes du DALF, dans un français soigné. À l’étal orange, on discute entre amis : ces mots-là, garde-les pour l’oral de tous les jours, pas pour l’examen.',
+    'Une bonne réponse remplit le panier. Une erreur fait tomber un fruit par terre, et tu lis pourquoi.',
+  ],
+  comments: {
+    perfect: 'Pas un panier vide ! Je devrais t’embaucher, tiens.',
+    good: 'Beau travail ! Il reste un peu de tomate par terre, mais les clients repartent contents.',
+    hard: 'Oh là là, mes pauvres tomates ! Relis les corrections, demain ça ira mieux.',
+  },
+  isSpoken: true,
+  Scene: MarketScene,
+}

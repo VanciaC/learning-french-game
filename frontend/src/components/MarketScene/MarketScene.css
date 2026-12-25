@@ -1,0 +1,128 @@
+.market-scene {
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Le décor garde toujours ses proportions : sur mobile, on en cache seulement le haut et le bas. */
+.market-ground {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 320 / 270;
+  background: url('../../assets/market/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.market-sign {
+  position: absolute;
+  top: 46.6%;
+  width: 26.5%;
+  height: 7.7%;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  font-size: 4cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.market-sign-blue { left: 10.6%; }
+.market-sign-orange { left: 63.1%; }
+
+/* La vendeuse est derrière le comptoir : on ne dessine que ses 15 premiers pixels sur 22. */
+.market-seller {
+  position: absolute;
+  top: 36.7%;
+  width: 5%;
+  aspect-ratio: 16 / 15;
+  background: url('../../assets/village/hero.png') 0 0 / 300% auto no-repeat;
+  transition: left 0.6s steps(12);
+}
+
+.market-seller-blue { left: 21.5%; }
+.market-seller-orange { left: 74%; }
+
+.client {
+  position: absolute;
+  top: calc(80% - (var(--index) - 2.5) * (var(--index) - 2.5) * 0.5%);
+  left: calc(7% + var(--index) * 14.6%);
+  width: 6.875%;
+  aspect-ratio: 22 / 36;
+  transition: left 0.8s linear, top 0.8s linear;
+}
+
+.client-body {
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/market/clients.png') 0 0 / 600% 100% no-repeat;
+}
+
+.client-waiting {
+  left: 104%;
+  visibility: hidden;
+}
+
+.client-at-blue,
+.client-at-orange {
+  z-index: 1;
+  top: 57%;
+}
+
+.client-at-blue { left: 20.5%; }
+.client-at-orange { left: 73%; }
+
+.client-basket {
+  position: absolute;
+  bottom: -2%;
+  left: 62%;
+  width: 82%;
+  aspect-ratio: 1;
+  background: url('../../assets/market/basket.png') 0 0 / 100% 100%;
+  animation: basket-fill 0.4s steps(5);
+}
+
+.client-splat {
+  position: absolute;
+  bottom: -9%;
+  left: 74%;
+  width: 90%;
+  aspect-ratio: 20 / 9;
+  background: url('../../assets/market/splat.png') 0 0 / 100% 100%;
+  animation: tomato-fall 0.35s steps(5);
+}
+
+@keyframes basket-fill {
+  from { transform: translateY(-80%); opacity: 0; }
+  70% { transform: translateY(8%); }
+}
+
+@keyframes tomato-fall {
+  from { transform: translateY(-300%) scaleX(0.5); }
+}
+
+@media (max-width: 860px) {
+  .market-scene {
+    align-self: center;
+    width: min(100%, 560px);
+    aspect-ratio: 320 / 196;
+  }
+
+  .market-ground {
+    margin-top: -16.5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client,
+  .market-seller {
+    transition: none;
+  }
+
+  .client-basket,
+  .client-splat {
+    animation: none;
+  }
+}
