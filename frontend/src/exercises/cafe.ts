@@ -1,11 +1,12 @@
 import marius from '../assets/hosts/marius.png'
+import mariusNight from '../assets/hosts/marius-night.png'
 import CafeScene from '../components/CafeScene/CafeScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const CAFE: ExerciseGame = {
   placeId: 'cafe',
   title: 'Café des expressions',
-  host: { name: 'Marius', job: 'patron du café', portrait: marius },
+  host: { name: 'Marius', job: 'patron du café', portrait: marius, nightPortrait: mariusNight },
   story:
     'Entre, {name}, entre ! Mon serveur m’a posé un lapin, et la salle est pleine. Le souci, c’est que mes habitués ne parlent qu’en expressions. Si tu les comprends, ils commandent. Sinon, ils se vexent. Tu prends le plateau ?',
   rules: [

@@ -1,4 +1,5 @@
 import colette from '../assets/hosts/colette.png'
+import coletteNight from '../assets/hosts/colette-night.png'
 import LibraryScene from '../components/LibraryScene/LibraryScene'
 import { LESSONS_PATH } from '../lessons/lessons'
 import type { ExerciseGame } from './ExerciseGame'
@@ -6,7 +7,7 @@ import type { ExerciseGame } from './ExerciseGame'
 export const LIBRARY: ExerciseGame = {
   placeId: 'library',
   title: 'La bibliothèque',
-  host: { name: 'Colette', job: 'bibliothécaire', portrait: colette },
+  host: { name: 'Colette', job: 'bibliothécaire', portrait: colette, nightPortrait: coletteNight },
   story:
     'Chut, doucement, {name}… Virgule, mon chat, a dormi sur le fichier, et plus un seul livre n’est à sa place. Pour ranger un texte, il faut l’avoir vraiment compris : ce qu’il dit, et surtout ce qu’il ne dit pas. Tu m’aides ? Moi, je tiens le chat.',
   rules: [

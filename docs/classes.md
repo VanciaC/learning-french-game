@@ -351,7 +351,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses. `SLEEPY_GUIDE` : la même, en robe de chambre | `EntranceForm`, `VillagePage`, `hosts.ts` |
+| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses. La nuit, elle est en robe de chambre | `EntranceForm`, `VillagePage`, `hosts.ts` |
 | `steps.ts` | `TUTORIAL_STEPS` : le texte et le lieu des quatre étapes ; `getNextStep()` : la première qui manque | `VillagePage`, `TutorialNotice` |
 | `welcome.ts` | Ce que dit Lucette à l’arrivée, et ce qu’on lui répond | `WelcomePage` |
 
@@ -359,7 +359,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `Night`, ce qui se passe quand le lieu est fermé ; `SceneProps`, ce que reçoit un décor ; `isTraining()` : s'entraîne-t-on sans être payé ? | `bridge.ts`, `market.ts`, `cafe.ts`, `library.ts`, `gazette.ts`, `mill.ts`, `stage.ts`, `radio.ts`, `field.ts`, `academy.ts`, `games.ts`, `ExercisePage`, `village/hosts.ts`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene`, `LibraryScene`, `GazetteScene`, `MillScene`, `StageScene`, `RadioScene`, `FieldScene`, `AcademyScene` |
+| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `Night`, ce qui se passe quand le lieu est fermé ; `SceneProps`, ce que reçoit un décor ; `isTraining()` : s'entraîne-t-on sans être payé ? ; `getPortrait()` : le visage de jour ou de nuit | `bridge.ts`, `market.ts`, `cafe.ts`, `library.ts`, `gazette.ts`, `mill.ts`, `stage.ts`, `radio.ts`, `field.ts`, `academy.ts`, `games.ts`, `ExercisePage`, `village/hosts.ts`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene`, `LibraryScene`, `GazetteScene`, `MillScene`, `StageScene`, `RadioScene`, `FieldScene`, `AcademyScene` |
 | `games.ts` | `GAMES` : la liste des lieux d'exercices. Chacun a sa route | `App`, `DialogBox`, `hosts.ts` |
 | `sentence.ts` | Le format des phrases : `parseSentence` les découpe, `getCorrectedSentence` écrit la correction | `ExerciseCard`, `CorrectionCard` |
 | `bridge.ts` | `BRIDGE` : Basile le charpentier, son histoire, ses règles et le décor du pont | `games.ts` |
@@ -494,7 +494,7 @@ Chaque composant a son dossier, avec son CSS.
 | `PixelClock/PixelClock.tsx` | Les aiguilles d'une horloge, à l'heure de l'ordinateur | `VillageMap`, `AcademyScene` |
 | `DailyTickets/DailyTickets.tsx` | Un ticket par série payée du jour, gris s'il est utilisé | `DialogBox`, `ExercisePage`, `SeriesResult` |
 | `RuleList/RuleList.tsx` | Les règles d'un jeu, présentées comme une liste d'étapes | `ExercisePage`, `StepGame` |
-| `Speech/Speech.tsx` | Un personnage qui parle : son portrait, son nom, son métier, et le texte qui s'écrit dans une bulle. Un clic affiche tout | `ExercisePage`, `SeriesResult`, `DialogBox` |
+| `Speech/Speech.tsx` | Un personnage qui parle : son portrait, son nom, son métier, et le texte qui s'écrit dans une bulle. Un clic affiche tout. `isNight` choisit le portrait de nuit | `ExercisePage`, `SeriesResult`, `DialogBox` |
 | `CorrectionCard/CorrectionCard.tsx` | Une question corrigée, dans son cadre : ta réponse, la bonne si besoin, et l'explication | `SeriesResult` |
 | `BridgeScene/BridgeScene.tsx` | Le pont vu de côté : une planche solide par bonne réponse, une rafistolée par erreur, et l'héroïne qui avance | `bridge.ts` |
 | `MarketScene/MarketScene.tsx` | Le marché : un client par phrase, à l'étal bleu (DALF) ou orange (entre amis). Il repart avec un panier plein, ou laisse une tomate écrasée en cas d'erreur | `market.ts` |
@@ -622,6 +622,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `App.test.tsx` | Accueil d'une visiteuse, inscription qui entre au village, mots de passe différents refusés, connexion, déconnexion, rechargement, arrivée au village et création du personnage |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont, accueil d'une nouvelle joueuse, étape suivante du tutoriel, lieu fermé et porte de nuit, village qui marche sans le tutoriel |
 | `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le texte de la bibliothèque visible pendant les questions, les articles de la gazette et sa une, les ailes du moulin qui tournent ou s'arrêtent, le public de l'estrade qui applaudit ou s'endort, l'émission écoutée sans voir le texte, puis lue à la fin ou si le son ne se lance pas, la vidéo, le retour de cinq secondes, la réponse rédigée et l'idée réclamée, les récoltes du champ, le lieu d'où vient une erreur et le message quand il n'y en a plus, l'examen sans correction puis ses notes, les vitraux colorés à la fin, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, lieu fermé et travail de nuit, accueil à chaque retour, API en panne |
+| `night.test.ts` | Chaque habitant a un portrait de jour et un de nuit, tous différents |
 | `sentence.test.ts` | Une phrase à trou, une expression entre étoiles, une question simple, et leur correction |
 | `RubricTest` | Sans base de données : assez d’idées ou non, lesquelles manquent, un indice est un début de mot |
 | `VillageDayTest` | Sans base de données : la journée change à 4 h, et la nuit de la veille ne compte plus |

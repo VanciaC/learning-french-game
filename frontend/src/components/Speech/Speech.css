@@ -16,6 +16,11 @@
   image-rendering: pixelated;
 }
 
+/* On ne le voit que derrière le personnage du compte : les habitants ont chacun leur décor de nuit. */
+.speech-night img {
+  background: url('../../assets/village/home-night.png') 0 0 / 100% 100%;
+}
+
 /* L'étiquette du nom est posée sur le bord de la bulle. */
 .speech figcaption {
   grid-area: name;

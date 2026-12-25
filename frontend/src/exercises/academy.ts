@@ -1,11 +1,12 @@
 import hortense from '../assets/hosts/hortense.png'
+import hortenseNight from '../assets/hosts/hortense-night.png'
 import AcademyScene from '../components/AcademyScene/AcademyScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const ACADEMY: ExerciseGame = {
   placeId: 'academy',
   title: 'L’académie',
-  host: { name: 'Hortense', job: 'présidente du jury', portrait: hortense },
+  host: { name: 'Hortense', job: 'présidente du jury', portrait: hortense, nightPortrait: hortenseNight },
   story:
     'Entrez, {name}, asseyez-vous, et rangez-moi ce téléphone. Tout le village vous a {préparée|préparé} à ce jour : la radio, la bibliothèque, la gazette, le moulin, l’estrade. Ici, personne ne vous soufflera la réponse. On me dit sévère. Je dis simplement que je crois en vous.',
   rules: [

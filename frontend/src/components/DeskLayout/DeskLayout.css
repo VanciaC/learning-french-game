@@ -28,6 +28,12 @@
   background: url('../../assets/desk.png') 0 0 / 192px 72px;
 }
 
+/* Le bois passe à la nuit, mais pas les feuilles posées dessus : elles restent faciles à lire. */
+.room-layout-night .desk {
+  background-color: #6673b8;
+  background-blend-mode: multiply;
+}
+
 .desk-hint {
   width: fit-content;
   margin: 24px auto;

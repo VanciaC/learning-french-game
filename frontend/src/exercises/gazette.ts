@@ -1,11 +1,12 @@
 import solange from '../assets/hosts/solange.png'
+import solangeNight from '../assets/hosts/solange-night.png'
 import GazetteScene from '../components/GazetteScene/GazetteScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const GAZETTE: ExerciseGame = {
   placeId: 'gazette',
   title: 'La gazette',
-  host: { name: 'Solange', job: 'rédactrice en chef', portrait: solange },
+  host: { name: 'Solange', job: 'rédactrice en chef', portrait: solange, nightPortrait: solangeNight },
   story:
     '{name}, tu tombes à pic ! Le journal part à l’imprimerie ce soir, et ma une est vide ! Mes reporters me rapportent des témoignages qui se répondent, jamais une synthèse. Trouve ce qui les relie, ce qui les sépare, et laisse tes opinions au vestiaire. Ici, on rapporte, on ne juge pas.',
   rules: [

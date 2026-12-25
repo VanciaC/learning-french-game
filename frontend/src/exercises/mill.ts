@@ -1,11 +1,12 @@
 import firmin from '../assets/hosts/firmin.png'
+import firminNight from '../assets/hosts/firmin-night.png'
 import MillScene from '../components/MillScene/MillScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const MILL: ExerciseGame = {
   placeId: 'mill',
   title: 'Moulin à idées',
-  host: { name: 'Firmin', job: 'meunier', portrait: firmin },
+  host: { name: 'Firmin', job: 'meunier', portrait: firmin, nightPortrait: firminNight },
   story:
     'Bien le bonjour, {name} ! On m’apporte des idées brutes, pleines de cailloux, et on voudrait en faire un essai. Une idée, c’est comme le grain : tant qu’elle n’est pas moulue, on ne peut rien en faire. Aide-moi à bâtir ces essais, étape par étape, et mes ailes repartiront. Avec de bonnes idées, je fais du bon pain !',
   rules: [

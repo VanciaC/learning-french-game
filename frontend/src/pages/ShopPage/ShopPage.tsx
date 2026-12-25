@@ -12,7 +12,7 @@ import { useDay } from '../../hooks/useDay'
 import { useShop } from '../../hooks/useShop'
 import type { ItemCode } from '../../shop/goods'
 import { useMusic } from '../../sound/SoundContext'
-import { SLEEPY_GUIDE } from '../../tutorial/guide'
+import { GUIDE } from '../../tutorial/guide'
 import { SHOP_NIGHT } from '../../village/places'
 
 type Aisle = 'tools' | 'materials' | 'decor'
@@ -49,7 +49,7 @@ function ShopPage() {
     >
       {isNight ? (
         <>
-          <Speech {...SLEEPY_GUIDE} text={SHOP_NIGHT} />
+          <Speech {...GUIDE} isNight text={SHOP_NIGHT} />
           <MaterialAisle coins={coins} onCoinsChange={updateCoins} />
         </>
       ) : (

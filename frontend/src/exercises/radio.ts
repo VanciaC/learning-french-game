@@ -1,11 +1,12 @@
 import rosalie from '../assets/hosts/rosalie.png'
+import rosalieNight from '../assets/hosts/rosalie-night.png'
 import RadioScene from '../components/RadioScene/RadioScene'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const RADIO: ExerciseGame = {
   placeId: 'radio',
   title: 'Radio du village',
-  host: { name: 'Rosalie', job: 'preneuse de son', portrait: rosalie },
+  host: { name: 'Rosalie', job: 'preneuse de son', portrait: rosalie, nightPortrait: rosalieNight },
   story:
     '{name} ! L’orage a renversé mes archives, et plus une bobine n’a son étiquette ! Je ne peux pas repasser une émission sans savoir ce qu’on y dit. Prête-moi ton oreille : écoute, réponds, et je range. Ici, les gens parlent comme dans la vie, avec leurs raccourcis et leurs expressions.',
   rules: [
