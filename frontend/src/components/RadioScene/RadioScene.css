@@ -1,0 +1,119 @@
+.radio-studio {
+  position: relative;
+  flex: none;
+  aspect-ratio: 320 / 110;
+  background: url('../../assets/radio/studio.png') 0 0 / 100% 100%;
+}
+
+.radio-studio span {
+  position: absolute;
+}
+
+.radio-sign {
+  top: 1.82%;
+  left: 13.125%;
+  width: 13.75%;
+  aspect-ratio: 44 / 14;
+  background: url('../../assets/radio/sign.png') 0 0 / 200% 100%;
+}
+
+.radio-playing .radio-sign {
+  background-position-x: 100%;
+}
+
+.radio-reel {
+  top: 24.55%;
+  left: 7.1875%;
+  width: 11.875%;
+  aspect-ratio: 1;
+  background: url('../../assets/radio/reel.png') 0 0 / 400% 100%;
+}
+
+.radio-studio .radio-reel-right {
+  left: 20.9375%;
+}
+
+/* Quatre images font un tiers de tour, et la bobine a trois trous : la boucle ne se voit pas. */
+.radio-playing .radio-reel {
+  animation: reel-turn 0.6s steps(4, jump-none) infinite;
+}
+
+.radio-box {
+  top: 14.55%;
+  left: calc(41.25% + var(--slot) * 9.375%);
+  width: 8.125%;
+  aspect-ratio: 26 / 34;
+  background: url('../../assets/radio/boxes.png') 0 0 / 200% 100%;
+}
+
+.radio-tangled {
+  background-position-x: 100%;
+}
+
+.radio-show {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 20px 18px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 6px 6px 0 rgb(58 42 46 / 35%);
+}
+
+.radio-show h3 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.radio-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.radio-buttons .main-button {
+  flex: 1 1 160px;
+}
+
+.radio-buttons .radio-slow {
+  background: var(--teal);
+}
+
+.radio-read {
+  margin-top: 14px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.radio-transcript {
+  margin: 16px 0 0;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.radio-transcript div + div {
+  margin-top: 10px;
+}
+
+.radio-transcript dt {
+  color: var(--teal);
+}
+
+.radio-transcript dd {
+  margin: 0;
+}
+
+@keyframes reel-turn {
+  to { background-position-x: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-playing .radio-reel {
+    animation: none;
+  }
+}
