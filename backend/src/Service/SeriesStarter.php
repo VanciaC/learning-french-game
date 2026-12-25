@@ -39,7 +39,7 @@ final readonly class SeriesStarter
                 throw new SeriesInProgressException();
             }
 
-            if (!$this->day->isNightFor($user) && 0 === $this->allowance->countLeft($user, $quest)) {
+            if ($this->isClosed($user, $quest)) {
                 throw new PlaceClosedException();
             }
 
@@ -57,5 +57,13 @@ final readonly class SeriesStarter
 
             return $series;
         });
+    }
+
+    /** Sans série payée, un lieu ferme. La nuit le rouvre pour s'entraîner, mais l'examen n'a qu'une session par jour. */
+    private function isClosed(User $user, Quest $quest): bool
+    {
+        $isTraining = $this->day->isNightFor($user) && !$quest->getActivity()->getPlace()->isExam();
+
+        return !$isTraining && 0 === $this->allowance->countLeft($user, $quest);
     }
 }

@@ -33,7 +33,7 @@ final class QuestController extends AbstractController
                 $quest,
                 in_array($quest->getId(), $completedIds, true),
                 $left[$quest->getId()],
-                $allowance->findPayRate($left[$quest->getId()]),
+                $allowance->findPayRate($quest, $left[$quest->getId()]),
             ),
             $courseQuests,
         ));

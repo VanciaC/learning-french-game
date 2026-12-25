@@ -31,6 +31,7 @@ const QUEST = {
   nextRewardCoins: 20,
   completed: false,
   paidSeriesLeft: 3,
+  paidSeriesPerDay: 3,
 }
 
 const EXERCISE: SeriesExercise = {
@@ -85,7 +86,7 @@ function renderExercises(
   game: ExerciseGame, savedSeries: Series | null, updateCoins = vi.fn(), paidSeriesLeft = 3, finished = FINISHED, day = DAY,
 ) {
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) => {
-    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: game.placeId }]))
+    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: game.placeId, paidSeriesPerDay: game.isExam ? 1 : 3 }]))
     if (String(url).endsWith('/day')) return new Response(JSON.stringify(day))
     if (String(url).endsWith('/answers')) return new Response(JSON.stringify({ series: finished, paidSeriesLeft, coins: 42 }))
 
@@ -600,4 +601,19 @@ it('affiche un message si l’API ne répond pas', async () => {
   )
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Impossible de charger les exercices')
+})
+
+it('laisse passer l’examen du jour même la nuit, une seule fois', async () => {
+  const night = { isNight: true, placesLeft: [] }
+  renderExercises(ACADEMY, null, vi.fn(), 1, FINISHED, night)
+
+  expect(await screen.findByRole('button', { name: 'Composer aux bougies' })).toBeEnabled()
+  expect(screen.getByText('Un examen par jour, payé en entier')).toBeInTheDocument()
+
+  cleanup()
+  renderExercises(ACADEMY, null, vi.fn(), 0, FINISHED, night)
+
+  expect(await screen.findByText('Examen du jour passé')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Composer aux bougies' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'L’entraînement de nuit' })).not.toBeInTheDocument()
 })

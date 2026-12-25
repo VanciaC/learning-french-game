@@ -13,4 +13,6 @@ export type Quest = {
   completed: boolean
   /** Combien de séries rapportent encore des sous aujourd'hui. À zéro, le lieu est fermé. */
   paidSeriesLeft: number
+  /** Trois dans la plupart des lieux, une seule à l'académie. */
+  paidSeriesPerDay: number
 }

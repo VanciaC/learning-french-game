@@ -1,4 +1,4 @@
-import type { ExerciseGame } from '../../exercises/ExerciseGame'
+import { isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
 import type { Day } from '../../types/Day'
 import type { Series } from '../../types/Series'
 import CoinPile from '../CoinPile/CoinPile'
@@ -15,6 +15,7 @@ type SeriesResultProps = {
   series: Series
   game: ExerciseGame
   paidSeriesLeft: number
+  paidSeriesPerDay: number
   day: Day
   busy: boolean
   onRestart: () => void
@@ -28,19 +29,14 @@ function getComment(comments: ExerciseGame['comments'], score: number, total: nu
   return comments.hard
 }
 
-function SeriesResult({ series, game, paidSeriesLeft, day, busy, onRestart, onClaim }: SeriesResultProps) {
+function SeriesResult({ series, game, paidSeriesLeft, paidSeriesPerDay, day, busy, onRestart, onClaim }: SeriesResultProps) {
   const { host, comments, night, isExam } = game
   const { exercises } = series
   const coins = series.coinsEarned ?? 0
   const score = exercises.filter(({ correct }) => correct).length
   const { isNight } = day
-  const isClosed = !isNight && paidSeriesLeft === 0
-
-  function getRestartLabel(): string {
-    if (isNight) return night.action
-
-    return isExam ? 'Nouvel examen' : 'Nouveaux exercices'
-  }
+  const isFree = isTraining(game, isNight)
+  const isClosed = !isFree && paidSeriesLeft === 0
 
   return (
     <>
@@ -48,13 +44,13 @@ function SeriesResult({ series, game, paidSeriesLeft, day, busy, onRestart, onCl
         {isExam ? <ExamResult exercises={exercises} /> : <h3>{score} / {exercises.length}</h3>}
         <Speech {...host} text={getComment(comments, score, exercises.length)} />
         {coins > 0 ? <CoinPile amount={coins} sparkling={score === exercises.length} /> : <Coins amount={coins} />}
-        {!isNight && <DailyTickets left={paidSeriesLeft} />}
+        {!isFree && <DailyTickets left={paidSeriesLeft} total={paidSeriesPerDay} />}
         {!isClosed && (
           <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={onRestart}>
-            {getRestartLabel()}
+            {isNight ? night.action : 'Nouveaux exercices'}
           </button>
         )}
-        {!isNight && <NightNotice day={day} />}
+        {!isNight && !isExam && <NightNotice day={day} />}
       </section>
 
       <h3 className="ribbon">Corrections</h3>

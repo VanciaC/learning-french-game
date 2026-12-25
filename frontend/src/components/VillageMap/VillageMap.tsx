@@ -21,7 +21,15 @@ type VillageMapProps = {
 const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
 
-function getStatus({ paidSeriesLeft }: Quest, isNight: boolean): string {
+/** Un seul par jour : c'est l'examen. On peut le passer même la nuit. */
+function isExam({ paidSeriesPerDay }: Quest): boolean {
+  return paidSeriesPerDay === 1
+}
+
+function getStatus(quest: Quest, isNight: boolean): string {
+  const { paidSeriesLeft } = quest
+
+  if (isExam(quest)) return paidSeriesLeft === 1 ? 'examen du jour' : 'examen passé'
   if (isNight) return 'ouvert pour s’entraîner'
   if (paidSeriesLeft === 0) return 'fini pour aujourd’hui'
 
@@ -73,7 +81,7 @@ function VillageMap({ isNight, quests, selectedId, guidedId, walk, onSelect }: V
               {id === guidedId ? (
                 <span className="guide-arrow" />
               ) : (
-                quest && !isNight && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
+                quest && (!isNight || isExam(quest)) && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
               )}
               <span className="place-name">
                 {name}

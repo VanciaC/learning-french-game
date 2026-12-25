@@ -8,7 +8,7 @@ import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
 import Speech from '../../components/Speech/Speech'
-import type { ExerciseGame } from '../../exercises/ExerciseGame'
+import { isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
 import { useMusic } from '../../sound/SoundContext'
 import './ExercisePage.css'
@@ -22,10 +22,14 @@ function Rules({ game, rewardCoins }: RulesProps) {
   return (
     <RuleList rules={game.rules}>
       <p>Un sans-faute rapporte {rewardCoins} sous, et chaque erreur en fait perdre une part. Seule ta première réponse compte.</p>
-      <p>
-        {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Chaque
-        ticket paie une série : la première du jour en entier, les suivantes à moitié. Sans ticket, le lieu ferme, puis rouvre la nuit pour t’entraîner sans limite.
-      </p>
+      {game.isExam ? (
+        <p>L’essai pèse lourd dans le gain, comme dans la note. Un seul examen par jour, quand tu veux, même la nuit. Le suivant arrive à 4 h du matin.</p>
+      ) : (
+        <p>
+          {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Chaque
+          ticket paie une série : la première du jour en entier, les suivantes à moitié. Sans ticket, le lieu ferme, puis rouvre la nuit pour t’entraîner sans limite.
+        </p>
+      )}
     </RuleList>
   )
 }
@@ -37,8 +41,9 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
   const { isNight } = day
-  /** Les séries du jour sont faites, et la nuit n'est pas tombée. */
-  const isClosed = !isNight && !series && paidSeriesLeft === 0
+  const isFree = isTraining(game, isNight)
+  /** Les séries du jour sont faites, et on ne peut pas encore s'entraîner. */
+  const isClosed = !isFree && !series && paidSeriesLeft === 0
 
   useMusic(isNight ? 'night' : placeId)
 
@@ -50,9 +55,9 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
   const shown = isPlaying ? current : null
 
   function getStory(): string {
-    if (isNight) return night.story
+    if (isClosed) return night.closed
 
-    return isClosed ? night.closed : game.story
+    return isNight ? night.story : game.story
   }
 
   function getStartLabel(): string {
@@ -80,10 +85,9 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
       {quest && isAtWelcome && !hasNothingToDo && (
         <>
           <Speech {...host} text={getStory()} />
-          {!isNight && <DailyTickets left={paidSeriesLeft} />}
-          {isClosed ? (
-            <NightNotice day={day} />
-          ) : (
+          {!isFree && <DailyTickets left={paidSeriesLeft} total={quest.paidSeriesPerDay} />}
+          {isClosed && !game.isExam && <NightNotice day={day} />}
+          {!isClosed && (
             <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
               {getStartLabel()}
             </button>
@@ -111,8 +115,8 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
         />
       )}
 
-      {isPlaying && series?.finished && !shown && (
-        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} day={day} busy={busy} onRestart={start} onClaim={claim} />
+      {isPlaying && quest && series?.finished && !shown && (
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} paidSeriesPerDay={quest.paidSeriesPerDay} day={day} busy={busy} onRestart={start} onClaim={claim} />
       )}
     </RoomLayout>
   )

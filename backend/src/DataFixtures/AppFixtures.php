@@ -38,7 +38,7 @@ class AppFixtures extends Fixture
             [Place::Stage, 'Exposé', 10, Difficulty::Practice, 12],
             [Place::Gazette, 'Synthèse', 15, Difficulty::Practice, 12],
             [Place::Mill, 'Essai argumenté', 10, Difficulty::Practice, 12],
-            [Place::Academy, 'Examen blanc', 30, Difficulty::Exam, 4],
+            [Place::Academy, 'Examen blanc', 60, Difficulty::Exam, 4],
         ];
 
         $activities = [];

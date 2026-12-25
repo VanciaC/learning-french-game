@@ -12,7 +12,7 @@ function NightNotice({ day }: { day: Day }) {
       <h3>L’entraînement de nuit</h3>
       {placesLeft.length > 0 ? (
         <>
-          <p>Une série dans chaque lieu, et tu pourras laisser tomber la nuit. Tous rouvriront alors pour t’entraîner sans limite. Il te reste&nbsp;:</p>
+          <p>Une série dans chaque lieu de la tournée, et tu pourras laisser tomber la nuit. Tous rouvriront alors pour t’entraîner sans limite. Il te reste&nbsp;:</p>
           <ul>
             {placesLeft.map((id) => (
               <li key={id}><Link to={getPlace(id).path!}>{getPlace(id).name}</Link></li>

@@ -15,6 +15,7 @@ const QUEST = {
   nextRewardCoins: 150,
   completed: false,
   paidSeriesLeft: 3,
+  paidSeriesPerDay: 3,
 }
 
 afterEach(() => {
@@ -185,6 +186,18 @@ it('dit quels lieux il reste avant la nuit', async () => {
   const places = within(screen.getByRole('list', { name: 'Lieux de la tournée', hidden: true }))
   fireEvent.click(places.getByRole('button', { name: 'Marché aux mots', hidden: true }))
   expect(screen.getByRole('heading', { name: 'Marché aux mots' })).toBeInTheDocument()
+})
+
+it('garde l’examen du jour ouvert la nuit', async () => {
+  mockApi({
+    quest: { ...QUEST, place: 'academy', paidSeriesLeft: 1, paidSeriesPerDay: 1 },
+    day: { isNight: true, placesLeft: [] },
+  })
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'L’académie, examen du jour' }))
+
+  expect(screen.getByText('Un examen par jour, payé en entier')).toBeInTheDocument()
 })
 
 it('laisse tomber la nuit quand la tournée est finie', async () => {

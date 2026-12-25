@@ -40,9 +40,9 @@ function DayTracker({ day, onSelect, onEndDay }: DayTrackerProps) {
 
       <section id={id} popover="auto" className="day-sheet" aria-label="La journée au village">
         {isNight ? (
-          <p>Tous les lieux sont ouverts pour t’entraîner, sans limite et sans sous. La mercerie est fermée, et les clientes dorment. Le jour se lève à 4 h.</p>
+          <p>Tous les lieux sont ouverts pour t’entraîner, sans limite et sans sous. Seul l’examen de l’académie reste payé, une fois par jour. La mercerie est fermée, et les clientes dorment. Le jour se lève à 4 h.</p>
         ) : (
-          <p>Finis une série dans chaque lieu, et tu pourras laisser tomber la nuit : tout le village rouvre alors pour s’entraîner sans limite. Une nouvelle journée commence chaque matin à 4 h.</p>
+          <p>Finis une série dans chaque lieu où l’on apprend, et tu pourras laisser tomber la nuit : ils rouvrent alors pour s’entraîner sans limite. Le champ et l’académie ne comptent pas, tu y vas quand tu veux. Une nouvelle journée commence chaque matin à 4 h.</p>
         )}
         {placesLeft.length > 0 && (
           <ul aria-label="Lieux de la tournée">

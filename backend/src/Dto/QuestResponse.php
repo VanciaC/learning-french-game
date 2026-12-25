@@ -18,6 +18,7 @@ final readonly class QuestResponse
         public int $nextRewardCoins,
         public bool $completed,
         public int $paidSeriesLeft,
+        public int $paidSeriesPerDay,
     ) {
     }
 
@@ -33,6 +34,7 @@ final readonly class QuestResponse
             $nextRate->apply($quest->getRewardCoins()),
             $completed,
             $paidSeriesLeft,
+            $quest->getActivity()->getPlace()->getPaidSeriesPerDay(),
         );
     }
 }

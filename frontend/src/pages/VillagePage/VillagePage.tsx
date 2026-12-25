@@ -58,7 +58,8 @@ function VillagePage() {
             Plus tu travailles ton français, plus les clientes viennent !
           </p>
           <p>
-            Dans chaque lieu, une série suffit pour finir ta tournée du jour, et tu peux en faire trois payées.
+            Dans chaque lieu, une série suffit pour ta tournée du jour, et tu peux en faire trois payées.
+            Le champ des révisions et l’académie n’en font pas partie : tu y vas quand tu veux, avec un seul examen par jour.
             Quand la tournée est finie, tu laisses tomber la nuit si tu veux, et tu t’entraînes partout sans limite.
           </p>
           <p>Touche un lieu sur la carte pour t’y rendre, puis choisis «&nbsp;Entrer&nbsp;».</p>

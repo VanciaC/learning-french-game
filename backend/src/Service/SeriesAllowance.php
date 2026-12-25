@@ -9,8 +9,6 @@ use App\Repository\SeriesRepository;
 
 final readonly class SeriesAllowance
 {
-    private const int PAID_SERIES_PER_DAY = 3;
-
     public function __construct(
         private SeriesRepository $series,
         private VillageDay $day,
@@ -19,7 +17,7 @@ final readonly class SeriesAllowance
 
     /**
      * Le nombre de séries encore payées aujourd'hui dans ce lieu. Au-delà, le lieu est fermé.
-     * La nuit, plus aucun lieu ne paie : on s'entraîne.
+     * La nuit, on s'entraîne sans être payé. Seul l'examen du jour attend encore la joueuse.
      */
     public function countLeft(User $user, Quest $quest): int
     {
@@ -35,15 +33,15 @@ final readonly class SeriesAllowance
      */
     public function countLeftByQuest(User $user, array $quests): array
     {
-        if ($this->day->isNightFor($user)) {
-            return array_fill_keys(array_map(fn (Quest $quest) => $quest->getId(), $quests), 0);
-        }
-
+        $isNight = $this->day->isNightFor($user);
         $finished = $this->series->countFinishedSince($user, $this->day->getStart());
 
         $left = [];
         foreach ($quests as $quest) {
-            $left[$quest->getId()] = max(0, self::PAID_SERIES_PER_DAY - ($finished[$quest->getId()] ?? 0));
+            $place = $quest->getActivity()->getPlace();
+            $isPaid = !$isNight || $place->isExam();
+
+            $left[$quest->getId()] = $isPaid ? max(0, $place->getPaidSeriesPerDay() - ($finished[$quest->getId()] ?? 0)) : 0;
         }
 
         return $left;
@@ -51,14 +49,14 @@ final readonly class SeriesAllowance
 
     public function getPayRate(User $user, Quest $quest): PayRate
     {
-        return $this->findPayRate($this->countLeft($user, $quest));
+        return $this->findPayRate($quest, $this->countLeft($user, $quest));
     }
 
-    public function findPayRate(int $seriesLeft): PayRate
+    public function findPayRate(Quest $quest, int $seriesLeft): PayRate
     {
         return match ($seriesLeft) {
             0 => PayRate::None,
-            self::PAID_SERIES_PER_DAY => PayRate::Full,
+            $quest->getActivity()->getPlace()->getPaidSeriesPerDay() => PayRate::Full,
             default => PayRate::Half,
         };
     }

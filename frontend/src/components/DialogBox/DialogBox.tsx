@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { isTraining } from '../../exercises/ExerciseGame'
 import { GAMES } from '../../exercises/games'
 import { useHero } from '../../hero/HeroContext'
 import type { Day } from '../../types/Day'
@@ -39,16 +40,18 @@ function DialogDoor({ path, arrived, closedLabel, nightLabel }: DialogDoorProps)
 function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
   const { hero, portrait } = useHero()
   const speaker = getHost(place.id) ?? { name: hero.name, portrait }
-  const night = GAMES.find(({ placeId }) => placeId === place.id)?.night
+  const game = GAMES.find(({ placeId }) => placeId === place.id)
+  const night = game?.night
   const isNight = day?.isNight ?? false
-  const isClosed = !isNight && quest?.paidSeriesLeft === 0
+  const isFree = game !== undefined && isTraining(game, isNight)
+  const isClosed = !isFree && quest?.paidSeriesLeft === 0
   const isShopAsleep = isNight && place.id === 'shop'
 
   function getText(): string {
     if (isShopAsleep) return SHOP_CLOSED
-    if (quest && night && isNight) return night.story
+    if (quest && night && isClosed) return night.closed
 
-    return quest && night && isClosed ? night.closed : place.text
+    return quest && night && isNight ? night.story : place.text
   }
 
   return (
@@ -60,13 +63,17 @@ function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
       </div>
 
       <div className="dialog-actions">
-        {quest && !isClosed && !isNight && (
+        {quest && !isClosed && !isFree && (
           <>
             <Coins amount={quest.nextRewardCoins} />
-            <DailyTickets left={quest.paidSeriesLeft} />
+            <DailyTickets left={quest.paidSeriesLeft} total={quest.paidSeriesPerDay} />
           </>
         )}
-        {isClosed && <p className="dialog-night">Tu pourras t’y entraîner sans limite à la tombée de la nuit.</p>}
+        {isClosed && (
+          <p className="dialog-night">
+            {game?.isExam ? 'Un examen par jour. Le prochain t’attend demain, à partir de 4 h.' : 'Tu pourras t’y entraîner sans limite à la tombée de la nuit.'}
+          </p>
+        )}
 
         <DialogDoor
           path={place.path}

@@ -16,9 +16,9 @@ export const ACADEMY: ExerciseGame = {
     'Le jour du vrai examen, tu parleras devant un jury. Ici, les questions d’oral vérifient ta méthode. Pour parler vraiment, va sur l’estrade.',
   ],
   night: {
-    closed: 'Les salles d’examen sont fermées. Se reposer, c’est aussi réviser. À demain !',
-    action: 'Composer dans le couloir',
-    story: 'Vous insistez ? Soit. Le couloir est éclairé, et je corrigerai votre copie. Mais la nuit, l’académie ne verse aucune bourse.',
+    closed: 'Un examen par jour, pas davantage. Votre copie est rendue, relisez vos corrections. Je prépare un autre sujet pour demain.',
+    action: 'Composer aux bougies',
+    story: 'Vous venez à cette heure-ci ? Soit. Les bougies sont allumées, et votre examen du jour vous attend encore. Il compte comme en plein jour, bourse comprise.',
   },
   comments: {
     perfect: 'Pas une faute, {name}. Je me lève, et croyez-moi, je ne me lève pas souvent.',
