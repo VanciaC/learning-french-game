@@ -7,7 +7,8 @@ use App\Entity\SeriesExercise;
 final readonly class SeriesExerciseResponse
 {
     /**
-     * @param string[] $choices
+     * @param string[]                                     $choices
+     * @param list<array{label: string, found: bool}>|null $ideas
      */
     public function __construct(
         public int $id,
@@ -22,6 +23,10 @@ final readonly class SeriesExerciseResponse
         public ?string $source,
         public string $place,
         public ?DocumentResponse $document,
+        /** Le nombre d'idées à donner dans une réponse rédigée. Vide quand il suffit de choisir. */
+        public ?int $ideasNeeded,
+        /** La grille du correcteur, une fois la réponse donnée. */
+        public ?array $ideas,
     ) {
     }
 
@@ -44,6 +49,20 @@ final readonly class SeriesExerciseResponse
             $answered ? $exercise->getSource() : null,
             $exercise->getQuest()->getActivity()->getPlace()->value,
             $document ? DocumentResponse::fromDocument($document) : null,
+            $exercise->getRubric()?->needed,
+            $answered ? self::describeIdeas($item) : null,
         );
+    }
+
+    /**
+     * @return list<array{label: string, found: bool}>|null
+     */
+    private static function describeIdeas(SeriesExercise $item): ?array
+    {
+        $found = $item->getExercise()->getRubric()?->findIdeas($item->getAnswer());
+
+        return $found
+            ? array_map(fn (string $label, bool $isFound) => ['label' => $label, 'found' => $isFound], array_keys($found), $found)
+            : null;
     }
 }

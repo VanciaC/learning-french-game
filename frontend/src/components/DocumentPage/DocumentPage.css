@@ -16,6 +16,24 @@
   line-height: 1.1;
 }
 
+.document-page h4 {
+  margin: 10px 0 0;
+  color: var(--brick);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.document-page .document-credit {
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--paper-edge);
+  font-size: 18px;
+}
+
+.document-credit a {
+  color: var(--teal-dark);
+}
+
 .document-genre {
   color: var(--teal-dark);
 }

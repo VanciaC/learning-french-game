@@ -7,7 +7,7 @@ use App\Entity\Document;
 final readonly class ExerciseContent
 {
     /**
-     * @param string[] $distractors
+     * @param string[] $distractors vide pour une question à réponse rédigée
      */
     public function __construct(
         public string $theme,
@@ -17,6 +17,7 @@ final readonly class ExerciseContent
         public string $explanation,
         public string $source,
         public ?Document $document = null,
+        public ?Rubric $rubric = null,
     ) {
     }
 }

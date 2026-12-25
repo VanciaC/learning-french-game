@@ -1,5 +1,6 @@
 import gaspard from '../assets/hosts/gaspard.png'
 import FieldScene from '../components/FieldScene/FieldScene'
+import { LESSONS_PATH } from '../lessons/lessons'
 import type { ExerciseGame } from './ExerciseGame'
 
 export const FIELD: ExerciseGame = {
@@ -26,5 +27,6 @@ export const FIELD: ExerciseGame = {
   isSpoken: false,
   isReview: true,
   nothingToDo: 'Rien à désherber aujourd’hui, {name} ! Tu n’as pas d’erreur qui traîne. Va jouer dans le village, je garde un œil sur le champ.',
+  door: { path: LESSONS_PATH, label: 'Relire une leçon avant' },
   Scene: FieldScene,
 }

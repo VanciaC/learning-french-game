@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
 import DailyTickets from '../../components/DailyTickets/DailyTickets'
 import ExerciseCard from '../../components/ExerciseCard/ExerciseCard'
@@ -29,9 +30,9 @@ function Rules({ game, rewardCoins }: RulesProps) {
 }
 
 function ExercisePage({ game }: { game: ExerciseGame }) {
-  const { placeId, title, host, night, isSpoken, Scene } = game
+  const { placeId, title, host, night, isSpoken, door, Practice, Scene } = game
   const { updateCoins } = useAuth()
-  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, next } =
+  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, claim, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
   useMusic(isNight ? 'night' : placeId)
@@ -73,6 +74,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
           <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
             {getStartLabel()}
           </button>
+          {door && <Link to={door.path} className="exercise-door">{door.label}</Link>}
           <section className="exercise-rules">
             <h3 className="ribbon">Comment jouer</h3>
             {rules}
@@ -89,12 +91,14 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
           showsPlace={shown.place !== placeId}
           busy={busy}
           onAnswer={(choice) => answer(shown.id, choice)}
+          onClaim={() => claim(shown.id)}
           onNext={next}
+          practice={Practice && <Practice key={shown.id} exercise={shown} />}
         />
       )}
 
       {isPlaying && series?.finished && !shown && (
-        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} />
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} onClaim={claim} />
       )}
     </RoomLayout>
   )

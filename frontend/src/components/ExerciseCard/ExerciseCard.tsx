@@ -1,7 +1,12 @@
+import type { ReactNode } from 'react'
 import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import { getPlace } from '../../village/places'
+import ChoiceList from '../ChoiceList/ChoiceList'
+import ClaimButton from '../ClaimButton/ClaimButton'
 import Explanation from '../Explanation/Explanation'
+import IdeaList from '../IdeaList/IdeaList'
+import OpenAnswer from '../OpenAnswer/OpenAnswer'
 import './ExerciseCard.css'
 
 type ExerciseCardProps = {
@@ -13,17 +18,20 @@ type ExerciseCardProps = {
   showsPlace: boolean
   busy: boolean
   onAnswer: (choice: string) => void
+  onClaim: () => void
   onNext: () => void
+  /** Ce que le lieu propose après la correction. */
+  practice?: ReactNode
 }
 
-function getChoiceClass(exercise: SeriesExercise, choice: string): string {
-  if (choice === exercise.solution) return 'choice choice-correct'
-  if (choice === exercise.answer) return 'choice choice-wrong'
+function getVerdict({ correct, ideas, solution }: SeriesExercise): string {
+  if (correct) return 'Bien vu !'
 
-  return 'choice'
+  return ideas ? 'Il manque quelque chose' : `C’était « ${solution} »`
 }
 
-function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onNext }: ExerciseCardProps) {
+function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onClaim, onNext, practice }: ExerciseCardProps) {
+  const { ideasNeeded, ideas } = exercise
   const isAnswered = exercise.answer !== null
   const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
 
@@ -44,25 +52,25 @@ function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, o
 
       {expression && <p>Que veut dire l’expression soulignée ?</p>}
 
-      <div className={hasGap ? 'exercise-choices' : 'exercise-choices exercise-choices-long'} role="group" aria-label="Réponses">
-        {exercise.choices.map((choice) => (
-          <button
-            key={choice}
-            type="button"
-            className={getChoiceClass(exercise, choice)}
-            disabled={busy || isAnswered}
-            onClick={() => onAnswer(choice)}
-          >
-            {choice}
-          </button>
-        ))}
-      </div>
+      {ideasNeeded !== null && !isAnswered && <OpenAnswer key={exercise.id} ideasNeeded={ideasNeeded} busy={busy} onAnswer={onAnswer} />}
+      {ideasNeeded === null && (
+        <ChoiceList exercise={exercise} isCompact={hasGap} disabled={busy || isAnswered} onAnswer={onAnswer} />
+      )}
 
       <div aria-live="polite">
         {isAnswered && (
           <div className="exercise-correction">
-            <h3>{exercise.correct ? 'Bien vu !' : `C’était « ${exercise.solution} »`}</h3>
+            <h3>{getVerdict(exercise)}</h3>
+            {ideasNeeded !== null && ideas && (
+              <>
+                <p className="exercise-written">{exercise.answer}</p>
+                <IdeaList ideas={ideas} needed={ideasNeeded} />
+                {!exercise.correct && <ClaimButton busy={busy} onClaim={onClaim} />}
+                <p>Une réponse possible : « {exercise.solution} »</p>
+              </>
+            )}
             <Explanation exercise={exercise} />
+            {practice}
             <button type="button" className="main-button" onClick={onNext}>
               {position === total ? 'Voir le résultat' : 'Question suivante'}
             </button>

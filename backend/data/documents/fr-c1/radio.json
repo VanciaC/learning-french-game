@@ -1,400 +1,913 @@
 [
     {
         "code": "show-01",
-        "title": "Le café de dix heures",
-        "genre": "Émission",
+        "title": "Le clavier qui ne marche plus",
+        "genre": "Chronique sur l’école et le numérique",
+        "introduction": "Isabelle Carrère fait partie d’Antanak, une association qui remet en état de vieux ordinateurs et les donne. Elle raconte l’appel d’une personne qui vient d’en recevoir un.",
         "paragraphs": [
-            "Inès : Bienvenue au micro du matin. Avec nous, Marc, comptable, qui travaille chez lui depuis quatre ans. Marc, vous êtes heureux ?",
-            "Marc : Franchement, oui. Je me lève sans réveil, je fais mes dossiers au calme. Au début, j’étais aux anges.",
-            "Inès : Au début seulement ?",
-            "Marc : Disons que le café de dix heures me manque. Pas le café, hein, il était imbuvable ! Mais c’est là que j’apprenais tout. Qui partait, qui avait besoin d’un coup de main. Maintenant, j’apprends les nouvelles après tout le monde.",
-            "Inès : Vous retourneriez au bureau, alors ?",
-            "Marc : Tous les jours, jamais de la vie. Mais le mardi, j’y vais. Pour le mauvais café."
-        ]
+            "Isabelle Carrère : Ce sont les mêmes qui nous rappellent quelque temps après : bah, l’ordinateur ne marche pas. Ah bon ? Il marchait quand on te l’a donné, pourtant. Oui, mais là, ça marche plus. Bah, qu’est-ce qui ne fonctionne pas ? Bah, là, c’est le clavier. On essaie de comprendre, et finalement : les chiffres, là, en haut, ils s’écrivent pas. Ah. Et comment tu fais pour taper les chiffres ? Un silence, dans lequel j’entends : en fait, elle est stupide, elle, pourquoi elle me demande ça ? Je tape sur la touche ! Et j’insiste : mais tu frappes juste, par exemple, sur le zéro ? Bah oui ! Et ça ne donne pas un zéro, ça donne un « à ». Vous voyez la suite. On n’avait pas dit comment utiliser le clavier. Maintenant, on vérifie systématiquement que les personnes le savent. Bref, en tout cas, ils et elles nous demandent de leur donner des réponses toutes faites, des codes pour arriver, vite, à ce qu’il leur faut faire. Pas le temps de comprendre comment ça marche, et pourquoi tel élément a été conçu ainsi plutôt qu’autrement. Ça a l’air idiot ce que je vous raconte ! Basique ! Eh bien voilà, c’est ce qui se passe crûment dans la vraie vie, celle où on demande aux mioches d’aller sur ENT, leur espace numérique de travail, qui, par ailleurs, continuent de ne pas être accessibles à tout le monde, ça continue d’être saturé !, et on va juste leur montrer « tu cliques ici, tu cliques là, tu fais-ci, tu fais ça, et surtout, tu dois rendre ton devoir à telle heure », alors que les bases du fonctionnement ne sont absolument pas acquises. Ils ne savent pas la différence entre un navigateur et un moteur de recherche ; ils pensent Google quand on leur parle d’Internet ; ils disent word si on parle traitement de texte ; ils croient que les données sont sur leur ordinateur, voire ne se posent même pas la question, comme ils utilisent des smartphones, juste avec ce qu’il y a dedans, sans se poser de questions."
+        ],
+        "publication": {
+            "file": "show-01.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 13 avril 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-02",
-        "title": "Le frigo du dimanche",
-        "genre": "Émission",
+        "title": "L’écran réparé à la maison",
+        "genre": "Discussion sur la consommation durable",
+        "introduction": "Le Fairphone est un téléphone pensé pour être réparé par son propriétaire. Un invité en parle devant une amie, Booky, qui en possède un.",
         "paragraphs": [
-            "Sami : Alors Louise, ton défi : une semaine sans rien jeter. Raconte !",
-            "Louise : Eh bien, le lundi, facile. Le mercredi, j’ai découvert trois yaourts oubliés au fond du frigo. Et le vendredi, j’ai fait une soupe avec tout ce qui restait.",
-            "Sami : Et c’était bon ?",
-            "Louise : C’était vert. Mes enfants ont fait la tête, mais ils ont fini leur assiette.",
-            "Sami : Tu as fait des économies, au moins ?",
-            "Louise : Vingt euros. Mais le plus drôle, c’est que je n’ai rien changé à ma cuisine. J’ai changé ma façon de faire les courses. J’achète pour trois jours, plus pour dix. Le gaspillage, il commence au magasin, pas à la poubelle."
-        ]
+            "Emmanuel Charpentier : Là, il y a des gens qui se sont pris en main, qui ont dit : on va essayer de travailler sur l’écologie, on va essayer de s’assurer, autant que possible, que les matériaux de base soient sourcés depuis des mines où il n’y a pas des enfants qui travaillent, par exemple. Donc quelque chose d’assez difficile à faire, mais qu’il faut faire. Et derrière, on permet aussi de réparer le téléphone. Donc Booky en a un, elle est assez contente, et son père aussi. Moi, je pense acheter la prochaine génération. Et elle a déjà cassé l’écran, oui, je la regarde… Oui, bon, je dirai pas combien de fois, mais trop de fois. Et elle l’a réparé elle-même. Donc c’est plutôt sympa. Elle en était très contente, elle était enchantée de pouvoir recevoir par la poste l’écran, d’avoir le petit tournevis qui va avec. La chose est bien conçue, bien prévue, et on peut changer, il y a des modules, il y a des éléments, on peut enlever la batterie : un truc extraordinaire, incroyable avec les technologies actuelles. Et je pense que ça va dans le sens de l’histoire. Il faut aller vers là, avoir des matériels qu’on puisse s’approprier. Ça va aussi dans le sens du logiciel libre : on n’est pas juste dépendant de choses qu’on nous donne.",
+            "Frédéric Couchet : On rappellera, évidemment, qu’on a parlé de Fairphone dans Libre à vous ! avec Agnès Crepet et aussi Gaël Duval, parce qu’il est possible de commander des téléphones pré-installés, c’est sur libreavous.org#125. Je vais juste indiquer la réaction d’une personne responsable de Fairphone, suite à cette note de réparabilité : « Nous croyons qu’il faut donner aux individus les moyens de réparer et de conserver leurs appareils le plus longtemps possible en réduisant les déchets électroniques, l’utilisation des ressources naturelles, et en contribuant à une économie plus circulaire, car comme nous l’avons appris à l’Open Source Expérience dans la track Numérique Responsable sur les émissions de gaz à effet de serre, c’est 80 % à la fabrication de l’appareil et non pas à l’usage ». Je confirme effectivement que sur la réparabilité, le site iFixit propose des vidéos qui sont très bien faites pour expliquer comment repérer toutes les vis, démonter, enlever, par exemple, les modules qu’on veut remplacer : on commande le module de remplacement et il arrive. Je l’ai fait récemment avec le module bas du Fairphone 3, je n’ai pas le 5, je garde mon téléphone."
+        ],
+        "publication": {
+            "file": "show-02.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-03",
-        "title": "La dissertation parfaite",
-        "genre": "Émission",
+        "title": "Ce que pèse un ordinateur",
+        "genre": "Compte rendu sur l’écologie",
+        "introduction": "Isabelle Carrère a assisté à une rencontre sur l’écologie et le numérique. Elle rapporte ce qu’y a dit Samuel Sauvage, de l’association Halte à l’Obsolescence Programmée.",
         "paragraphs": [
-            "Hugo : Madame Ferrand, vous enseignez la philosophie. Il paraît que vos élèves font écrire leurs devoirs par une machine ?",
-            "Mme Ferrand : Certains, oui. Je les reconnais tout de suite : pas une faute, et pas une idée non plus.",
-            "Hugo : Vous les punissez ?",
-            "Mme Ferrand : Non. Je leur demande de venir au tableau et de défendre leur copie. En deux minutes, tout le monde a compris, eux les premiers.",
-            "Hugo : Donc il faut interdire ces outils ?",
-            "Mme Ferrand : On n’interdit pas la pluie. J’apprends à mes élèves à sortir avec un parapluie. Ils posent une question à la machine, puis ils cherchent ce qui cloche dans la réponse. Et croyez-moi, ils adorent la prendre en faute."
-        ]
+            "Isabelle Carrère : C’était bien, parce que donc Samuel Sauvage, il a repris un certain nombre de faits très parlants et marquants de ces questions, et notamment la question du tonnage d’extraction des ressources dans le monde, l’évolution depuis 1970 : autour de quatre fois entre 1970 et maintenant, là, 2020, 2023. Il a reposé la question des ressources nécessaires à la fabrication d’un ordinateur. Juste quelques chiffres, comme ça, parce que c’est toujours sympathique de s’en rappeler régulièrement : une tonne et demie d’eau, 800 kilos de matières premières, 240 kilos de combustibles fossiles et 22 kilos de produits chimiques. Ça fait bizarre, hein ! Et ensuite, les émissions de carbone, toujours en hausse malgré les belles paroles et les promesses, ici ou là, avec une orientation de trois fois plus en 2050 que celles de 2020, si on ne fait rien d’autre. Alors c’est peut-être de ça qu’ils veulent parler quand ils parlent de la transition, mais je sais pas où est le début. Il a ensuite recentré sur les différents réflexes potentiels de consommation plus durable tels que l’allongement de la durée d’utilisation des matériels et produits du numérique, l’achat, l’usage de matériels reconditionnés. C’est là que nous, du coup, nous intervenions juste après lui. En fait, j’avais demandé que ce soit Emmaüs Connect qui parle avant nous. Vous allez comprendre pourquoi. Emmaüs Connect a donc commencé à parler notamment de son travail de collecte. Emmaüs Connect fait partie du groupe Emmaüs, ils ne sont pas exactement des reconditionneurs puisqu’ils sous-traitent le reconditionnement, donc eux collectent, ils ont une logistique phénoménale, ils sont très doués pour ça, ils ont tous les contacts avec les entreprises, etc. Ensuite il y a notamment deux, peut-être d’autres, en tout cas deux structures d’insertion qui ont vocation à bénéficier d’emplois aidés, Ateliers Sans Frontières et Ecodair, par ailleurs tous deux membres du réseau REFIS (Réemploi francilien & informatique solidaire]. Emmaüs Connect sous-traite vers eux toutes les opérations de reconditionnement. Du coup, c’était assez intéressant, et c’est pour cela que mon titre c’était « Reconditionnement pour tout le monde » : on aimerait bien, à Antanak, qu’on arrête définitivement de penser que le reconditionnement ce n’est que pour les pauvres et que ça serait uniquement pour ceux qui n’ont pas d’argent, pour ceux qui ne peuvent pas faire autrement, pour ceux et celles qui, en attendant, vont d’abord avoir un matériel reconditionné, puis, plus tard, quand ils seront riches, ils vont s’acheter un vrai ordinateur."
+        ],
+        "publication": {
+            "file": "show-03.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 14 novembre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-14-novembre-2023-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-04",
-        "title": "Le pull de mon grand-père",
-        "genre": "Émission",
+        "title": "Interdire avant quinze ans ?",
+        "genre": "Débat sur la jeunesse et les réseaux sociaux",
+        "introduction": "Une loi veut interdire les réseaux sociaux aux moins de 15 ans. Maud Royer explique pourquoi elle a proposé d’en parler dans cette émission sur le logiciel libre.",
         "paragraphs": [
-            "Clara : Nabil, tu portes un pull incroyable. Il vient d’où ?",
-            "Nabil : De l’armoire de mon grand-père. Il l’a acheté en 1974 et il n’a pas un trou.",
-            "Clara : Tu n’achètes plus rien de neuf ?",
-            "Nabil : Presque plus. Avant, je commandais un truc par semaine. La moitié restait dans le sac. Un jour, j’ai compté : j’avais dix-neuf tee-shirts blancs. Dix-neuf ! J’ai eu honte.",
-            "Clara : Mais les vêtements de qualité, ça coûte un bras !",
-            "Nabil : À l’achat, oui. Mais ce pull a cinquante ans. Divise son prix par cinquante, tu verras. Ce qui coûte cher, c’est ce qu’on ne porte pas."
-        ]
+            "Maud Royer : … l’interdiction des réseaux sociaux aux moins de 15 ans. Moi, je ne suis pas d’accord. Et deux, comment ? En fait, c’est comme d’habitude avec les interdictions, c’est dans quelles conditions ça se fait, avec quel respect des données personnelles, évidemment en réalité aucun, et en fait, quelles personnes vont être discriminées aussi dans leur usage par ça. Donc c’est un peu pour ça que j’avais envie de soulever le sujet, avec aussi, en fait, comment cette loi, elle va s’imposer à des réseaux sociaux décentralisés. Est-ce que, maintenant, maintenir un serveur Mastodon, ça veut dire devoir mettre en place une vérification de l’identité de ses utilisateurs ? En fait, c’est comme d’habitude, le législateur qui légifère en oubliant la question des logiciels libres. C’était la même chose avec les logiciels de caisse, qui devaient être certifiés, sans avoir pensé aux logiciels libres et à cette question de la certification, comment ça se passait quand il n’y avait pas un éditeur qui était une entreprise. Donc voilà, j’avais envie de mettre le sujet sur la table pour ça.",
+            "Frédéric Couchet : OK. Avant de laisser réagir Gee et Vincent je vais préciser quelques petits trucs qui sont dans l’article. Le conseil d’État a donc rendu avant son avis sur le projet de loi et notamment « qu’imposer une nouvelle obligation des plateformes est une prérogative de l’Union européenne. » Ce qui fait que le texte de loi précise « l’accès à un service de réseau social en ligne, fourni par une plateforme en ligne, est interdit aux mineurs de 15 ans », mais ne précise pas comment, parce que c’est une prérogative de l’Union européenne de dire comment. Donc la loi impose, dit, en gros, « il ne faut pas que les mineurs de moins de 15 ans aient accès aux réseaux sociaux », mais ne dit pas du tout comment faire. Tout à l’heure, on se demandait si ça s’applique à Mastodon, etc., le texte précise : « Se pose également la question des réseaux sociaux concernés par cette interdiction, le texte précise seulement qu’il ne s’applique ni aux encyclopédies en ligne ni aux répertoires éducatifs ou scientifiques ni aux plateformes de développement et de partage de logiciels libres », donc Mastodon n’est pas dedans parce que c’est un réseau social décentralisé. Ceci dit, à ma connaissance, mais peut-être que vous en aurez une autre, au niveau européen il y a la notion de gatekeeper, de contrôleur d’accès sur les réseaux sociaux ou les médias sociaux, qui concerne la taille, le type de personnes utilisatrices et le financement. Pour moi, Mastodon et des réseaux comme cela sont hors de la contrainte, mais je ne sais pas. Si quelqu’un veut me corriger sur le salon web ou ici, il n’y a pas de souci. J’ai précisé cela, mais, comme tu le dis : on impose une obligation sans dire comment."
+        ],
+        "publication": {
+            "file": "show-04.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-fevrier-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-05",
-        "title": "Les valises de la rue Haute",
-        "genre": "Émission",
+        "title": "Deux heures gagnées, et après ?",
+        "genre": "Débat sur le travail",
+        "introduction": "Quatre chroniqueurs commentent une étude sur l’intelligence artificielle au travail : elle ferait gagner du temps, mais augmenterait la charge des salariés. Vous entendrez Gee, l’animateur Frédéric Couchet, Vincent Calame, puis Maud Royer, qui parle des programmeurs.",
         "paragraphs": [
-            "Inès : Vous habitez la vieille ville depuis toujours, Madame Costa. Que s’est-il passé dans votre rue ?",
-            "Mme Costa : Rien, justement. Il ne s’y passe plus rien. Le boulanger est parti, le cordonnier aussi. À la place, on vend des aimants pour réfrigérateur.",
-            "Inès : Les touristes font vivre la ville, quand même.",
-            "Mme Costa : Je ne dis pas le contraire. Mon fils tient un restaurant, il ne va pas cracher dans la soupe ! Mais en août, c’est le bruit des valises à minuit. Et sur mon palier, trois appartements sur quatre sont loués à la semaine. Je dis bonjour à des gens que je ne reverrai jamais.",
-            "Inès : Vous pensez à partir ?",
-            "Mme Costa : Et qui arroserait les géraniums ?"
-        ]
+            "Gee : Oui, quand tu as fait ton boulot en deux heures, non, ton patron, il te fait rebosser le reste du temps sur d’autres trucs. Bah oui. Oui, les gains de productivité ne vont pas aux travailleurs, ils vont aux propriétaires. Bah, rejoins-nous, camarade ! Qu’est-ce que tu veux que je te dise, quoi !",
+            "Frédéric Couchet : Alors, avant de vous laisser réagir, je vais citer juste les trois formes principales d’intensification que les chercheuses ont identifiées : élargissement du périmètre des tâches effectuées, flou qui s’instaure entre travail et vie privée, et banalisation du multitâche, qui génère beaucoup de charge cognitive, donc beaucoup de fatigue. Est-ce que vous voulez réagir là-dessus ? Maud, Vincent ou Gee aussi, bien sûr.",
+            "Vincent Calame : Oui, ça rejoint la discussion qu’on a eue tout à l’heure. En fait, ce que dit l’article, je trouve ça intéressant, c’est-à-dire maintenant, on a l’impression, grâce à l’IA, qu’on peut faire énormément de choses qui ne sont pas dans notre domaine de compétences, et sans risque. Et en fait, ce qu’il dit, c’est qu’effectivement des gens vont se mêler de code, ou un codeur va se mêler de compta. Enfin, ça donne l’impression qu’en fait on peut tout faire, et tout le monde devient des hommes et des femmes-orchestres, et capables de jouer plusieurs instruments à la fois. Et j’ai trouvé ça, effectivement, c’est un point intéressant de cet article : soulever ce fantasme, effectivement, tout d’un coup, d’être capable de mener toutes les tâches d’un projet collectif.",
+            "Frédéric Couchet : Maud.",
+            "Maud Royer : Ce que dit aussi l’article et dont j’ai l’impression, c’est que ça change la nature du travail : on n’écrit plus de code, on passe principalement du temps à en lire quand on utilise l’IA pour écrire son code, en fait on passe du temps à relire le code de l’IA, j’ose espérer que les gens qui sont salariés dans des boîtes relisent quand même un peu le code qu’ils envoient. Je pense que c’était difficile de s’en rendre compte auparavant. À titre personnel, je suis d’accord avec les auteurs de l’article sur le fait que c’est plus fatiguant de lire du code que d’en écrire, c’est vraiment bien plus fatigant ! En fait, quand on passe sa journée à lire du code en plus un peu à la demande, parce que l’IA écrit du code et puis elle fait « ding, c’est fini, c’est prêt, relis-moi », on ne peut pas reporter au lendemain sinon l’impression de gain de productivité disparaît complètement, le principe c’est qu’on doit relire tout de suite, à la minute où l’IA envoie le code, pour qu’il y a un gain de productivité."
+        ],
+        "publication": {
+            "file": "show-05.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-fevrier-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-06",
-        "title": "La girafe du parking",
-        "genre": "Émission",
+        "title": "La machine qui soupçonne",
+        "genre": "Chronique sur les inégalités",
+        "introduction": "La CAF verse des aides aux familles. L’association La Quadrature du Net a obtenu le programme informatique qui lui sert à choisir les dossiers à contrôler. Florence Chabanois commente ce qu’elle y a découvert.",
         "paragraphs": [
-            "Sami : Aujourd’hui, une rumeur : une girafe se serait promenée sur un parking de Lyon. Léa, vous êtes journaliste, vous avez enquêté ?",
-            "Léa : Oui, et la photo est vraie !",
-            "Sami : Pardon ?",
-            "Léa : Elle est vraie, mais elle a onze ans, et elle vient d’un autre pays, où un cirque passait par là. On a juste changé la légende. Pas besoin de truquer une image pour mentir.",
-            "Sami : Comment l’avez-vous su ?",
-            "Léa : J’ai cherché où la photo était parue la première fois. Trois minutes. Mais quarante mille personnes l’avaient déjà partagée. La vérité prend l’escalier, la rumeur prend l’ascenseur.",
-            "Sami : Et vous, on vous a déjà eue ?",
-            "Léa : Bien sûr. Tout le monde tombe dans le panneau un jour. Surtout quand la nouvelle nous fait plaisir."
-        ]
+            "Florence Chabanois : … un algorithme qui a été mis en place pour détecter les fraudeurs et les fraudeuses de la CAF. Et du coup, ça fait plusieurs fois que La Quadrature essaye d’avoir accès au code source, voir comment cet algorithme est conçu. Ils ont fini par réussir et, apparemment, c’est obligatoire maintenant, je ne sais pas exactement comment ils se sont débrouillés. Mais ce qu’on voit, du coup, c’est qu’il y a un indice de suspicion qui permet de classifier les personnes, et on voit les différents facteurs qui rentrent en jeu dans ce modèle. Un des arguments de la CAF, c’était : oui, il y a des informations sur les revenus des personnes, mais c’est un critère parmi bien, bien d’autres. Ce qu’on voit dans l’article, c’est que, techniquement, ce n’est pas faux, mais qu’en réalité, il y a des faisceaux de facteurs qui vont finalement dire un peu la même chose, et du coup augmenter le poids des revenus dans l’algorithme. Et pour la faire courte, en gros, les pauvres, enfin, les personnes qui ont moins de revenus, sont des tricheurs et des tricheuses, et vont être plus contrôlées. Voilà, ça, c’est un point, déjà, qui est assez intéressant. Et l’autre point, c’est le côté… Ah oui, ça y est ! C’est même la notion de fraude qui est complètement incroyable, parce que, du coup, la fraude, c’est uniquement les trop-perçus. Donc, enfin, ça peut être complètement non intentionnel. Honnêtement, c’est un peu compliqué de comprendre toutes les règles. Il me semble qu’il y avait quelqu’un du personnel qui avait été puni, parce que justement il aidait les gens à mieux s’en sortir avec l’administration. Et du coup, même ce caractère de fraude, dans le modèle, est litigieux. Ça fait que les personnes qui ont le moins de revenus sont plus contrôlées, alors qu’elles ne s’en sortent déjà pas et, du coup, il y a des espèces de double, triple, quadruple peines, typiquement pour les mères célibataires, il n’y a pas écrit le facteur « mère célibataire », mais déjà en regardant le cumul de revenus, le fait qu’on soit à temps partiel ou des choses comme ça, ça fait que, finalement, ça veut dire un peu la même chose : les populations les plus fragiles sont les plus opprimées par le système !"
+        ],
+        "publication": {
+            "file": "show-06.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-07",
-        "title": "Le cabinet du maire",
-        "genre": "Émission",
+        "title": "Noa et Camille",
+        "genre": "Chronique sur l’égalité",
+        "introduction": "Dans sa chronique sur l’égalité entre les femmes et les hommes, Florence Chabanois raconte l’enfance de deux jumeaux imaginaires : Noa, une fille, et Camille, un garçon.",
         "paragraphs": [
-            "Hugo : Monsieur le maire, votre village n’avait plus de médecin depuis deux ans. Et hier, une jeune docteure est arrivée !",
-            "M. Blin : On a sorti les trompettes. La fanfare était au complet, même le tambour, qui est fâché avec le chef.",
-            "Hugo : Comment l’avez-vous convaincue ?",
-            "M. Blin : Pas avec de l’argent, elle s’en moquait. Elle voulait des collègues, pour ne pas être de garde tous les soirs. Alors on a ouvert une maison de santé avec deux infirmières et un kinésithérapeute.",
-            "Hugo : Le problème est donc réglé.",
-            "M. Blin : Chez nous, oui. Mais la commune d’à côté vient de perdre le sien. On se déshabille les uns les autres. Ce n’est pas une politique, ça, c’est un jeu de chaises."
-        ]
+            "Florence Chabanois : C’est l’histoire de Noa et Camille, qui naissent du même ventre un 24 décembre. À chaque insatisfaction, Noa attend un peu plus avant d’être cajolée, tandis qu’on accourt au moindre bruit inhabituel de Camille. À trois mois, quand Noa pleure, c’est qu’elle a peur ou qu’elle fait un caprice. Quand Camille pleure, c’est qu’il est en colère. À deux ans, Noa est jolie comme un cœur. On laisse ses cheveux pousser, même s’ils lui cachent un peu la vue parfois. On lui fait porter des habits pas pratiques, comme des robes et des jupes, sur lesquels elle trébuche. On lui demande de ne pas aller sur cette structure de jeu, car on voit sa culotte, de faire attention à comment elle s’assoit. Camille porte des vêtements sombres, a des trous sur ses pantalons, monte les toboggans à l’envers, court partout, fait du bruit, pousse les autres. Il faut bien que jeunesse se fasse. Sacré Camille ! Un vrai petit gars. Noa, chut ! Tu parles trop fort. Attention, tu vas te faire mal. Ah bah voilà, tu vois ! Tu n’aurais pas dû essayer, tu aurais dû m’écouter. Connaissez-vous le test de la planche inclinée ? Il s’agit d’un test de motricité que l’on fait faire à des bébés d’un an, où on leur fait descendre une planche inclinée. À cet âge, quel que soit leur genre, les bébés font des performances similaires. On fait ensuite venir les parents, qui doivent régler l’inclinaison de la planche pour le bébé, en fonction des capacités estimées de l’enfant. L’expérience montre que les parents surestiment les capacités de leur fils et sous-estiment celles de leur fille. Déjà à un an ! À trois ans, Camille aura un camion, des outils de bricolage, une figurine de héros qui aime la bagarre et sauve le monde, et une épée. Noa, une poupée qui admire le héros, des feutres, une cuisine, une poussette, une robe pour trouver un roi et d’autres objets roses. On dira nous, les parents, que nous ne sommes pas sexistes. On n’empêche pas les garçons de jouer avec des poupées, on n’achète pas de rose aux filles, on les laisse choisir. C’est juste qu’ils ne choisissent pas les poupées. D’ailleurs, une fois, on a acheté une poupée. Où est-elle déjà ? Dans la cave ou au grenier ?"
+        ],
+        "publication": {
+            "file": "show-07.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 décembre 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-08",
-        "title": "La table du jeudi",
-        "genre": "Émission",
+        "title": "Le rat, le bouton et la récompense",
+        "genre": "Chronique sur l’attention",
+        "introduction": "Gee, auteur de bandes dessinées et docteur en informatique, consacre sa chronique à la façon dont on capte notre attention. Il commence par une expérience célèbre, faite sur des rats.",
         "paragraphs": [
-            "Clara : Tous les jeudis, au café de la Poste, une table porte un petit panneau : « Asseyez-vous, on parle ». Son inventeur, c’est vous, Émile.",
-            "Émile : Inventeur, c’est beaucoup dire. J’ai perdu ma femme il y a trois ans. J’allais au supermarché exprès aux heures où il y avait du monde, pour faire la queue. Pour entendre des voix.",
-            "Clara : Et la première fois, à cette table ?",
-            "Émile : J’ai bu quatre cafés tout seul. La semaine d’après, une étudiante s’est assise. Elle ne connaissait personne en ville. On croit que la solitude, c’est une affaire de vieux. Eh bien, sur dix personnes à ma table, quatre ont moins de trente ans.",
-            "Clara : De quoi parlez-vous ?",
-            "Émile : De la pluie et du beau temps. Et au bout d’une heure, du reste."
-        ]
+            "Gee : Je ne sais pas si vous connaissez l’expérience de la boîte de Skinner. Skinner, pas le proviseur dans Les Simpson. Non, là, on parle de Burrhus Frederic Skinner, un psychologue américain célèbre pour avoir fait, dans les années 30, des expériences sur des rats dans une petite boîte, la boîte de Skinner. L’une de ces expériences portait sur l’impact de l’aléatoire sur les systèmes de récompense. Dans le premier cas, on met, avec notre rat dans la boîte, un bouton qui, lorsqu’on appuie dessus, fait tomber de la nourriture dans la boîte. Le rat comprend rapidement le principe et, quand il a faim, il appuie sur le bouton, mange la nourriture, et tout se passe bien. Là où ça devient intéressant, et vachement pervers au passage, c’est ce qui se passe si on introduit de l’aléatoire. Maintenant, lorsqu’on appuie sur le bouton, il y a de la nourriture qui tombe… ou pas, avec une certaine probabilité. Et bien, vous savez ce qui se passe ? Le rat se met à appuyer frénétiquement sur le bouton et mange de plus en plus de nourriture, même s’il n’a plus faim. Donc, lorsque Facebook vous cache des trucs, lorsque vous avez dix publications navrantes au possible entre deux publications qui vous intéressent, ce n’est pas un bug, c’est une fonctionnalité. C’est ce mélange de frustration et de récompense, qui vous rend accro, qui vous fait rester, scroller, consommer du contenu bien au-delà du moment où vous devriez vous sentir rassasié. Votre attention, c’est LA valeur qui se monétise sur les grandes plateformes. Et comme votre nombre d’heures de vie reste, j’en suis bien navré, limité, on presse de plus en plus vos capacités d’attention en vous faisant regarder des vidéos en mode accéléré ou en vous faisant scroller votre téléphone pendant que vous regardez une série sur votre télé. Vous avez peut-être entendu les critiques sur le Second-Screen Content dont Netflix est très friand, qui consiste à écrire les dialogues d’une série en prenant en compte fait que les gens sont peut-être en train de scroller Instagram en même temps. Donc, il faut expliquer et réexpliquer le scénario en long, en large et en travers, puisque votre attention est potentiellement fragmentée entre tous les acteurs qui veulent la capter et la monétiser."
+        ],
+        "publication": {
+            "file": "show-08.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-fevrier-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-09",
-        "title": "Le panier à téléphones",
-        "genre": "Émission",
+        "title": "Une course sans fin",
+        "genre": "Chronique sur l’écologie",
+        "introduction": "Gee parle à ses collègues « libristes », les passionnés de logiciel libre. Il cherche à quoi ressemblerait un numérique qui respecterait la planète, et il oppose les logiciels des grandes entreprises, dits propriétaires, aux logiciels libres.",
         "paragraphs": [
-            "Louise : Papa de trois adolescents, Karim a posé un panier à l’entrée de la maison. Karim, à quoi sert-il ?",
-            "Karim : À vingt heures, tous les téléphones vont dedans. Tous. Le premier soir, ma fille m’a demandé si j’étais tombé sur la tête.",
-            "Louise : Et aujourd’hui ?",
-            "Karim : Ils râlent encore, mais ils dorment. Et on a ressorti les cartes. Par contre, il y a eu un traître.",
-            "Louise : Un de vos fils ?",
-            "Karim : Moi ! Ma cadette m’a surpris dans la cuisine, à lire mes messages. J’ai fait la vaisselle pendant une semaine. Mais au fond, c’est là que ça a marché. Les enfants n’écoutent pas les règles, ils regardent si on les suit."
-        ]
+            "Gee : Je pense qu’on est pas mal à avoir développé cette passion pour l’informatique d’une manière ou d’une autre, notamment dans le milieu du logiciel libre. Les expériences diffèrent, le résultat est souvent le même : on aime ça ! Être passionné, c’est très chouette !, sauf si votre passion c’est d’exploser la tronche de vos semblables, mais on n’est pas là pour parler du ministre de l’Intérieur ! Non ! Être passionné, c’est chouette, mais ça peut amener un certain nombre d’angles morts. Par exemple, les libristes sont en général proches des milieux militants pour l’écologie et la justice sociale, mais ont parfois du mal à prendre la mesure de l’impact environnemental du numérique qui, s’il est faible comparé au transport, au chômage ou à l’alimentation carnée, est quand même loin d’être négligeable, qu’il soit basé sur du logiciel libre ou non. Évidemment, on imagine aisément qu’un numérique soutenable serait nécessairement low tech, c’est-à-dire qu’on arrêterait la course à l’échalote de la puissance de calcul, qu’on minimiserait le nombre d’appareils numériques et qu’on les ferait durer le plus longtemps possible. Un état d’esprit assez incompatible avec le modèle économique des industries du logiciel propriétaire, ou privateur, industries qui pratiquent l’obsolescence programmée à tout-va, et pour qui l’augmentation de la consommation énergétique du numérique est une excellente nouvelle. Et vas-y que je te construis un nouveau datacenter, et vas-y que je te remets une couche de 4G, de 5G, de 6G, avec l’explosion de la bande passante, les nouveaux téléphones qui vont avec et les anciens qu’on peut jeter. Merci la fuite en avant ! Le logiciel libre, en revanche, permet souvent de donner une deuxième vie à de vieux appareils, avec des distributions GNU/Linux légères pour remplacer votre vieux Windows plus maintenu par Microsoft, etc. Bon, en général, le modèle économique du logiciel libre n’est pas non plus basé sur la publicité ou la recherche de croissance infinie, mais sur la recherche d’un certain équilibre, ce qui serait déjà plus compatible avec une société sobre et décroissante."
+        ],
+        "publication": {
+            "file": "show-09.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 18 avril 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-18-avril-2023-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-10",
-        "title": "Kenavo, madame la directrice",
-        "genre": "Émission",
+        "title": "Bleu ou rose, vraiment un choix ?",
+        "genre": "Chronique sur l’égalité à l’école",
+        "introduction": "Florence Chabanois raconte l’enfance de deux jumeaux imaginaires : Noa, une fille, et Camille, un garçon. Leurs parents pensent les laisser choisir librement leurs jouets. Elle se demande si c’est vrai.",
         "paragraphs": [
-            "Sami : À l’école de Plouvec, on apprend les maths en breton. Madame Le Goff, vous êtes directrice. Vos élèves parlent-ils breton chez eux ?",
-            "Mme Le Goff : Presque aucun. Leurs grands-parents, eux, le parlaient, mais on le leur interdisait à l’école. Alors ils ont choisi de ne pas le transmettre.",
-            "Sami : Certains disent : autant apprendre l’anglais.",
-            "Mme Le Goff : On fait les deux ! Un enfant n’est pas un verre qui déborde. Et vous savez quoi ? Un petit garçon a appelé son arrière-grand-mère en breton. Elle n’a rien dit pendant une minute. Puis elle a parlé pendant deux heures.",
-            "Sami : Ça vous a touchée ?",
-            "Mme Le Goff : J’ai fait semblant d’avoir un rhume."
-        ]
+            "Florence Chabanois : Est-ce vraiment un choix quand le magasin de jouets est coupé en deux : à droite des pancartes bleues, à gauche des pancartes roses ; qu’on demande au garçon qui veut une robe Reine des Neiges s’il est vraiment, vraiment sûr ; que les épées proposées sont toutes marron et noir, alors qu’on a martelé aux filles que leur couleur c’était le rose et que la bagarre, c’était mal. Une fille qui se comporte comme un gars, ce n’est pas foufou, mais ça passe. C’est un garçon manqué, peut-être même une promotion. Mais un petit gars qui joue à des jeux de filles, c’est chaud ! Ça dit quelque chose du sexisme et de l’homophobie intériorisée. Les années passent. On complimentera Noa sur sa beauté, sa gentillesse, son calme, ses efforts, sa discrétion. Camille sur sa force, son intelligence, sa drôlerie. On encouragera Noa à être parfaite, à prendre un petit coin et jouer dans ce coin, faire du dessin, des perles, de la dînette, à aider, à prendre le moins de place possible, à sourire, à nettoyer, à faire plaisir, à partager, à s’effacer, à gérer la forme, à définir sa valeur par le regard des autres, en particulier qu’il porte sur son physique – « qu’est-ce qu’elle est jolie » –, à servir. On encouragera Camille à s’étendre vocalement et spatialement en le recadrant moins, à se confronter à d’autres, à aimer la compétition – qu’est-ce qu’il est fort ! –, à faire des erreurs, à apprendre, à avancer, à construire des choses, à exister. Il et elle feront tout pour continuer à avoir ce type de reconnaissance. C’est difficile de ne pas reproduire ces schémas. À l’école primaire, les travaux de Nicole Mosconi ont montré que le corps enseignant interagissait plus avec les garçons – 60 % a minima – qu’avec les filles. Ils sont plus souvent interrogés et ont plus de temps de parole. Les commentaires adressés aux filles concernent l’apparence et la réalisation du travail, tandis qu’on abordera plus le contenu et le raisonnement des garçons. Les filles sont plus souvent complimentées sur leurs efforts et sur leur travail minutieux, tandis qu’on louera plus le potentiel chez les garçons, ce qui les encourage à aller plus loin."
+        ],
+        "publication": {
+            "file": "show-10.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 décembre 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-11",
-        "title": "La rue des trottinettes",
-        "genre": "Émission",
+        "title": "Jeté, mais en parfait état",
+        "genre": "Entretien sur la surconsommation",
+        "introduction": "Agnès Crepet travaille chez Fairphone, une entreprise qui veut fabriquer des téléphones plus justes et plus durables. Elle explique pourquoi nous changeons si souvent d’appareil. Un « software », en anglais, c’est un logiciel.",
         "paragraphs": [
-            "Inès : Depuis un an, la rue du Marché est interdite aux voitures. Monsieur Petit, vous y vendez des chaussures. À l’époque, vous étiez contre.",
-            "M. Petit : Contre ? J’avais collé une affiche de deux mètres dans ma vitrine ! Je disais : sans voitures, plus de clients.",
-            "Inès : Et alors ?",
-            "M. Petit : Et alors, j’ai mangé mon chapeau. Les gens flânent, ils s’arrêtent, ils entrent. Mes ventes ont monté.",
-            "Inès : Donc tout le monde y gagne.",
-            "M. Petit : Doucement. Ma sœur se déplace avec une canne, et l’arrêt de bus est à huit cents mètres. Pour elle, la rue s’est éloignée. Et les trottinettes, je ne vous en parle pas ! La mairie a fait la moitié du travail."
-        ]
+            "Agnès Crepet : Donc le nerf de la guerre c’est d’arriver à faire des solutions qui durent pour éviter d’avoir trop de téléphones sur le marché. Aujourd’hui, la durée de vie d’un téléphone est à peu près de deux ans, ce qui n’est quand même pas terrible. Si on revient sur la partie software, logicielle, qui nous intéresse un peu plus aujourd’hui, un rapport de la Commission européenne est sorti l’année dernière, qui montre que dans 20 % des cas les gens changent leur téléphone alors que, matériellement, leur appareil est absolument parfait, donc à cause d’un problème software, ce qui est beaucoup. C’est-à-dire que vous cassez votre téléphone, l’écran est cassé, c’est une chose, ça serait bien de pouvoir le réparer, c’est ce qu’on essaye aussi de faire avec Fairphone. Mais imaginez que votre téléphone va très bien, il n’a aucun problème matériel, eh bien quand il y a un problème de software, les gens sont bloqués. Si jamais vous êtes fan de TikTok, mais que vous ne pouvez pas utiliser TikTok – je fais exprès de prendre cet exemple parce que je suis sûre qu’il y a beaucoup de fans de TikTok ici –, vous prenez une personne qui est fan d’une app qui ne tourne plus sur son téléphone aujourd’hui, la personne va arrêter d’utiliser son téléphone. Donc le problème software, logiciel, est quand même vachement important, et c’est le boulot que je fais à Fairphone, on en parlera plus tard. Donc il faut vraiment arriver à faire des téléphones qui durent et, pour que le téléphone dure, il faut qu’il soit et réparable et qu’il ait un support logiciel long terme."
+        ],
+        "publication": {
+            "file": "show-11.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 décembre 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-12",
-        "title": "Dix pages, pas une de plus",
-        "genre": "Émission",
+        "title": "Le logiciel l’a dit",
+        "genre": "Chronique sur la justice",
+        "introduction": "En Grande-Bretagne, des centaines de gérants de bureaux de poste ont été condamnés pour vol. En réalité, c’est le logiciel fourni par la poste qui faisait des erreurs. Vincent Calame raconte la suite.",
         "paragraphs": [
-            "Hugo : Mathilde, vous êtes bibliothécaire, et vous avez inventé une règle étrange : au-delà de dix pages, vos lecteurs ont le droit d’arrêter.",
-            "Mathilde : Oui ! On demande aux gens de finir leurs livres comme on finit ses épinards. Résultat : ils n’en ouvrent plus.",
-            "Hugo : Mais certains chefs-d’œuvre commencent lentement.",
-            "Mathilde : C’est vrai, et tant pis. Ils reviendront plus tard. Un livre, c’est patient. L’autre jour, un garçon m’a rendu son cinquième roman abandonné. Il était gêné comme tout. Je l’ai félicité.",
-            "Hugo : Félicité ?",
-            "Mathilde : Il avait lu cinquante pages en une semaine. En septembre, il n’en lisait pas une. Le sixième, il ne me l’a toujours pas rendu."
-        ]
+            "Vincent Calame : Ce qui explique aussi le retard, c’est que les gens étaient seuls, puisque c‘est un système de franchise ; s’ils avaient été des employés, il y aurait eu des syndicats, il y aurait eu un comité d’entreprise, il y aurait eu des choses alors que là, ils étaient seuls, ils ignoraient qu’ils étaient plusieurs dans le cas, en fait, chacun était pris séparément. C’est quand une association s’est créée, les victimes du logiciel, que ça a commencé à réagir. En plus, je crois que la poste britannique pouvait saisir la justice sans enquête de police. C’est un vieux droit historique, qui doit dater de Robin des Bois, à peu près, le problème ! Donc, évidemment, en niant tout, et en disant : le logiciel est bon, le logiciel l’a dit, c’est forcément la vérité. Donc ça a mis beaucoup de temps. Il y a eu des condamnations de la poste, des annulations. Et là, ça ressort parce qu’il y a eu, c’est intéressant aussi d’un point de vue médiatique, une mini-série télévisée, qui a été un succès, qui a été vue par des millions de téléspectateurs. Et c’est devenu une affaire d’État du fait de cette série télévisée, avec excuses publiques du Premier ministre et ainsi de suite, qui a qualifié ça de plus grande erreur judiciaire britannique. Donc il y a plein de choses là-dedans. Il y a le fait de cette ubérisation, qui fait cette solitude. Le fait que, finalement, le logiciel a été pris comme référence, et avec, en plus, disparition de tout document papier qui permettait de contrer, de vérifier. Et, bien sûr, aucun accès au code source, évidemment, et aucune condamnation des responsables, que ce soit de l’entreprise initiale productrice, que ce soit des dirigeants de la poste.",
+            "Frédéric Couchet : The Guardian précise et tu l’as dit : « En droit anglais et gallois, les ordinateurs sont considérés comme fiables, sauf preuve du contraire, ce qui renverse la charge de la preuve normalement appliquée dans les affaires pénales. » Pierre, Magali, qui veut régir ? Peut-être Magali, déjà ?",
+            "Magali Garnero : Je trouve aberrant qu’il n’y ait pas eu plus de vérifications. Qu’il y ait une personne, deux personnes, dix personnes qui veulent arnaquer la poste, mais 550 ? Au départ, tu dis 550 et, en fait, on se rend compte que, maintenant, c’est 800. Ils ne se sont pas dit, à un moment donné, « il y a peut-être un problème dans le logiciel ? ». C’est ça que je n’arrive pas à comprendre : comment ont-ils pu se mettre à attaquer en justice 800 personnes avant de se dire « il y a peut-être un problème avec le logiciel » ? C’est quoi ? Un manque d’esprit critique ?"
+        ],
+        "publication": {
+            "file": "show-12.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 janvier 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-janvier-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-13",
-        "title": "La fiche de paie",
-        "genre": "Émission",
+        "title": "Lucie, professeure artificielle ?",
+        "genre": "Débat sur l’éducation",
+        "introduction": "Lucie est un programme d’intelligence artificielle français, qui répond aux questions qu’on lui pose. Il était prévu pour l’école, et il a fait beaucoup d’erreurs. Trois chroniqueurs en discutent : Gee, Isabelle Carrère et Magali Garnero.",
         "paragraphs": [
-            "Clara : Awa, vous êtes ingénieure. Un jour, par hasard, vous avez vu la fiche de paie d’un collègue.",
-            "Awa : Elle était restée dans l’imprimante. Même poste, même diplôme, même année d’arrivée. Trois cents euros de plus par mois.",
-            "Clara : Qu’avez-vous fait ?",
-            "Awa : D’abord, rien. Je me suis dit que je négociais mal, que c’était ma faute. Et puis j’en ai parlé à une amie, qui en a parlé à une autre. On était quatre femmes dans le même cas. Quand on est quatre, ce n’est plus un caractère, c’est un système.",
-            "Clara : Et la direction ?",
-            "Awa : Elle a corrigé nos salaires, très vite, et très discrètement. On nous a demandé de ne pas l’ébruiter. Je vous laisse apprécier."
-        ]
+            "Gee : Ils essayent juste de faire un truc qui fait des discussions de plus en plus, comment dire, de plus en plus vraisemblables, quoi. Alors oui, c’est vachement impressionnant pour ce que c’est, mais il n’y a aucune raison que ça devienne un truc…",
+            "Isabelle Carrère : Mais non ! Ce qui est dramatique, surtout, c’est que c’est pour l’Éducation nationale. C’est ça, le problème, surtout. C’est-à-dire que je suis d’accord avec toi, c’est n’importe quoi, ça sert à rien. Mais l’objectif, là, qu’on aurait, ce serait de donner ça comme quoi, comme professeur ?",
+            "Gee : Bah alors, ça, oui, je pense que c’est pour les pauvres ! Et les riches auront des professeurs.",
+            "Isabelle Carrère : Mais les pauvres, il n’y en aura plus bientôt ! Non, c’est pas ça ? On les a pas tous tués !",
+            "Magali Garnero : Alors moi, j’ai la réponse au pourquoi : pour faire de la thune, là ! Parce qu’il ne faut pas se leurrer, quoi. Les puissances mondiales dans la bourse, maintenant, c’est justement toutes les entreprises de la tech. Et depuis quand ? Depuis qu’elles parlent d’intelligence artificielle. L’intelligence artificielle, ça a été le mot buzz pour se renflouer, pour faire des investissements sur l’avenir, et effectivement, on en a partout. On en a partout, partout, partout ! Vous pouvez voir, même dans les moteurs de recherche, dans des logiciels, même dans certains logiciels libres, il y en a partout, et c’est le truc à la mode. Ça fait mal, parce que, franchement, quand on y réfléchit, on n’en a pas besoin. Dernièrement, j’ai testé Gemini, j’ai demandé « qu’est-ce que c’est que la librairie À Livr’Ouvert » et j’ai appris que c’est une librairie qui vend des livres d’occasion ! En gros, chaque fois qu’on pose des questions à ces machines-là, qu’on connaît la réponse, on se rend compte qu’elles disent des conneries.",
+            "Gee : Parce qu’elles ne sont pas faites pour dire des choses correctes, elles sont faites pour dire des choses qui sonnent bien. C’est tout !",
+            "Magali Garnero : Exactement ! Qui sonnent bien, ou qui sont basées sur des statistiques, donc ce n’est pas forcément la vérité vraie, ce sont des statistiques, des mathématiques. Bref !",
+            "Gee : L’exemple que tu donnes est très bon. Statistiquement, pas mal de librairies vendent effectivement des livres d’occasion, donc, la tienne, statistiquement, doit en vendre."
+        ],
+        "publication": {
+            "file": "show-13.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 janvier 2025",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-janvier-2025-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-14",
-        "title": "Samedi, huit heures",
-        "genre": "Émission",
+        "title": "Comment naît une loi",
+        "genre": "Entretien sur la vie politique",
+        "introduction": "Samuel Le Goff a travaillé au Parlement. Il explique le chemin d’un projet de loi, c’est-à-dire d’un texte proposé par le gouvernement.",
         "paragraphs": [
-            "Louise : Thomas, vingt-deux ans, distribue des repas chaque samedi. Thomas, pourquoi toi ?",
-            "Thomas : Je vais être honnête : au départ, c’était pour mon CV.",
-            "Louise : Voilà qui a le mérite d’être clair !",
-            "Thomas : Et puis un jour, un monsieur m’a demandé mon prénom. La semaine suivante, il l’avait retenu. Depuis, je ne rate plus un samedi.",
-            "Louise : Les associations disent pourtant que les jeunes ne s’engagent plus.",
-            "Thomas : On s’engage autrement. Moi, présider une association, signer pour dix ans, très peu pour moi. Mais donner un coup de main samedi à huit heures, on est quinze à répondre présent. Il faudrait arrêter de compter les cartes de membre, et compter les gens."
-        ]
+            "Samuel Le Goff : Le projet de loi, c’est quelque chose qui vient du gouvernement, donc c’est préparé avec les administrations, souvent, qui écrivent les textes. Ça passe par un certain nombre d’organismes consultatifs, notamment le Conseil d’État, pour s’assurer quand même que c’est juridiquement à peu près bien écrit. Ensuite, ça arrive à l’Assemblée nationale, où il y a d’abord un examen en commission. Alors, suivant la thématique du projet de loi, plusieurs commissions peuvent être saisies. Donc chacune a ses domaines : il y a la commission des lois, la commission des affaires économiques, des affaires culturelles, des affaires étrangères, bon, eux, ils ont moins de textes, mais ils ont plus d’auditions. Il y a également tout un travail fait par un député particulièrement important, qu’on appelle le rapporteur d’une loi. C’est lui qui, vraiment, auditionne.",
+            "Frédéric Couchet : Alors ça, c’est le rapporteur de la commission. On revient en tout cas sur les commissions, et ensuite ?",
+            "Samuel Le Goff : Une fois que ce travail est fait en commission, on passe à la séance publique, où là, c’est plus théâtral, on va dire, c’est plus politique. Autant le travail en commission, c’est travail de fond, c’est-à-dire on travaille sur le texte, il y a moins d’emphase, il y a moins d’enjeux politiques. Par contre, la séance publique, c’est la mise en scène des accords ou des désaccords politiques, et où on fait vraiment une forme de théâtre, mais qui fait également partie du jeu, puisque c’est là aussi que se construit la légitimité d’un texte. C’est-à-dire un texte adopté dans le bruit et la fureur en hémicycle, bon, ça se passe rarement bien après. On sent justement qu’il n’est pas consensuel, on sent qu’il y a un problème, et c’est arrivé parfois, notamment sur les libertés numériques, que le Conseil constitutionnel finisse par achever le travail en censurant.",
+            "Frédéric Couchet : Ça passe donc en hémicycle, on va revenir un petit peu en détail sur chacune des étapes, il y a ensuite ce qu’on appelle la navette parlementaire avec le Sénat.",
+            "Samuel Le Goff : Un examen à l’Assemblée, ensuite ça passe au Sénat, même chose : désignation d’un rapporteur, auditions, passage en commission, passage en séance. Il faut que les textes soient adoptés dans les mêmes termes par l’Assemblée et le Sénat, donc il y a tout un système d’échanges qui se termine par ce qu’on appelle une commission mixte paritaire, on met sept sénateurs et sept députés dans la même pièce et on leur dit « trouvez un accord ».",
+            "Frédéric Couchet : La commission mixte paritaire c’est dans le cas où les deux chambres ne se sont pas mises d’accord.",
+            "Samuel Le Goff : C’est souvent le cas, parce qu’il reste toujours des choses sur lesquelles ils ne sont pas d’accord. Ce sur quoi ils sont d’accord, c’est bon, c’est acté. Par contre restent les points durs, les points difficiles pour lesquels il faut négocier. Parfois c’est facile parce que, finalement, ils ne sont pas très loin et, en discutant, on arrive à trouver un accord. Parfois ce sont des oppositions frontales où il faut qu’il y en ait qui lâche. Parfois ça se passe mal personne ne refuse de lâcher et, dans ce cas-là, c’est l’Assemblée nationale qui a le dernier mot."
+        ],
+        "publication": {
+            "file": "show-14.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 juin 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-15",
-        "title": "Le grille-pain de Jeanne",
-        "genre": "Émission",
+        "title": "Apprendre en faisant",
+        "genre": "Entretien sur l’éducation",
+        "introduction": "Les CEMEA sont une association qui forme les personnes chargées de s’occuper des enfants. Jean-Luc Cazaillon, son ancien directeur, en raconte la naissance, en 1937, et le développement.",
         "paragraphs": [
-            "Sami : Nous sommes au café où l’on répare. Jeanne, quatre-vingts ans, tient un grille-pain sur ses genoux.",
-            "Jeanne : Il est plus vieux que mon gendre, et il a meilleur caractère.",
-            "Sami : Et il fonctionne ?",
-            "Jeanne : Grâce au jeune homme, là-bas. C’était un fil, un simple fil ! Au magasin, on m’avait dit : ma pauvre dame, ça vous coûtera plus cher que d’en acheter un neuf.",
-            "Sami : Le jeune homme, c’est Lucas. Lucas, tout se répare ?",
-            "Lucas : Les vieux appareils, oui, ils ont des vis. Les nouveaux sont collés. Quand on colle, c’est qu’on ne veut pas que vous ouvriez. Moi, je ne vends rien : je montre aux gens comment faire, pour qu’ils n’aient plus besoin de moi."
-        ]
+            "Jean-Luc Cazaillon : L’éducation nouvelle n’est pas particulière aux CEMEA. Il y a plusieurs mouvements associatifs qui se revendiquent aujourd’hui de l’éducation nouvelle, les CEMEA font partie de cet ensemble. Je ne revendiquerai pas ici une spécificité, une singularité propre. Grandes dates, je vais en donner une : 1937, la naissance des CEMEA. C’est symbolique, parce que c’est juste après le Front populaire, et c’est l’apparition des colonies de vacances, et puis la préoccupation des fondateurs des CEMEA de la formation des cadres qui allaient s’occuper des enfants durant le temps de vacances. Et c’est là où est né le, on dirait aujourd’hui, le premier stage de formation, sauf qu’en 1937, ce concept-là n’existait pas. Et donc, c’est le premier centre d’entraînement, où des éducateurs viennent s’entraîner, pratiquer ensemble de nouvelles méthodes d’éducation, qu’on appelle l’éducation active. Les CEMEA sont partis de là, et puis après, c’est un élargissement des champs de préoccupation. Des colonies de vacances, donc du monde des loisirs, on est passé, bien sûr, au monde de l’école : comment parler d’éducation aujourd’hui sans s’intéresser à ce qui se passe autour de l’école ? Et puis, bien sûr, la santé mentale, la psychiatrie, parce que les questions de vie collective, de vie quotidienne, de relations entre médecins, patients, parents, touchent aussi l’ensemble des champs d’intervention, et notamment celui de la santé. Et puis, bien sûr, aussi, une implication assez rapidement présente au sein du mouvement, qui est celle du monde de la culture, avec notamment le festival d’Avignon, où Jean Vilar vient chercher les CEMEA, en 1954, pour essayer de faire que le festival d’Avignon accueille des publics qui ne viendraient pas spontanément. Donc culture, éducation, animation, jeunesse, tout ça, c’est, ça fait partie d’un peu de l’histoire du mouvement, qui a grandi au fil des ans et qui est encore présent aujourd’hui."
+        ],
+        "publication": {
+            "file": "show-15.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 septembre 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-16",
-        "title": "La nuit de Rachid",
-        "genre": "Émission",
+        "title": "Le casino dans la poche",
+        "genre": "Chronique sur les enfants et les écrans",
+        "introduction": "Gee explique dans cette chronique comment les plateformes gagnent de l’argent avec notre attention, en nous frustrant pour mieux nous garder. Il parle maintenant des enfants.",
         "paragraphs": [
-            "Inès : Il est six heures, et Rachid rentre se coucher. Vous êtes infirmier de nuit depuis combien de temps ?",
-            "Rachid : Douze ans. J’aime la nuit, à l’hôpital. On entend les gens. Le jour, on entend les machines.",
-            "Inès : Et le sommeil ?",
-            "Rachid : Ah, le sommeil ! Je dors en pointillé. Le voisin tond sa pelouse, le facteur sonne. Les gens respectent votre sommeil à minuit, jamais à midi.",
-            "Inès : Vous avez essayé de passer de jour ?",
-            "Rachid : Deux mois. Je m’ennuyais des nuits. Alors j’ai négocié : trois nuits de suite, puis quatre jours libres. Mon médecin m’avait prévenu : ce n’est pas le nombre d’heures qui use, c’est d’en changer tout le temps."
-        ]
+            "Gee : Votre attention est potentiellement fragmentée entre tous les acteurs qui veulent la capter et la monétiser. Personnellement, je suis toujours horrifié de voir des gamins, parfois très jeunes, à qui on file un téléphone avec un jeu vidéo gratuit – free-to-play comme on dit – pour lui faire passer le temps. Parce qu’un free-to-play, ça se monétise exactement de la même manière, en créant de l’addiction par la stimulation de sa frustration. Déjà, en tant qu’adulte, on est très vulnérable à ce genre d’attaque, mais alors là, en gros, vous emmenez votre gamin au casino devant des machines à sou, ou vous lui faites fumer sa première clope, selon la métaphore que vous préférez. En même temps, je n’ai pas envie de vous culpabiliser plus que ça, parce que, pour lutter contre ça comme contre beaucoup d’autres saletés, remettre en cause les comportements individuels ne suffit pas. On va sortir les gros mots, le problème de l’économie de l’attention est un problème systémique, et le système en question, c’est bien sûr le caca, le pipi, le capitalisme ! Et pour être précis, dans ce cas il s’agit d’une de ses dernières incarnations en date, le capitalisme de surveillance. Capitalisme de surveillance, ça ne veut pas dire le marché des caméras de surveillance. On va citer Shoshana Zuboff, une professeure de la Harvard Business School, spécialiste du sujet, qui explique que le capitalisme de surveillance, c’est un système qui traduit l’expérience humaine en données comportementales afin de produire des prédictions qui sont ensuite revendues sur le marché des comportements futurs. Rien que ça ! Autant vous dire que tout cela ne se fait pas sans des effets sacrément néfastes sur nos comportements, jusque dans nos systèmes politiques : polarisation, disparition de la vérité au profit d’opinions érigées en réalité, déshumanisation de l’autre, etc."
+        ],
+        "publication": {
+            "file": "show-16.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 février 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-fevrier-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-17",
-        "title": "Le vendredi de Sophie",
-        "genre": "Émission",
+        "title": "Soixante-dix-huit mille bénévoles",
+        "genre": "Entretien sur la solidarité",
+        "introduction": "Pierre Meunier-Sirven travaille aux Restos du Cœur, une association connue pour les repas qu’elle distribue. Il parle des personnes qui la font vivre et de ce qu’elle fait.",
         "paragraphs": [
-            "Hugo : Dans l’entreprise de Sophie, on travaille quatre jours, payés cinq. Le rêve !",
-            "Sophie : Le rêve, avec un réveil. On fait trente-cinq heures en quatre jours. Le jeudi soir, je suis sur les rotules.",
-            "Hugo : Vous regrettez ?",
-            "Sophie : Pas une seconde. Le vendredi, je vais chez le dentiste, je vois ma mère, je marche. Le samedi, je me repose vraiment.",
-            "Hugo : Et vos clients ?",
-            "Sophie : Personne ne l’a remarqué, on s’organise pour qu’il y ait toujours quelqu’un. Non, la vraie surprise, ce sont les réunions. Elles duraient une heure, elles durent vingt minutes. On disait la même chose, mais en prenant notre temps. Ce qui m’inquiète, c’est l’atelier : aux machines, on ne peut pas aller plus vite."
-        ]
+            "Pierre Meunier-Sirven : 2024-2025, il y avait 78 000 bénévoles qui œuvrent au quotidien au sein des Restos du Cœur. Ce qu’il faut savoir, c’est que les salariés, aujourd’hui, représentent une part infime des personnes qui œuvrent au niveau des Restos du Cœur. Ça ne veut pas dire qu’ils ne sont pas tout aussi prépondérants. Ce qu’il faut voir, c’est qu’il y a beaucoup de fonctions qui sont aujourd’hui assurées à la fois par un bénévole et par un salarié. Pour information, sur l’informatique, le DSI, aujourd’hui, est un bénévole. Il est en binôme avec une responsable informatique, qui est une salariée. Aujourd’hui, les Restos du Cœur, c’est 161 millions de repas distribués, ça, c’était sur la campagne 2024-2025. Ça, c’est l’activité qui est à l’esprit de tout le monde. On a accueilli également 1,3 million de personnes. Ce qu’il faut savoir, et ça, je pense que vous le savez, parce qu’il y a eu pas mal de communication autour de ça, c’est que, malheureusement, les Restos du Cœur accueillent de plus en plus de personnes, dans le sens repas mis à disposition. Mais au-delà de ça, ce qu’il faut savoir, c’est que les Restos du Cœur peuvent œuvrer sur l’accès à la justice, l’accès à la santé, l’aide alimentaire, la petite enfance, le coin café, l’atelier cuisine, les vestiaires. Enfin, il y a plein d’accompagnements, également, pour faire en sorte de pouvoir sortir les gens de la précarité. Il y a également de l’hébergement collectif qui est mis en œuvre. Tout cela dépend des centres sur lesquels les bénéficiaires pourront aller, en fonction, aussi, des profils qu’on peut avoir. Si, sur un centre, un bénévole est dans le juridique, par exemple, il pourra apporter cette aide juridique, ce qu’on ne trouvera pas forcément sur un autre centre parce qu’il n’y aura pas cette ressource-là. On a vraiment un panel assez large, sachant qu’aujourd’hui la principale activité c’est quand même l’aide alimentaire. Tout ce qui est fait au niveau des Restos du Cœur doit aller en priorité vers les bénéficiaires. C’est pour cela qu’on travaille, à tous les niveaux, sur la recherche d’une optimisation financière en termes d’économie."
+        ],
+        "publication": {
+            "file": "show-17.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 30 juin 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-30-juin-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-18",
-        "title": "Le mot du jour",
-        "genre": "Émission",
+        "title": "L’escalator de verre",
+        "genre": "Chronique sur l’égalité au travail",
+        "introduction": "Dans sa chronique sur l’égalité, Florence Chabanois se demande pourquoi les métiers où il y a beaucoup de femmes sont moins bien payés et moins respectés.",
         "paragraphs": [
-            "Clara : Chaque matin, Bernard, vous chassez un mot anglais. Aujourd’hui ?",
-            "Bernard : Aujourd’hui, le « brainstorming ». On a pourtant « remue-méninges ». C’est drôle, ça bouge, on voit les cerveaux qu’on secoue !",
-            "Clara : Personne ne le dit, Bernard.",
-            "Bernard : Personne ne disait « ordinateur » non plus, en 1955. On l’a proposé, et il a gagné.",
-            "Clara : Vous n’êtes pas un peu vieux jeu ?",
-            "Bernard : Sans doute. Mais je n’ai rien contre l’anglais. J’ai quelque chose contre la paresse. Dire « week-end », très bien, le mot est chez lui depuis un siècle. Dire « on se fait un call », c’est oublier qu’on a un téléphone. Et puis, dans une réunion, il y a toujours quelqu’un qui n’a pas compris et qui n’ose pas le dire."
-        ]
+            "Florence Chabanois : Selon l’INSEE, les 20 professions les plus courantes chez les femmes concentrent des salaires moyens inférieurs. En 2025, l’écart de rémunération médiane chez les cadres reste significatif : 50 000 euros pour les femmes, 58 000 pour les hommes. Et les secteurs fortement féminisés, comme la santé ou l’éducation, restent structurellement moins rémunérateurs que la tech ou la finance. Prenez l’enseignement. C’était un métier respecté, très honorable, avec une vraie place dans la société. Aujourd’hui, les professeurs sont moins bien payés et bien plus malmenés qu’avant, y compris par les institutions. La tâche n’est pourtant pas devenue plus simple, elle est même devenue plus difficile. Ce qui a changé, c’est que les métiers de l’enseignement sont désormais majoritairement féminins. La médecine, la magistrature, des professions en cours de féminisation, où la parité commence à être réelle, et, presque simultanément, on voit apparaître les premières tensions, les premières remises en cause institutionnelles. Coïncidence ? Et puis le cas inverse, qui est peut-être le plus révélateur : les hommes qui évoluent dans des métiers majoritairement féminins ne subissent pas la même pénalité, du tout. Au contraire ! Ils progressent plus vite, ils prennent la lumière. On appelle cela l’escalator de verre, par opposition au plafond de verre. Les femmes butent contre un plafond, les hommes, eux, montent sur un escalator. Ce qui explique peut-être pourquoi on se retrouve si souvent avec des hommes à la tête de secteurs très féminisés. Attention, ce n’est pas la présence des femmes qui dégrade un métier. C’est que la société dévalorise systématiquement ce que les femmes font. Les compétences associées au féminin – prendre soin, éduquer, organiser – sont traitées comme des dons naturels plutôt que comme des qualifications acquises. Pourquoi payer correctement des choses qui se font naturellement ? Notez que c’est le même argument à l’envers concernant la force physique des hommes qui a longtemps justifié un salaire inférieur pour les femmes."
+        ],
+        "publication": {
+            "file": "show-18.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 31 mars 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-31-mars-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-19",
-        "title": "Un étudiant à la maison",
-        "genre": "Émission",
+        "title": "Numérique et sobriété",
+        "genre": "Chronique sur l’environnement et la société",
+        "introduction": "La sobriété numérique consiste à utiliser moins et mieux les appareils et les réseaux. Vincent Calame explique pourquoi cette idée l’intéresse, au-delà de l’écologie.",
         "paragraphs": [
-            "Louise : Simone a quatre-vingt-deux ans. Malik en a vingt et un. Ils partagent un appartement. Simone, qui a eu l’idée ?",
-            "Simone : Ma fille. Elle voulait que je sois « entourée ». Moi, je voulais surtout quelqu’un pour changer les ampoules.",
-            "Malik : Je confirme, j’ai changé onze ampoules.",
-            "Louise : Malik, combien payez-vous ?",
-            "Malik : Presque rien, mais je dîne avec elle trois soirs par semaine. C’est écrit dans le contrat.",
-            "Simone : Il a triché : il dîne avec moi tous les soirs.",
-            "Louise : Il y a bien des disputes ?",
-            "Malik : Le chauffage. Elle vit à vingt-quatre degrés, je dors la fenêtre ouverte.",
-            "Simone : Il est arrivé en septembre pour six mois. J’ai déjà acheté les graines pour planter des tomates avec lui l’été prochain."
-        ]
+            "Vincent Calame : Quelle que soit la définition des uns et des autres, la sobriété numérique fait évidemment référence en premier lieu à la question écologique, notamment la nécessaire économie des ressources, tant énergétiques que minières. Bon, le sujet est déjà évoqué, sur lequel je ne reviendrai pas. Cependant, et là, je vais vous livrer un peu mon interprétation personnelle, elle ne se réduit pas à la seule dimension écologique, et c’est ce qui fait tout son intérêt. Alors, je vais essayer de m’expliquer avec le raisonnement suivant. Si on se place du point de vue de la consommation d’énergie, le numérique a indéniablement un rôle à jouer. Par exemple, une batterie de capteurs bien disposés peut grandement améliorer la connaissance d’un processus industriel et permettre son optimisation. C’est d’ailleurs l’argument des villes connectées, smart cities, pour faire chic, qui imagine un déploiement à grande échelle du numérique pour arriver à la neutralité carbone. En poussant le raisonnement jusqu’au bout, un partisan du tout-numérique pourrait tenir le discours suivant, bon, et c’est peut-être d’ailleurs déjà le cas, donc ouvrez les guillemets : certes, le numérique pollue, mais les gains qu’il procure dans les autres secteurs sont largement supérieurs à son coût. Et si ça se trouve, il aura raison, lorsqu’on envisage les choses uniquement en termes de bilan énergétique. Mais c’est là que le concept de sobriété numérique me paraît précieux. Il s’inscrit pleinement dans la sobriété énergétique, c’est une de ses déclinaisons, mais il est aussi une réponse aux autres enjeux posés par le tout-numérique dans notre société.",
+            "Isabella Vanni : Tu nous rappelles quels sont ces enjeux ?",
+            "Vincent Calame : Oui, bien sûr. Il y a d’abord celui qui nous tient à cœur ici, le contrôle de nos ordinateurs. Jusqu’à il y a une quinzaine d’années, les objets numériques, dans nos vies, se comptaient sur les doigts d’une main, se réduisant souvent à un seul ordinateur familial et surfer sur le Web se limitait à consulter des sites statiques. On pouvait donc espérer maîtriser sa vie numérique à l’aide des logiciels libres. La multiplication des objets numériques dans notre entourage – téléphone, télévision, voiture et tous les objets connectés promis par la 5G –, les réseaux sociaux et l’agitation permanente qui en découle, tout cela rend cette tâche de contrôle particulièrement ardue. Il y a ensuite la question de la fracture numérique entre les groupes sociaux et entre les territoires, qui favorise le sentiment de déclassement et d’abandon, nourrissant les extrêmes. Il y a enfin le point mis en avant par Isabelle Carrère dans la chronique d’Antanak citée au début de ma chronique, celui de « l’attention », de la surexposition aux écrans et de la captation organisée, particulièrement préoccupantes en ce qui concerne les enfants mais où nous devons, nous les adultes, commencer par donner l’exemple. Voilà rapidement quelques points illustrant le fait que la sobriété numérique ce n’est pas seulement faire un geste pour la planète, qui, au passage, s’en fiche un peu, car elle nous survivra, mais aussi faire un geste pour le vivre ensemble et la cohésion de notre société."
+        ],
+        "publication": {
+            "file": "show-19.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 décembre 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-decembre-2022-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-20",
-        "title": "Chut, on parle",
-        "genre": "Émission",
+        "title": "Réparer ensemble",
+        "genre": "Entretien sur la consommation",
+        "introduction": "Koffi Hukportie préside une association du Val-d’Oise. Il explique ce qu’est un « repair café », un rendez-vous où l’on apporte ses objets cassés.",
         "paragraphs": [
-            "Sami : Le musée des Beaux-Arts a créé « l’heure bavarde ». Le mercredi, on a le droit de parler fort devant les tableaux. Nadia, vous y travaillez comme gardienne.",
-            "Nadia : Vingt ans que je dis « chut ». Le mercredi, je me repose !",
-            "Sami : Ça change quelque chose ?",
-            "Nadia : Tout. Des gens qui n’étaient jamais entrés viennent en famille. Une dame m’a dit : je croyais qu’il fallait savoir des choses. Un petit garçon a crié devant un portrait : on dirait tonton ! Et la salle a éclaté de rire.",
-            "Sami : Les habitués ne sont pas fâchés ?",
-            "Nadia : Certains, si. Je leur réponds qu’il leur reste six jours de silence. L’entrée est gratuite depuis longtemps, vous savez. Ce n’était pas le prix qui les arrêtait, c’était la porte."
-        ]
+            "Koffi Hukportie : L’événement, ça consiste en quoi ? Ça peut s’organiser n’importe où, voilà, une salle des fêtes, un café, bon, là où il y a un peu d’espace. Donc les gens qui savent réparer viennent à la rencontre de ceux qui ont des objets, et les objets sont réparés gratuitement, tenez-vous bien, gratuitement ! Qu’on soit expert dans je ne sais quel domaine, le jour du repair café, on répare gratuitement. Et puis il y a eu d’autres idées, par exemple une que je reprends, c’est, voilà, apprendre aux gens à réparer. C’est pas évident, mais bon, il y a des gens qui essayent. Donc quand quelqu’un apporte son objet, on lui montre, on lui donne des conseils sur l’utilisation de l’objet, sur la panne, et puis voilà, les gens repartent satisfaits d’avoir appris quelque chose. En gros, c’est ça, le principe. Et ça va dans tous les domaines : tous les objets, les objets électriques, électroniques, les ordinateurs, les, voilà, les smartphones, etc., même table, une chaise, etc., on répare tout. Voilà le principe.",
+            "Isabella Vanni : Merci, c’est très bien expliqué. Pour les Journées Nationales de la Réparation, bien évidemment beaucoup de repair cafés sont référencés, cartographiés sur le site, ce qui est très pratique si vous voulez chercher un événement près de chez vous. Il peut aussi y avoir d’autres événements, ça ne s’arrête pas aux repair cafés, c’est-à-dire aux ateliers vraiment de réparation, ça peut être aussi des conférences, des actions de sensibilisation, des portes ouvertes sur une association. Le but c’est de rencontrer les personnes, de les sensibiliser, de leur donner des billes pour prolonger la vie de leurs objets."
+        ],
+        "publication": {
+            "file": "show-20.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 octobre 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-21",
-        "title": "La rivière partagée",
-        "genre": "Émission",
+        "title": "Deux filles dans la promo",
+        "genre": "Entretien sur les femmes et la technique",
+        "introduction": "Agnès Crepet est informaticienne. Invitée à parler de la place des femmes dans son métier, elle se souvient de ses études, puis de son premier emploi, vers l’an 2000.",
         "paragraphs": [
-            "Inès : Été sec dans la vallée. Paul, vous cultivez des légumes. Madame Roche, vous gérez un camping avec piscine. Et vous partagez la même rivière.",
-            "Paul : Partager, c’est vite dit. En juillet, j’ai arrosé la nuit, un jour sur trois. La piscine, elle, était pleine.",
-            "Mme Roche : Remplie en mars, monsieur, quand l’eau ne manquait pas ! Et mes clients achètent vos tomates.",
-            "Paul : Je ne vous jette pas la pierre. Mais on ne peut pas se retrouver à la préfecture chaque été, à compter les litres.",
-            "Inès : Alors, que faire ?",
-            "Mme Roche : On a commencé. L’eau de mes douches est nettoyée, puis elle arrose ses champs.",
-            "Paul : Mes salades sentent presque le savon. Je plaisante ! C’est la première idée qu’on ait eue ensemble."
-        ]
+            "Agnès Crepet : … je suis sortie d’une école d’ingénieur avec une formation un peu spécialisée en développement logiciel. Dans cette école d’ingénieur, on était deux filles dans la promo, voilà, un peu, déjà, à l’époque, avec très peu de filles présentes sur les bancs des écoles. Par contre, la chose un peu spécifique et agréable, on va dire, qui m’est arrivée quand j’ai commencé de bosser, c’est que, vu que j’ai 44 ans, et donc je suis un peu plus vieille que les filles qui parlent avec moi aujourd’hui, en fait, j’ai eu la chance, pendant deux-trois ans, de côtoyer des femmes développeuses qui ont commencé leur carrière dans les années 60-70. Donc en fait, quand moi, j’ai commencé de bosser, en 2000, 2001, ces femmes-là étaient en fin de carrière. Et donc j’ai eu la chance d’avoir, on va dire, des mentors, voilà, des filles qui avaient 40 ans de métier de développeuse derrière elles, même si c’est pas tout à fait le même genre de métier : elles-mêmes se considéraient plus sur des métiers, on va dire, à basse valeur ajoutée, etc., plus que comme des software engineers rockstars, etc. Ça, on y reviendra, justement, sur ce stéréotype autour du métier de développeur et de développeuse. Mais on va dire que quand j’ai vraiment fait mes premières armes dans l’industrie, j’avais pas mal de filles. Je rejoins tout à fait Zineb sur le fait de se dire que c’est quand même ça chez nous, dans beaucoup de pays occidentaux. Quand on sort un peu de nos pays on voit que d’autres choses vachement intéressantes se passent ailleurs. Au bout de dix ans de carrière j’ai fait un break pro pendant un an. Avec mon copain nous avons voyagé dans plein de pays dans le monde à la rencontre de développeuses et de développeurs et, ce que tu décris Zineb, je m’en suis aperçue à 30 et quelques années. Je suis arrivée en Afrique, en Indonésie, dans certains pays d’Asie du Sud-Est et là j’ai pris une grosse claque parce qu’il y avait plein de filles. Plein de filles à la fois sur les bancs de l’école mais aussi dans les entreprises. Nos discussions étaient assez tournées autour des stéréotypes et de la technique. Les filles indonésiennes que j’ai rencontrées, qui avaient choisi de faire des études en informatique, me disaient que la problématique est plus globale : « On ne nous a jamais empêchées de faire de la technique quelle qu’elle soit, que ce soit de l’informatique ou pas. Quand nous étions petits papa et maman réparaient des voitures et mon frère et moi apprenions à les réparer »."
+        ],
+        "publication": {
+            "file": "show-21.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 juin 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-juin-2022-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-22",
-        "title": "Pâtissière, finalement",
-        "genre": "Émission",
+        "title": "Un tiers des machines",
+        "genre": "Débat sur l’aménagement du territoire",
+        "introduction": "Un centre de données est un grand bâtiment rempli d’ordinateurs, qui fait fonctionner Internet. Isabelle Carrère a lu dans le journal Le Chiffon une enquête sur ces centres autour de Paris.",
         "paragraphs": [
-            "Hugo : Camille, à dix-huit ans, vous entriez dans une grande école de commerce. À vingt-trois, vous passiez un CAP de pâtisserie.",
-            "Camille : J’étais bonne élève. Et quand on est bonne élève, personne ne vous demande ce que vous aimez. On vous ouvre des portes, et vous entrez, par politesse.",
-            "Hugo : Votre famille l’a bien pris ?",
-            "Camille : Mon père a fait une tête d’enterrement. Aujourd’hui, il fait la queue devant ma boutique avec ses amis.",
-            "Hugo : Cinq ans de perdus, donc ?",
-            "Camille : Pas du tout ! Je sais lire un bilan et négocier un loyer. Beaucoup de pâtissiers ferment à cause de ça, pas à cause de leurs gâteaux. Je dis juste aux jeunes : faites des stages avant de choisir, pas après."
-        ]
+            "Isabelle Carrère : En tout cas, à l’intérieur de ce Chiffon-là, il y a une cartographie, donc, de où sont, en Île-de-France, puisque c’est là où on est basés, nous autres, où sont les centres de données, donc les datacenters, et comment est-ce que ça se passe. Et en fait, moi, je trouve ça assez criant, qu’en Île-de-France, donc, il y a un tiers des centres de données de l’Hexagone. C’est quand même pas rien ! C’est-à-dire que c’est un territoire sur lequel de plus en plus de sites qui étaient, donc, avant, quoi, peut-être déjà des sites industriels, mais peut-être aussi des sites agricoles, peut-être aussi des jardins partagés, comme à Aubervilliers, ou que sais-je. Bref, en tout cas, c’est une destruction majeure, à chaque fois, de territoires qui auraient pu être destinés, de manière intelligente, à autre chose. Sur cette carte-là, on voit bien sûr les grandes choses qu’on connaît déjà, qui existent déjà, qui sont, par exemple, aux Ulis, à Marcoussis. On a des choses à Wissous, à côté de Rungis, on a des choses à Vélizy-Villacoublay. On a plusieurs centres de données, ce dont on parlait aussi tout à l’heure, qui sont dans le nord de Paris, donc à Clichy, à Saint-Ouen, à Saint-Denis, à Aubervilliers. C’est donc énorme et ils grossissent, parce que, plus ça va, plus il y a de demandes et de besoins. Du coup, on rajoute des bâtiments. Je ne sais pas jusqu’où peut aller cette affaire-là. Et là aussi, on ne demande jamais à quiconque, si les gens sont d’accord pour que des territoires soient utilisés à ce point à ces fins. C’est pour cela que je disais que plus tu mets du numérique partout, le tout numérique, plus tu as besoin, évidemment, de serveurs, de centres de données, d’endroits pour gérer tout ça. Donc, de mon point de vue, c’est une course sans fin."
+        ],
+        "publication": {
+            "file": "show-22.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 octobre 2025",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-23",
-        "title": "Le renard du dernier étage",
-        "genre": "Émission",
+        "title": "Proposer sans imposer",
+        "genre": "Chronique sur la santé et le consentement",
+        "introduction": "Isabelle Carrère anime des ateliers d’informatique. Certaines personnes n’ont pas envie de tout apprendre, et elle réfléchit à ce refus. Elle prend ensuite l’exemple du dossier médical en ligne.",
         "paragraphs": [
-            "Clara : Un renard vit sur le toit d’un parking, en plein centre. Docteure Faure, vous étudiez les animaux des villes. C’est rare ?",
-            "Dre Faure : Beaucoup moins qu’on ne croit. La ville offre le gîte et le couvert : des caves, des jardins, et nos poubelles.",
-            "Clara : Des habitants ont peur pour leurs enfants.",
-            "Dre Faure : Je les comprends. Mais un renard a surtout peur de nous. Le vrai danger, c’est notre gentillesse. Quelqu’un lui montait du poulet tous les soirs.",
-            "Clara : C’est mignon.",
-            "Dre Faure : C’est une catastrophe ! Il s’habitue, il s’approche, un jour il mord, et on l’abat. Si vous aimez un animal sauvage, laissez-le sauvage. Fermez la poubelle, ouvrez les yeux, et ne lui donnez pas de nom."
-        ]
+            "Isabelle Carrère : Est-ce que c’est, en fait, une résistance passive dont il est question ? Quelque chose qui dirait : vous me voulez là, OK, j’y serai, mais dans une certaine limite, jusqu’à un certain point. Auquel cas, si on est face à ça, ou dans une résistance passive, on se doit, je me dois, moi, en animant des ateliers, de le respecter, et je ne peux que lancer des perches, des billes de connaissance que les personnes attraperont ou pas, qu’elles pourront intégrer ou pas dans leurs approches, mais en tout cas sans mépris de notre part, sans paternalisme, sans protectionnisme et sans jugement. C’est pas si simple à mettre en œuvre dans l’éducation populaire, de proposer sans imposer, de montrer ou de nommer sans assommer. Je prends un exemple très concret et d’actualité. Les lois qui sortent actuellement sur des outils numériques se basent désormais sur une modalité de consentement a priori. Celle sur l’ouverture et la gestion d’un espace santé, par exemple. Elle est passée en catimini en août dernier, 2021, à l’Assemblée. Le texte est assez clair, pour peu qu’on s’y attarde un peu, ce que j’ai fait. Le dossier médical partagé, DMP, il avait été lancé avec une autre modalité, puisque là, il fallait demander à ce qu’il soit ouvert, et ensuite utilisé par les professionnels de santé. Mais il n’y a eu que, je crois, que, j’ai vu un chiffre comme dix millions, je ne sais pas s’il est juste, mais en tout cas, de demandes d’ouverture, et ça, ce n’était pas assez pour les tenants du tout-numérique. Alors a été inventé l’espace santé. L’espace santé est prévu pour être ouvert pour chaque personne, par avance, par un opérateur commandité par l’assurance maladie, et il est alimenté par toutes les données de santé individuelles, personnelles, que connaissent les services : assurance maladie, j’imagine complémentaire santé, peut-être les pharmacies, les médecins, les assurances, les hôpitaux, je ne sais pas. En tout cas la grande différence c’est que cette fois-ci il sera ouvert pour tout le monde et seul le refus acté, le geste administratif posé de dire « non, je ne veux pas », peut empêcher cela. Mais qui en parle ? Peu de monde ! Il y a eu un ou deux articles de-ci de-là, une petite annonce mais comme une publicité de l’assurance maladie plutôt dans une radio, etc. Pourtant la loi est d’actualité à compter du premier janvier de cette année."
+        ],
+        "publication": {
+            "file": "show-23.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 février 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-fevrier-2022-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-24",
-        "title": "Une ville sans affiches",
-        "genre": "Émission",
+        "title": "Inclure au numérique, ou par le numérique ?",
+        "genre": "Débat sur l’exclusion",
+        "introduction": "Un médiateur numérique aide les gens à se servir des ordinateurs et d’Internet. Deux d’entre eux répondent à Frédéric Couchet : Julie Brillet, puis Loïc Gervais.",
         "paragraphs": [
-            "Sami : Dans la petite ville d’Orval, le conseil municipal a enlevé tous les panneaux publicitaires. Julie, vous y habitez.",
-            "Julie : Au début, j’ai cru qu’on avait repeint les façades. Et puis j’ai compris : on les voyait, c’est tout.",
-            "Sami : La ville a perdu de l’argent ?",
-            "Julie : Quarante mille euros par an, ce n’est pas rien. Le fleuriste aussi rouspétait : comment me faire connaître ? Alors on a gardé six petits panneaux pour les commerçants et les associations.",
-            "Sami : Et vos enfants, ils voient la différence ?",
-            "Julie : Mon fils m’a demandé à quoi servaient les murs, maintenant. Bon, ne rêvons pas : il a trois cents publicités par jour dans son téléphone. Mais au moins, sur le chemin de l’école, personne ne lui vend rien."
-        ]
+            "Julie Brillet : Oui, ça correspond à ça, et ça fait que les médiateurs et médiatrices numériques touchent des publics très variés. Là, on a parlé de grands pôles, avec les publics en difficulté et ceux qui sont moins en difficulté, mais, en fait, on pourra peut-être creuser cet aspect-là, parce que ce n’est pas tout noir ou tout blanc. Mais on touche aussi bien des personnes jeunes, des enfants, des parents, des adultes, des seniors. Et en tout cas, il y a toujours cette question d’articulation entre les usages du quotidien, mais aussi la compréhension des enjeux, et y compris la compréhension des enjeux par des personnes qui ne sont pas à l’aise sur le numérique. Et donc ça, c’est vraiment hyper important, pour que tout un chacun puisse avoir un avis éclairé sur le numérique de façon générale.",
+            "Frédéric Couchet : Loïc, est-ce que tu fais une différence entre inclusion numérique et médiation numérique ? Parce que toi, tu es chargé de projet inclusion numérique. Ou est-ce que c’est vraiment la même chose ?",
+            "Loïc Gervais : J’ai envie de dire que ça, c’est des débats que je laisse à d’autres. Je suis désolé de botter en touche !",
+            "Frédéric Couchet : Ah non, tu as le droit !",
+            "Loïc Gervais : J’ai plus l’impression que, parfois, il s’agit de questions de marketing que d’autre chose. Moi, historiquement, j’ai toujours employé le terme de médiation numérique. Ce que j’aime bien, dans inclusion numérique, c’est qu’on peut poser la question de deux manières : est-ce qu’il s’agit d’inclure AU numérique, ou est-ce qu’il s’agit d’inclure PAR le numérique ? À la rigueur, c’est peut-être vraiment l’intérêt que je vois de ce mot, parce qu’il peut être bivalent.",
+            "Frédéric Couchet : D’accord. Quelle différence fais-tu entre inclure AU numérique et PAR le numérique ?",
+            "Loïc Gervais : Inclure au numérique ça serait, par exemple, expliquer globalement comment fonctionne tel ou tel outil, tel l’usage ou appréhender tel enjeu, alors que inclure par le numérique, ça serait se dire « j’ai des publics empêchés, quelle que soit leur situation, comment le numérique pourrait, éventuellement – éventuellement a vraiment toute son importance – leur permettre d’être mieux inclus dans la société d’une manière générale."
+        ],
+        "publication": {
+            "file": "show-24.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-25",
-        "title": "Le carnet de Gisèle",
-        "genre": "Émission",
+        "title": "Une porte vers le monde",
+        "genre": "Entretien sur l’accès au savoir",
+        "introduction": "Charlène Hounsou-Guédé travaille dans l’informatique. Elle raconte à Frédéric Couchet ses premiers ordinateurs, quand elle était enfant, à une époque où Wikipédia n’existait pas.",
         "paragraphs": [
-            "Louise : Gisèle, retraitée, compte les hirondelles depuis trente ans. Et des chercheurs viennent de publier un article grâce à vous !",
-            "Gisèle : Grâce à mon carnet. Moi, je sais à peine envoyer un message.",
-            "Louise : Que montre-t-il, ce carnet ?",
-            "Gisèle : Qu’elles arrivent dix jours plus tôt qu’en 1995. Et qu’elles sont moins nombreuses. Je notais ça pour moi, comme d’autres notent la météo.",
-            "Louise : Un chercheur ne pouvait pas le faire ?",
-            "Gisèle : Il aurait fallu qu’il s’assoie sur mon banc pendant trente ans ! Il m’a dit que nous étions deux mille à compter. Une dame seule qui compte, c’est une manie. Deux mille, c’est de la science.",
-            "Louise : Votre nom est dans l’article ?",
-            "Gisèle : À la fin, tout petit. J’ai acheté une loupe."
-        ]
+            "Charlène Hounsou-Guédé : Je pense que mes parents, enfin, ils se disaient : il y a un ordinateur, elle joue à Adibou, voilà, il y a ce magazine-là d’informatique, bon, il n’y a pas vraiment de problématique avec ça. Mais du coup, assez rapidement, l’ordinateur est devenu comme une sorte de porte alternative vers des savoirs. J’allais beaucoup à la bibliothèque quand j’étais petite, et donc c’était une autre façon de découvrir des choses.",
+            "Frédéric Couchet : Alors, quand tu parles de savoirs, quels types de savoirs ? Parce qu’il faut rappeler qu’à cette époque-là, il n’y avait pas Wikipédia, par exemple.",
+            "Charlène Hounsou-Guédé : Non, il n’y avait pas Wikipédia, ça n’existait pas encore. Peut-être que je fais une sorte de bond dans le futur, mais c’est qu’il se passait des choses, on pouvait naviguer, enfin, taper une adresse web sur Netscape et arriver sur des sites. Et un peu plus tard, je pense, autour de mes 10, 11 ans, il y avait des forums, enfin, des chats, Caramail, c’est celui dont je me rappelle vraiment, où on pouvait accéder à des personnes, et donc rencontrer des personnes, et du coup aussi des savoirs. Et moi, toute cette période-là, ça a été la découverte d’Internet, et ça a été extrêmement important pour la suite de ma vie, parce que ça m’a aussi permis de partager de la musique.",
+            "Frédéric Couchet : C’est-à-dire que tu étais aussi passionnée de musique.",
+            "Charlène Hounsou-Guédé : Je suis mélomane. Depuis que je suis petite, la musique fait vraiment partie de ma vie, mes parents écoutaient énormément de musique à la maison, d’ailleurs ils le font toujours. Très rapidement, je fais un bond dans le futur, à la pré-adolescence et à l’adolescence ça été un moyen de partager de la musique, de découvrir des groupes. Ça a été une porte d’entrée, un moyen de satisfaire ma curiosité, parce que j’avais envie aussi de découvrir plein de choses sur plein de sujets différents."
+        ],
+        "publication": {
+            "file": "show-25.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 décembre 2025",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-9-decembre-2025-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-26",
-        "title": "Le vestiaire",
-        "genre": "Émission",
+        "title": "L’éloge de la lenteur",
+        "genre": "Chronique sur le rapport au temps",
+        "introduction": "Vincent Calame consacre sa chronique à la lenteur, qu’il défend. Étienne Gonnu lui demande s’il est juste de dire que le logiciel libre, souvent créé par des bénévoles, avance lentement.",
         "paragraphs": [
-            "Inès : Zoé a quinze ans. Elle a quitté le club de basket, comme beaucoup de filles de son âge. Zoé, tu n’aimais plus ça ?",
-            "Zoé : Le basket, si. C’est le reste. Les maillots sont coupés pour les garçons, on s’entraîne à vingt et une heures parce que les autres horaires sont pris par les garçons, et au collège, on te note sur ta vitesse.",
-            "Inès : Et maintenant ?",
-            "Zoé : On joue le mercredi, sur le terrain derrière chez moi. Sans entraîneur, sans score. Des grandes sont venues, puis des mères. Ma mère, elle est nulle, mais alors nulle ! Elle rit tellement qu’elle rate le panier.",
-            "Inès : Le club t’a rappelée ?",
-            "Zoé : Oui. J’ai dit d’accord, à dix-huit heures. Ils réfléchissent."
-        ]
+            "Vincent Calame : Travailler sur la sobriété, c’est aussi lutter contre l’accélération du monde, contre la satisfaction immédiate de ses désirs, contre la tentation de se doter du modèle dernier cri. Bref, c’est prendre son temps, comme le rappelle cette définition que j’ai glanée dans un ouvrage qui vient de paraître, Sobriété (la vraie) : mode d’emploi : « Devenir sobre, c’est d’abord réorganiser sa vie et son temps, et redevenir le maître de sa propre horloge. On est riche de son temps. Ne le gaspillons pas. »",
+            "Étienne Gonnu : Mais, n’est-ce pas un peu injuste de parler de lenteur pour le logiciel libre ?",
+            "Vincent Calame : Alors, je ne voulais pas lancer un troll, mais on pourrait tout à fait discuter de mon affirmation que le logiciel libre est plus lent dans son développement que le logiciel propriétaire, surtout en voyant tout ce qu’a produit le logiciel libre en une quarantaine d’années. Cependant, il y a un fait objectif quand on regarde les moyens mis en œuvre : un logiciel développé par des bénévoles ne peut pas rivaliser avec les millions levés par une start-up. Et même quand le logiciel libre est développé par un éditeur qui a pu mettre en place un modèle économique pour assurer son développement, cet éditeur atteint rarement la taille des gros éditeurs de logiciels privateurs. Mais l’important, c’est de mettre de côté l’image négative que l’on peut associer au terme lenteur, et de voir tout ce qu’il a de positif si on regarde sous l’angle de la stabilité, de la sécurité. Un ami empaqueteur pour la distribution Debian, à qui on posait récemment la question « à quand la prochaine version ? », a fait cette réponse bien connue dans le monde du libre : « Ce sera prêt quand ce sera prêt ». Rappelons que la distribution GNU/Linux Debian est un des plus importants projets communautaires du monde du logiciel libre. Sa philosophie, telle que présentée sur son wiki — j’ai mis la page dans les références — c’est de ne sortir une nouvelle distribution que quand celle-ci est prête, que toute l’infrastructure est en place et que le nombre d’erreurs critiques est nul. Ce qui est amusant, c’est que cette philosophie n’empêche pas une sortie régulière, presque tous les deux ans depuis 2005. Comme quoi, ne pas se fixer une échéance peut parfois être le meilleur moyen de tenir ses délais !"
+        ],
+        "publication": {
+            "file": "show-26.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 juillet 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-9-juillet-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-27",
-        "title": "Le nom de l’école",
-        "genre": "Émission",
+        "title": "Du Minitel au téléphone",
+        "genre": "Entretien sur l’alimentation",
+        "introduction": "Open Food Facts est une application : on scanne un produit au supermarché, et on voit ce qu’il contient. Pierre Slamich, qui participe au projet, raconte ses débuts à Frédéric Couchet.",
         "paragraphs": [
-            "Hugo : L’école du quartier va changer de nom. Monsieur Adam, vous êtes historien. Qui était l’homme dont elle porte le nom ?",
-            "M. Adam : Un général. Personne ne savait dire ce qu’il avait fait, et pour cause : on préférait l’oublier.",
-            "Hugo : Donc on efface l’histoire ?",
-            "M. Adam : L’histoire est dans les livres, pas sur les frontons. Un nom de rue, c’est un hommage. On a le droit de se demander si l’on veut encore le rendre.",
-            "Hugo : Et la nouvelle école s’appellera comment ?",
-            "M. Adam : Les élèves ont enquêté pendant un an. Ils proposent une institutrice d’ici qui a caché des enfants pendant la guerre. J’ai demandé une seule chose : une plaque, dehors, qui explique l’ancien nom et le nouveau. Changer, d’accord. Faire comme si de rien n’était, non."
-        ]
+            "Pierre Slamich : On démarre en 2012 avec zéro produit, et du coup, là, on vient d’arriver à un million, donc beaucoup de chemin parcouru en quelques années.",
+            "Frédéric Couchet : D’accord. Question, avant de te… de passer la parole à Anca : est-ce qu’il y avait, à l’époque, déjà, d’autres outils de ce même genre ? Est-ce qu’il en existait déjà ?",
+            "Pierre Slamich : Alors, les bases de données nutritionnelles, c’est pas une idée neuve, il y en avait déjà sur le Minitel.",
+            "Frédéric Couchet : Je parle avec un téléphone mobile, qui permet de scanner.",
+            "Pierre Slamich : Alors, c’était une idée absolument nouvelle à l’époque, c’est-à-dire qu’il n’y avait pas de base de données ouverte, il y avait juste des bases qui appartenaient aux fabricants agroalimentaires. Et, en plus, on ne pouvait pas scanner le code-barres pour obtenir, en un instant, une fraction de seconde, des résultats clairs et synthétiques. Donc ça a été une grosse nouveauté d’Open Food Facts. Et la deuxième grosse nouveauté d’Open Food Facts, c’était que chacun pouvait participer à la révolution alimentaire en ajoutant des produits qui n’existaient pas encore dans la base.",
+            "Frédéric Couchet : D’accord. On va y revenir dans la partie contribution. Anca, les objectifs c’est quoi ? C’est un meilleur bien-être ? C’est de consommer en toute connaissance de cause, quitte à consommer des choses qui sont peut-être nutritionnellement pas très bonnes mais gustativement très addictives. C’est quoi les objectifs au fond ? Par exemple toi, qu’est-ce qui t’a intéressé à participer à ce projet et à partir de quand tu as participé à ce projet ?",
+            "Anca Luca : Je vais parler seulement pour moi parce que je ne peux pas parler des objectifs de chacun. Open Food Facts, comme le nom le dit, il y a quand même le mot « Facts » dedans qui veut dire des faits. Donc on essaie de présenter les faits et de faire en sorte que les gens, que les citoyens, connaissent les faits sur les produits alimentaires. C’est assez difficile à trancher entre ce qui est un fait et ce qui est une opinion. On essaie de rester dans des choses qui sont très proches d’informations claires. C’est pour ça qu’aujourd’hui notre base de données est construite à partir des informations qui viennent des étiquettes de produits. Pour expliquer un peu comment ça marche pour les gens qui nous écoutent : on scanne un produit avec son téléphone mobile, donc on scanne le code barre de ce produit et, pour ajouter ce produit à la base de données, on prend des photos de l’emballage de ce produit, une photo du devant de l’emballage et après la liste des ingrédients, le tableau nutritionnel. Après on extrait ces informations de ces images et on les met dans la base de données."
+        ],
+        "publication": {
+            "file": "show-27.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 novembre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+        }
     },
     {
         "code": "show-28",
-        "title": "Cinquante vaches cherchent patron",
-        "genre": "Émission",
+        "title": "Pas né dans ce monde",
+        "genre": "Entretien sur le vieillissement",
+        "introduction": "Claude Guedj est comédien. Dans une émission sur les personnes âgées et Internet, il raconte ce qui est facile et ce qui est difficile pour lui.",
         "paragraphs": [
-            "Clara : Yves a soixante-trois ans, cinquante vaches, et pas de successeur. Yves, vos enfants ne veulent pas ?",
-            "Yves : Ma fille est avocate, mon fils pilote. Ils aiment la ferme, le dimanche.",
-            "Clara : Vous avez trouvé quelqu’un ?",
-            "Yves : Une fille de la ville ! Élodie, trente ans, ancienne graphiste. Au village, on a pris des paris. Moi aussi, j’avoue, j’avais misé sur trois semaines.",
-            "Clara : Et ?",
-            "Yves : Ça fait quatorze mois. J’ai perdu une bouteille. Elle a changé la salle de traite, elle vend le lait en direct, et elle prend des vacances. Des vacances ! Au début, ça m’a fait tout drôle. Moi, en quarante ans, j’ai pris six jours. Je croyais que c’était du courage. Je me demande si ce n’était pas une bêtise."
-        ]
+            "Claude Guedj : C’est-à-dire que j’ai l’impression de ne pas être né dans ce monde, alors c’est difficile, et tout ça me paraît parfois un peu insolite, et pas inquiétant, curieux, et d’un accès un peu difficile. Ça va très, très vite. Il faut aussi comprendre des choses auxquelles je n’étais pas habitué ; même la façon de réfléchir le monde est différente, maintenant, avec l’ordinateur et Internet. Il y a quelque chose en moi qui résiste malgré moi. Bien que j’aie été formidablement bien aidé par un certain Alain Casier, qui essayait de me former, j’ai encore du mal. Il y a des choses, par exemple, qui me font reculer : je vais, par exemple, faire une déclaration d’impôt, faire des achats sur Internet, prendre un rendez-vous chez le médecin avec Docto… je ne sais plus comment.",
+            "Frédéric Couchet : Doctolib.",
+            "Claude Guedj : Doctolib. Des choses comme ça. Pas que ça m’effraie, mais je ne sais pas très bien comment m’y prendre. Par contre, j’aime bien rechercher des thèmes musicaux, des informations sur des musiciens que j’aime, sur des questions culturelles, sur la lecture, la peinture, des choses comme ça. Bon, j’arrive à le faire, et c’était avec beaucoup de plaisir. Mais des choses pratiques de la vie quotidienne, je ne sais pas pourquoi, mais ça me rebute, ça me rejette un peu.",
+            "Frédéric Couchet : D’accord. On va revenir tout à l’heure sur la partie positive de l’apport de l’informatique, mais pour l’instant on va rester sur la partie problématique ou négative. J’ai une question d’ailleurs, à partir de quand avez-vous commencé à utiliser un ordinateur ? Et à partir de quand avez-vous commencé à utiliser, d’ailleurs peut-être contraint ou forcé, des services sur Internet, donc pour la déclaration d’impôt, comme vous l’avez dit, pour prendre des rendez-vous médicaux, peut-être même pour réserver des places de spectacle ?",
+            "Claude Guedj : Toutes ces activités, je ne les fais pas justement !",
+            "Frédéric Couchet : Vous ne les faites pas, d’accord.",
+            "Claude Guedj : Je ne les fais pas. Je fais des recherches sur la musique, la littérature, la peinture, des choses comme ça, oui, j’y arrive, mais je sais pas encore bien m’y prendre pour faire toutes ces…",
+            "Frédéric Couchet : Et l’usage de l’informatique on va dire de base, c’est-à-dire la bureautique, vous avez commencé à l’utiliser ? Si oui à partir de quand ?",
+            "Claude Guedj : Eh bien quand mon a offert mon ordinateur, c’est-à-dire il y a un peu plus d’un an. Il y a un an.",
+            "Alain Casier : Un an.",
+            "Frédéric Couchet : Donc il y a un an vous vous êtes mis un petit peu à l’informatique."
+        ],
+        "publication": {
+            "file": "show-28.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+        }
     },
     {
         "code": "show-29",
-        "title": "La lettre de Marianne",
-        "genre": "Émission",
+        "title": "Le train qui faisait semblant",
+        "genre": "Récit d’une affaire de justice",
+        "introduction": "En Pologne, des trains tombaient en panne après être passés dans des ateliers de réparation indépendants. Ces ateliers ont demandé à des informaticiens de trouver pourquoi. Pierre Beyssac raconte leur enquête.",
         "paragraphs": [
-            "Sami : Marianne, votre maison a été cambriolée. Deux ans plus tard, vous avez accepté de rencontrer le voleur. Pourquoi ?",
-            "Marianne : J’avais des questions. Le procès avait répondu à celles du juge, pas aux miennes.",
-            "Sami : Lesquelles ?",
-            "Marianne : Une seule, en fait : pourquoi chez nous ? Depuis, je vérifiais la porte dix fois par nuit. Il m’a répondu : la fenêtre était ouverte. C’est tout. Ce n’était pas contre nous. J’ai dormi, ce soir-là.",
-            "Sami : Vous lui avez pardonné ?",
-            "Marianne : On me le demande toujours. Non. Ce n’était pas le but, et personne ne me l’a demandé là-bas. Il a purgé sa peine, c’était nécessaire. Mais la prison, c’était pour lui. La rencontre, c’était pour moi."
-        ]
+            "Pierre Beyssac : Les gens en question ont étudié les systèmes. Ils se sont aperçu qu’il y avait des trucs très bizarres. Ils ont réussi à faire démarrer un train. Ils ont regardé, ils ont fouiné dans l’intérieur du fonctionnement logiciel du train. Ils n’ont pas modifié le logiciel parce que ça peut poser des problèmes de conformité et de sécurité, évidemment, mais ils ont quand même trouvé, pour forcer le déblocage, l’endroit où le train était bloqué. Dans leur conférence, ils expliquent d’ailleurs que les ateliers qui les avaient mandatés pour cet audit commençaient à perdre patience, parce que ça leur a mis énormément de temps. C’était des systèmes extrêmement particuliers, dont on n’a pas forcément l’habitude quand on est informaticien. Donc ils ont pris un temps énorme pour faire ça et, en fait, 45 minutes plus tard, le responsable de la boîte venait leur enlever le contrat, en fait. Ils ont réussi à débloquer dans les 43 minutes avant la deadline. Et ils se sont aperçus, en fait, que le constructeur avait mis du logiciel à l’intérieur du logiciel du train pour bloquer automatiquement le train, sans message d’erreur, comme une panne, si le train restait 21 jours, je crois, au même endroit. Donc c’était vérifié par le GPS. Et il y avait une autre disposition, qui vérifiait si le train était dans certains lieux particuliers. Donc ils ont retrouvé les coordonnées géographiques des endroits correspondants, et ça correspondait à tous les ateliers, en fait, concurrents, y compris les ateliers du constructeur lui-même, parce que ça permettait au constructeur de tester que sa virgule logicielle fonctionnait bien pour bloquer les trains. qui n’étaient pas chez lui. Ils avaient également fait des modifications bizarrement quelques jours avant que le train arrive dans les ateliers. Ça a fait un énorme buzz en Pologne. L’autorité de la concurrence, qui avait été assez peu motivée pour s’occuper du dossier, a fini par s’en saisir. Il va aussi y avoir une audition parlementaire de l’équipe et de l’exploitant. Ça chauffe donc pas mal pour le constructeur qui a menacé de procès en diffamation, mais qui, à priori, n’a pas grand-chose pour se défendre, parce qu’il y a quand même énormément d’éléments extrêmement en sa défaveur, disons.",
+            "Frédéric Couchet : Si je comprends bien, c’est un outil logiciel pour empêcher la concurrence et la réparabilité.",
+            "Pierre Beyssac : Oui. Pour torpiller la concurrence et garder le marché de maintenance sur le matériel en question.",
+            "Frédéric Couchet : Ce qu’on regroupe, plus généralement, sous le terme de DRM, les dispositifs de contrôle d’usage.",
+            "Pierre Beyssac : Du DRM pour train. En plus, les DRM c’est souvent abusif pour nos droits, mais c’est quand même annoncé dans les contrats. Là, ce n’était absolument pas dit de manière contractuelle, c’était planqué et le constructeur a même nié que ça existait."
+        ],
+        "publication": {
+            "file": "show-29.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 23 janvier 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-23-janvier-2024-sur-radio-cause-commune"
+        }
     },
     {
         "code": "show-30",
-        "title": "Le pull du bureau",
-        "genre": "Émission",
+        "title": "Le haricot et le logiciel",
+        "genre": "Chronique sur l’agriculture",
+        "introduction": "Vincent Calame a lu un livre sur les semences, ces graines que l’on garde pour les replanter. Il compare l’agriculture biologique au logiciel libre, le monde qu’il connaît le mieux.",
         "paragraphs": [
-            "Louise : À la mairie de Vernay, on a baissé le chauffage à dix-neuf degrés. Fabrice, vous êtes au service technique. Il paraît que ça a chauffé ?",
-            "Fabrice : Très drôle ! Oui, on a eu la guerre des radiateurs. Certains apportaient un petit chauffage électrique en cachette. On consommait plus qu’avant.",
-            "Louise : Comment vous en êtes-vous sortis ?",
-            "Fabrice : On a arrêté d’envoyer des affiches et on a mesuré, bureau par bureau. Au nord, il faisait seize, au sud, vingt-trois. Forcément, ceux du nord l’avaient mauvaise ! On a isolé les fenêtres, réglé chaque pièce, et déplacé trois bureaux.",
-            "Louise : Et la facture ?",
-            "Fabrice : Moins dix-huit pour cent. Vous voyez, on demande souvent aux gens de faire des efforts, alors qu’il faudrait d’abord faire des travaux."
-        ]
+            "Vincent Calame : En fait, l’agriculture biologique a un point commun avec le logiciel libre, c’est qu’elle adore la diversité. Dans le monde du Libre, nous multiplions les distributions GNU/Linux, les bibliothèques de code, les logiciels qui remplissent des fonctions analogues, mais qui sont différents quand même, tout simplement parce qu’on aime ça, parce qu’on pense qu’il n’y a jamais de solution unique, et que c’est notre droit de réinventer la roue si ça nous chante. Dans l’agriculture biologique, la sélection variétale ne va pas aboutir à un produit standardisé, elle doit être adaptée au terroir, au type d’exploitation agricole, répondre à d’autres critères que le rendement, comme la valeur gustative, etc. Il est à noter que cette approche n’est pas propre à l’agriculture biologique. S’il y a un produit où ce discours sur les terroirs est devenu incontournable, c’est bien le vin, en particulier en France, avec les AOC, les appellations d’origine contrôlées. Rares sont les étiquettes de vin où on ne parlerait que du cépage sans évoquer le sol ou le climat. Et ce phénomène de valorisation du terroir déborde largement le monde du vin. Les AOC se multiplient, comme le piment d’Espelette, ou comme l’exemple du haricot tarbais, décrit par les auteurs de l’ouvrage, et qui est une sélection récente qui rencontre un franc succès. Or, il se trouve que les AOC ne sont pas soumises aux critères du Catalogue. C’est donc un autre axe de résistance à l’uniformisation qui est tout à fait dans l’air du temps. Ceci nous permet d’introduire le concept de « biodiversité cultivée » qui repose sur l’idée que la diversité n’est pas statique, comme c’est le cas avec les banques de semences, elle est dynamique et se vit dans les champs, récolte après récolte. D’ailleurs, en conclusion, les auteurs estiment que l’avenir de la recherche publique passe par la recherche participative qui implique les différents acteurs de la filière. Avec l’actualité brûlante, si l’on ose dire, du changement climatique, la sélection des semences les plus adaptées aux territoires et limitant au mieux les intrants est un chantier de la plus haute importance."
+        ],
+        "publication": {
+            "file": "show-30.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-31",
+        "title": "Une héroïne qui programme",
+        "genre": "Débat autour d’un livre",
+        "introduction": "Une émission est consacrée à « Ada et Zangemann », un livre pour enfants. Ada, une petite fille, apprend à modifier les objets connectés inventés par le riche Zangemann. L’animateur lit deux avis, puis Isabelle Carrère réagit.",
+        "paragraphs": [
+            "Frédéric Couchet : Pas mal de personnes ont commenté ce livre. D’ailleurs, je vais citer une partie de l’avis d’Isabelle Collet dont je viens juste de parler : « La force de ce livre c’est de proposer une vraie histoire qu’on a envie de découvrir et pas juste une histoire prétexte à un message d’orientation scolaire ou professionnelle. Cette histoire se démarque de beaucoup de récits de ce type. Pour une fois, on n’a pas une fille seule contre tous qui se bat pour réussir son rêve, mais une fille bien entourée par un groupe de copains et copines qui construisent avec elle un monde nouveau. Non seulement ce livre met en valeur une fille ingénieuse et passionnée de technique, mais également un groupe de jeunes qui, à sa suite, se réapproprient la technique pour la partager avec la cité. » C’était l’avis d’Isabelle Collet. Et on a l’avis d’un informaticien, Stéphane Bortzmeyer, qu’on a également reçu dans l’émission – on va finir par avoir reçu tout le monde dans Libre à vous !. Il a bien aimé, mais il met un petit bémol, je vais vous lire le bémol, je vais vous demander ce que vous en pensez : « Je n’ai, par contre, pas aimé le fait que, à part pour les glaces à la framboise, les logiciels ne soient utilisés que pour occuper l’espace public sans tenir compte des autres. Zangemann programme les planches à roulettes connectées pour ne pas rouler sur le trottoir donc respecter les piétons. Ada écrit du logiciel qui permet aux planchistes d’occuper le trottoir et de renverser les personnes âgées et les personnes handicapées. L’espace public est normalement un commun qui devrait être géré de manière collective et pas approprié par les valides qui maîtrisent la programmation. Un problème analogue se pose avec les enceintes connectées où la modification du logiciel va permette de saturer l’espace sonore, un comportement très macho, alors que le livre est censé être féministe, et de casser les oreilles des autres. Remarquez, cela illustre bien le point principal du livre : qui contrôle le logiciel contrôle le monde. » Est-ce que vous avez eu ce sentiment-là ? Ou pas du tout ? Isabelle.",
+            "Isabelle Carrère : Je partagerais ça en effet. Comme le disait fort justement Florence tout à l’heure : c’est déjà ça, c’est un début. Oui, ce n’est pas parfait et cela fait partie des choses qu’on peut lui reprocher, effectivement, mais comme on pourrait reprocher d’autres choses sur la façon dont ce groupe d’enfants d’abord, petit à petit des adultes qui viennent. Il y a des choses qui ne sont effectivement pas suffisantes, mais il est déjà là !"
+        ],
+        "publication": {
+            "file": "show-31.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 décembre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-12-decembre-2023-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-32",
+        "title": "Le droit de demander",
+        "genre": "Interview sur la citoyenneté",
+        "introduction": "Chaque citoyen peut demander à une administration les documents qu’elle détient. Un invité, Pascal, vient d’expliquer longuement la loi. On demande maintenant à Laurent Savaëte à quoi sert le site qu’il a créé, Ma Dada.",
+        "paragraphs": [
+            "Laurent Savaëte : En fait, je pense que juste en écoutant la longueur et la complexité de la réponse de Pascal, on a à peu près 80 % de la réponse à ta question. La loi est compliquée. C’est extrêmement simple de se perdre dans les différentes étapes de la progression d’une demande, donc Ma Dada simplifie un petit tout ça. On prend l’utilisateur ou l’utilisatrice par la main et on va lui demander à qui la demande doit être faite, à quelle autorité, à quelle partie de l’administration française la demande doit être faite. On fournit un modèle de demande qui est pratiquement rempli, il suffit de rajouter deux phrases pour dire le document qu’on veut obtenir ou les documents qu’on veut obtenir, on appuie sur « envoyer » et c’est parti. Le site s’occupe de trouver la bonne adresse mail pour envoyer la demande. La demande est transmise à la bonne personne. Les réponses sont reçues sur la plateforme et, pour toutes ces histoires de délai d’un mois, deux mois, etc., la plateforme envoie des mails de rappel à la demandeuse ou au demandeur de même qu’à l’autorité pour, justement, signaler que, attention, votre délai d’un mois est presque écoulé, qu’est-ce que vous voulez faire ?, ou le délai est échu, etc. Et puis, à chaque fois, on aiguille les demandeuses et demandeurs vers les différentes options qui sont possibles. Pour ça il y a une partie qui est automatique par la magie de l’informatique, si j’ose dire, et puis il y a aussi pas mal d’huile de coude derrière de la part de quelques-uns de nos volontaires que je ne nommerai pas ici ! L’essentiel de la valeur ajoutée du site, pour simplifier, c’est qu’on permet à des gens qui ne connaissent pas l’essentiel de la loi, qui ne connaissent pas tous les détails de la loi, de pouvoir en bénéficier quand même."
+        ],
+        "publication": {
+            "file": "show-32.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 13 avril 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-33",
+        "title": "Des données partout",
+        "genre": "Débat sur la vie privée",
+        "introduction": "Plusieurs entreprises se sont fait voler les données de leurs clients. Trois personnes en discutent à l’antenne : Gee, auteur de bandes dessinées, Isabella Vanni et l’informaticien Pierre Beyssac.",
+        "paragraphs": [
+            "Gee : Ce que je trouve fascinant, déjà, c’est la quantité de données que toutes ces entreprises ont sur les gens. Je suis sur le site en question. Ces derniers temps, ça a été le festival. Il y a eu des fuites tous les deux jours : Top Achat, LDLC, Norauto, SFR, la Banque de France, Direct Assurance et Direct Assurance, ça remonte au 19 novembre, donc, en l’espace d’un mois, il y a toutes ces failles et d’autres que je ne cite pas. Je ne suis pas du tout expert en sécurité, peut-être que tous ces trucs-là étaient très bien sécurisés et que c’est la faute à pas de chance, on a des hackers, enfin des crackers, très forts en face. Mais j’ai un peu l’impression qu’il y a un côté magique au numérique. À partir du moment où on a un site, on se dit « c’est bon » et on n’a pas trop besoin d’investir dans la sécurité. C’est un peu comme si les entreprises avaient des entrepôts sans cadenas, ça paraîtrait quand même impossible, mais là, j’ai l’impression que c’est parfois un peu le cas. Au-delà de ça, déjà la collecte ! On a quand même des entreprises qui sont accros à la collecte de données, qui collectent vraiment beaucoup de données et, parfois, on ne sait pas pourquoi. Il m’arrive de faire des achats sur Internet, maintenant, sur 95 % des sites il faut créer un compte ; pour acheter un truc une fois, est-ce que c’est vraiment utile d’avoir un compte quelque part ? Il y a quand même des entreprises qui arrivent à faire sans, j’ai déjà acheté des choses où on n’a pas de compte, on nous fait une espèce d’accès temporaire pour la commande et ça se passe très bien.",
+            "Isabella Vanni : Un compte invité.",
+            "Gee : Oui, voilà. Je suis dans une petite association, un petit café associatif dans la ville où j’habite et, il n’y a pas longtemps, nous avons eu ce débat parce que nous avons refait nos feuilles d’adhésion. On demandait plein d’infos et nous nous sommes demandé pourquoi on demande ça ? Pourquoi, comme info, faut-il préciser son âge ? Pourquoi faut-il préciser tel truc ? Des gens qui sont dans l’association ont dit « ça permet de faire des statistiques. » Mais on se demande si ça vaut vraiment le coup, en fait, d’avoir ces données, sachant que c’est juste pour venir boire des coups, c’est un café associatif !",
+            "Pierre Beyssac : Normalement, au sens du RGPD , on n’est pas censé collecter des données dont on n’a pas l’usage. Les données collectées sont censées être nécessaires.",
+            "Gee : Si on fait des statistiques sur le PDF de l’AG, est-ce que c’est un usage ? Je ne sais pas.",
+            "Pierre Beyssac : Il y aurait une minimisation des données à faire. C’est clair."
+        ],
+        "publication": {
+            "file": "show-33.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 17 décembre 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-17-decembre-2024-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-34",
+        "title": "Enquêter à ciel ouvert",
+        "genre": "Interview sur le journalisme et l’environnement",
+        "introduction": "Caroline Desprat travaille à l’ICIJ, un réseau international de journalistes d’investigation. Elle explique à Frédéric Couchet comment ils ont enquêté sur le commerce du bois.",
+        "paragraphs": [
+            "Caroline Desprat : Une enquête en source ouverte va être une enquête où on va prendre des informations qui sont disponibles, en général sur le Web, qui sont ouvertes, donc accessibles. Après, est-ce que ça veut dire qu’elles sont bien formatées ? Non. L’exemple qu’on a est une enquête qu’on a faite en 2023, qui s’appelle Deforestation Inc, une enquête qui n’est pas basée sur un leak, une fuite de données, mais qui est une proposition de l’ICJ qui s’est rendu compte que les systèmes de certification sur les productions en bois n’étaient pas toujours clairs et transparents. Par exemple, on va faire l’analyse d’images satellites, qui sont parfois en sources ouvertes, pour savoir si une forêt qui a été coupée n’aurait pas dû être coupée, est-ce qu’il y avait les autorisations à cette époque-là. Ou alors, aspirer les informations sur les sites où il y a les certificats, de manière systématique, pour exposer un problème systémique : on récupère tous les certificats, on va voir si le critère est vérifiable, pas vérifiable, si la personne qui a obtenu cette certification avait le droit d’obtenir cette certification. Dans ce cas-là, nous nous sommes basés sur des sources qui étaient disponibles, mises à disposition de manière un peu opaque, parfois, pour différentes raisons.",
+            "Frédéric Couchet : Pour cacher une déforestation massive, illégale, dans le cas est présent.",
+            "Caroline Desprat : Qui peut, parfois, cacher justement des déforestations illégales ou des tampons de certification qui arrivent en Europe ; c’est vert, mais ça n’aurait jamais dû arriver jusque chez nous.",
+            "Frédéric Couchet : À priori, c’est le cabinet d’audit qui était en cause dans ce dossier-là, c’est ça ?",
+            "Caroline Desprat : Ce qui est intéressant dans les enquêtes qu’ont fait, c’est justement qu’on a plusieurs problèmes locaux — ça va être en Indonésie, ça va être au Canada, etc. —et on voit parfois que ce sont les mêmes méthodes qui sont appliquées dans différents pays. C’est pour cela que ces enquêtes finissent par être publiées, parce qu’on ne publie pas tout. Elles reposent sur un problème local, mais c’est un problème systémique qui va avoir un impact global. Si c’est publié par l’ICIJ, peut-être qu’il y aura des retombées positives, enfin, qui vont mettre en lumière certains problèmes systémiques liés, par exemple, à la déforestation."
+        ],
+        "publication": {
+            "file": "show-34.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 19 mars 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-19-mars-2024-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-35",
+        "title": "Prêter sa voix",
+        "genre": "Portrait d’une comédienne",
+        "introduction": "Dans l’émission « Libre à vous ! », de courts messages enregistrés, les jingles, séparent les sujets. Laure-Élise Déniel leur prête sa voix. Étienne Gonnu lui demande comment elle est arrivée dans l’équipe et comment elle travaille.",
+        "paragraphs": [
+            "Laure-Élise Déniel : J’ai rejoint votre superbe équipe grâce à Élodie, ma sœur, qui participe au montage des podcasts de l’émission. En discutant un jour avec elle je lui ai demandé si l’équipe cherchait quelqu’un pour faire des lectures, des jingles, si jamais une voix pouvait servir à quoi que ce soit pour l’émission. Elle a fait passer le message et Frédéric Couchet m’a contactée. Voilà comment je suis arrivée jusqu’à vous. Je ne connaissais pas du tout l’April au départ. On a beaucoup échangé sur l’identité de l’émission, l’ambiance. J’ai fait plusieurs propositions, notamment sur les jingles pour jouer sur les intentions, les tonalités, pour trouver ce qui correspondait vraiment à l’identité de l’émission.",
+            "Étienne Gonnu : J’ai aussi suivi, évidemment, ton arrivée et les questions que tu nous posais. C’est vrai que Libre à vous ! reste une émission qui est quand même amateur. Une part des professionnels de l’April s’occupent de l’animation, etc., mais ce n’est pas leur métier. C’est important pour nous de rendre une émission aussi agréable, aussi professionnelle que possible, et avoir une identité vocale fait partie de tout ça. Tu nous posais ces questions sur l’identité, sur les émotions, c’est intéressant de voir comment tu t’y prenais pour travailler, de voir ta méthode de travail, ton approche de la chose ; pour des personnes qui n’ont pas l’habitude ce n’est pas forcément évident. Du coup, comment t’y prends-tu pour apprécier, pour construire cette identité vocale ?",
+            "Laure-Élise Déniel : Sur les jingles, c’est vrai qu’on a beaucoup discuté de ce qu’on voulait faire transparaître avec juste une voix. On l’entend notamment si on prête un peu l’oreille aux publicités de la radio, c’est vrai qu’en fonction du produit il n’y aura pas la même intention derrière et c’était ça qu‘il fallait réussir à faire ressortir pour Libre à vous !. Il y avait cette idée d’émission sérieuse, mais avec un côté un peu radio pirate, un peu rebelle, donc il fallait réussir à allier les deux. On a tâtonné, j’ai fait plusieurs sessions d’enregistrement en fonction des phrases des jingles. Fred a réussi à m’indiquer, à m’orienter, à m’aiguiller un peu plus pour réussir à trouver ce qu’il vous fallait et j’ai réussi. Voilà."
+        ],
+        "publication": {
+            "file": "show-35.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 22 mars 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-22-mars-2022-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-36",
+        "title": "Demander un document à l’État",
+        "genre": "Interview sur la citoyenneté",
+        "introduction": "Pascal Romain est spécialiste des données publiques. Il présente le droit de demander des documents aux administrations. La loi dont il parle date de 1978. La CADA, citée plus loin, est la Commission d’accès aux documents administratifs.",
+        "paragraphs": [
+            "Pascal Romain : Cette loi statue que chaque citoyenne ou citoyen a le droit de demander à n’importe quelle autorité publique, pas seulement celle de son lieu de résidence ou d’exercice professionnel, des documents produits ou reçus par des autorités publiques dans le cadre, bien sûr, d’un certain nombre de restrictions qui concernent notamment la protection de la vie privée, du secret des affaires ou d’autres droits comme le droit d’auteur, la sécurité nationale ou des choses comme ça. Et puis, petit à petit, cette loi de 1978 a été enrichie par des nouvelles dispositions, notamment récemment par la loi pour une République numérique de 2016 qui, d’une certaine manière, augmente les droits des usagers en leur permettant de saisir de manière électronique les autorités publiques et qui oblige les autorités publiques qui ont été saisies par une citoyenne ou un citoyen à rendre publics pour tous les documents demandés, à condition, bien sûr, que ça ne concerne pas des données nominatives, mais ils peuvent également procéder à l’anonymisation des documents ; le fait que ces documents puissent contenir des données nominatives n’est pas suffisant pour en refuser la communication. Après, il y a un certain nombre de délais légaux qui sont consignés dans une loi qu’on appelle la loi pour les archives, qui définit des délais de communicabilité pour certains types de documents. Globalement, chaque citoyenne, chaque citoyen français a le droit de demander n’importe quel type de document produit par une autorité publique qui a un mois pour répondre. Si jamais elle ne répond pas au bout d’un mois, à ce moment-là on peut soit lui écrire à nouveau en lui demandant si elle a bien reçu le message, quelles sont les raisons pour lesquelles elle a fait un refus implicite, c’est-à-dire sans réponse, ou explicite, en refusant la communication du document. À l’issue de quoi, on peut saisir la Commission d’accès aux documents administratifs qui, elle, a de nouveau deux mois pour répondre et qui va rédiger un avis après avoir pris l’attache de l’autorité publique saisie pour voir pour quelles raisons elle n’a pas communiqué le document demandé. Le seul souci c’est que cet avis de la CADA n’est pas contraignant."
+        ],
+        "publication": {
+            "file": "show-36.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 13 avril 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-13-avril-2021-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-37",
+        "title": "À quoi sert un éditeur ?",
+        "genre": "Interview sur la culture",
+        "introduction": "Aujourd’hui, un auteur peut mettre son livre en vente sur Internet tout seul. Lionel Jeannerat dirige une petite maison d’édition suisse. Il répond à ceux qui pensent que l’éditeur n’est plus utile.",
+        "paragraphs": [
+            "Lionel Jeannerat : La réalité c’est que ces gens-là ne font pas tout le travail d’éditeur. Les gens se disent « on peut se passer d’éditeur : demain je mets en ligne, les gens commandent, ont un livre chez eux, donc je suis édité ». En fait, le travail d’éditeur va bien plus loin que ça. Je vais reprendre l’expression Ploum qui dit : « PVH Éditions c’est un peu comme une écurie d’auteurs », dans le sens où on prend les œuvres, on accompagne les auteurs, on crée comme une équipe et, en fait, on va travailler sur la mise en valeur du livre. Par exemple, dans notre cas, la collection Ludomire a un parti pris graphique très fort qui va créer une unité pour tous les livres, au final, ils vont pouvoir être mis en valeur et, pour de beaux livres, avoir une identité forte, c’est aussi la seule manière de pouvoir être en librairie. On va aussi travailler avec les auteurs pour améliorer les textes parce que la plupart du temps, à part quelques exceptions, un regard extérieur est toujours bien. Après on va le faire imprimer, on va faire tout le travail de promotion auprès des médias éventuellement, le travail aussi auprès du diffuseur qui, lui-même, va faire le travail auprès des libraires et tout ça ce n’est pas encore fini. Actuellement pour vivre, pour vraiment pouvoir faire tourner une maison d’éditions, il faut aussi avoir des subventions et, pour cela, en fait, il faut respecter des règles de contrat, d’auteurs, etc., et après il y a tout le travail d’accompagnement des œuvres : tout d’un coup, je vais à un salon pour présenter les livres pour éventuellement des adaptations cinématographiques ou audio et c’est un travail qu’on fait un petit peu, qu’on ne peut pas faire que pour un bouquin et qu’un auteur ne peut pas faire lui-même. Les auteurs n’ont pas accès à ce type de salon et, surtout, le fait d’avoir été sélectionné et d’être défendu par un éditeur qui a mis son temps, son argent, est un gage de sélection. Tout cela est très important, c’est un socle, qu’un auteur tout seul, je ne dis pas que c’est impossible, va difficilement pouvoir mettre en place."
+        ],
+        "publication": {
+            "file": "show-37.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 24 octobre 2023",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-24-octobre-2023-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-38",
+        "title": "De l’informatique aux livres",
+        "genre": "Portrait sur le travail et la reconversion",
+        "introduction": "Sarah Trichet-Allaire était informaticienne dans une association. Son emploi était un contrat aidé, c’est-à-dire payé en partie par l’État. Elle raconte à Étienne Gonnu comment elle a changé de métier.",
+        "paragraphs": [
+            "Sarah Trichet-Allaire : C’était un contrat aidé, en 2008, ça a duré cinq ans et, au bout des cinq ans, les contrats aidés ont été supprimés par un certain ministre de l’Économie qui s’appelait, je crois, Emmanuel Macron, un truc comme ça ! Ça a été un gros coup pour les associations, d’ailleurs on le voit encore, les temps sont durs pour les associations et l’économie sociale et solidaire. C’est très dommage parce que beaucoup d’emplois sont supprimés à bas bruit. Les contrats ayant été supprimés, il fallait soit que je cherche de l’argent pour financer mon poste, donc faire des choses qui n’étaient pas forcément l’objet associatif, soit que je fasse autre chose. Il se trouve qu’à ce moment-là nous avions un peu bougé, nous étions à Saint-Nazaire et, dans la ville de Saint-Nazaire, la dernière librairie indépendante venait de fermer, il n’y avait plus de librairie indépendante. Je me suis dit « zut, c’est quand même dommage, je vais peut-être monter une association pour faire une librairie », mais je ne pensais pas être libraire à ce moment-là. Donc, toujours dans mon idée d’ESS, j’ai fait des ateliers participatifs avec des clients, avec les habitants de la ville, « qu’est-ce que vous attendriez d’une librairie, etc. », ça a super bien marché. Je me suis associée avec une autre personne qui avait aussi un projet de librairie et, finalement, nous avons monté une librairie indépendante, coopérative, une Scop , avec une association les échanges commerciaux avec les distributeurs de livres auraient pu être compliqués. Donc être libraire a été mon deuxième métier.",
+            "Étienne Gonnu : J’imagine que tu ne t’y attendais pas du tout, si on te l’avait dit quelques années avant.",
+            "Sarah Trichet-Allaire : Non seulement je ne m’y attendais pas, mais si j’avais su que ce qu’on a réussi à faire, c’est-à-dire une vraie librairie, grande, comme des pros, je ne me serais pas lancée parce que je me serais dit que je n’en étais pas été capable. Comme on dit « heureusement qu’ils ne savaient pas où ils allaient… », bref. Je vois la citation que tu cherches.",
+            "Frédéric Couchet : « Ils ne savaient pas que c’était impossible, alors, ils l’ont fait ! »",
+            "Étienne Gonnu : Merci Fred.",
+            "Sarah Trichet-Allaire : C’est exactement ça. Finalement ça a très bien marché, la librairie marche toujours et à Saint-Nazaire où il n’y avait plus de librairie indépendante, un forum avait fermé, aujourd’hui il y a quatre librairies indépendantes."
+        ],
+        "publication": {
+            "file": "show-38.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 avril 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-avril-2026-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-39",
+        "title": "De la ville aux communes voisines",
+        "genre": "Interview sur l’action citoyenne",
+        "introduction": "Koffi Hukportie préside une association qui organise des « repair cafés », des rendez-vous où l’on répare gratuitement les objets. Il raconte les débuts, à Vauréal, dans le Val-d’Oise.",
+        "paragraphs": [
+            "Koffi Hukportie : Nous avons commencé dès que nous avons découvert le concept, nous avons essayé de faire la même chose à Vauréal, une petite ville de 15 000 habitants. Nous en avons parlé au maire, l’idée l’a séduit. Il nous a donné, ce qui était rare à l’époque, tous les moyens possibles pour réaliser la manifestation qui rentrait dans le cadre des compétences de la ville puisqu’il y a, chaque année, un plan pour réduire les déchets. Le maire a donc considéré, à cette époque, que réparer les objets c’est une action d’initiative citoyenne, il a considéré que ça valait la peine de nous soutenir, on ne savait pas si bien faire. Avec les moyens que le maire nous a donnés, nous avons alerté l’agglomération, etc. Comme nous étions parmi les premiers à lancer cet évènement, ça a eu un retentissement qui a dépassé les limites de la ville. Ensuite le maire nous a donné un local pour continuer cette action. Nous avons donc continué modestement par la réparation de vélos parce que quelques réparateurs de vélos étaient disponibles. Et puis des informaticiens, des gens de plusieurs domaines nous ont rejoints, nous avons donc ajouté cette activité de réparation d’ordinateurs, d’accompagnement des gens vers le numérique. À l’époque, en 2013, on ne parlait pas beaucoup de la fracture numérique, on en parlait quand on évoquait les seniors. Nous avons continué comme cela et nous avons découvert que dans le concept du repair café il y a aussi une démarche qui consiste à disséminer le concept. Ça nous a fait plaisir, nous sommes allés sur les autres communes pour organiser des repair cafés. Nous l’avons fait pendant cinq années, ça nous a épuisés, nous avons arrêté. Nous avons décidé de nous consacrer d’abord à la ville et aux autres villes qui ne sont pas si éloignées que ça."
+        ],
+        "publication": {
+            "file": "show-39.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 6 octobre 2026",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-6-octobre-2026-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-40",
+        "title": "Ce que cache un téléphone",
+        "genre": "Interview sur la justice et l’environnement",
+        "introduction": "Agnès Crepet travaille chez Fairphone, une entreprise qui veut fabriquer des téléphones plus justes. Elle parle des métaux qu’ils contiennent. Elle emploie des mots anglais : « fair trade » veut dire commerce équitable, et « child free », sans travail d’enfants.",
+        "paragraphs": [
+            "Agnès Crepet : La plupart des métaux posent beaucoup problèmes et environnementaux et sociaux. Problème environnemental parce que ça crée énormément de pollution même si ce n’est pas chez nous, bien souvent, parce qu’on n’a plus de mines dans les pays européens ou aux États-Unis, etc., en tout cas plus beaucoup par rapport à il y a 100 ans, mais aussi beaucoup de problèmes sociétaux parce qu’on retrouve beaucoup d’enfants dans les mines et beaucoup de financements des conflits armés. Initialement, le projet de Fairphone c’était vraiment de lutter contre les minerais dits de conflit que sont l’étain, l’or, le tungstène et le tantale, donc essayer soit de chercher des alternatives à ces métaux – c’est ce qu’on fait avec le Fairphone 3 où on a essayé d’enlever le tantale –, mais aussi, quand on doit les utiliser, comme l’or, faire en sorte d’utiliser des mines fair trade, comme le chocolat mais pour les mines, pour garantir à la fois des bonnes conditions pour les gens et child free, conflict free, donc essayer d’éviter respectivement le travail des enfants et les financements des conflits armés. Ce sont des choses dont on entend parler, mais c’est vrai que, pragmatiquement parlant, il n’y a pas beaucoup de choses qui se font sur le terrain. En tout cas il y a dix ans il n’y avait quasiment rien et aujourd’hui il y a quelques initiatives que je trouve intéressantes. En août dernier, la Fair Cobalt Alliance, l’Alliance du Cobalt Equitable qui est un consortium de plein d’entreprises, d’ONG, s’est montée et son objectif est d’arriver à financer, à aider des mines fair trade.",
+            "Frédéric Couchet : Je précise que fair trade c’est le commerce équitable.",
+            "Agnès Crepet : Commerce équitable oui. Il y a plein de boîtes qui ont rejoint le truc comme Tesla, Volvo, etc. Des gens peuvent dire que ça ne fait pas rêver que ces gros groupes rejoignent des initiatives comme ça. En même temps, Tesla et Volvo achètent dix fois plus de cobalt que Fairphone. Donc, en termes de volume, heureusement qu’il y a des boîtes automobiles qui rejoignent ce genre d’initiative ; le nerf de la guerre c’est un peu le volume."
+        ],
+        "publication": {
+            "file": "show-40.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 décembre 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-decembre-2021-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-41",
+        "title": "L’électricité de demain",
+        "genre": "Débat sur l’énergie",
+        "introduction": "L’intelligence artificielle, ou IA, consomme-t-elle trop d’énergie ? Trois personnes en débattent : Vincent Calame, Isabelle Carrère et l’informaticien Pierre Beyssac.",
+        "paragraphs": [
+            "Vincent Calame : Rappeler que dans le cas du numérique, le problème de l’énergie n’est pas la consommation, il est dans la conception de l’appareil. L’émission sur le FairPhone le rappelait bien : la consommation d’un téléphone est très faible. Le problème, c’est toute l’énergie grise et tout ce qui est consommé dans la production de l’appareil, et c’est tout le problème de Adieu Windows : le scandale, le problème c’est qu’on va être obligé de racheter de nouveaux ordinateurs. Le problème de ces usages, c’est ce qui pousse à devoir acheter une machine plus puissante, c’est cela qui pose problème, plus que la consommation de l’appareil lui-même.",
+            "Isabelle Carrère : Concernant les ordinateurs, tu as raison. Là on est sur la question des datacenters, des centres de données, et là c’est vraiment sur l’utilisation des centres de données qu’il va y avoir une vraie consommation. Il y a la question énergétique, c’est vrai, mais je rajoute qu’il y a quand même la question de l’argent qui est derrière tout ça. On est en train là de valider, valoriser de nouveaux milliardaires qui se goinfrent avec toutes ces opérations de construction dans tous les sens. Ça ne te choque pas ?",
+            "Pierre Beyssac : Si, ça me choque, mais, justement, raison de plus pour promouvoir des modèles libres et auto-hébergés.",
+            "Isabelle Carrère : Qui nécessitent des datacenters aussi !",
+            "Pierre Beyssac : Non, pas forcément. En fait, ça tourne sur ton PC. Open WebUI, un logiciel libre web, de frontal, pour des IA auto-hébergées. Ça utilise quelque chose qui s’appelle Ollama. Il y a donc toute une communauté du Libre de recherche autour de ces trucs-là grâce à l’économie qu’on arrive à faire avec les IA frugales maintenant et qui n’ont pas forcément besoin de datacenters derrière avec une grosse consommation de ressources. De toute façon, même OpenAI et compagnie ont tout intérêt eux-mêmes à réduire leur consommation énergétique, sinon ils ne pourront pas avoir un service à bas coût économique, parce que, à la fin, on ne peut pas la planquer la facture de l’électricité sous le tapis."
+        ],
+        "publication": {
+            "file": "show-41.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 7 octobre 2025",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-7-octobre-2025-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-42",
+        "title": "Des lunettes et des sites",
+        "genre": "Débat sur le handicap et l’accès aux services",
+        "introduction": "Une émission réunit des professionnels qui aident les gens à se servir du numérique. L’animateur, Frédéric Couchet, aborde l’accessibilité, puis Loïc Gervais, qui travaille pour le département de la Haute-Savoie, lui répond.",
+        "paragraphs": [
+            "Frédéric Couchet : Ce que tu dis est vrai. Tout à l’heure, Julie a parlé de l’accessibilité. Je ne sais pas quel âge vous avez, moi j’ai 54 ans, je porte maintenant des lunettes et je me rends compte que, pour un certain nombre de choses, j’ai plus de difficultés qu’avant. La pratique change, peut-être que l’accompagnement change effectivement avec l’âge, donc cette question d’accessibilité est fondamentale. D’ailleurs, Loïc, est-ce que, au niveau du département de la Haute-Savoie, tu travailles de concert avec les services informatiques qui créent des sites web, notamment sur la partie accessibilité ?",
+            "Loïc Gervais : Tout à fait. Tous les départements ont, comme compétence obligatoire, le handicap. Tous les départements portent ce qu’on appelle une MDPH , une maison départementale pour les publics en situation de handicap. Toutes les MDPH de France et de Navarre ont un site internet et elles ont toutes, aussi, une manifestation physique. Tout le monde est au clair pour dire que le bâtiment physique doit être accessible, typiquement pour des fauteuils roulants, tout le monde sait faire, tous les architectes intègrent ça dans leur cahier des charges. Par contre, il est vrai que sur la version numérique on a pris beaucoup plus de retard, d’une manière générale en France. Je crois qu’il y a quelque chose comme 95 % des sites de service public qui ne sont pas du tout accessibles aux personnes en situation de handicap. Quand je présente ça comme ça, je demande : est-ce que c’est une question vraiment numérique ou est-ce que c’est une question de la considération des personnes en situation de handicap dans la société ? Je préfère la deuxième version de la question, puisque, du coup, ça me dit que je ne suis pas vraiment en train de faire du numérique en tant que tel, « pur jus », entre guillemets, même si, quelque part, ça va se transformer en une adaptation du site internet avec du codage informatique, je suis en train de participer, très petitement évidemment, à une meilleure intégration, une meilleure prise en compte de la situation de ces personnes dans la société en général."
+        ],
+        "publication": {
+            "file": "show-42.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2024",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-8-octobre-2024-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-43",
+        "title": "Coder à neuf ans",
+        "genre": "Interview sur l’éducation",
+        "introduction": "Les « Coding Goûters » sont des rencontres où enfants et parents découvrent ensemble la programmation. Raphaël Pierquin les organise. Sa fille Ludine, qui a 17 ans, y a participé très jeune.",
+        "paragraphs": [
+            "Raphaël Pierquin : L’intérêt d’apprendre la programmation aux enfants c’est probablement qu’on est entouré d’objets avec lesquels on interagit en permanence et qui sont programmés. Ils interagissent avec nous, que ce soit une voiture, un frigo, une console de jeux, évidemment un ordinateur, une télévision, un téléphone et tout ça a été conçu, fabriqué par des humains qui ont pris des décisions sur le comportement devant ces objets. Du coup ça a beaucoup d’impacts sur la vie et, du coup, ça a un intérêt de regarder ça de près, d’autant plus que la plupart des adultes ne savent pas de quoi il s’agit, donc ils ne sont pas capables de transmettre, en fait, des informations ou des concepts autour de ça. Si ce ne sont pas les adultes qui leur expliquent, il faut bien trouver un moyen pour que eux manipulent ces concepts ; c’est une des raisons. Mais la raison qui m’a poussé à montrer ça à mes enfants c’est parce que c’est très amusant, enfin moi j’avais trouvé très amusant, en tant qu’enfant, de programmer - Ludine pourra dire ce qu’elle en pense de son côté – et puis c’est un moyen d’expression qui est formidable : on peut faire plein de choses en codant et c’est dommage de ne pas mettre ça entre les mains des enfants comme des adultes.",
+            "Frédéric Couchet : Tu parles de Ludine, justement Ludine quel intérêt tu vois à l’apprentissage de la programmation ?",
+            "Ludine Pierquin : Quand j’étais petite et que j’expliquais à mes ami·e·s ce que je faisais le dimanche matin, l’heure à laquelle on faisait les Coding Goûters, je disais que j’apprenais à donner des informations à mon ordinateur pour qu’il fasse ce que je veux qu’il fasse. Je n’avais pas de recul à l’époque mais maintenant je me dis que c’est cool d’avoir appris la programmation jeune, parce que ça te permet de comprendre – ce qu’a dit mon père, Raphaël – comment fonctionnent les objets connectés autour de toi. Quand j’étais petite j’ai commencé à comprendre comment fonctionnait la télé et que ce n’était pas juste magique d’appuyer comme ça sur un bouton. Ça donne des outils pour, c’est un peu niais, comprendre le monde et après se poser d’autres questions sur d’autres choses."
+        ],
+        "publication": {
+            "file": "show-43.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 10 septembre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-10-septembre-2019"
+        }
+    },
+    {
+        "code": "show-44",
+        "title": "Bon pour moi, mauvais pour la planète",
+        "genre": "Interview sur l’alimentation",
+        "introduction": "Le Nutri-Score est une note, de A à E, que l’on trouve sur les emballages. Anca Luca et Pierre Slamich participent à Open Food Facts, une application qui informe sur les aliments. Une auditrice ou un auditeur leur pose aussi une question.",
+        "paragraphs": [
+            "Anca Luca : Je voulais compléter sur cette question d’affichage qualificatif des aliments versus deux notes différentes qui ont l’air contradictoires. C’est aussi parce que les choix alimentaires sont divers et personnels à chacun. Personnellement, c’est mon avis, c’est très compliqué de dire ce qui est bon et ce qui n’est pas bon, pour les raisons que Pierre a expliquées : ce qui est bon pour soi peut être mauvais pour la planète, mais également parce que chacun fait ses choix en fonction de ses paramètres. Par exemple le Nutri-Score est intéressant parce qu’il y a des produits que vous allez trouver avec le Nutri-Score E et là, les gens ont plutôt tendance à fuir, à se dire « ah non, il ne faut pas toucher à ça parce qu’il y a un Nutri-Score E ». Ce n’est pas ça que veut dire Nutri-Score E. Nutri-Score E veut dire « ne mange pas que ça toute la journée, mais tu peux le toucher de temps en temps, il n’y a aucun problème. Tu peux manger du chocolat. » Je ne sais pas s’il y a un chocolat D, mais la plupart des chocolats ont des Nutri-Score dans les D et dans les E, ça voudrait dire qu’on ne touche plus jamais de chocolat. Ça veut juste dire : ne mangeons pas que ça et ne mangeons pas ça toute la journée. Donc les choix sont compliqués.",
+            "Frédéric Couchet : D’accord. J’ai une question sur le salon web de la radio : comment interpréter le fait que le Nutri-Score affiché sur un emballage soit différent du Nutri-Score donné par Open Food Facts. Il me semble être déjà tombé sur ce cas de figure, mais je n’en suis plus très sûr. Je ne sais pas si c’est le cas. Est-ce que sur certains emballages le Nutri-Score affiché est différent de celui que vous donnez ?",
+            "Pierre Slamich : En fait, le Nutri-Score est une série de calculs assez complexes qui se base sur les informations qu’on est capables de connecter sur les emballages. Il y a notamment le taux de fruits et légumes et le taux de fibres que, malheureusement, la législation n’impose pas aux fabricants d’afficher systématiquement sur les emballages. Parfois, il peut se faire qu’on n’ait pas les données sur les fibres et les fruits et légumes ce qui va faire sauter le Nutri-Score de B à C par manque de données. Donc on affiche des avertissements et on encourage tous les producteurs, s’il y en a qui nous écoutent à l’antenne, à nous envoyer directement les données les plus précises possible avec les fruits et légumes et les fibres pour qu’on puisse calculer le Nutri-Score de la manière la plus précise possible. Mais généralement, dans 98 % des cas, c’est toujours le même."
+        ],
+        "publication": {
+            "file": "show-44.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 12 novembre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-12-novembre-2019"
+        }
+    },
+    {
+        "code": "show-45",
+        "title": "Ouvert à tous",
+        "genre": "Interview sur la culture pour tous",
+        "introduction": "Manuela Geirnaert travaille à la bibliothèque de Limoges, dans l’espace où l’on apprend à se servir des ordinateurs. Frédéric Couchet lui demande qui vient la voir.",
+        "paragraphs": [
+            "Manuela Geirnaert : Nous, en tant que bibliothèque municipale, forcément on accueille tous les publics, quel que soit l’âge, quels que soient les besoins. C’est vrai que nous, au niveau du numérique, sur les initiations aux débutants on va dire qu’on accueille beaucoup de personnes âgées, mais pas uniquement ; on peut aussi accueillir des migrants primo-arrivants, des gens qui n’ont aucune formation, qui ont quitté le système scolaire assez tôt et qui n’ont pas de formation, pas de bagage en numérique et qui en ont besoin pour pouvoir travailler. Après, sur ce qui est accompagnement de tous les jours, c’est pareil, ça dépend, on a vraiment de tout. Et puis sur les animations, on a des animations qui sont plus dédiées aux jeunes, du style Coding Goûters, ce genre de choses, ou, pour les adultes, ça va être des ateliers thématiques d’acquisition de certaines compétences, ça peut-être sur la photo numérique, ça peut être, je ne sais pas, bien protéger son ordinateur, des thèmes très variés. Donc on accueille tout public.",
+            "Frédéric Couchet : Est-ce qu’il y a un âge minimal ou il n’y a pas d’âge minimal ?",
+            "Manuela Geirnaert : Non, il n’y a pas vraiment d’âge minimal. La seule chose c’est qu’il faut que les enfants en dessous de sept ans soient accompagnés par un adulte. Nous, à la bibliothèque du centre-ville – parce que moi je suis responsable du pôle Multimédia de la bibliothèque centre-ville –, on accueille relativement peu de jeunes, on a plutôt un public adulte, sauf sur les animations. Par contre, parce qu’il y a aussi des espaces multimédias dans des annexes à Limoges, plutôt dans les quartiers, et mes collègues accueillent plus de jeunes, sur de l’aide aux devoirs, sur des jeux, sur de la recherche internet."
+        ],
+        "publication": {
+            "file": "show-45.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 22 octobre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-22-octobre-2019"
+        }
+    },
+    {
+        "code": "show-46",
+        "title": "Écrire sans donner son avis",
+        "genre": "Interview sur le savoir et l’information",
+        "introduction": "Wikipédia est une encyclopédie que chacun peut modifier. Deux membres de l’association qui la soutient en France, Pierre-Yves Beaudouin et Nadine Le Lirzin, en présentent les règles, que l’on appelle « principes fondateurs ».",
+        "paragraphs": [
+            "Pierre-Yves Beaudouin : L’idée c’était de rappeler que l’objectif du projet, le but principal est de rédiger une encyclopédie et donc non pas, par exemple, un dictionnaire, non pas un réseau social. Ça permet d’exclure tout un tas de contenus et tout un tas de personnes qui n’ont pas forcément leur place sur ce projet et que tout le monde ait un même but. Voilà un peu ce premier principe fondateur. À noter qu’ils ne sont pas apparus dès la création de Wikipédia ; ils sont apparus en 2005 ; ils ont été imaginés par nos amis anglophones, surtout les Américains je pense et peut-être que le fondateur de Wikipédia, Jimmy Wales, y a participé. Donc il y en a cinq dans la plupart des langues, sauf les Allemands qui ont zappé le cinquième et eux n’en ont que quatre.",
+            "Frédéric Couchet : On parlera du cinquième. Je précise que Wikipédia a été créée en 2001, donc quatre ans après il y a eu ces principes fondateurs. Est-ce que tu veux préciser quelque chose sur le premier point Nadine ?",
+            "Nadine Le Lirzin : Sur le fait que c’est une encyclopédie ? Oui. Parce qu’en creux ce n’est pas une tribune, ce n’est pas un journal intime. Je pense que ce principe a été posé parce que « encyclopédie libre » donnait cette impression que c’était libre d’y faire n’importe quoi. Tout le monde peut écrire dedans donc on peut aussi écrire n’importe quoi. Il fallait restreindre un peu le sujet.",
+            "Frédéric Couchet : D’accord. C’est en lien d’ailleurs avec le deuxième principe fondamental qui est que Wikipédia recherche la neutralité de point de vue. Qu’est-ce que la neutralité de point de vue ?",
+            "Pierre-Yves Beaudouin : C’est un objectif vers lequel les articles doivent tendre ; tous les articles ne respectent pas forcément ce principe, mais l’idée c’est que le rédacteur de l’article ou les rédacteurs et rédactrices des articles ne doivent pas donner leur avis, ne doivent pas laisser transparaître leurs avis, leur militantisme par exemple, dans les articles. En fait le travail d’un encyclopédiste est de vulgariser, de synthétiser le savoir, ne pas le créer lui-même. On ne se substitue aux journalistes et aux chercheurs, notamment, donc il faut synthétiser ce savoir s’il existe et s’il n’existe pas, du coup, Wikipédia ne peut pas traiter le sujet.",
+            "Frédéric Couchet : D’accord. Nadine ?",
+            "Nadine Le Lirzin : Je trouve que dans l’ensemble les contributeurs au long cours sont tous de bonne foi, essaient tous de respecter cette neutralité au mieux. Ce sont souvent les discussions qui font ressortir la neutralité parce qu’on se confronte aux idées de l’autre et que les problèmes, quand il y en a, viennent de l’extérieur, c’est-à-dire de personnes qui ne viennent contribuer que sur un seul sujet, qui ne sont pas souples, qui sont persuadées de détenir une vérité ou d’avoir autorité sur un sujet."
+        ],
+        "publication": {
+            "file": "show-46.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 9 avril 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-9-avril-2019"
+        }
+    },
+    {
+        "code": "show-47",
+        "title": "Une science, pas une machine",
+        "genre": "Débat sur l’enseignement des sciences",
+        "introduction": "Faut-il un ordinateur pour faire de l’informatique ? Deux scientifiques, Fabien Tarissan et Sylvie Boldo, répondent à Frédéric Couchet et défendent une autre image de leur discipline.",
+        "paragraphs": [
+            "Fabien Tarissan : On peut peut-être rappeler une formule d’un de nos grands pontes en informatique, Edsger Dijkstra, qui a dit quelque chose que vous avez repris au début de l’émission : « L’informatique n’est pas plus la science des ordinateurs que l’astronomie n’est celle des télescopes. ». Je pense que c’est important, effectivement, de démystifier ça, de décorréler un petit peu l’image que le grand public peut avoir de l’informatique à travers juste de l’objet machine et comprendre que derrière il y a une démarche scientifique qu’il est important également de percevoir et de comprendre.",
+            "Frédéric Couchet : D’accord. Sylvie est-ce que vous voulez ajouter quelque chose sur cette partie ?",
+            "Sylvie Boldo : Juste un petit complément. Effectivement, les gens imaginent un ordinateur. Ce que j’aime faire dans les classes de petits c’est leur apporter un ordinateur en morceaux pour qu’ils voient le processeur. Les enfants sont fascinés d’avoir entre les mains un processeur, mais effectivement, ça ne veut pas dire que l’informatique repose sur des processeurs, on peut faire de l’informatique débranchée.",
+            "Frédéric Couchet : On va en parler tout à l’heure.",
+            "Sylvie Boldo : On va en reparler, oui.",
+            "Frédéric Couchet : Votre expérience m’amuse parce que, quand mes enfants étaient encore petits, je leur ai ouvert le capot d’un ordinateur, à l’époque où on pouvait encore le faire facilement, pour leur montrer ce qu’il y a dedans et c’était quand même très passionnant. On va parler justement de la partie déconnectée tout à l’heure. Deuxième thème un plus rapide c’est peut-être donner quelques dates. Est-ce qu’il y a quelques dates clefs dans l’histoire de l’informatique. Tout à l’heure Fabien Tarissan disait que les algorithmes ça n’avait rien de nouveau, c’était arrivé avec la création de l’humanité quelque part. Est-ce qu’il y a des dates clefs à retenir dans l’histoire de l’informatique ? Sylvie ou Fabien, qui veut commencer ?",
+            "Sylvie Boldo : Ce que j’aime bien c’est la machine de Blaise Pascal au 17e siècle, la Pascaline, qui est effectivement le début des calculs automatisés. Après il y a d’autres outils. C’est une machine que j’aime beaucoup et ça montre qu’en fait faire des calculs à la main c’est pénible, donc on veut les automatiser, donc on veut les automatiser depuis très longtemps, déjà au 17e siècle. Maintenant on va beaucoup plus vite, mais on a toujours une machine à calculer."
+        ],
+        "publication": {
+            "file": "show-47.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 15 septembre 2020",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-15-septembre-2020"
+        }
+    },
+    {
+        "code": "show-48",
+        "title": "Faut-il vraiment une loi ?",
+        "genre": "Interview sur la vie politique",
+        "introduction": "Avant de proposer une loi, le gouvernement doit faire une « étude d’impact », c’est-à-dire examiner ses effets possibles. Samuel Le Goff, qui a travaillé au Parlement, explique à Frédéric Couchet ce qu’il en est dans la réalité.",
+        "paragraphs": [
+            "Samuel Le Goff : Les études d’impact c’est quelque chose qui existe depuis assez récemment, c’est la réforme de 2008 qui a voulu, dans un élan je dirais vertueux, qu’avant de commencer à écrire une loi, on se pose la question : est-elle vraiment nécessaire ?",
+            "Frédéric Couchet : Bonne question !",
+            "Samuel Le Goff : Donc regarder un peu quel est l’environnement, notamment européen, est-ce qu’il y a déjà du droit européen, est-ce qu’il y a déjà des décrets, est-ce que ça relève vraiment de la loi ? Si la réponse est oui, ensuite on commence à écrire la loi. Le problème c’est que ça a été détourné jusqu’à maintenant, c’est-à-dire qu’on commence par écrire la loi et ensuite on utilise l’étude d’impact pour justifier la loi, transformant l’étude d’impact en, je dirais, un exposé développé des motifs. Ça a son utilité parce que souvent, quand on lit l’étude d’impact, on a plein d’informations qu’on ne retrouve pas en lisant l’exposé des motifs du texte, on trouve plein de chiffres, de statistiques, d’éléments. C’est utile, mais ça pourrait l’être encore plus si on respectait effectivement le processus. Je dirais, comme toute réforme d’ampleur, quand on introduit quelque chose de nouveau, il faut parfois du temps pour que ça vienne. Ce n’est pas à des informaticiens qu’on va apprendre que, parfois, l’usage d’un outil est totalement détourné par les utilisateurs et qu’il sert à tout autre chose que ce pourquoi il a été conçu et parfois ça change aussi. Je dirais que les études d’impact c’est quelque chose encore en cours, ce n’est pas abouti, mais c’est quand même utile pour donner de l’information.",
+            "Frédéric Couchet : D’accord. Tu as employé un terme intéressant, mais je ne suis pas sûr que tout le monde puisse le comprendre, le terme « exposé des motifs ». J’ai une question. Quand un parlementaire rédige un amendement, un texte – un amendement c’est une proposition de modification du texte de loi – il est en deux parties, c’est-à-dire qu’il y a l’exposé des motifs et le texte de l’amendement. À qui servent ces deux parties ?",
+            "Samuel Le Goff : La modification de la loi est parfois totalement absconse, ça peut être « à tel article remplacer et par ou ». Quand vous lisez vous ne savez pas ce dont il s’agit, l’exposé des motifs est là pour vous dire ce dont il s’agit, pour vous donner l’impact, c’est-à-dire en faisant cette modification voilà ce qu’on apporte, voilà ce qu’on veut changer. C’est la traduction en français courant du dispositif, mais qui est écrit en langage juridique."
+        ],
+        "publication": {
+            "file": "show-48.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 juin 2022",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-juin-2022-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-49",
+        "title": "L’éducation toujours nouvelle",
+        "genre": "Interview sur l’éducation",
+        "introduction": "Jean-Luc Cazaillon a dirigé les CEMEA, une association d’éducation populaire. L’idée qu’il défend, l’« éducation nouvelle », a plus de cent ans. Alors, pourquoi dit-on encore qu’elle est nouvelle ? Laurent Costy complète sa réponse.",
+        "paragraphs": [
+            "Jean-Luc Cazaillon : L’éducation nouvelle. Je vais faire simple parce que la question qu’on nous pose c’est pourquoi est-ce qu’elle est nouvelle encore aujourd’hui ? Elle le sera tout le temps parce que l’éducation nouvelle c’est l’éducation constamment renouvelée. C’est-à-dire qu’au lieu de se satisfaire de pratiques qui marchent et que l’on pourrait retranscrire, redévelopper, répéter, réitérer sans rien changer d’année en année, l’éducateur qui milite ou qui agit en éducation nouvelle remet en cause ses pratiques constamment, chaque année : changement de public, changement d’orientation, changement de cadre, ça entraîne forcément des renouvellements. Ce qui caractérise l’éducation nouvelle c’est cette dimension de la permanence du renouveau. C’est un courant d’éducation qu’on pourrait remonter à Rousseau, Piaget, Vallon, Paulo Freire ; on trouve là Winnicott, beaucoup de références de noms de pédagogues, de psychologues, de philosophes qui réfèrent et qui ont alimenté le courant de l’éducation nouvelle avec cette approche d’une prise en compte de l’individu dans sa spécificité. La volonté de l’éducation nouvelle c’est de faire que l’éducation soit active, c’est-à-dire que chacune des personnes, les élèves, les enfants, les adultes que l’on accueille, soient eux-mêmes porteurs de leur propre dynamique d’éducation.",
+            "Laurent Costy : On passe très souvent par la pratique. Il y a toujours, systématiquement, une phase par la pratique. On rentre directement, il faut toucher, il faut essayer, expérimenter, ça fait un peu partie de ces logiques.",
+            "Jean-Luc Cazaillon : Oui et surtout, c’est faire en sorte que chacun puisse trouver les moyens de répondre à ses propres besoins. C’est la différence qu’il y a entre un programme préétabli pour tout le monde et cette dynamique-là, c’est qu’un programme préétabli correspond à certains mais pas à tous. Quand on est dans une dynamique d’éducation nouvelle, la recherche permanente que l’on a c’est de faire en sorte que chacune des personnes qu’on accueille, dans une dynamique d’accompagnement de formation, trouve et construise ses propres dynamiques éducatives : je suis acteur de ma propre éducation."
+        ],
+        "publication": {
+            "file": "show-49.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 28 septembre 2021",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/emission-libre-a-vous-diffusee-mardi-28-septembre-2021-sur-radio-cause-commune"
+        }
+    },
+    {
+        "code": "show-50",
+        "title": "Comprendre à tout âge",
+        "genre": "Interview sur le vieillissement",
+        "introduction": "Alain Casier, retraité et bénévole, apprend à des personnes âgées à se servir d’Internet, dans un centre social de Paris. Frédéric Couchet l’interroge sur leurs craintes et sur leurs envies.",
+        "paragraphs": [
+            "Alain Casier : Les réseaux sociaux en tant que tels, les gens s’en méfient plutôt, Je parle des seniors.",
+            "Frédéric Couchet : Les seniors !",
+            "Alain Casier : Les seniors, oui, je pense qu’ils ont une certaine méfiance vis-à-vis de l’usage des réseaux sociaux et elle n’est pas complètement infondée.",
+            "Frédéric Couchet : C’est la question des données personnelles dont tu parlais tout à l’heure ? Principalement.",
+            "Alain Casier : Les données personnelles, oui, tout à fait. Déjà, même le fait de faire une déclaration d’impôt en ligne, pour eux c’est une sorte d’ouverture sur des données personnelles qui devraient rester confidentielles. Donc il y a une crainte et je pense qu’elle est très générale. Elle est vraiment très marquée. Il y a peu de gens qui n’évoquent pas dans les ateliers que j’anime cette question de la confidentialité de leurs données, de la surveillance en ligne, du risque d’être piraté, comme le disent les gens. Donc c’est constant. Là je crois qu’il y a des éléments pour essayer de les rassurer et de leur dire qu’on peut faire certaines choses mais qu’on ne peut pas tout faire. Ce que je voudrais peut-être rajouter aussi c’est que je m’aperçois que dans ces ateliers les gens n’ont pas seulement besoin d’utiliser des outils, ils ont aussi besoin de comprendre. C’est-à-dire que c’est rare que dans une heure et demie d’atelier il n’y ait pas dix minutes où je ne sois pas amené à expliquer d’une façon très simple quel est le fonctionnement fondamental d’Internet par exemple, comment fonctionne ce réseau ; par exemple comment les informations circulent d’un point à un autre ; comment ils récupèrent sur le serveur de Wikipédia un texte qui va les informer sur Leonard Cohen, pour reprendre ce cas-là. Donc ce n’est pas simplement une formation à des outils. Il y a ça, il y a un côté très utilitaire, mais à la fois il y a la volonté de comprendre, de voir comment ça marche d’une façon courte, d’une façon simple."
+        ],
+        "publication": {
+            "file": "show-50.mp3",
+            "author": "« Libre à vous ! », émission de l’April sur Cause Commune, 8 octobre 2019",
+            "license": "Art Libre 1.3",
+            "source": "https://www.librealire.org/libre-a-vous-radio-cause-commune-transcription-de-l-emission-du-8-octobre-2019"
+        }
+    },
+    {
+        "code": "show-51",
+        "title": "Trop de monde à Venise",
+        "genre": "Décryptage en vidéo",
+        "introduction": "Zoé et Stéphanie travaillent dans le même bureau. Zoé vient de réserver ses vacances à Venise, et la conversation glisse vers le tourisme de masse.",
+        "paragraphs": [
+            "L’essentiel : Zoé a réservé ses vacances d’été à Venise. Stéphanie lui apprend que la ville fait payer 5 euros l’entrée les jours d’affluence, pour lutter contre le tourisme de masse.",
+            "L’économie : Le tourisme compte beaucoup pour la France, pays le plus visité du monde, avec 74,5 millions de touristes en 2022. Le problème vient de leur concentration aux mêmes endroits et aux mêmes moments.",
+            "Les causes : Le niveau de vie a augmenté, les voyages coûtent moins cher, l’avion raccourcit les distances, et les réseaux sociaux attirent la foule vers des lieux qui n’y sont pas préparés.",
+            "Les effets : À Étretat, des visiteurs emportent les galets qui protègent les falaises, et celles-ci s’effondrent peu à peu. Pour les habitants, le coût de la vie et les loyers montent, et les logements se font rares.",
+            "Les réponses : Des sites limitent le nombre d’entrées, comme Dubrovnik ou Porquerolles. Au Pays basque, 24 communes demandent aux propriétaires de meublés touristiques de louer aussi un logement à l’année. Le démarketing fait connaître d’autres lieux et d’autres saisons."
+        ],
+        "publication": {
+            "video": "7Vk-Sx8HS5U",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+        }
+    },
+    {
+        "code": "show-52",
+        "title": "Qui cultivera demain ?",
+        "genre": "Entretien en vidéo",
+        "introduction": "Le sociologue François Purseigle étudie le monde agricole. Il répond à trois questions sur l’avenir des agriculteurs en France.",
+        "paragraphs": [
+            "Première question : Quelles sont les grandes transformations ? François Purseigle rappelle que la France n’a jamais eu aussi peu de chefs d’exploitation, environ 400 000. La moitié aura bientôt l’âge de la retraite. La plupart travaillent seuls, car leur conjoint a un autre métier, et ils font davantage appel à des salariés. Les fermes deviennent des entreprises très différentes les unes des autres. Et moins il y a d’agriculteurs, plus on débat d’agriculture.",
+            "Deuxième question : Qui sont les nouveaux agriculteurs ? Il n’y a pas de portrait type. L’agriculture est souvent une étape dans une carrière. 30 % gardent une autre activité, 30 % ne viennent pas du monde agricole et 30 % des jeunes installés sont des femmes, ce qui ne suffit pas pour parler de féminisation.",
+            "Troisième question : Comment attirer les jeunes ? Il faut leur montrer les enjeux du métier, faciliter l’accès à la terre et au capital, y compris avec des investisseurs extérieurs, alléger le travail grâce au numérique, qui ne remplacera pas les agriculteurs, et garantir un revenu."
+        ],
+        "publication": {
+            "video": "Byt-4l1zk-8",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/292868-les-agriculteurs-defis-et-enjeux-francois-purseigle"
+        }
+    },
+    {
+        "code": "show-53",
+        "title": "Neuf limites pour une planète",
+        "genre": "Entretien en vidéo",
+        "introduction": "François Laugier explique ce que sont les limites planétaires, ces seuils que l’humanité ne devrait pas dépasser.",
+        "paragraphs": [
+            "Première question : Qu’est-ce qu’une limite planétaire ? François Laugier explique que nos activités pèsent sur l’environnement et qu’au-delà de certains seuils, la Terre devient moins habitable. L’idée vient d’une étude publiée en 2009 par 26 chercheurs. Il existe neuf limites, dont le climat, la biodiversité, l’eau douce et l’acidification des océans. Six sont déjà franchies.",
+            "Deuxième question : Que se passe-t-il quand on en franchit une ? La Terre absorbe les petits chocs. Mais au-delà d’un seuil, elle bascule vers un autre équilibre : une forêt peut devenir une savane, voire un désert. On ne sait pas exactement quand. Il ne faut pas confondre ces limites avec le « jour du dépassement », qui mesure notre consommation en nombre de planètes.",
+            "Troisième question : À quoi sert cette idée pour décider ? Elle rassemble des sujets qu’on traite souvent séparément, alors qu’agir sur l’un modifie les autres. Elle sert de grille d’analyse aux élus. L’économiste Kate Raworth en a tiré l’image du « donut » : entre un plancher social et un plafond environnemental se trouve un espace juste et sûr."
+        ],
+        "publication": {
+            "video": "c34sCdrnsQ8",
+            "author": "Vie publique",
+            "license": "Etalab 2.0",
+            "source": "https://www.vie-publique.fr/video/292749-les-limites-planetaires-francois-laugier"
+        }
     }
 ]

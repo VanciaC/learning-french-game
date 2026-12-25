@@ -128,15 +128,16 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Décorations et papiers peints en vente à la mercerie
 - [x] Vente des vêtements à des clientes, avec un prix selon la qualité, et l'effet du mannequin, `POST /api/me/creations/{id}/sell`
 - [x] Pont des connecteurs : 180 phrases à compléter, tirées par séries de 6, avec une correction et sa source, `POST /api/quests/{id}/series` et `POST /api/series/{id}/answers`
-- [x] Marché aux mots : 180 mots à trouver, 120 sur les thèmes du DALF et 60 du français de tous les jours
-- [x] Café des expressions : 180 expressions idiomatiques, à comprendre ou à compléter, avec leur registre
-- [x] Bibliothèque : 30 textes à lire, avec 6 questions chacun, comme à l'épreuve écrite du DALF
-- [x] Gazette : 30 dossiers de deux documents à croiser, en suivant les étapes d'une synthèse
-- [x] Moulin à idées : 180 questions pour préparer l'essai, du verbe juste au raisonnement qui ne tient pas
-- [x] Estrade : 180 questions pour préparer l'exposé et le débat, des formules aux fautes qui s'entendent
-- [x] Radio du village : 30 émissions à écouter, lues par la voix du navigateur, avec 6 questions chacune
+- [x] Marché aux mots : 300 mots à trouver, sur les thèmes du DALF, pour l’essai, et du français de tous les jours
+- [x] Café des expressions : 315 expressions idiomatiques, à comprendre ou à compléter, avec leur registre
+- [x] Bibliothèque : 41 textes, dont 11 vrais articles à la longueur du DALF, et un rayon de sept leçons
+- [x] Gazette : 15 dossiers de trois articles, pour comprendre puis écrire une synthèse
+- [x] Moulin à idées : 20 sujets d’essai à construire étape par étape, et 60 questions de raisonnement
+- [x] Estrade : 180 questions pour préparer l’exposé et le débat, avec un micro pour se réécouter
+- [x] Radio du village : 50 extraits d’une vraie émission, de 1 min 30 à 3 min, et 3 vidéos, au rythme du DALF
 - [x] Champ des révisions : les questions ratées dans tous les lieux reviennent, jusqu'à la bonne réponse
-- [x] Académie : un examen blanc en 24 questions, noté sur 100 avec le barème du DALF C1
+- [x] Académie : un examen blanc en 24 questions, avec des réponses à rédiger, noté sur 100 avec le barème du DALF C1
+- [x] Questions ouvertes corrigées avec une grille, sans IA, `POST /api/series/{id}/claims`
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [x] Des exercices dans les dix lieux de français du village
 - [x] Tutoriel : l'habitante qui accueille, et les quatre premières étapes, `GET /api/me/tutorial`

@@ -13,21 +13,32 @@
   font-weight: 400;
 }
 
-.radio-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.radio-genre {
+  margin: 0;
+  color: var(--brick);
+  font-size: 19px;
 }
 
-.radio-buttons .main-button {
-  flex: 1 1 160px;
+/* Ce qu'un présentateur dirait avant de lancer la bande. */
+.radio-introduction {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 6px solid var(--gold);
+  background: var(--paper);
+  font-size: 21px;
+  line-height: 1.35;
 }
 
-.radio-buttons .radio-slow {
-  background: var(--teal);
+.radio-credit {
+  margin: 14px 0 0;
+  font-size: 17px;
 }
 
-.radio-read {
+.radio-credit a {
+  color: var(--teal-dark);
+}
+
+.radio-link {
   margin-top: 14px;
   padding: 4px 0;
   border: 0;

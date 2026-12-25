@@ -1,33 +1,78 @@
+/* Le dossier remplit le bureau : les onglets restent en place, seule la page défile. */
 .gazette-file {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 100%;
 }
 
-.gazette-file h3 {
-  grid-column: 1 / -1;
-  width: fit-content;
-  margin: 0;
-  padding: 4px 14px 8px;
+.gazette-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 20px 22px;
   border: 3px solid var(--ink);
-  background: var(--gold);
-  font-size: 28px;
-  font-weight: 400;
-}
-
-.gazette-clipping {
-  padding: 12px 16px 16px;
-  border: 3px solid var(--ink);
-  background: var(--cream);
+  background: #f3ead2;
   box-shadow: 6px 6px 0 rgb(58 42 46 / 35%);
+  scrollbar-color: var(--paper-edge) transparent;
+  scrollbar-width: thin;
+}
+
+.gazette-page p,
+.gazette-page h3 {
+  margin: 0;
+}
+
+/* Le bandeau du journal, entre deux filets. */
+.gazette-page .gazette-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 2px 0 5px;
+  border-block: 3px solid var(--ink);
+  font-size: 20px;
+}
+
+.gazette-page h3 {
+  padding: 12px 0 4px;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.gazette-page .gazette-byline {
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--ink);
+  color: var(--brick-dark);
   font-size: 21px;
+}
+
+.gazette-columns {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  font-size: 23px;
   line-height: 1.35;
 }
 
-.gazette-clipping h4 {
-  margin: 0 0 8px;
-  padding-bottom: 6px;
-  border-bottom: 3px solid var(--ink);
-  font-size: 24px;
-  font-weight: 400;
+/* La lettrine : on sait tout de suite où commencer. */
+.gazette-columns p:first-child::first-letter {
+  float: left;
+  padding: 0 8px 2px 0;
+  color: var(--brick);
+  font-size: 58px;
+  line-height: 0.8;
+}
+
+@media (max-width: 860px) {
+  .gazette-page {
+    max-height: 56svh;
+    padding: 10px 14px 16px;
+  }
+
+  .gazette-page h3 {
+    font-size: 32px;
+  }
 }

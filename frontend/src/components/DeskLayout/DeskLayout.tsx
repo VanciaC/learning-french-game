@@ -14,7 +14,7 @@ type DeskLayoutProps = {
 function DeskLayout({ wall, children, hint }: DeskLayoutProps) {
   return (
     <div className="desk-layout">
-      {wall}
+      <div className="desk-wall">{wall}</div>
       <div className="desk">
         {children ?? <p className="desk-hint">{hint}</p>}
       </div>

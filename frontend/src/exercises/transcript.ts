@@ -9,8 +9,3 @@ export function parseTurn(paragraph: string): Turn {
 
   return { speaker, text }
 }
-
-/** Coupe après un point : certains navigateurs s'arrêtent au milieu d'un texte trop long. */
-export function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?…])\s(?=[\p{Lu}«])/u)
-}

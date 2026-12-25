@@ -33,7 +33,7 @@ function GazetteScene({ exercises, document }: SceneProps) {
 
   return (
     <DeskLayout wall={newsroom} hint="Commence, et je pose un dossier sur ton bureau.">
-      {document && <GazetteFile document={document} />}
+      {document && <GazetteFile key={document.title} document={document} />}
     </DeskLayout>
   )
 }

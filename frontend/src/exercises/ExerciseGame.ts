@@ -44,5 +44,9 @@ export type ExerciseGame = {
   isExam?: boolean
   /** Ce que dit l'hôte quand il n'a aucun exercice à donner. */
   nothingToDo?: string
+  /** Une porte vers un autre coin du lieu, à l'accueil. */
+  door?: { path: string; label: string }
+  /** De quoi refaire l'exercice autrement, une fois la réponse donnée. */
+  Practice?: ComponentType<{ exercise: SeriesExercise }>
   Scene: ComponentType<SceneProps>
 }

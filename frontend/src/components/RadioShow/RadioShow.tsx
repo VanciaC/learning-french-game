@@ -1,58 +1,68 @@
 import { useState } from 'react'
 import { parseTurn } from '../../exercises/transcript'
+import type { RecordingPlayer } from '../../hooks/useRecording'
 import type { SeriesDocument } from '../../types/Series'
+import ExamPlayer from '../ExamPlayer/ExamPlayer'
+import FreePlayer from '../FreePlayer/FreePlayer'
+import RadioVideo from '../RadioVideo/RadioVideo'
 import './RadioShow.css'
-
-const NORMAL = 1
-const SLOW = 0.8
 
 type RadioShowProps = {
   document: SeriesDocument
-  canSpeak: boolean
-  isPlaying: boolean
+  player: RecordingPlayer
+  /** À lire avant d'écouter, comme à l'examen. */
+  questions: string[]
+  /** Tout est répondu, ou l'émission est déjà connue : on écoute librement, texte sous les yeux. */
   isOver: boolean
-  onPlay: (rate: number) => void
-  onStop: () => void
 }
 
-/** Une émission : on l'écoute, puis on peut la lire. */
-function RadioShow({ document, canSpeak, isPlaying, isOver, onPlay, onStop }: RadioShowProps) {
+/** Une émission : on l'écoute comme à l'examen, puis on peut la réécouter et la lire. */
+function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
+  const { title, genre, paragraphs, publication, introduction } = document
+  const video = publication?.video
+  const [isFree, setIsFree] = useState(false)
   const [wantsText, setWantsText] = useState(false)
-  // On écoute d'abord. Le texte vient à la fin, ou tout de suite si l'appareil ne sait pas lire en français.
-  const showsText = isOver || wantsText || !canSpeak
+  // Le texte vient à la fin, ou tout de suite si l'enregistrement ne se lance pas.
+  const showsText = isOver || wantsText || !(player.canPlay || video)
 
   return (
-    <article className="radio-show" aria-label={document.title}>
-      <h3>{document.title}</h3>
+    <article className="radio-show" aria-label={title}>
+      <p className="radio-genre">{genre}</p>
+      <h3>{title}</h3>
+      {introduction && <p className="radio-introduction">{introduction}</p>}
 
-      {canSpeak ? (
-        <div className="radio-buttons">
-          {isPlaying ? (
-            <button type="button" className="main-button" onClick={onStop}>Arrêter</button>
-          ) : (
-            <>
-              <button type="button" className="main-button" onClick={() => onPlay(NORMAL)}>Écouter</button>
-              <button type="button" className="main-button radio-slow" onClick={() => onPlay(SLOW)}>Plus lentement</button>
-            </>
-          )}
-        </div>
-      ) : (
-        <p>Ton navigateur n’a pas de voix française. Lis l’émission à la place.</p>
+      {video && <RadioVideo id={video} title={title} />}
+
+      {player.canPlay && (isOver || isFree
+        ? <FreePlayer player={player} />
+        : <ExamPlayer player={player} questions={questions} onLeave={() => setIsFree(true)} />
       )}
+
+      {!player.canPlay && !video && <p>L’enregistrement ne se lance pas. Lis l’émission à la place.</p>}
 
       {showsText ? (
         <dl className="radio-transcript">
-          {document.paragraphs.map(parseTurn).map(({ speaker, text }) => (
-            <div key={text}>
+          {paragraphs.map(parseTurn).map(({ speaker, text }, index) => (
+            <div key={index}>
               <dt>{speaker}</dt>
               <dd>{text}</dd>
             </div>
           ))}
         </dl>
       ) : (
-        <button type="button" className="radio-read" onClick={() => setWantsText(true)}>
-          Je préfère lire le texte
+        <button type="button" className="radio-link" onClick={() => setWantsText(true)}>
+          {video ? 'Je préfère lire un résumé' : 'Je préfère lire le texte'}
         </button>
+      )}
+
+      {video && isOver && (
+        <a className="radio-link" href={publication.source} target="_blank" rel="noreferrer">Lire la transcription complète</a>
+      )}
+
+      {publication && (
+        <p className="radio-credit">
+          De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={publication.source} target="_blank" rel="noreferrer">{publication.author}</a>, licence {publication.license}.
+        </p>
       )}
     </article>
   )

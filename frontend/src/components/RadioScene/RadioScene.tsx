@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import type { SceneProps } from '../../exercises/ExerciseGame'
-import { parseTurn } from '../../exercises/transcript'
-import { useSpeech } from '../../hooks/useSpeech'
+import { getQuestions } from '../../exercises/listening'
+import { useRecording } from '../../hooks/useRecording'
 import { useSound } from '../../sound/SoundContext'
 import DeskLayout from '../DeskLayout/DeskLayout'
 import RadioShow from '../RadioShow/RadioShow'
@@ -11,8 +11,9 @@ const REELS = 6
 
 /** Le studio : la bande tourne pendant l'écoute, et chaque réponse range une bobine. */
 function RadioScene({ exercises, document }: SceneProps) {
-  const turns = document?.paragraphs.map(parseTurn) ?? []
-  const { canSpeak, isPlaying, play, stop } = useSpeech(turns)
+  const player = useRecording(document?.publication?.file)
+  // YouTube ne nous dit pas quand la vidéo tourne : on se tait dès qu'elle est à l'écran.
+  const isPlaying = player.isPlaying || Boolean(document?.publication?.video)
   const { setQuiet } = useSound()
 
   // On coupe la musique pendant l'émission, et on la rend en partant.
@@ -44,16 +45,7 @@ function RadioScene({ exercises, document }: SceneProps) {
 
   return (
     <DeskLayout wall={studio} hint="Commence, et je lance la première bande.">
-      {document && (
-        <RadioShow
-          document={document}
-          canSpeak={canSpeak}
-          isPlaying={isPlaying}
-          isOver={answered === exercises.length}
-          onPlay={play}
-          onStop={stop}
-        />
-      )}
+      {document && <RadioShow document={document} player={player} questions={getQuestions(exercises, document)} isOver={answered === exercises.length} />}
     </DeskLayout>
   )
 }

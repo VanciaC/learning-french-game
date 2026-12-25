@@ -1,0 +1,4 @@
+.main-button.claim-button {
+  justify-self: start;
+  background: var(--teal);
+}

@@ -9,9 +9,11 @@ export const RADIO: ExerciseGame = {
   story:
     '{name} ! L’orage a renversé mes archives, et plus une bobine n’a son étiquette ! Je ne peux pas repasser une émission sans savoir ce qu’on y dit. Prête-moi ton oreille : écoute, réponds, et je range. Ici, les gens parlent comme dans la vie, avec leurs raccourcis et leurs expressions.',
   rules: [
-    'Écoute l’émission avant de lire les questions. Tu peux la relancer, ou la passer plus lentement.',
-    'Six questions, comme à l’épreuve orale du DALF : le sujet, l’opinion, un détail, le ton, une expression, et ce qu’on comprend entre les mots.',
-    'Le texte s’affiche à la fin, pour relire ce que tu as entendu. Si tu ne peux pas écouter, un bouton le montre tout de suite.',
+    'Tout se passe comme pour les documents courts du DALF C1 : tu lis les questions, tu écoutes une seule fois, puis tu finis de répondre. Les extraits durent entre 1 minute 30 et 3 minutes, et tu as 1 minute 30 avant, 2 minutes 30 après.',
+    'Six questions par extrait. Certaines portent sur un détail, d’autres te demandent de déduire : rien n’est dit mot pour mot, mais la preuve est toujours dans ce que tu entends. Quand tu rédiges ta réponse, on te montre les idées attendues, et tu peux compter juste une idée que tu as dite avec d’autres mots.',
+    'Prends un papier et un crayon pour noter les idées pendant l’écoute. Le chrono ne t’empêche jamais de répondre, il te donne le rythme.',
+    'Le bouton du volume reste à portée de main pendant toute l’écoute.',
+    'Ce sont de vraies voix, avec leurs hésitations, que le texte de l’émission gomme parfois. Trop difficile aujourd’hui ? Tu peux quitter le chrono, ralentir, revenir en arrière ou lire le texte.',
     'Une bonne réponse range une bobine. Une erreur emmêle la bande, et tu lis pourquoi.',
   ],
   night: {

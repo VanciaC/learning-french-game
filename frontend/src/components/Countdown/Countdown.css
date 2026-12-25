@@ -1,0 +1,19 @@
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 3px solid var(--ink);
+  background: var(--gold);
+}
+
+.countdown strong {
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.countdown-over {
+  background: var(--paper-edge);
+}

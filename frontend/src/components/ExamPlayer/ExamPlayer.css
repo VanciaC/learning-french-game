@@ -1,0 +1,52 @@
+.exam-player {
+  display: grid;
+  /* Sans ce zéro, le curseur du volume élargit la colonne et le texte déborde sur téléphone. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.exam-player p,
+.exam-player h4 {
+  margin: 0;
+}
+
+.exam-player h4 {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--teal-dark);
+}
+
+.exam-player-now {
+  color: var(--brick);
+  font-size: 26px;
+}
+
+.exam-player progress {
+  box-sizing: border-box;
+  width: 100%;
+  height: 20px;
+  border: 3px solid var(--ink);
+  appearance: none;
+  background: var(--paper);
+}
+
+.exam-player progress::-webkit-progress-bar {
+  background: var(--paper);
+}
+
+.exam-player progress::-webkit-progress-value {
+  background: var(--teal);
+}
+
+.exam-player progress::-moz-progress-bar {
+  background: var(--teal);
+}
+
+.exam-questions {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 21px;
+  line-height: 1.3;
+}

@@ -1,0 +1,106 @@
+.lesson-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque leçon est un livre couché, avec son dos à gauche. */
+.lesson-book {
+  display: grid;
+  width: 100%;
+  padding: 6px 14px 9px 30px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(90deg, var(--book) 0 18px, var(--ink) 18px 21px, var(--cream) 21px);
+  box-shadow: inset 0 -4px 0 var(--paper-edge);
+  font-size: 25px;
+  text-align: left;
+}
+
+.lesson-list li { --book: var(--teal); }
+.lesson-list li:nth-child(3n + 2) { --book: var(--brick); }
+.lesson-list li:nth-child(3n) { --book: var(--gold); }
+
+.lesson-book:hover,
+.lesson-book[aria-pressed='true'] {
+  filter: brightness(1.06);
+  transform: translateX(6px);
+}
+
+.lesson-book small {
+  color: var(--teal-dark);
+  font-size: 19px;
+}
+
+.lesson-link {
+  justify-self: start;
+  color: var(--teal-dark);
+  font-size: 21px;
+  text-underline-offset: 3px;
+}
+
+.lesson-sheet {
+  scroll-margin-top: 14cqw;
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 3px var(--paper-edge);
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.lesson-sheet h3 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.lesson-sheet h4 {
+  margin: 6px 0 4px;
+  color: var(--brick);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.lesson-sheet ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: square;
+}
+
+.lesson-skill {
+  color: var(--teal-dark);
+}
+
+.lesson-trap {
+  padding: 10px 14px 12px;
+  border: 3px solid #c4641f;
+  background: #fbdcb4;
+  color: #6b2f0c;
+}
+
+.lesson-trap strong {
+  display: block;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.lesson-sources {
+  font-size: 20px;
+}
+
+.lesson-sources a {
+  color: var(--teal-dark);
+  text-underline-offset: 3px;
+}
+
+.lesson-practice {
+  text-align: center;
+  text-decoration: none;
+}

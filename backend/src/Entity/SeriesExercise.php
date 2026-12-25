@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Exception\ExerciseAlreadyAnsweredException;
+use App\Exception\NothingToClaimException;
 use App\Exception\UnknownChoiceException;
 use App\Repository\SeriesExerciseRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -11,12 +12,15 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\UniqueConstraint(name: 'UNIQ_SERIES_EXERCISE', fields: ['series', 'exercise'])]
 class SeriesExercise
 {
+    /** Deux ou trois phrases, comme à l'examen. */
+    public const int MAX_LENGTH = 500;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100, nullable: true)]
+    #[ORM\Column(length: self::MAX_LENGTH, nullable: true)]
     private ?string $answer = null;
 
     #[ORM\Column(nullable: true)]
@@ -42,12 +46,22 @@ class SeriesExercise
             throw new ExerciseAlreadyAnsweredException();
         }
 
-        if (!in_array($answer, $this->exercise->getChoices(), true)) {
+        if (!$this->exercise->isAcceptable($answer)) {
             throw new UnknownChoiceException();
         }
 
         $this->answer = $answer;
-        $this->correct = $answer === $this->exercise->getAnswer();
+        $this->correct = $this->exercise->isSolvedBy($answer);
+    }
+
+    /** « J'avais écrit cette idée, avec d'autres mots » : la joueuse se corrige elle-même, grille en main. */
+    public function claim(): void
+    {
+        if (null === $this->exercise->getRubric() || false !== $this->correct) {
+            throw new NothingToClaimException();
+        }
+
+        $this->correct = true;
     }
 
     public function isAnswered(): bool

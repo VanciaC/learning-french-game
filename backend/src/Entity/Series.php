@@ -64,6 +64,12 @@ class Series
         $this->coinsEarned = $coinsEarned;
     }
 
+    /** Une réponse réclamée après la fin complète la paie, sans changer la date. */
+    public function raise(int $coins): void
+    {
+        $this->coinsEarned += $coins;
+    }
+
     public function isFinished(): bool
     {
         return null !== $this->finishedAt;

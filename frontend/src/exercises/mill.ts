@@ -7,10 +7,12 @@ export const MILL: ExerciseGame = {
   title: 'Moulin à idées',
   host: { name: 'Firmin', job: 'meunier', portrait: firmin },
   story:
-    'Bien le bonjour, {name} ! Le vent est tombé depuis trois jours, et on m’apporte des idées brutes, pleines de cailloux. Une idée, c’est comme le grain : tant qu’elle n’est pas moulue, on ne peut rien en faire. Trouve le mot précis, chasse les faux arguments, et mes ailes repartiront. Avec de bonnes idées, je fais du bon pain !',
+    'Bien le bonjour, {name} ! On m’apporte des idées brutes, pleines de cailloux, et on voudrait en faire un essai. Une idée, c’est comme le grain : tant qu’elle n’est pas moulue, on ne peut rien en faire. Aide-moi à bâtir ces essais, étape par étape, et mes ailes repartiront. Avec de bonnes idées, je fais du bon pain !',
   rules: [
-    'Tout ce qu’il faut pour l’essai du DALF : le verbe juste, le nom qui reprend une idée, les formules, le ton soigné, le rôle de chaque phrase et les raisonnements qui ne tiennent pas.',
-    'Parfois tu complètes une phrase, parfois tu réponds à une question sur un petit extrait.',
+    'Ici, tu apprends à construire l’essai du DALF. Un sujet, six étapes : la question, le plan, un argument, son exemple, la concession et la conclusion.',
+    'Les quatre premières étapes se choisissent. Les deux dernières, tu les écris toi-même, en une ou deux phrases, et une grille te dit ce qu’il y manque.',
+    'À côté du moulin, ta feuille se remplit : à la fin, tu as le squelette d’un essai entier. À l’examen, il faudra en écrire au moins 250 mots.',
+    'Parfois, je te donne plutôt de petits raisonnements à trier : à toi de voir à quoi sert une phrase, ou pourquoi un argument ne tient pas.',
     'Une bonne réponse fait tourner les ailes et remplit un sac de farine. Une erreur arrête le moulin, le sac se perce, et tu lis pourquoi.',
   ],
   night: {

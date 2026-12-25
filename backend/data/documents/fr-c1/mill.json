@@ -1,0 +1,162 @@
+[
+    {
+        "code": "subject-01",
+        "title": "Faut-il généraliser la semaine de quatre jours ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Des entreprises et des administrations essaient de travailler quatre jours au lieu de cinq, parfois sans réduire le nombre d’heures."
+        ]
+    },
+    {
+        "code": "subject-02",
+        "title": "Le tri des déchets suffit-il à protéger la planète ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "On trie de mieux en mieux, mais on jette toujours beaucoup, y compris de la nourriture encore bonne."
+        ]
+    },
+    {
+        "code": "subject-03",
+        "title": "Faut-il interdire l’intelligence artificielle dans les devoirs ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Des élèves font rédiger leurs devoirs par une machine. Les enseignants hésitent entre l’interdiction et un usage encadré."
+        ]
+    },
+    {
+        "code": "subject-04",
+        "title": "La mode à bas prix est-elle vraiment bon marché ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Un tee-shirt peut coûter quelques euros. Sa fabrication demande pourtant beaucoup d’eau et de travail."
+        ]
+    },
+    {
+        "code": "subject-05",
+        "title": "Faut-il limiter le nombre de touristes ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Des villes et des sites naturels instaurent des quotas ou des entrées payantes pour se protéger de la foule."
+        ]
+    },
+    {
+        "code": "subject-06",
+        "title": "Peut-on encore croire ce que l’on voit sur Internet ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Les fausses informations circulent vite, et les images peuvent désormais être fabriquées en quelques secondes."
+        ]
+    },
+    {
+        "code": "subject-07",
+        "title": "Faut-il obliger les jeunes médecins à s’installer à la campagne ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Dans certains territoires, il faut attendre des mois pour un rendez-vous. Les cabinets fermés ne trouvent pas de repreneur."
+        ]
+    },
+    {
+        "code": "subject-08",
+        "title": "Les réseaux sociaux nous rapprochent-ils ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "On n’a jamais eu autant de contacts, et pourtant beaucoup de personnes se sentent seules."
+        ]
+    },
+    {
+        "code": "subject-09",
+        "title": "Faut-il interdire les écrans aux enfants ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Les spécialistes donnent des repères selon l’âge. Les parents, eux, peinent souvent à les appliquer, et à les suivre eux-mêmes."
+        ]
+    },
+    {
+        "code": "subject-10",
+        "title": "Faut-il rendre la lecture obligatoire pour la faire aimer ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "L’école impose des livres. Beaucoup d’adolescents lisent peu dès qu’on ne le leur demande plus."
+        ]
+    },
+    {
+        "code": "subject-11",
+        "title": "Faut-il lutter contre les mots anglais ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "La loi protège l’emploi du français. Au bureau et dans la publicité, l’anglais est pourtant partout."
+        ]
+    },
+    {
+        "code": "subject-12",
+        "title": "L’école donne-t-elle les mêmes chances à tous ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "À notes comparables, les vœux d’orientation varient selon le milieu des familles."
+        ]
+    },
+    {
+        "code": "subject-13",
+        "title": "Comment donner envie aux jeunes de devenir agriculteurs ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Une grande partie des agriculteurs approche de la retraite, et les fermes ont du mal à trouver un repreneur."
+        ]
+    },
+    {
+        "code": "subject-14",
+        "title": "Peut-on vivre avec les animaux sauvages ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Le retour du loup réjouit les défenseurs de la nature et inquiète les éleveurs, dont les troupeaux sont attaqués."
+        ]
+    },
+    {
+        "code": "subject-15",
+        "title": "Le bénévolat doit-il être récompensé ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Des associations manquent de bras. Certains proposent d’offrir des avantages à ceux qui donnent leur temps."
+        ]
+    },
+    {
+        "code": "subject-16",
+        "title": "Réparer plutôt qu’acheter : une solution d’avenir ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Des ateliers de réparation ouvrent partout, mais beaucoup d’appareils restent difficiles à ouvrir et à réparer."
+        ]
+    },
+    {
+        "code": "subject-17",
+        "title": "Les musées doivent-ils être gratuits ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Certains musées sont gratuits pour les jeunes ou un dimanche par mois. Le public, lui, change assez peu."
+        ]
+    },
+    {
+        "code": "subject-18",
+        "title": "L’eau doit-elle coûter plus cher à ceux qui en consomment trop ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Les sécheresses se répètent. Des communes envisagent un prix qui augmente avec la quantité utilisée."
+        ]
+    },
+    {
+        "code": "subject-19",
+        "title": "Faut-il supprimer la publicité dans les rues ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Les panneaux rapportent de l’argent aux villes. Des habitants demandent pourtant des rues sans affiches."
+        ]
+    },
+    {
+        "code": "subject-20",
+        "title": "Le sport à l’école sert-il à former des champions ?",
+        "genre": "Sujet d’essai",
+        "paragraphs": [
+            "Les jeunes bougent moins qu’avant. On débat du nombre d’heures de sport, mais aussi de la façon de l’enseigner."
+        ]
+    }
+]
