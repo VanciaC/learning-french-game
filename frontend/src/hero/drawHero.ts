@@ -16,7 +16,9 @@ function getPalette({ hairColor, skin, outfit, scarf }: Look): Record<string, st
   const wool = findOption(SCARVES, scarf ?? 'mustard')
 
   return {
-    o: '#3a2a2e', w: '#fffaf0', e: '#6b4634', m: '#a2452f', p: '#7a4a35', l: '#cfe6ea',
+    o: '#3a2a2e', w: '#fffaf0', e: '#6b4634', m: '#a2452f', p: '#7a4a35',
+    // Un verre laisse voir la peau : sur un si petit visage, une monture pleine cacherait tout.
+    l: 'rgb(255 255 255 / 50%)',
     h: hair.base, H: hair.light, j: hair.dark,
     s: face.base, S: face.dark, b: face.blush,
     c: cloth.base, C: cloth.dark,
