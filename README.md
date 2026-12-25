@@ -143,6 +143,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Trois séries payées par jour et par lieu, puis le lieu ferme : on peut encore s'entraîner de nuit, sans sous
 - [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
 - [x] Sons : un air par lieu, des bruitages, et des réglages pour les baisser ou les couper
+- [x] Des instruments et un accompagnement propres à chaque lieu
 - [x] Tissage en rythme : chaque geste joue une note de la mélodie
 - [x] Petites animations dans les décors
 - [ ] Correction des textes écrits par IA

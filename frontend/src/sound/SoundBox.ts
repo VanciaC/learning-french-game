@@ -1,4 +1,5 @@
 import { EFFECTS, type EffectId } from './effects'
+import { INSTRUMENTS, type Instrument, type InstrumentId } from './instruments'
 import { getFrequency } from './notes'
 import { writeScore, type Note, type Score } from './score'
 import { TUNES, type TuneId } from './tunes'
@@ -18,7 +19,10 @@ const HEAD_START = 0.1
 const LOOKAHEAD = 0.4
 const TICK_MS = 120
 const FADE = 0.4
-const ATTACK = 0.015
+/** Tous les instruments ensemble ne doivent pas dépasser 1, même au volume maximum : au-delà, ça grésille. */
+const MUSIC_LEVEL = 0.8
+/** La durée du bruit enregistré d'avance, en secondes. */
+const NOISE_DURATION = 1
 
 /**
  * La boîte à musique du jeu. Elle cache toute l'API Web Audio : le reste du code demande seulement
@@ -33,10 +37,13 @@ export class SoundBox {
   private tuneId: TuneId | null = null
   private timer: ReturnType<typeof setInterval> | undefined
   private bus: GainNode | null = null
+  private readonly noise = this.recordNoise()
+  /** Le timbre de chaque instrument, préparé une seule fois. */
+  private readonly timbres = new Map<InstrumentId, PeriodicWave>()
 
   constructor() {
     // Un filtre adoucit les aigus, comme une petite enceinte de console.
-    const filter = new BiquadFilterNode(this.context, { type: 'lowpass', frequency: 2400 })
+    const filter = new BiquadFilterNode(this.context, { type: 'lowpass', frequency: 5000 })
     this.music.connect(filter).connect(this.context.destination)
     this.effects.connect(this.context.destination)
   }
@@ -146,23 +153,73 @@ export class SoundBox {
 
   private applyVolumes(): void {
     const now = this.context.currentTime
-    this.music.gain.setTargetAtTime(this.isQuiet ? 0 : this.volumes.music, now, 0.05)
+    this.music.gain.setTargetAtTime(this.isQuiet ? 0 : this.volumes.music * MUSIC_LEVEL, now, 0.05)
     this.effects.gain.setTargetAtTime(this.volumes.effects, now, 0.05)
   }
 
-  /** Une note monte vite, puis s'éteint doucement, comme une boîte à musique. */
-  private playNote({ pitch, duration, volume, wave }: Note, at: number, output: AudioNode): void {
-    const oscillator = new OscillatorNode(this.context, { type: wave, frequency: getFrequency(pitch) })
+  /** Une note naît, tient ou s'éteint, puis disparaît : l'instrument dit à quelle vitesse. */
+  private playNote({ pitch, duration, volume, instrument: id }: Note, at: number, output: AudioNode): void {
+    const instrument: Instrument = INSTRUMENTS[id]
     const envelope = new GainNode(this.context, { gain: 0 })
+    envelope.connect(output)
+    const peak = volume * instrument.gain
+
+    if (instrument.kind === 'noise') {
+      const end = at + instrument.release
+      envelope.gain.setValueAtTime(peak, at)
+      envelope.gain.exponentialRampToValueAtTime(peak * 0.01, end)
+      this.hit(instrument, envelope, at, end)
+      return
+    }
+
+    const { attack, sustain, release, detune } = instrument
+    const top = at + Math.min(attack, duration / 2)
     const end = at + duration
-
     envelope.gain.setValueAtTime(0, at)
-    envelope.gain.linearRampToValueAtTime(volume, at + ATTACK)
-    envelope.gain.exponentialRampToValueAtTime(volume * 0.3, end)
-    envelope.gain.linearRampToValueAtTime(0, end + 0.08)
+    envelope.gain.linearRampToValueAtTime(peak, top)
+    envelope.gain.exponentialRampToValueAtTime(peak * sustain, end)
+    envelope.gain.linearRampToValueAtTime(0, end + release)
 
-    oscillator.connect(envelope).connect(output)
-    oscillator.start(at)
-    oscillator.stop(end + 0.1)
+    const voices = detune ? [-detune, detune] : [0]
+    voices.forEach((cents) => {
+      const oscillator = new OscillatorNode(this.context, {
+        periodicWave: this.getTimbre(id, instrument.harmonics),
+        frequency: getFrequency(pitch),
+        detune: cents,
+      })
+      oscillator.connect(envelope)
+      oscillator.start(at)
+      oscillator.stop(end + release)
+    })
+  }
+
+  private hit({ frequency, focus }: { frequency: number; focus: number }, output: AudioNode, at: number, end: number): void {
+    const source = new AudioBufferSourceNode(this.context, { buffer: this.noise })
+    const filter = new BiquadFilterNode(this.context, { type: 'bandpass', frequency, Q: focus })
+    source.connect(filter).connect(output)
+    source.start(at)
+    source.stop(end)
+  }
+
+  private getTimbre(id: InstrumentId, harmonics: number[]): PeriodicWave {
+    const known = this.timbres.get(id)
+    if (known) return known
+
+    // La première case est un décalage constant, qu'on n'entend pas : le navigateur l'attend quand même.
+    const timbre = new PeriodicWave(this.context, { imag: [0, ...harmonics], real: [0, ...harmonics.map(() => 0)] })
+    this.timbres.set(id, timbre)
+
+    return timbre
+  }
+
+  private recordNoise(): AudioBuffer {
+    const { sampleRate } = this.context
+    const buffer = new AudioBuffer({ length: NOISE_DURATION * sampleRate, sampleRate })
+    const samples = buffer.getChannelData(0)
+    samples.forEach((_, index) => {
+      samples[index] = Math.random() * 2 - 1
+    })
+
+    return buffer
   }
 }

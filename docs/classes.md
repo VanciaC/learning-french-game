@@ -332,8 +332,9 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `SoundBox.ts` | La boîte à musique : joue un air en boucle, un bruitage, quelques notes, ou l'accompagnement d'un jeu. Seul fichier qui parle à la Web Audio API | `SoundProvider` |
 | `SoundProvider.tsx` | Crée la boîte au premier geste, garde les volumes, et met le son en pause quand l'onglet est caché | `main.tsx` |
 | `SoundContext.ts` | `useSound()` donne accès au son, `useMusic()` choisit l'air de la page. Sans `SoundProvider`, tout est muet | `Topbar`, `SettingsBubble`, `Speech`, `StepGame`, `MiniGameCanvas`, `RadioScene`, `useSeries`, `Entrance`, les pages |
-| `tunes.ts` | `TUNES` : les quatorze airs, écrits avec des noms de notes et d'accords | `SoundBox` |
-| `score.ts` | `writeScore()` : transforme un air écrit en notes à jouer, avec la basse et les accords. Et le type `Note` | `SoundBox`, `effects.ts`, `weaving/song.ts`, `MiniGame.ts` |
+| `tunes.ts` | `TUNES` : les quatorze airs, avec leur mélodie, leurs accords, leurs instruments et leur accompagnement | `SoundBox` |
+| `instruments.ts` | `INSTRUMENTS` : les vingt-trois instruments, décrits par leurs harmoniques et leur façon d’arriver et de s’éteindre | `SoundBox`, `tunes.ts`, `score.ts` |
+| `score.ts` | `writeScore()` : transforme un air écrit en notes à jouer, avec son accompagnement. Et le type `Note` | `SoundBox`, `effects.ts`, `weaving/song.ts`, `MiniGame.ts` |
 | `notes.ts` | Le nom d'une note ou d'un accord donne sa hauteur, puis sa fréquence | `score.ts`, `SoundBox`, `weaving/song.ts` |
 | `effects.ts` | `EFFECTS` : les six bruitages, de tout petits airs | `SoundBox` |
 | `volumes.ts` | Lit et enregistre les volumes dans le navigateur | `SoundProvider` |

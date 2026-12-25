@@ -57,14 +57,14 @@ export function writeSong(draft: Pedal[], { beats, swing }: Feel, tempo: number)
       time: getStart(row) + place(eighth),
       gesture,
       row,
-      note: { pitch: getCuePitch(gesture, chord, position), start: 0, duration: beat * 0.7, volume: 0.6, wave: 'triangle' },
+      note: { pitch: getCuePitch(gesture, chord, position), start: 0, duration: beat * 0.7, volume: 0.6, instrument: 'musicBox' },
     })
 
     return [create(pedal, 0), ...beats[pedal].map((eighth, position) => create('comb', eighth, position))]
   })
 
   const count = Array.from({ length: COUNT_IN }, (_, index): Note => (
-    { pitch: index === 0 ? 84 : 79, start: index * beat, duration: 0.08, volume: 0.5, wave: 'triangle' }
+    { pitch: index === 0 ? 84 : 79, start: index * beat, duration: 0.08, volume: 0.5, instrument: 'musicBox' }
   ))
 
   const backing = draft.flatMap((_, row): Note[] => {
@@ -73,14 +73,14 @@ export function writeSong(draft: Pedal[], { beats, swing }: Feel, tempo: number)
     const [root] = getChord(chord, 2)
 
     return [
-      { pitch: root, start, duration: beat * 1.8, volume: 0.4, wave: 'triangle' },
-      { pitch: root + 12, start: start + 2 * beat, duration: beat * 1.8, volume: 0.3, wave: 'triangle' },
+      { pitch: root, start, duration: beat * 1.8, volume: 0.4, instrument: 'musicBox' },
+      { pitch: root + 12, start: start + 2 * beat, duration: beat * 1.8, volume: 0.3, instrument: 'musicBox' },
       ...[1, 3].flatMap((time) => getChord(chord, 4).map((pitch): Note => (
-        { pitch, start: start + time * beat, duration: beat * 0.4, volume: 0.12, wave: 'sine' }
+        { pitch, start: start + time * beat, duration: beat * 0.4, volume: 0.12, instrument: 'soft' }
       ))),
       // Un petit tic à chaque croche : on entend où tombent les gestes.
       ...Array.from({ length: EIGHTHS_PER_BAR }, (_, eighth): Note => (
-        { pitch: 96, start: start + place(eighth), duration: 0.03, volume: eighth % 2 ? 0.05 : 0.1, wave: 'square' }
+        { pitch: 96, start: start + place(eighth), duration: 0.03, volume: eighth % 2 ? 0.15 : 0.3, instrument: 'tick' }
       )),
     ]
   })
