@@ -297,9 +297,9 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `Topbar`, `LoginPage`, `RequireAuth`, `ExercisePage`, `ShopPage`, `WorkshopPage` |
+| `AuthContext.ts` | Décrit ce qui est partagé, et donne `useAuth()` pour y accéder | `Topbar`, `LoginPage`, `RegisterPage`, `RequireAuth`, `ExercisePage`, `ShopPage`, `WorkshopPage` |
 | `AuthProvider.tsx` | Garde la joueuse connectée, et fournit `signIn`, `signOut`, `updateCoins` et `updateHero` | `main.tsx` |
-| `RequireAuth.tsx` | Renvoie vers `/login` si personne n’est connecté, et vers Lucette si le compte n’a pas encore de personnage | `App` |
+| `RequireAuth.tsx` | Montre l’accueil si personne n’est connecté, et Lucette si le compte n’a pas encore de personnage | `App` |
 
 ### hooks
 
@@ -314,6 +314,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useRecording.ts` | Lit un enregistrement : lecture, pause, vitesse, position, volume, et combien de fois il est allé au bout | `RadioScene`, `ExerciseDocument` |
 | `useMicrophone.ts` | Enregistre la voix dans le navigateur, sans rien envoyer | `SpeakAloud` |
 | `useShop.ts` | Charge les outils, en achète un et garde le message d'erreur | `ShopPage` |
+| `useLandscape.ts` | Sur téléphone, le choix de jouer couché ou debout, retenu d'une partie à l'autre | `StepGame` |
 | `useMaterials.ts` | Charge les matières et la place ; en achète, en vend ou en jette ; met le stock à jour. `reload()` le relit | `MaterialAisle`, `WorkshopPage` |
 | `useWorkshop.ts` | Charge l'atelier ; achète, pose ou range un objet ; change le papier peint. Donne les papiers peints à part des meubles | `WorkshopPage`, `DecorAisle` |
 | `useSewing.ts` | Charge les modèles et les matières ; commence un vêtement, ou achète ce qui manque, puis recharge le stock | `SewingPanel` |
@@ -350,7 +351,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses. `SLEEPY_GUIDE` : la même, en robe de chambre | `Entrance`, `VillagePage`, `hosts.ts` |
+| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses. `SLEEPY_GUIDE` : la même, en robe de chambre | `EntranceForm`, `VillagePage`, `hosts.ts` |
 | `steps.ts` | `TUTORIAL_STEPS` : le texte et le lieu des quatre étapes ; `getNextStep()` : la première qui manque | `VillagePage`, `TutorialNotice` |
 | `welcome.ts` | Ce que dit Lucette à l’arrivée, et ce qu’on lui répond | `WelcomePage` |
 
@@ -479,18 +480,21 @@ Chaque composant a son dossier, avec son CSS.
 | `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse, ou suit la variable `--night-light` du décor | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
 | `Ambience/Ambience.tsx` | Dessine les petites choses qui bougent par-dessus un décor, douze fois par seconde | `RoomLayout`, `VillageMap` |
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
-| `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages, ou la connexion. Un bruit de pièces quand le solde change | `App` |
+| `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages. Rien tant qu'on n'est pas connectée. Un bruit de pièces quand le solde change | `App` |
 | `SettingsBubble/SettingsBubble.tsx` | Les réglages : volume de la musique et des bruitages, tout couper, et la déconnexion | `Topbar` |
 | `HeroEditor/HeroEditor.tsx` | Le miroir : le personnage en grand et en petit, et toutes ses options | `WelcomePage`, `HeroDialog` |
 | `HeroDialog/HeroDialog.tsx` | La fenêtre « Mon personnage », ouverte depuis les réglages | `Topbar` |
 | `HeroPortrait/HeroPortrait.tsx` | Le visage du personnage, dessiné d’après son apparence | `HeroEditor` |
 | `OptionPicker/OptionPicker.tsx` | Une rangée de choix, avec une couleur ou un nom | `HeroEditor` |
-| `Entrance/Entrance.tsx` | L'entrée du village : la carte en fond, et Lucette qui présente le jeu à côté du formulaire | `LoginPage`, `RegisterPage` |
+| `Entrance/Entrance.tsx` | L'entrée du village : le décor de jour ou de nuit, et le logo | `HomePage`, `EntranceForm` |
+| `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage` |
+| `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
+| `NewPassword/NewPassword.tsx` | Un mot de passe à choisir et sa confirmation, comparés à chaque lettre | `RegisterPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
 | `PixelClock/PixelClock.tsx` | Les aiguilles d'une horloge, à l'heure de l'ordinateur | `VillageMap`, `AcademyScene` |
 | `DailyTickets/DailyTickets.tsx` | Un ticket par série payée du jour, gris s'il est utilisé | `DialogBox`, `ExercisePage`, `SeriesResult` |
 | `RuleList/RuleList.tsx` | Les règles d'un jeu, présentées comme une liste d'étapes | `ExercisePage`, `StepGame` |
-| `Speech/Speech.tsx` | Un personnage qui parle : son portrait, son nom, son métier, et le texte qui s'écrit dans une bulle. Un clic affiche tout | `ExercisePage`, `SeriesResult`, `DialogBox`, `Entrance` |
+| `Speech/Speech.tsx` | Un personnage qui parle : son portrait, son nom, son métier, et le texte qui s'écrit dans une bulle. Un clic affiche tout | `ExercisePage`, `SeriesResult`, `DialogBox` |
 | `CorrectionCard/CorrectionCard.tsx` | Une question corrigée, dans son cadre : ta réponse, la bonne si besoin, et l'explication | `SeriesResult` |
 | `BridgeScene/BridgeScene.tsx` | Le pont vu de côté : une planche solide par bonne réponse, une rafistolée par erreur, et l'héroïne qui avance | `bridge.ts` |
 | `MarketScene/MarketScene.tsx` | Le marché : un client par phrase, à l'étal bleu (DALF) ou orange (entre amis). Il repart avec un panier plein, ou laisse une tomate écrasée en cas d'erreur | `market.ts` |
@@ -571,8 +575,9 @@ Chaque composant a son dossier, avec son CSS.
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat. La nuit, seulement les fils et les tissus | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
 | `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
+| `HomePage/HomePage.tsx` | L'accueil : le logo, se connecter, s'inscrire, et le jeu en trois mots | `/` sans compte |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
-| `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
+| `RegisterPage.tsx` | Formulaire d'inscription, puis entrée directe au village | `/register` |
 
 Les pages `/`, `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
 
@@ -614,7 +619,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `CreationTest` | Sans base de données : ordre des étapes, qualité et ses plafonds, étape refusée deux fois |
 | `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
 | `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
-| `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement, arrivée au village et création du personnage |
+| `App.test.tsx` | Accueil d'une visiteuse, inscription qui entre au village, mots de passe différents refusés, connexion, déconnexion, rechargement, arrivée au village et création du personnage |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont, accueil d'une nouvelle joueuse, étape suivante du tutoriel, lieu fermé et porte de nuit, village qui marche sans le tutoriel |
 | `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le texte de la bibliothèque visible pendant les questions, les articles de la gazette et sa une, les ailes du moulin qui tournent ou s'arrêtent, le public de l'estrade qui applaudit ou s'endort, l'émission écoutée sans voir le texte, puis lue à la fin ou si le son ne se lance pas, la vidéo, le retour de cinq secondes, la réponse rédigée et l'idée réclamée, les récoltes du champ, le lieu d'où vient une erreur et le message quand il n'y en a plus, l'examen sans correction puis ses notes, les vitraux colorés à la fin, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, lieu fermé et travail de nuit, accueil à chaque retour, API en panne |
 | `sentence.test.ts` | Une phrase à trou, une expression entre étoiles, une question simple, et leur correction |
@@ -657,6 +662,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `flaws.test.ts` | Rien si c'est propre, défaut plus gros si la note est très basse, étapes pas encore faites ignorées |
 | `GarmentIcon.test.tsx` | Une trace par étape ratée, aucune sans défaut |
 | `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise, et un jeu de rythme suit l'horloge de la musique |
+| `NewPassword.test.tsx` | Mots de passe différents puis identiques, mot de passe montré puis caché |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
 | `SewingGamePage.test.tsx` | Vêtement fini et son prix, mini-jeu de l'étape en cours, vêtement inconnu |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |

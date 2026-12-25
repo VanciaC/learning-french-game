@@ -4,13 +4,11 @@
   overflow: hidden;
   box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  align-content: center;
-  justify-content: center;
-  gap: 24px;
+  gap: 16px;
   min-height: 100svh;
-  padding: 110px 12px 24px;
+  padding: 16px 12px 24px;
 }
 
 .entrance-map {
@@ -20,45 +18,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 30%;
   image-rendering: pixelated;
 }
 
-.entrance-pitch,
-.entrance form {
-  box-sizing: border-box;
-  width: min(440px, 100%);
-  margin: 0;
+.entrance h1 {
+  line-height: 0;
 }
 
-.entrance-pitch {
-  display: grid;
-  gap: 12px;
-  padding: 20px;
-  border: 6px solid var(--wood);
-  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
-  background: var(--paper);
-}
-
-.entrance-pitch h2 {
-  font-size: 34px;
-  line-height: 1;
+.entrance h1 img {
+  width: min(318px, 60vw, 30svh);
+  height: auto;
+  image-rendering: pixelated;
 }
 
 @media (max-width: 640px) {
-  .entrance {
-    gap: 16px;
-    padding-top: 84px;
-  }
-
-  .entrance-pitch {
-    padding: 12px 14px;
-  }
-
-  .entrance-pitch h2 {
-    font-size: 28px;
-  }
-
-  .entrance-pitch .host-speech {
-    font-size: 21px;
+  .entrance:not(.entrance-home) {
+    justify-content: space-between;
+    padding: 16px 3px 3px;
   }
 }

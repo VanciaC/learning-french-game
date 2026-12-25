@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
 import { useSound } from '../../sound/SoundContext'
 import { getExits } from '../../village/exits'
@@ -26,12 +26,15 @@ function Topbar() {
     playEffect(coins > before ? 'coins' : 'buy')
   }, [coins, playEffect])
 
-  const exits = user ? getExits(pathname) : []
+  // Avant de se connecter, il n'y a ni sous ni sorties : l'accueil a ses propres boutons.
+  if (!user) return null
+
+  const exits = getExits(pathname)
 
   return (
     <>
       <header className={exits.length > 0 ? 'topbar topbar-inside' : 'topbar'}>
-        <h1>L’atelier DALF</h1>
+        <h1>De fil en mots</h1>
         {exits.length > 0 && (
           <nav className="topbar-exits" aria-label="Sortie">
             {exits.map(({ path, label, from }) => (
@@ -42,22 +45,13 @@ function Topbar() {
           </nav>
         )}
         <nav aria-label="Compte">
-          {user ? (
-            <>
-              <Coins amount={user.coins} />
-              <SettingsBubble onSignOut={signOut} onEditHero={user.hero ? () => setIsEditingHero(true) : undefined} />
-              <button type="button" className="topbar-signout" onClick={signOut}>Déconnexion</button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/login">Connexion</NavLink>
-              <NavLink to="/register">Inscription</NavLink>
-            </>
-          )}
+          <Coins amount={user.coins} />
+          <SettingsBubble onSignOut={signOut} onEditHero={user.hero ? () => setIsEditingHero(true) : undefined} />
+          <button type="button" className="topbar-signout" onClick={signOut}>Déconnexion</button>
         </nav>
       </header>
 
-      {isEditingHero && user?.hero && (
+      {isEditingHero && user.hero && (
         <HeroDialog hero={user.hero} onSave={updateHero} onClose={() => setIsEditingHero(false)} />
       )}
     </>

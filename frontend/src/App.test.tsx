@@ -44,24 +44,40 @@ function renderApp(path: string) {
 
 function submitForm(buttonName: string) {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: USER.email } })
-  fireEvent.change(screen.getByLabelText(/Mot de passe/), { target: { value: 'motdepasse123' } })
+  for (const field of document.querySelectorAll('input[type=password]')) {
+    fireEvent.change(field, { target: { value: 'motdepasse123' } })
+  }
   fireEvent.click(screen.getByRole('button', { name: buttonName }))
 }
 
-it('redirige vers la connexion après l’inscription', async () => {
-  mockApi({ '/api/register': { status: 201, body: {} } })
+it('entre directement au village après l’inscription', async () => {
+  mockApi({
+    '/api/register': { status: 201, body: {} },
+    '/api/login': { status: 200, body: { token: 'faux-token' } },
+    '/api/me': { status: 200, body: { ...USER, hero: null } },
+  })
   renderApp('/register')
 
-  submitForm("S'inscrire")
+  submitForm('Créer mon compte')
 
-  expect(await screen.findByRole('heading', { name: 'Me connecter' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: /Bonjour, Lucette/ })).toBeInTheDocument()
+})
+
+it('n’inscrit personne tant que les deux mots de passe sont différents', () => {
+  mockApi({})
+  renderApp('/register')
+
+  fireEvent.change(screen.getByLabelText(/^Mot de passe/), { target: { value: 'motdepasse123' } })
+  fireEvent.change(screen.getByLabelText('Confirme ton mot de passe'), { target: { value: 'motdepasse12' } })
+
+  expect(screen.getByRole('button', { name: 'Créer mon compte' })).toBeDisabled()
 })
 
 it('affiche une erreur si l’email est déjà utilisé', async () => {
   mockApi({ '/api/register': { status: 409, body: {} } })
   renderApp('/register')
 
-  submitForm("S'inscrire")
+  submitForm('Créer mon compte')
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Cet email est déjà utilisé')
 })
@@ -96,15 +112,16 @@ it('déconnecte la joueuse et supprime le token', async () => {
 
   fireEvent.click((await screen.findAllByRole('button', { name: 'Déconnexion' }))[0])
 
-  expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Se connecter' })).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBeNull()
 })
 
-it('renvoie une visiteuse vers la connexion', async () => {
+it.each(['/', '/atelier'])('montre l’accueil à une visiteuse sur %s', async (path) => {
   mockApi({})
-  renderApp('/')
+  renderApp(path)
 
-  expect(await screen.findByRole('heading', { name: 'Me connecter' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Se connecter' })).toHaveAttribute('href', '/login')
+  expect(screen.getByRole('link', { name: 'S’inscrire' })).toHaveAttribute('href', '/register')
 })
 
 it('garde la joueuse sur ses quêtes après un rechargement', async () => {
