@@ -38,7 +38,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
     <RoomLayout
       title={title}
       placeId={placeId}
-      room={<Scene key={series?.id} exercises={exercises} current={current} />}
+      room={<Scene key={series?.id} exercises={exercises} current={current} document={series?.document ?? null} />}
       help={series && rules && (
         <InfoBubble title="Comment jouer" portrait={host.portrait}>
           <p className="exercise-story">{story}</p>

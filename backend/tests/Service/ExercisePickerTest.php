@@ -2,6 +2,7 @@
 
 namespace App\Tests\Service;
 
+use App\Entity\Document;
 use App\Entity\Exercise;
 use App\Entity\Quest;
 use App\Entity\User;
@@ -56,16 +57,29 @@ class ExercisePickerTest extends TestCase
         }
     }
 
+    public function testASeriesAsksEveryQuestionOfASingleText(): void
+    {
+        // Le premier texte est déjà lu : on attend le second, avec ses questions dans l'ordre.
+        $texts = [new Document('text-1', '', '', []), new Document('text-2', '', '', [])];
+        $quest = $this->createStub(Quest::class);
+        $bank = array_map(fn (int $id) => $this->createExercise($quest, $id, $texts[intdiv($id, 6)]), range(0, 11));
+
+        $picked = $this->pick(array_fill(0, 6, false), $bank);
+
+        self::assertSame(range(6, 11), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
+    }
+
     /**
      * @param array<int, bool> $results numéro de l'exercice => bonne réponse ?
+     * @param Exercise[]|null  $bank
      *
      * @return PickedExercise[]
      */
-    private function pick(array $results): array
+    private function pick(array $results, ?array $bank = null): array
     {
         $quest = $this->createStub(Quest::class);
 
-        $bank = array_map(fn (int $id) => $this->createExercise($quest, $id), range(0, 39));
+        $bank ??= array_map(fn (int $id) => $this->createExercise($quest, $id), range(0, 39));
         $exercises = $this->createStub(ExerciseRepository::class);
         $exercises->method('findBy')->willReturn($bank);
 
@@ -79,11 +93,11 @@ class ExercisePickerTest extends TestCase
         return (new ExercisePicker($exercises, $seriesExercises, new ThemeAnalyzer()))->pick(new User(), $quest);
     }
 
-    private function createExercise(Quest $quest, int $id): Exercise
+    private function createExercise(Quest $quest, int $id, ?Document $document = null): Exercise
     {
         // Deux phrases par connecteur : 0 et 20, 1 et 21…
-        $content = new ExerciseContent(self::THEMES[$id % 5], '___', 'connecteur '.$id % 20, [], '', '');
-        $exercise = new Exercise($quest, 'test-'.$id, $content);
+        $content = new ExerciseContent(self::THEMES[$id % 5], '___', 'connecteur '.$id % 20, [], '', '', $document);
+        $exercise = new Exercise($quest, sprintf('test-%02d', $id), $content);
         (new \ReflectionProperty(Exercise::class, 'id'))->setValue($exercise, $id);
 
         return $exercise;

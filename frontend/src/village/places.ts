@@ -22,7 +22,7 @@ export const PLACES: Place[] = [
   { id: 'workshop', name: 'Mon atelier', text: 'Chez toi : tu poses tes outils et tu décores la pièce.', path: '/atelier', door: { x: 70, y: HIGH_STREET }, area: { x: 24, y: 80, width: 94, height: 73 } },
   { id: 'shop', name: 'La mercerie', text: 'Ici, tu dépenses tes sous pour de vrais outils.', path: '/mercerie', door: { x: 204, y: HIGH_STREET }, area: { x: 136, y: 80, width: 84, height: 73 } },
   { id: 'bridge', name: 'Pont des connecteurs', text: 'Ici, on relie les idées avec le bon connecteur.', path: '/pont', door: { x: 249, y: HIGH_STREET }, area: { x: 223, y: 150, width: 52, height: 40 } },
-  { id: 'library', name: 'La bibliothèque', text: 'Ici, on lit des textes d’idées.', door: { x: 342, y: HIGH_STREET }, area: { x: 300, y: 78, width: 84, height: 75 } },
+  { id: 'library', name: 'La bibliothèque', text: 'Ici, on lit des textes d’idées.', path: '/bibliotheque', door: { x: 342, y: HIGH_STREET }, area: { x: 300, y: 78, width: 84, height: 75 } },
   { id: 'radio', name: 'Radio du village', text: 'Ici, on écoute des émissions et on note l’essentiel.', door: { x: 448, y: HIGH_STREET }, area: { x: 404, y: 86, width: 62, height: 67 } },
   { id: 'academy', name: 'L’académie', text: 'Ici, on passe des examens blancs.', door: { x: 542, y: HIGH_STREET }, area: { x: 492, y: 34, width: 100, height: 119 } },
   { id: 'mill', name: 'Moulin à idées', text: 'Ici, on fait tourner ses arguments pour écrire un essai.', door: { x: 655, y: HIGH_STREET }, area: { x: 625, y: 66, width: 60, height: 87 } },

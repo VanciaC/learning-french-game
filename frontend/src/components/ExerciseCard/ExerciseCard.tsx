@@ -22,23 +22,23 @@ function getChoiceClass(exercise: SeriesExercise, choice: string): string {
 
 function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onNext }: ExerciseCardProps) {
   const isAnswered = exercise.answer !== null
-  const { before, expression, after } = parseSentence(exercise.sentence)
+  const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
 
   return (
     <section className="exercise">
-      <p className="exercise-position">Phrase {position} sur {total}</p>
+      <p className="exercise-position">Question {position} sur {total}</p>
 
       <p className={isSpoken ? 'exercise-sentence exercise-spoken' : 'exercise-sentence'}>
         {before}
         {expression && <strong>{expression}</strong>}
-        {!expression && isAnswered && <strong>{exercise.solution}</strong>}
-        {!expression && !isAnswered && <span className="exercise-gap" role="img" aria-label="mot à trouver" />}
+        {hasGap && isAnswered && <strong>{exercise.solution}</strong>}
+        {hasGap && !isAnswered && <span className="exercise-gap" role="img" aria-label="mot à trouver" />}
         {after}
       </p>
 
       {expression && <p>Que veut dire l’expression soulignée ?</p>}
 
-      <div className="exercise-choices" role="group" aria-label="Réponses">
+      <div className={hasGap ? 'exercise-choices' : 'exercise-choices exercise-choices-long'} role="group" aria-label="Réponses">
         {exercise.choices.map((choice) => (
           <button
             key={choice}
@@ -58,7 +58,7 @@ function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onN
             <h3>{exercise.correct ? 'Bien vu !' : `C’était « ${exercise.solution} »`}</h3>
             <Explanation exercise={exercise} />
             <button type="button" className="main-button" onClick={onNext}>
-              {position === total ? 'Voir le résultat' : 'Phrase suivante'}
+              {position === total ? 'Voir le résultat' : 'Question suivante'}
             </button>
           </div>
         )}

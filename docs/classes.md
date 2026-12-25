@@ -31,7 +31,7 @@
 
 Une quête est renvoyée avec `id`, `title`, `description`, `skill`, `place`, `rewardCoins`, `completed` et `hasExercises`. `place` est le code du lieu, par exemple `gazette`. `hasExercises` est vrai si la quête se termine en jouant une série.
 
-Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie) et `exercises`. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`, l'expression à comprendre est entre étoiles), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation` et `source`. Les cinq derniers valent `null` tant qu'on n'a pas répondu. `paidReviewsLeft` est le nombre de révisions qui rapportent encore des sous aujourd'hui dans ce lieu. Pour répondre, on envoie `exerciseId` et `answer`.
+Une série est renvoyée avec `id`, `finished`, `coinsEarned` (`null` tant qu'elle n'est pas finie), `exercises` et `document`. `document` est le texte à lire, avec `title`, `genre` et `paragraphs`, ou `null` si le lieu n'en a pas. Chaque phrase contient `id`, `sentence` (le trou est écrit `___`, l'expression à comprendre est entre étoiles), `choices`, `isNew`, `answer`, `correct`, `solution`, `explanation` et `source`. Les cinq derniers valent `null` tant qu'on n'a pas répondu. `paidReviewsLeft` est le nombre de révisions qui rapportent encore des sous aujourd'hui dans ce lieu. Pour répondre, on envoie `exerciseId` et `answer`.
 
 Un objet est renvoyé avec `id`, `code`, `category` (`tool`, `decor` ou `wallpaper`), `name`, `effect`, `description`, `price`, `owned` et `placed`. `owned` vaut vrai si la joueuse l'a déjà acheté, `placed` s'il est posé dans son atelier.
 
@@ -83,9 +83,10 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `UserRegistration` | Crée le compte, hache le mot de passe et inscrit au parcours par défaut | `RegisterController` |
 | `QuestCompleter` | Vérifie les règles, verse les sous et garde une trace de la quête terminée | `QuestCompletionController` |
 | `RewardPayer` | Ajoute les sous au porte-monnaie et au total gagné en français. À appeler avec la joueuse verrouillée | `QuestCompleter`, `AnswerRecorder` |
-| `ExerciseImporter` | Lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `AppFixtures` |
+| `DocumentImporter` | Lit les fichiers de `data/documents/` ; crée les textes, ou met à jour ceux qui existent, et les renvoie rangés par code | `ExerciseImporter` |
+| `ExerciseImporter` | Fait importer les textes, puis lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `AppFixtures` |
 | `SeriesStarter` | Vérifie qu'aucune série n'est en cours, puis en crée une | `SeriesController` |
-| `ExercisePicker` | Choisit les six phrases : les jamais vues, puis les ratées, puis les réussies | `SeriesStarter` |
+| `ExercisePicker` | Choisit les six phrases : les jamais vues, puis les ratées, puis les réussies. Avec un texte, prend toutes ses questions | `SeriesStarter` |
 | `ThemeAnalyzer` | Trouve le thème que la joueuse rate le plus, ou `null` | `ExercisePicker` |
 | `AnswerRecorder` | Enregistre une réponse. À la dernière, paie la série et termine la quête | `SeriesController` |
 | `SeriesPricer` | Le gain d'une série : une part par bonne réponse, la moitié ou rien pour une phrase déjà vue | `AnswerRecorder` |
@@ -111,8 +112,7 @@ Un value object transporte des valeurs qui vont ensemble. Il n'est pas enregistr
 | --- | --- | --- |
 | `GarmentPlan` | Un vêtement prévu : modèle, tissu et couleurs. Refuse un modèle à boutons sans couleur de boutons, et oublie cette couleur si le modèle n'en a pas | `GarmentPlanner`, `CreationStarter`, `GarmentSupplier` |
 | `MaterialNeed` | Une ligne de la liste de courses : une matière, une couleur, une quantité. `getValue()` donne sa valeur au prix normal | `GarmentPlanner`, `CreationStarter` |
-
-| `ExerciseContent` | Tout ce qui est écrit pour un exercice : thème, phrase, réponse, mauvais choix, explication, source | `ExerciseImporter`, `Exercise` |
+| `ExerciseContent` | Tout ce qui est écrit pour un exercice : thème, phrase, réponse, mauvais choix, explication, source, et le texte à lire s'il y en a un | `ExerciseImporter`, `Exercise` |
 | `PickedExercise` | Une phrase tirée, et si la joueuse la voit pour la première fois | `ExercisePicker`, `SeriesStarter` |
 
 ### Entity
@@ -127,7 +127,8 @@ Une entité correspond à une table de la base.
 | `Quest` | Une quête à faire | Sa compétence et son gain viennent de son activité |
 | `Enrollment` | L'inscription d'une joueuse à un parcours | `totalEarned` cumule les gains en français, et fait venir les clientes ; une seule inscription par parcours |
 | `QuestCompletion` | Une quête terminée par une joueuse, avec la date et le gain | Une seule par joueuse et par quête |
-| `Exercise` | Une phrase, avec un trou ou une expression à comprendre : code, thème, phrase, réponse, mauvais choix, explication, source | `getChoices()` range les choix par ordre alphabétique, pour ne pas trahir la réponse ; `rewrite()` met le contenu à jour ; `code` est unique |
+| `Document` | Un texte à lire, partagé par six exercices : code, titre, genre, paragraphes | `rewrite()` met le contenu à jour ; `code` est unique |
+| `Exercise` | Une phrase avec un trou, une expression à comprendre ou une question sur un texte : code, thème, phrase, réponse, mauvais choix, explication, source | `getChoices()` range les choix par ordre alphabétique, pour ne pas trahir la réponse ; `rewrite()` met le contenu à jour ; `code` est unique |
 | `Series` | Six phrases tirées pour une joueuse, avec les dates et le gain | `isFullyAnswered()` dit si tout est répondu ; `finish()` note le gain et la date ; supprimée avec le compte |
 | `SeriesExercise` | Une phrase dans une série : place, réponse donnée, juste ou non, première fois ou non | `answer()` corrige, et refuse une deuxième réponse ou un choix inconnu ; une phrase ne sert qu'une fois par série |
 | `Item` | Un outil, une décoration ou un papier peint : catégorie, nom, effet, description, prix | `code` est unique, et relie l'objet à son image côté React |
@@ -147,6 +148,7 @@ Un repository regroupe les requêtes d'une entité.
 | `QuestRepository` | `findByCourse()` : les quêtes d'un parcours, avec leur activité ; `findOneByPlace()` : celle d'un lieu | `QuestController`, `ExerciseImporter` |
 | `QuestCompletionRepository` | `findCompletedQuestIds()` : les quêtes déjà terminées d'un parcours | `QuestController`, `QuestCompleter`, `AnswerRecorder` |
 | `ExerciseRepository` | `findQuestIdsWithExercises()` : les quêtes d'un parcours qui ont des exercices | `QuestController`, `QuestCompleter`, `ExerciseImporter`, `ExercisePicker` |
+| `DocumentRepository` | Les méthodes de Doctrine suffisent : `findOneBy()` retrouve un texte par son code | `DocumentImporter` |
 | `SeriesRepository` | `findLatest()` : la dernière série d'une joueuse ; `countPaidReviewsSince()` : ses révisions payées depuis une date | `SeriesController`, `SeriesStarter`, `ReviewAllowance` |
 | `SeriesExerciseRepository` | `findAnswers()` : toutes les réponses d'une joueuse à une quête, de la plus ancienne à la plus récente | `ExercisePicker` |
 | `UserItemRepository` | `findByUserIndexedByItem()` : les objets achetés, rangés par id d'objet ; `findOwnedItemCodes()` : seulement leurs codes | `ItemController`, `UserItemController`, `ItemPurchaser`, `MaterialController`, `MaterialPurchaser`, `MaterialRemover`, `PatternController`, `CreationController`, `CreationStepController`, `CreationStarter`, `CreationSeller`, `Workbench`, `WallpaperChanger` |
@@ -165,7 +167,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `hasExercises` | `QuestController` |
 | `AnswerRequest` | Ce qu'on accepte pour répondre : une phrase et un choix | `SeriesController` |
-| `SeriesResponse` | Ce qu'on renvoie pour une série, avec ses phrases | `SeriesController` |
+| `DocumentResponse` | Ce qu'on renvoie pour un texte : titre, genre, paragraphes | `SeriesResponse` |
+| `SeriesResponse` | Ce qu'on renvoie pour une série, avec ses phrases et son texte | `SeriesController` |
 | `SeriesExerciseResponse` | Ce qu'on renvoie pour une phrase, avec son thème. La solution, l'explication et la source seulement après la réponse | `SeriesResponse` |
 | `ItemResponse` | Ce qu'on renvoie pour un objet, avec `owned` et `placed` | `ItemController` |
 | `MoveItemRequest` | Ce qu'on accepte pour poser ou ranger un objet : `placed` | `UserItemController` |
@@ -222,13 +225,13 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Classe | Rôle |
 | --- | --- |
-| `ImportExercisesCommand` | `app:exercises:import` : met à jour les phrases en base à partir des fichiers JSON, sans doublon et sans toucher aux comptes |
+| `ImportExercisesCommand` | `app:exercises:import` : met à jour les textes et les phrases en base à partir des fichiers JSON, sans doublon et sans toucher aux comptes |
 
 ### DataFixtures
 
 | Classe | Rôle |
 | --- | --- |
-| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, quatre quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints en vente et les douze modèles de couture, puis importe les exercices. **La charger vide toute la base**, comptes compris |
+| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités, six quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints en vente et les douze modèles de couture, puis importe les exercices. **La charger vide toute la base**, comptes compris |
 
 ## Front : `frontend/src`
 
@@ -283,18 +286,19 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `findRoute.ts` | Calcule les points de passage entre deux portes | `useWalk` |
 | `useWalk.ts` | Fait avancer l'héroïne d'un point à l'autre | `VillagePage` |
 
-Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité. On peut entrer dans les lieux qui ont un `path` : ces deux-là, le pont, le marché et le café.
+Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et la mercerie, n'existent que côté React pour l'instant : ils n'ont pas d'activité. On peut entrer dans les lieux qui ont un `path` : ces deux-là, le pont, le marché, le café et la bibliothèque.
 
 ### exercises
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `SceneProps`, ce que reçoit un décor | `bridge.ts`, `market.ts`, `cafe.ts`, `games.ts`, `ExercisePage`, `HostSpeech`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene` |
+| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `SceneProps`, ce que reçoit un décor | `bridge.ts`, `market.ts`, `cafe.ts`, `library.ts`, `games.ts`, `ExercisePage`, `HostSpeech`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene`, `LibraryScene` |
 | `games.ts` | `GAMES` : la liste des lieux d'exercices. Chacun a sa route | `App` |
 | `sentence.ts` | Le format des phrases : `parseSentence` les découpe, `getCorrectedSentence` écrit la correction | `ExerciseCard`, `SeriesResult` |
 | `bridge.ts` | `BRIDGE` : Basile le charpentier, son histoire, ses règles et le décor du pont | `games.ts` |
 | `market.ts` | `MARKET` : Odette la marchande de mots, son histoire, ses règles et le décor du marché | `games.ts` |
 | `cafe.ts` | `CAFE` : Marius le patron, son histoire, ses règles et le décor du café | `games.ts` |
+| `library.ts` | `LIBRARY` : Colette la bibliothécaire, son histoire, ses règles et le décor de la bibliothèque | `games.ts` |
 
 ### shop
 
@@ -364,15 +368,17 @@ Chaque composant a son dossier, avec son CSS.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les marqueurs de quête et l'héroïne | `VillagePage` |
-| `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête », sauf si elle a des exercices. Pour le pont, le marché, le café, la mercerie et l'atelier : « En chemin… », puis « Entrer » à l'arrivée | `VillagePage` |
+| `DialogBox/DialogBox.tsx` | Affiche le lieu choisi, sa quête et le bouton « Terminer la quête », sauf si elle a des exercices. Pour le pont, le marché, le café, la bibliothèque, la mercerie et l'atelier : « En chemin… », puis « Entrer » à l'arrivée | `VillagePage` |
 | `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche, le panneau à droite, le retour au village, un raccourci facultatif et, avec `help`, une aide à côté de la sortie | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
 | `InfoBubble/InfoBubble.tsx` | Le petit bouton « ? », et la boîte de dialogue qu'il ouvre, avec le portrait donné par `portrait` | `ExercisePage` |
 | `HostSpeech/HostSpeech.tsx` | L'habitant du lieu : son portrait, son nom, son métier et ce qu'il dit, dans une bulle | `ExercisePage`, `SeriesResult` |
 | `BridgeScene/BridgeScene.tsx` | Le pont vu de côté : une planche solide par bonne réponse, une rafistolée par erreur, et l'héroïne qui avance | `bridge.ts` |
 | `MarketScene/MarketScene.tsx` | Le marché : un client par phrase, à l'étal bleu (DALF) ou orange (entre amis). Il repart avec un panier plein, ou laisse une tomate écrasée en cas d'erreur | `market.ts` |
 | `CafeScene/CafeScene.tsx` | Le café : trois tables, un habitué par phrase. Une bonne réponse sert sa tasse, une erreur la renverse. L'héroïne va à la table de celui qui parle | `cafe.ts` |
-| `ExerciseCard/ExerciseCard.tsx` | Une phrase, avec un trou ou une expression soulignée, et ses quatre choix, puis la correction et le bouton pour continuer. Avec `isSpoken`, la phrase est dans une bulle et les choix sur des ardoises | `ExercisePage` |
-| `Explanation/Explanation.tsx` | L'explication d'une phrase, en vert si c'est juste et en orange sinon, avec le lien vers la source et son nom, Académie ou Trésor de la langue française | `ExerciseCard`, `SeriesResult` |
+| `LibraryScene/LibraryScene.tsx` | La bibliothèque : en haut l'étagère, avec un livre debout par bonne réponse et un livre couché par erreur ; en bas le bureau, avec le texte | `library.ts` |
+| `DocumentPage/DocumentPage.tsx` | Un texte à lire : son genre, son titre et ses paragraphes | `LibraryScene` |
+| `ExerciseCard/ExerciseCard.tsx` | Une phrase avec un trou, une expression soulignée ou une question sur un texte, et ses quatre choix, puis la correction et le bouton pour continuer. Avec `isSpoken`, la phrase est dans une bulle et les choix sur des ardoises | `ExercisePage` |
+| `Explanation/Explanation.tsx` | L'explication d'une phrase, en vert si c'est juste et en orange sinon, avec un lien : « Vérifier » dans un dictionnaire, ou « En savoir plus sur ce thème » | `ExerciseCard`, `SeriesResult` |
 | `SeriesResult/SeriesResult.tsx` | La fin d'une série : score, mot de l'habitant (`host`, `comments`), sous gagnés, toutes les corrections et le bouton « Nouveaux exercices » | `ExercisePage` |
 | `CoinPile/CoinPile.tsx` | Le tas de pièces gagnées. Elles tombent une par une si on vient de finir, et des étincelles brillent pour un sans-faute | `SeriesResult` |
 | `Tabs/Tabs.tsx` | Des onglets, quels que soient leurs noms, avec une image si on en donne une | `ShopPage`, `WorkshopPage`, `SewingPanel`, `StoragePanel` |
@@ -408,14 +414,14 @@ Chaque composant a son dossier, avec son CSS.
 | Fichier | Rôle | Adresse |
 | --- | --- | --- |
 | `VillagePage/VillagePage.tsx` | Le village : retient le lieu choisi et relie la carte, la marche, les quêtes et la boîte de dialogue | `/` |
-| `ExercisePage/ExercisePage.tsx` | Un lieu d'exercices, décrit par son `ExerciseGame` : relie la scène, la phrase en cours et le résultat. L'histoire et les règles s'affichent en entier avant la première série, puis dans la bulle | `/pont`, `/marche`, `/cafe` |
+| `ExercisePage/ExercisePage.tsx` | Un lieu d'exercices, décrit par son `ExerciseGame` : relie la scène, la phrase en cours et le résultat. L'histoire et les règles s'affichent en entier avant la première série, puis dans la bulle | `/pont`, `/marche`, `/cafe`, `/bibliotheque` |
 | `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
 | `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `RegisterPage.tsx` | Formulaire d'inscription, puis renvoi vers la connexion | `/register` |
 
-Les pages `/`, `/pont`, `/marche`, `/cafe`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
+Les pages `/`, `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
 
 ### types
 
@@ -423,7 +429,7 @@ Les pages `/`, `/pont`, `/marche`, `/cafe`, `/mercerie`, `/atelier` et `/atelier
 | --- | --- |
 | `User.ts` | La réponse de `/api/me` |
 | `Quest.ts` | Une quête renvoyée par l'API |
-| `Series.ts` | `Series`, une série ; `SeriesExercise`, une phrase et sa correction ; `SeriesProgress` et `StartedSeries`, les réponses de l'API, avec les révisions encore payées |
+| `Series.ts` | `Series`, une série ; `SeriesDocument`, son texte à lire ; `SeriesExercise`, une phrase et sa correction ; `SeriesProgress` et `StartedSeries`, les réponses de l'API, avec les révisions encore payées |
 | `Item.ts` | Un outil renvoyé par l'API |
 | `WorkshopItem.ts` | `Furnishing`, un outil ou une décoration ; `WallpaperItem`, un papier peint ; `WorkshopItem`, l'un ou l'autre |
 | `Material.ts` | Une matière, la réponse complète de `/api/materials`, et celle d'un achat ou d'une vente |
@@ -438,11 +444,11 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `HelloControllerTest` | L'API répond |
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
-| `QuestControllerTest` | Liste des quêtes, celles du pont, du marché et du café avec des exercices, token obligatoire, parcours inconnu |
+| `QuestControllerTest` | Liste des quêtes, celles qui ont des exercices, token obligatoire, parcours inconnu |
 | `QuestCompletionControllerTest` | Le gain est versé, une seule fois ; une quête avec des exercices ne se termine pas d'un clic ; le token et l'inscription au parcours sont obligatoires |
 | `SeriesControllerTest` | Six phrases nouvelles sans la solution, série reprise, une seule à la fois, solution après la réponse, première réponse gardée, choix inconnu, série d'une autre, gain et quête terminée, aucune phrase revue trop tôt, trois révisions payées par jour, import sans doublon |
-| `ExerciseFilesTest` | Chaque phrase des fichiers a un seul trou ou une seule expression entre étoiles, quatre choix différents, une explication, un thème, une source et un code unique |
-| `ExercisePickerTest` | Sans base de données : le thème raté revient, pas deux fois le même connecteur, les jamais vues d'abord, les réussies récentes attendent |
+| `ExerciseFilesTest` | Chaque phrase des fichiers a un seul trou ou une seule expression entre étoiles, quatre choix différents, une explication, un thème, une source et un code unique ; chaque texte a six questions |
+| `ExercisePickerTest` | Sans base de données : le thème raté revient, pas deux fois le même connecteur, les jamais vues d'abord, les réussies récentes attendent, une série ne porte que sur un seul texte |
 | `ThemeAnalyzerTest` | Sans base de données : quel thème est le plus raté, et quand il n'y en a pas |
 | `SeriesPricerTest` | Sans base de données : le gain selon les bonnes réponses, les phrases déjà vues et la limite du jour |
 | `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
@@ -454,8 +460,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
 | `App.test.tsx` | Inscription, connexion, déconnexion, pages protégées, rechargement |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, quête terminée et solde transmis, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont |
-| `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, révisions plus payées, tas de pièces sans animation au retour, API en panne |
-| `sentence.test.ts` | Une phrase à trou, une expression entre étoiles, et la correction des deux |
+| `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le texte de la bibliothèque visible pendant les questions, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, révisions plus payées, tas de pièces sans animation au retour, API en panne |
+| `sentence.test.ts` | Une phrase à trou, une expression entre étoiles, une question simple, et leur correction |
 | `CoinPile.test.tsx` | Une pièce par sou, vingt-deux au plus |
 | `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu ou pas encore acheté, étagère et machine cliquables, vieille machine remplacée, sortie de la couture |

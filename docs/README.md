@@ -20,4 +20,4 @@ Cette documentation explique comment l'application est construite, à quoi sert 
 | Comprendre comment l'héroïne se déplace sur la carte | [deplacement.md](deplacement.md) |
 | Installer et lancer le projet | [README du projet](../README.md) |
 
-Pour relire le code vite, le meilleur point de départ est le trajet « terminer une quête », dans [architecture.md](architecture.md#le-trajet-dune-requête--terminer-une-quête). Il traverse presque toutes les couches de l'application. Pour les exercices, lire ensuite [« faire une série d'exercices »](architecture.md#le-trajet-dune-série--six-phrases-à-compléter).
+Pour relire le code vite, le meilleur point de départ est le trajet « terminer une quête », dans [architecture.md](architecture.md#le-trajet-dune-requête--terminer-une-quête). Il traverse presque toutes les couches de l'application. Pour les exercices, lire ensuite [« faire une série d'exercices »](architecture.md#le-trajet-dune-série--six-phrases).

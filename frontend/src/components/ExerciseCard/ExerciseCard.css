@@ -65,6 +65,11 @@
   gap: 8px;
 }
 
+/* Des réponses longues se lisent mieux l'une sous l'autre. */
+.exercise-choices-long {
+  grid-template-columns: 1fr;
+}
+
 .choice {
   min-height: 52px;
   padding: 4px 12px 7px;

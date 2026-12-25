@@ -20,6 +20,7 @@ final readonly class ExerciseImporter
         private string $directory,
         private QuestRepository $quests,
         private ExerciseRepository $exercises,
+        private DocumentImporter $documentImporter,
         private EntityManagerInterface $em,
     ) {
     }
@@ -32,6 +33,7 @@ final readonly class ExerciseImporter
         $files = glob($this->directory.'/*/*.json')
             ?: throw new \RuntimeException(sprintf('Aucun fichier d’exercices dans %s.', $this->directory));
 
+        $documents = $this->documentImporter->import();
         $count = 0;
         foreach ($files as $file) {
             $courseCode = basename(dirname($file));
@@ -50,6 +52,7 @@ final readonly class ExerciseImporter
                     $row['distractors'],
                     $row['explanation'],
                     $row['source'],
+                    isset($row['document']) ? $documents[$row['document']] : null,
                 );
                 $exercise = $this->exercises->findOneBy(['code' => $row['code']]);
 

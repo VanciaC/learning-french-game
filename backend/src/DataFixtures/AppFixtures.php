@@ -34,7 +34,7 @@ class AppFixtures extends Fixture
             [Place::Market, 'Vocabulaire par thème', 10, Difficulty::Review, 30],
             [Place::Bridge, 'Connecteurs logiques', 10, Difficulty::Practice, 20],
             [Place::Radio, 'Compréhension orale', 20, Difficulty::Practice, 30],
-            [Place::Library, 'Compréhension écrite', 30, Difficulty::Practice, 20],
+            [Place::Library, 'Compréhension écrite', 15, Difficulty::Practice, 20],
             [Place::Stage, 'Exposé', 60, Difficulty::Practice, 12],
             [Place::Gazette, 'Synthèse', 75, Difficulty::Practice, 12],
             [Place::Mill, 'Essai argumenté', 75, Difficulty::Practice, 12],
@@ -54,6 +54,7 @@ class AppFixtures extends Fixture
             [Place::Stage, 'Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.'],
             [Place::Market, 'Le mot juste', 'Trouve le mot qui manque à 6 clients du marché.'],
             [Place::Cafe, 'Les habitués du café', 'Comprends les expressions de 6 habitués.'],
+            [Place::Library, 'Lire entre les lignes', 'Lis un texte et réponds à 6 questions.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {

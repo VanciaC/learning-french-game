@@ -33,13 +33,36 @@ final readonly class ExercisePicker
         $lastResults = $this->getLastResults($answers);
 
         $sorted = $this->sort($exercises, $lastResults, $this->themes->findWeakest($answers));
-        $picked = array_slice($sorted, 0, self::SERIES_SIZE);
-        shuffle($picked);
+        $picked = $this->choose($sorted);
 
         return array_map(
             fn (Exercise $exercise) => new PickedExercise($exercise, !isset($lastResults[$exercise->getId()])),
             $picked,
         );
+    }
+
+    /**
+     * Le premier exercice décide. S'il a un texte, la série est faite des questions de ce texte, dans l'ordre.
+     *
+     * @param Exercise[] $sorted
+     *
+     * @return Exercise[]
+     */
+    private function choose(array $sorted): array
+    {
+        $document = ($sorted[0] ?? null)?->getDocument();
+
+        if (null === $document) {
+            $picked = array_slice($sorted, 0, self::SERIES_SIZE);
+            shuffle($picked);
+
+            return $picked;
+        }
+
+        $questions = array_filter($sorted, fn (Exercise $exercise) => $exercise->getDocument() === $document);
+        usort($questions, fn (Exercise $a, Exercise $b) => $a->getCode() <=> $b->getCode());
+
+        return $questions;
     }
 
     /**

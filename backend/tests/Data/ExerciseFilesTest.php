@@ -14,8 +14,9 @@ class ExerciseFilesTest extends TestCase
             foreach (json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) as $row) {
                 $choices = [$row['answer'], ...$row['distractors']];
 
+                // Une question sur un texte n'a rien à compléter.
                 self::assertMatchesRegularExpression(
-                    '/^[^*_]*(___|\*[^*_]+\*)[^*_]*$/u',
+                    isset($row['document']) ? '/^[^*_]+$/u' : '/^[^*_]*(___|\*[^*_]+\*)[^*_]*$/u',
                     $row['sentence'],
                     $row['code'].' : il faut un seul trou, ou une seule expression entre étoiles',
                 );
@@ -31,5 +32,19 @@ class ExerciseFilesTest extends TestCase
 
         self::assertNotEmpty($codes);
         self::assertSame($codes, array_unique($codes), 'Deux exercices ont le même code');
+    }
+
+    public function testEveryDocumentHasSixQuestions(): void
+    {
+        $data = dirname(__DIR__, 2).'/data';
+        $read = fn (string $file) => json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+
+        foreach (glob($data.'/documents/*/*.json') as $file) {
+            $documents = $read($file);
+            $questions = $read(str_replace('/documents/', '/exercises/', $file));
+
+            $expected = array_fill_keys(array_column($documents, 'code'), 6);
+            self::assertEquals($expected, array_count_values(array_column($questions, 'document')));
+        }
     }
 }

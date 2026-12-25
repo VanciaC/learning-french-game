@@ -1,11 +1,13 @@
 import type { ComponentType } from 'react'
-import type { SeriesExercise } from '../types/Series'
+import type { SeriesDocument, SeriesExercise } from '../types/Series'
 import type { PlaceId } from '../village/places'
 
 export type SceneProps = {
   exercises: SeriesExercise[]
   /** La phrase affichée, ou null avant le début et après la fin. */
   current: SeriesExercise | null
+  /** Le texte à lire, dans les lieux où il y en a un. */
+  document: SeriesDocument | null
 }
 
 /** L'habitant qui accueille la joueuse dans un lieu. */
