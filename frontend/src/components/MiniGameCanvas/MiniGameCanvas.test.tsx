@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { MiniGame } from '../../minigames/MiniGame'
@@ -97,4 +97,17 @@ it('suit l’horloge de la musique dans un jeu de rythme', () => {
 
   unmount()
   expect(song.stop).toHaveBeenCalled()
+})
+
+it('retrouve le bon endroit quand le jeu est couché', () => {
+  const game = createGame()
+  render(<MiniGameCanvas game={game} isRunning isLandscape label="Mini-jeu" onFinish={vi.fn()} />)
+  const canvas = screen.getByRole('img', { name: 'Mini-jeu' })
+  canvas.setPointerCapture = vi.fn()
+  advance(4)
+
+  vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 200, height: 320 } as DOMRect)
+  fireEvent(canvas, new MouseEvent('pointerdown', { bubbles: true, clientX: 150, clientY: 80 }))
+
+  expect(game.press).toHaveBeenCalledWith({ x: 80, y: 50 })
 })
