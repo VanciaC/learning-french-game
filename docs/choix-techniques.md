@@ -1413,7 +1413,19 @@ chords: ['C', 'Am'],
 melody: ['E5 - G5 - E5 - D5 C5', 'C5 - E5 - A4 - - .'],
 ```
 
-Un mot par croche : une note, `-` pour la tenir, `.` pour se taire. `writeScore()` ajoute la basse et les accords. Un test vérifie que chaque mesure est complète et que les temps forts vont avec l'accord.
+Un mot par croche : une note, `-` pour la tenir, `.` pour se taire. Un test vérifie que chaque mesure est complète et que les temps forts vont avec l'accord.
+
+**Chaque lieu a ses instruments.** Au début, tous les airs avaient la même boîte à musique, la même basse et les mêmes accords. Même avec des mélodies différentes, on croyait entendre le même morceau. Maintenant, un air choisit son instrument principal (`lead`) et son accompagnement (`parts`) :
+
+```ts
+{ instrument: 'bass', octave: 2, volume: 0.36, bars: ['1 - - - 3 - - -'] }
+```
+
+Dans `bars`, `1` joue la première note de l'accord, `3` la troisième, et `x` tout l'accord. L'accompagnement ne cite aucune note : `writeScore()` les prend dans l'accord de la mesure. Changer un accord change donc toute la mesure, sans rien réécrire.
+
+**Un instrument est une ligne de données.** Une flûte et un accordéon jouent la même note, mais pas avec les mêmes [harmoniques](https://fr.wikipedia.org/wiki/Harmonique_(musique)) : ce sont des sons plus aigus, mélangés au premier. Dans `instruments.ts`, `harmonics` donne ce dosage, `attack` le temps que met la note à arriver, et `sustain` ce qu'il en reste à la fin. Une corde pincée arrive d'un coup et s'éteint, une flûte prend son souffle. `SoundBox` ne connaît aucun instrument par son nom : pour en ajouter un, on ajoute une ligne.
+
+**Un air de famille.** Les premières notes de l'air du village, « mi sol mi ré do », se cachent dans l'air de chaque lieu. Les musiques changent, mais on reste dans le même jeu.
 
 **Façade.** Créer un oscillateur, régler son volume, le brancher, l'arrêter : cette API est bavarde. `SoundBox` la cache derrière quelques méthodes, comme `playTune()` ou `playEffect()`. C'est le pattern **Façade**, comme les façades de Laravel : une porte simple devant quelque chose de compliqué. Si on change de façon de faire du son, un seul fichier change.
 
