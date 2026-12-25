@@ -11,14 +11,17 @@ class ExerciseFilesTest extends TestCase
         $codes = [];
 
         foreach (glob(dirname(__DIR__, 2).'/data/exercises/*/*.json') as $file) {
-            foreach (json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) as $row) {
+            $rows = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+            self::assertGreaterThanOrEqual(180, count($rows), basename($file).' : il faut 30 séries de 6');
+
+            foreach ($rows as $row) {
                 $choices = [$row['answer'], ...$row['distractors']];
 
-                // Une question sur un texte n'a rien à compléter.
+                // Un trou, une expression entre étoiles, ou une simple question.
                 self::assertMatchesRegularExpression(
-                    isset($row['document']) ? '/^[^*_]+$/u' : '/^[^*_]*(___|\*[^*_]+\*)[^*_]*$/u',
+                    '/^[^*_]*(___|\*[^*_]+\*)?[^*_]*$/u',
                     $row['sentence'],
-                    $row['code'].' : il faut un seul trou, ou une seule expression entre étoiles',
+                    $row['code'].' : il faut au plus un trou ou une expression entre étoiles',
                 );
                 self::assertCount(4, array_unique($choices), $row['code'].' : il faut 4 choix différents');
                 self::assertNotSame('', $row['explanation'], $row['code'].' : il faut une explication');
