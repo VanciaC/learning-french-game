@@ -13,6 +13,7 @@ export const GAZETTE: ExerciseGame = {
     'Six questions suivent les étapes de la synthèse du DALF : la problématique, l’accord, l’écart, le tri, la reformulation et le plan.',
     'Une synthèse reste neutre : pas d’avis personnel, pas de phrase recopiée, et jamais un document résumé après l’autre.',
     'Une bonne réponse imprime un article à la une. Une erreur fait une tache d’encre, et tu lis pourquoi.',
+    'Les articles ont été écrits pour le jeu, et les personnes qui parlent sont inventées. Les chiffres, eux, viennent de sites officiels : le lien est sous chaque explication.',
   ],
   night: {
     closed: 'Le journal est parti à l’imprimerie. Prochaine édition demain matin !',

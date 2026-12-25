@@ -2,6 +2,7 @@
 
 namespace App\Tests\Data;
 
+use App\Service\ExercisePicker;
 use PHPUnit\Framework\TestCase;
 
 class ExerciseFilesTest extends TestCase
@@ -37,7 +38,7 @@ class ExerciseFilesTest extends TestCase
         self::assertSame($codes, array_unique($codes), 'Deux exercices ont le même code');
     }
 
-    public function testEveryDocumentHasSixQuestions(): void
+    public function testEveryDocumentHasCompleteSeries(): void
     {
         $data = dirname(__DIR__, 2).'/data';
         $read = fn (string $file) => json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
@@ -46,8 +47,12 @@ class ExerciseFilesTest extends TestCase
             $documents = $read($file);
             $questions = $read(str_replace('/documents/', '/exercises/', $file));
 
-            $expected = array_fill_keys(array_column($documents, 'code'), 6);
-            self::assertEquals($expected, array_count_values(array_column($questions, 'document')));
+            $counts = array_count_values(array_column($questions, 'document'));
+
+            self::assertEqualsCanonicalizing(array_column($documents, 'code'), array_keys($counts));
+            foreach ($counts as $code => $count) {
+                self::assertSame(0, $count % ExercisePicker::SERIES_SIZE, $code.' : il faut des séries complètes');
+            }
         }
     }
 }

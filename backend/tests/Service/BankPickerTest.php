@@ -69,6 +69,18 @@ class BankPickerTest extends TestCase
         self::assertSame(range(6, 11), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
     }
 
+    public function testALongTextIsWorkedOnInSeveralSeries(): void
+    {
+        // Douze questions sur le même texte, et les six premières sont faites : on attend les six suivantes.
+        $quest = $this->createStub(Quest::class);
+        $text = new Document('text-1', '', '', []);
+        $bank = array_map(fn (int $id) => $this->createExercise($quest, $id, $text), range(0, 11));
+
+        $picked = $this->pick(array_fill(0, 6, true), $bank);
+
+        self::assertSame(range(6, 11), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
+    }
+
     /**
      * @param array<int, bool> $results numéro de l'exercice => bonne réponse ?
      * @param Exercise[]|null  $bank
