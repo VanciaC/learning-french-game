@@ -242,7 +242,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Fichier | Rôle |
 | --- | --- |
-| `main.tsx` | Démarre React avec le routeur et `AuthProvider` |
+| `main.tsx` | Démarre React avec le routeur, `AuthProvider` et `SoundProvider` |
 | `App.tsx` | Affiche la barre du haut, et déclare les routes |
 | `index.css` | Les couleurs, la police, les boutons et les formulaires |
 | `test-setup.ts` | Ajoute aux tests ce que le faux navigateur jsdom ne sait pas faire : défiler, ouvrir une bulle, et dire si la joueuse veut moins d'animations (oui, donc les textes s'affichent d'un coup) |
@@ -325,6 +325,26 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `exam.ts` | `EXAM_PARTS` : les quatre épreuves et leurs lieux ; `gradeExam()` : les notes sur 25, le total et le résultat | `AcademyScene`, `ExamResult` |
 | `transcript.ts` | Le format d'une émission : `parseTurn()` sépare le nom et la réplique, `splitSentences()` coupe une réplique en phrases | `RadioScene`, `RadioShow`, `ExerciseDocument`, `useSpeech` |
 
+### sound
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `SoundBox.ts` | La boîte à musique : joue un air en boucle, un bruitage, quelques notes, ou l'accompagnement d'un jeu. Seul fichier qui parle à la Web Audio API | `SoundProvider` |
+| `SoundProvider.tsx` | Crée la boîte au premier geste, garde les volumes, et met le son en pause quand l'onglet est caché | `main.tsx` |
+| `SoundContext.ts` | `useSound()` donne accès au son, `useMusic()` choisit l'air de la page. Sans `SoundProvider`, tout est muet | `Topbar`, `SettingsBubble`, `Speech`, `StepGame`, `MiniGameCanvas`, `RadioScene`, `useSeries`, `Entrance`, les pages |
+| `tunes.ts` | `TUNES` : les quatorze airs, écrits avec des noms de notes et d'accords | `SoundBox` |
+| `score.ts` | `writeScore()` : transforme un air écrit en notes à jouer, avec la basse et les accords. Et le type `Note` | `SoundBox`, `effects.ts`, `weaving/song.ts`, `MiniGame.ts` |
+| `notes.ts` | Le nom d'une note ou d'un accord donne sa hauteur, puis sa fréquence | `score.ts`, `SoundBox`, `weaving/song.ts` |
+| `effects.ts` | `EFFECTS` : les six bruitages, de tout petits airs | `SoundBox` |
+| `volumes.ts` | Lit et enregistre les volumes dans le navigateur | `SoundProvider` |
+
+### ambience
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `ambiences.ts` | Ce qui bouge dans chaque lieu, où et combien. La nuit, les lucioles sortent près des lieux en plein air | `Ambience` |
+| `particles.ts` | `PARTICLES` : une fonction pure par particule (pétale, fumée, reflet…), qui donne ses pixels à un instant donné | `Ambience` |
+
 ### shop
 
 | Fichier | Rôle | Utilisé par |
@@ -355,7 +375,7 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire. Et `GameOptions` : le vêtement, et si la joueuse a l'outil | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame`, `WeavingGame`, `difficulty.ts` |
+| `MiniGame.ts` | L'interface `MiniGame` : ce que tout mini-jeu doit savoir faire, et `music`, facultatif, pour un jeu de rythme. Et `GameOptions` : le vêtement, si la joueuse a l'outil, et de quoi jouer des notes | `MiniGameCanvas`, `games.ts`, `CuttingGame`, `StitchingGame`, `KnittingGame`, `ButtonsGame`, `IroningGame`, `EmbroideryGame`, `WeavingGame`, `difficulty.ts` |
 | `games.ts` | `GAMES` : pour chaque étape, les règles à afficher, la grosse erreur à éviter, l'outil qui aide, et `create()`, qui crée une partie | `SewingGamePage`, `StepGame` |
 | `pixels.ts` | De quoi dessiner en gros pixels : rectangle, disque, ligne, couleur plus claire ou plus foncée, et `getBandColor()`, la couleur d'une bande à suivre | `drawCloth.ts`, `drawCutting.ts`, `drawStitching.ts`, `drawKnitting.ts`, `drawButtons.ts`, `drawIroning.ts`, `drawEmbroidery.ts`, `drawWeaving.ts` |
 | `difficulty.ts` | `getDifficulty()` : la vitesse et la marge d'une partie, selon le tissu, le vêtement et l'outil ; `getLevel()` : la même chose en un niveau de 1 à 10 ; `ratePrecision()` : une note de 0 à 1 selon la distance ; `RANDOM_TEMPOS` : le petit hasard de vitesse | Les sept jeux, `buttonRow.ts`, `folds.ts`, `draft.ts`, `DifficultyMeter` |
@@ -381,10 +401,11 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 | `embroidery/motifs.ts` | `getMotif()` : le motif symétrique de chaque vêtement, tiré au sort ligne par ligne | `EmbroideryGame`, `grid.ts`, `drawEmbroidery.ts` |
 | `embroidery/grid.ts` | La place de la grille, et `getCellAt()` : la case sous le doigt | `EmbroideryGame`, `drawEmbroidery.ts` |
 | `embroidery/drawEmbroidery.ts` | Dessine le tambour, la grille, les croix, le temps pour mémoriser et les erreurs | `EmbroideryGame` |
-| `weaving/WeavingGame.ts` | Les règles du tissage : la pédale, la navette qui passe, puis le peigne au bon moment | `games.ts` |
-| `weaving/draft.ts` | `getDraft()` : la pédale et la vitesse de chaque rang, avec un motif tiré au sort | `WeavingGame`, `drawWeaving.ts` |
-| `weaving/fabrics.ts` | `getFeel()` : comment la navette avance dans chaque tissu, et l'épaisseur du fil | `WeavingGame` |
-| `weaving/drawWeaving.ts` | Dessine le métier, les fils, le tissu et sa texture, la navette, le peigne, le carton et les trois commandes | `WeavingGame` |
+| `weaving/WeavingGame.ts` | Les règles du tissage : comparer chaque geste au rythme attendu, jouer sa note ou une fausse note, calculer la note | `games.ts` |
+| `weaving/draft.ts` | `getDraft()` : la pédale de chaque rang, avec un motif tiré au sort | `WeavingGame` |
+| `weaving/song.ts` | `writeSong()` : transforme le carton en musique, avec les gestes attendus d'un côté et l'accompagnement de l'autre | `WeavingGame`, `drawWeaving.ts` |
+| `weaving/fabrics.ts` | `getFeel()` : le rythme de chaque pédale dans chaque tissu, et l'épaisseur du fil | `WeavingGame`, `song.ts` |
+| `weaving/drawWeaving.ts` | Dessine le métier, le tissu, la navette, le peigne, le décompte, les gestes qui descendent vers la ligne et les trois commandes | `WeavingGame` |
 
 ### components
 
@@ -394,9 +415,11 @@ Chaque composant a son dossier, avec son CSS.
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les repères de quête, la flèche du tutoriel, l'horloge et l'héroïne | `VillagePage` |
 | `DialogBox/DialogBox.tsx` | L'habitant du lieu choisi présente sa quête, avec son gain et les tickets du jour. « En chemin… », puis « Entrer » à l'arrivée. Si le lieu est fermé, un bouton grisé et la porte de nuit | `VillagePage` |
-| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `Ambience/Ambience.tsx` | Dessine les petites choses qui bougent par-dessus un décor, douze fois par seconde | `RoomLayout`, `VillageMap` |
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
-| `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et la connexion ou la déconnexion | `App` |
+| `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages, ou la connexion. Un bruit de pièces quand le solde change | `App` |
+| `SettingsBubble/SettingsBubble.tsx` | Les réglages : volume de la musique et des bruitages, tout couper, et la déconnexion | `Topbar` |
 | `Entrance/Entrance.tsx` | L'entrée du village : la carte en fond, et Lucette qui présente le jeu à côté du formulaire | `LoginPage`, `RegisterPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
 | `PixelClock/PixelClock.tsx` | Les aiguilles d'une horloge, à l'heure de l'ordinateur | `VillageMap`, `AcademyScene` |
@@ -442,7 +465,7 @@ Chaque composant a son dossier, avec son CSS.
 | `SaleOffer/SaleOffer.tsx` | Le prix d'un vêtement fini, le gain ou la perte, le bouton « Vendre » et sa confirmation | `CreationList` |
 | `StepGame/StepGame.tsx` | L'écran d'une étape : difficulté, règles, essai ou vraie partie, note et grosse erreur s'il y en a une, puis étape suivante | `SewingGamePage` |
 | `DifficultyMeter/DifficultyMeter.tsx` | La difficulté de la partie, de 1 à 10, et ce que l'outil enlève | `StepGame` |
-| `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps | `StepGame` |
+| `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps. Si le jeu a une musique, il la lance et suit son horloge | `StepGame` |
 | `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
@@ -528,14 +551,17 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `ButtonsGame.test.ts` | 100 en piquant dans les trous, 0 à côté même avec la jauge, doigt gardé appuyé, attente du bouton suivant, temps écoulé, tirage, deux trous manqués pardonnés mais pas trois |
 | `IroningGame.test.ts` | Zone verte, pli brûlé, roussi ou pas assez chaud, effet du fer, zone plus petite si le vêtement ou le tissu est plus difficile, 50 si on ne repasse rien, tirage |
 | `EmbroideryGame.test.ts` | Motif refait, grille bloquée pendant qu'on mémorise, croix enlevée ou mal placée, clavier, effet du tambour, temps écoulé, motif symétrique |
-| `WeavingGame.test.ts` | 100 avec les bons gestes, 0 avec la mauvaise pédale, navette qui tombe, pédale choisie trop tard, touche gardée appuyée, navette différente selon le tissu, vitesse qui monte, motif qui change, effet du rouet |
+| `WeavingGame.test.ts` | 100 en suivant le rythme dans chaque tissu, moins en retard, 0 avec la mauvaise pédale ou sans rien toucher, inutile de taper partout, note jouée ou fausse note, navette à l'heure, effet du rouet, un rythme par pédale et par tissu |
+| `score.test.ts` (`sound/`) | Le la à 440 Hz, les notes tenues, et pour chaque air : des mesures complètes et des temps forts justes |
+| `particles.test.ts` | Chaque particule reste petite et près de sa zone, les lucioles sortent la nuit |
+| `SettingsBubble.test.tsx` | Volume retenu d'une visite à l'autre, réglage abîmé ignoré, son coupé d'un clic |
 | `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil ; ordre des tissus et des vêtements, aide de l'outil, hasard plus petit que l'écart entre deux tissus |
 | `score.test.ts` | Note bloquée à 49 après une grosse erreur, jamais sous 50 sinon, gestes ratés comptés |
 | `DifficultyMeter.test.tsx` | Le niveau affiché, avec et sans l'outil |
 | `quality.test.ts` | Le niveau de chaque côté de chaque seuil |
 | `flaws.test.ts` | Rien si c'est propre, défaut plus gros si la note est très basse, étapes pas encore faites ignorées |
 | `GarmentIcon.test.tsx` | Une trace par étape ratée, aucune sans défaut |
-| `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise |
+| `MiniGameCanvas.test.tsx` | Le jeu attend la fin du compte à rebours, puis la note est transmise, et un jeu de rythme suit l'horloge de la musique |
 | `StepGame.test.tsx` | Note enregistrée puis étape suivante, essai non enregistré, nouvel envoi après une erreur |
 | `SewingGamePage.test.tsx` | Vêtement fini et son prix, mini-jeu de l'étape en cours, vêtement inconnu |
 | `findRoute.test.ts` | Les chemins : même rue, allée, pont, déjà arrivée |

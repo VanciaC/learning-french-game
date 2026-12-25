@@ -1354,36 +1354,80 @@ La première version était un jeu de rythme : des mailles défilaient, et il fa
 
 **Une touche gardée enfoncée ne compte qu'une fois.** Le clavier renvoie alors `keyDown` en boucle. Le jeu retient les touches appuyées dans `heldKeys` et ignore les répétitions, sinon chacune compterait comme un geste raté.
 
-### Le tissage : pédale, navette, peigne
+### Le tissage : un jeu de rythme
 
-Un tissu, c'est un fil qui passe entre d'autres fils. Le jeu reprend les trois temps d'un vrai métier, à chaque rang :
+Un tissu, c'est un fil qui passe entre d'autres fils. À chaque rang, **la pédale** lève un fil sur deux, **la navette** traverse, et **le peigne** tasse. Sur un vrai métier, ces gestes finissent par faire un rythme. Le jeu en fait une chanson : un rang est une mesure, et chaque geste joue une note.
 
-1. **la pédale** lève un fil sur deux, et ouvre un passage ;
-2. **la navette** traverse toute seule, avec le fil ;
-3. **le peigne** tasse le rang : il faut le taper quand la navette arrive dans la zone verte.
+**La mélodie manque exprès.** L'accompagnement joue la basse, les accords et un petit tic. Les notes de la mélodie sont celles des gestes : si la joueuse tape juste, l'air est complet. Un raté fait un petit bruit sourd, sans arrêter la musique.
 
-`WeavingGame` contient ces règles. `getDraft()`, dans `draft.ts`, donne pour chaque rang la pédale à enfoncer et la vitesse de la navette. Celle-ci accélère du premier au dernier rang, et le plaid change de motif à la moitié.
+Le travail est coupé en deux :
 
-**Une seule valeur dit où on en est.** `pedal` vaut `null` tant qu'aucune pédale n'est enfoncée. Taper le peigne ne fait alors rien, et on ne peut pas changer de pédale pendant que la navette passe. L'ordre des gestes est donc toujours respecté, sans autre variable à surveiller.
+- `writeSong()`, dans `song.ts`, transforme le carton en musique. Elle donne `cues`, les gestes attendus avec leur heure et leur note, et `backing`, l'accompagnement. C'est une [fonction pure](#fonction-pure) ;
+- `WeavingGame` compare ce que fait la joueuse à `cues`. À chaque geste, il cherche le plus proche qui n'a pas encore de réponse.
 
-**Tarder coûte un rang.** On a environ une seconde pour choisir la pédale. Après, le rang est raté, et on passe au suivant.
+**Toujours juste, même avec un motif tiré au sort.** Les notes viennent de l'accord de la mesure : la première note pour la pédale gauche, la troisième pour la droite, et l'accord qui monte pour le peigne. Aucune combinaison ne peut sonner faux.
 
-### Strategy, encore : un comportement par tissu
+**Trois règles évitent de tricher :**
 
-**Le problème.** Dans le premier essai, les tissus changeaient seulement la vitesse de la navette. En jouant, on ne sentait pas la différence. Il fallait que la navette avance vraiment autrement, sans remplir `WeavingGame` de `if (tissu === 'silk')`.
+- sans la bonne pédale, les fils ne s'ouvrent pas, donc le rang est perdu ;
+- un geste au milieu de nulle part coûte la moitié d'un geste réussi : taper partout ne sert à rien ;
+- pendant le décompte, on peut taper pour prendre le rythme, sans rien perdre.
 
-**L'intérêt.** C'est le pattern **Strategy**, comme pour les mini-jeux : chaque façon de faire est rangée à part, derrière la même forme. Le jeu en utilise une sans savoir laquelle.
+**On peut jouer sans le son.** Les gestes descendent vers une ligne, dans le même ordre que les commandes. Chacun a sa couleur **et** son dessin.
 
-**Comment ça marche ici.** Pas besoin de classes : une stratégie peut être une simple fonction. Dans `fabrics.ts`, chaque tissu a la sienne. Elle reçoit le chemin déjà fait par la navette, de 0 à 1, et répond par un nombre qui multiplie sa vitesse :
+### Un jeu de rythme suit l'horloge du son
 
-| Tissu | Ce que fait `getPace` |
+**Le problème.** Les autres jeux avancent du temps écoulé entre deux images. Si l'ordinateur ralentit, le jeu ralentit aussi, et personne ne le voit. Une musique, elle, continue. Au bout de trente secondes, les gestes et l'air seraient décalés.
+
+**La solution.** Un jeu peut avoir `music`, un accompagnement. `MiniGameCanvas` le lance, puis avance le jeu de ce qu'on a **entendu**, avec `currentTime`, l'[horloge de la Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/currentTime). Il retire aussi le retard annoncé des enceintes, [`outputLatency`](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/outputLatency). Sans musique ou sans son, il reprend l'horloge des images.
+
+`WeavingGame` n'en sait rien : il reçoit toujours `update(seconds)`. Et il ne joue pas le son lui-même : on lui donne `playNotes`. C'est l'inversion des dépendances, le « D » de SOLID. Dans les tests, `playNotes` est une fausse fonction, et un robot joue toute une partie en quelques millisecondes.
+
+Quand l'onglet est caché, le son se met en pause, et son horloge aussi. La partie attend donc toute seule.
+
+### Strategy, encore : un rythme par tissu
+
+**Le problème.** Il faut sentir la différence entre un coton et une soie, sans remplir `WeavingGame` de `if (tissu === 'silk')`.
+
+**L'intérêt.** C'est l'idée du pattern **Strategy** : ce qui varie est rangé à part, derrière la même forme. Le jeu s'en sert sans savoir de quel tissu il s'agit.
+
+**Comment ça marche ici.** Pas besoin de classes, ni même de fonctions : dans `fabrics.ts`, chaque tissu est un objet `Feel`. `beats` donne les coups de peigne après chaque pédale, en croches. `swing` retarde une croche sur deux.
+
+| Tissu | Son rythme |
 | --- | --- |
-| Coton | Toujours 1 : la navette est régulière |
-| Lin | Monte et descend : elle avance par à-coups |
-| Mérinos | Très bas au milieu, puis plus haut : la laine accroche, puis repart |
-| Soie | Monte jusqu'au bout : ça glisse |
+| Coton | Tout tombe sur les temps |
+| Lin | Des coups secs et serrés |
+| Mérinos | Une croche sur deux traîne, comme en jazz |
+| Soie | Presque tout tombe entre les temps |
 
-`WeavingGame` appelle `this.feel.getPace(…)`, et c'est tout. Pour un nouveau tissu, on ajoute une ligne dans `fabrics.ts`. Un tissu inconnu se comporte comme le coton.
+Dans tous les tissus, la pédale gauche et la droite ont chacune leur rythme. Pour un nouveau tissu, on ajoute une ligne. Un tissu inconnu se comporte comme le coton.
+
+### De la musique sans aucun fichier audio
+
+**Le problème.** Quatorze airs en MP3 pèseraient plusieurs mégaoctets, et il faudrait vérifier les droits de chacun.
+
+**La solution.** Le navigateur fabrique le son avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API). Les airs sont composés pour le jeu, et écrits comme du texte :
+
+```ts
+chords: ['C', 'Am'],
+melody: ['E5 - G5 - E5 - D5 C5', 'C5 - E5 - A4 - - .'],
+```
+
+Un mot par croche : une note, `-` pour la tenir, `.` pour se taire. `writeScore()` ajoute la basse et les accords. Un test vérifie que chaque mesure est complète et que les temps forts vont avec l'accord.
+
+**Façade.** Créer un oscillateur, régler son volume, le brancher, l'arrêter : cette API est bavarde. `SoundBox` la cache derrière quelques méthodes, comme `playTune()` ou `playEffect()`. C'est le pattern **Façade**, comme les façades de Laravel : une porte simple devant quelque chose de compliqué. Si on change de façon de faire du son, un seul fichier change.
+
+**Le navigateur interdit le son avant un premier geste**, pour éviter les pages qui crient. `SoundProvider` crée donc la boîte au premier clic, et retient l'air demandé en attendant. La règle est décrite sur [MDN](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay).
+
+**Pourquoi un Context ?** Le son doit survivre au changement de page, et beaucoup de composants s'en servent. C'est la même raison que pour `AuthContext`. Par défaut, il est muet : les tests des composants n'ont rien à préparer.
+
+Le volume est gardé dans le `localStorage`, pas dans le compte : on ne veut pas le même son sur son téléphone et sur son ordinateur.
+
+### Des décors qui bougent un peu
+
+`particles.ts` contient une fonction pure par particule : un instant entre, quelques pixels sortent. Rien n'est retenu d'une image à l'autre, donc il n'y a ni position à mettre à jour, ni particule à créer ou à détruire.
+
+`Ambience` les dessine sur un seul canvas, douze fois par seconde. C'est voulu : plus fluide, ça ne ressemblerait plus à un vieux jeu, et l'ordinateur travaillerait pour rien. Avec `prefers-reduced-motion`, ou dans un onglet caché, rien n'est dessiné.
 
 ### La note : une seule règle pour les sept jeux
 
@@ -1529,7 +1573,9 @@ moveTo?(point: Point): void
 
 La partie commençait trop vite. Le compte à rebours de trois secondes n'est pas dans `StitchingGame`, mais dans le composant qui fait tourner tous les jeux. La coupe l'a donc aussi, et les prochains l'auront sans rien écrire.
 
-Pendant ce temps, `update()` n'est pas appelé et les clics sont ignorés : le jeu ne sait même pas qu'il attend.
+Le tissage est la seule exception : il compte « 1, 2, 3, 4 » en musique, pour donner le rythme.
+
+Pendant le compte à rebours, `update()` n'est pas appelé et les clics sont ignorés : le jeu ne sait même pas qu'il attend.
 
 ### S'entraîner ne laisse aucune trace
 
@@ -1716,10 +1762,12 @@ Deux patterns sont **prévus, mais pas encore codés** :
 - **Strategy**, déjà utilisé pour les mini-jeux, l'écran des lieux et le tirage des exercices, pourra servir aussi pour la **correction** des exercices, le jour où il y en aura de plusieurs types : chacun aurait sa façon de corriger, derrière une même interface. Pour l'instant, il n'y a que des phrases à trou ;
 - **Adapter** pour la correction par IA : le reste du code ne connaîtra pas le service d'IA utilisé.
 
-Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le navigateur pourrait jouer une note pour chaque geste du tricot, ou chaque coup de peigne, avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API), sans fichier audio. Il faudra un bouton pour couper le son, et le jeu devra rester jouable sans lui.
+Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeux**. `music` et `playNotes` sont déjà dans l'interface `MiniGame`, il reste à écrire la musique de chacun.
 
 ## Limites connues
 
+- **Un casque Bluetooth peut décaler le tissage.** Il ajoute un retard que le navigateur n'annonce pas toujours. Mieux vaut jouer sans, ou se fier aux gestes qui descendent.
+- **La musique n'a été vérifiée que par des calculs et une écoute sur un ordinateur.** Il reste à l'essayer sur téléphone.
 - **La voix de la radio dépend de l'appareil.** Elle peut être belle ou robotique. Le jeu a été testé avec une fausse voix, il faut encore l'écouter sur de vrais appareils.
 - **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni production écrite, ni production orale. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.

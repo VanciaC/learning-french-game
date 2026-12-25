@@ -142,6 +142,8 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Tutoriel : l'habitante qui accueille, et les quatre premières étapes, `GET /api/me/tutorial`
 - [x] Trois séries payées par jour et par lieu, puis le lieu ferme : on peut encore s'entraîner de nuit, sans sous
 - [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
-- [ ] Sons et musique en rythme, avec un bouton pour couper le son
+- [x] Sons : un air par lieu, des bruitages, et des réglages pour les baisser ou les couper
+- [x] Tissage en rythme : chaque geste joue une note de la mélodie
+- [x] Petites animations dans les décors
 - [ ] Correction des textes écrits par IA
 - [ ] Déploiement
