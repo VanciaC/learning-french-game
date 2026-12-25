@@ -132,6 +132,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Café des expressions : 180 expressions idiomatiques, à comprendre ou à compléter, avec leur registre
 - [x] Bibliothèque : 30 textes à lire, avec 6 questions chacun, comme à l'épreuve écrite du DALF
 - [x] Gazette : 30 dossiers de deux documents à croiser, en suivant les étapes d'une synthèse
+- [x] Moulin à idées : 180 questions pour préparer l'essai, du verbe juste au raisonnement qui ne tient pas
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [ ] Des exercices dans les autres lieux du village
 - [ ] Sons et musique en rythme, avec un bouton pour couper le son

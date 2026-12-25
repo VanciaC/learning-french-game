@@ -1,0 +1,73 @@
+.mill-scene {
+  flex: none;
+  align-self: flex-start;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.mill-ground {
+  position: relative;
+  aspect-ratio: 320 / 270;
+  background: url('../../assets/mill/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.mill-ground span {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+/* Quatre images font un quart de tour : comme les ailes sont pareilles, la boucle ne se voit pas. */
+.mill-ground .mill-sails {
+  top: 8.9%;
+  left: 26.9%;
+  width: 35%;
+  aspect-ratio: 1;
+  background-image: url('../../assets/mill/sails.png');
+  background-size: 400% 100%;
+}
+
+.mill-ground .mill-sails-turning {
+  animation: sails-turn 0.9s steps(4, jump-none) infinite;
+}
+
+.mill-ground .mill-sack,
+.mill-ground .mill-torn {
+  bottom: 1.5%;
+  width: 7.5%;
+  aspect-ratio: 24 / 28;
+  background-image: url('../../assets/mill/sack.png');
+  background-size: 100% 100%;
+  animation: sack-land 0.4s steps(5);
+}
+
+.mill-ground .mill-torn {
+  width: 10.6%;
+  aspect-ratio: 34 / 28;
+  background-image: url('../../assets/mill/torn.png');
+}
+
+@keyframes sails-turn {
+  to { background-position-x: 100%; }
+}
+
+@keyframes sack-land {
+  from { transform: translateY(-60%); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .mill-scene {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mill-ground .mill-sails-turning,
+  .mill-ground .mill-sack,
+  .mill-ground .mill-torn {
+    animation: none;
+  }
+}

@@ -10,6 +10,7 @@ import { GAMES } from '../../exercises/games'
 import { GAZETTE } from '../../exercises/gazette'
 import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
+import { MILL } from '../../exercises/mill'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import ExercisePage from './ExercisePage'
 
@@ -188,6 +189,18 @@ it('présente les deux documents du dossier, et compose la une', () => {
   expect(screen.getByRole('heading', { name: 'Document 2' }).nextSibling).toHaveTextContent('On apprend moins vite.')
   expect(screen.getByRole('img', { name: 'La une : 2 articles posés sur 2' })).toBeInTheDocument()
   expect(container.querySelectorAll('.gazette-blot')).toHaveLength(1)
+})
+
+it('fait tourner le moulin après une bonne réponse, et l’arrête après une erreur', () => {
+  const right = { ...ANSWERED, correct: true }
+  const wrong = { ...ANSWERED, id: 11 }
+  const { container, rerender } = render(<MILL.Scene exercises={[right]} current={null} document={null} />)
+  expect(container.querySelector('.mill-sails-turning')).toBeInTheDocument()
+
+  rerender(<MILL.Scene exercises={[right, wrong]} current={null} document={null} />)
+
+  expect(container.querySelector('.mill-sails-turning')).not.toBeInTheDocument()
+  expect(container.querySelectorAll('.mill-torn')).toHaveLength(1)
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {

@@ -226,8 +226,8 @@ En mots :
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
-- un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une question sur un texte : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
-- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un témoignage. Six exercices le partagent. Au pont, au marché et au café, les exercices n'en ont pas ;
+- un **exercice** (`Exercise`) est une phrase avec un trou, une expression à comprendre ou une simple question : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
+- un **document** (`Document`) est un texte à lire, avec son titre, son genre et ses paragraphes. À la gazette, c'est un dossier, et chaque paragraphe est un témoignage. Six exercices le partagent. Dans les autres lieux, les exercices n'en ont pas ;
 - une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
@@ -282,7 +282,7 @@ Le détail du calcul et de la marche, avec un exemple complet, est dans [deplace
 
 ## Le trajet d'une requête : terminer une quête
 
-Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché, du café, de la bibliothèque et de la gazette se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
+Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché, du café, de la bibliothèque, de la gazette et du moulin se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
 
 ```mermaid
 sequenceDiagram
@@ -325,13 +325,13 @@ sequenceDiagram
 
 ## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette, `mill.json` pour le moulin. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -352,7 +352,7 @@ Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercise
 "answer": "avoir des idées tristes"
 ```
 
-Soit elle n'a ni trou ni étoiles : c'est une simple question sur un texte.
+Soit elle n'a ni trou ni étoiles : c'est une simple question, sur un texte ou sur la méthode de l'essai.
 
 **Les textes ont leur propre fichier**, avec le même nom : `library.json` et `gazette.json`, dans `backend/data/documents/fr-c1/`. Chaque question donne le code de son texte, dans `document` :
 
