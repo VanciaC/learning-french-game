@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Enum\MaterialType;
 use App\Repository\UserItemRepository;
 use App\Repository\UserMaterialRepository;
+use App\Service\MaterialPricer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -22,6 +23,7 @@ final class MaterialController extends AbstractController
         EntityManagerInterface $em,
         UserItemRepository $userItems,
         UserMaterialRepository $userMaterials,
+        MaterialPricer $pricer,
     ): JsonResponse {
         $ownedItemCodes = $userItems->findOwnedItemCodes($user);
         $stock = $userMaterials->findStock($user);
@@ -36,6 +38,7 @@ final class MaterialController extends AbstractController
             'materials' => array_map(
                 fn (Material $material) => MaterialResponse::fromMaterial(
                     $material,
+                    $pricer->getPrice($user, $material, $ownedItemCodes),
                     $ownedItemCodes,
                     $stock[$material->getId()] ?? [],
                 ),

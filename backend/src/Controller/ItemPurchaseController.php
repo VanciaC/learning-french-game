@@ -6,6 +6,7 @@ use App\Entity\Item;
 use App\Entity\User;
 use App\Exception\ItemAlreadyOwnedException;
 use App\Exception\NotEnoughCoinsException;
+use App\Exception\ShopClosedException;
 use App\Service\ItemPurchaser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -25,6 +26,8 @@ final class ItemPurchaseController extends AbstractController
             $purchaser->buy($user, $item);
         } catch (ItemAlreadyOwnedException) {
             return $this->json(['error' => 'Tu as déjà cet objet'], Response::HTTP_CONFLICT);
+        } catch (ShopClosedException) {
+            return $this->json(['error' => 'La nuit, Lucette ne vend ni outils ni déco'], Response::HTTP_CONFLICT);
         } catch (NotEnoughCoinsException) {
             return $this->json(['error' => 'Il te manque des sous'], Response::HTTP_CONFLICT);
         }

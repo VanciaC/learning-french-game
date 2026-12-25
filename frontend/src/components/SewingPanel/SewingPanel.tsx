@@ -23,15 +23,15 @@ type SewingPanelProps = {
   coins: number
   /** L'établi est plein : il faut finir ou abandonner un vêtement. */
   isBenchFull: boolean
-  /** La nuit, la mercerie ne vend rien. */
-  isShopClosed: boolean
+  /** La nuit, Lucette vend encore, mais plus cher. */
+  isNight: boolean
   onCoinsChange: (coins: number) => void
   onChange: (garment: Garment) => void
   onStart: (creationId: number) => void
   onOpenGarments: () => void
 }
 
-function SewingPanel({ garment, coins, isBenchFull, isShopClosed, onCoinsChange, onChange, onStart, onOpenGarments }: SewingPanelProps) {
+function SewingPanel({ garment, coins, isBenchFull, isNight, onCoinsChange, onChange, onStart, onOpenGarments }: SewingPanelProps) {
   const { patterns, store, error, busy, start, buyMissing } = useSewing({ onCoinsChange, onStart })
   const [selectedPart, setPart] = useState<Part>('color')
 
@@ -47,7 +47,6 @@ function SewingPanel({ garment, coins, isBenchFull, isShopClosed, onCoinsChange,
   const needs = getNeeds(garment, pattern, supplies)
   const sameColors = garment.color === garment.accentColor
   const purchase = pattern.lockedBy || sameColors ? null : getPurchase(needs, store, coins)
-  const purchaseObstacle = isShopClosed ? 'Mercerie fermée la nuit' : purchase?.obstacle
   const obstacle = isBenchFull ? 'Finis d’abord un vêtement' : getObstacle(garment, pattern, needs)
   const findObstacle = (candidate: Pattern) =>
     getObstacle(garment, candidate, getNeeds(garment, candidate, supplies))
@@ -88,10 +87,10 @@ function SewingPanel({ garment, coins, isBenchFull, isShopClosed, onCoinsChange,
           <button
             type="button"
             className="sewing-supply"
-            disabled={busy || purchaseObstacle != null}
+            disabled={busy || purchase.obstacle !== null}
             onClick={() => buyMissing(pattern.id, fabric.id, garment)}
           >
-            <span>{purchaseObstacle ?? 'Acheter ce qu’il manque'}</span>
+            <span>{purchase.obstacle ?? (isNight ? 'Réveiller Lucette, au tarif de nuit' : 'Acheter ce qu’il manque')}</span>
             <span>{purchase.cost} sous</span>
           </button>
         )}

@@ -38,7 +38,7 @@ function FurnitureList({ items, coins, busy, isShopClosed = false, onBuy, onMove
               className="furniture-buy"
               aria-label={`Acheter : ${item.name}, ${item.price} sous`}
               disabled={busy || isShopClosed || coins < item.price}
-              title={isShopClosed ? 'La mercerie est fermée la nuit' : undefined}
+              title={isShopClosed ? 'La nuit, Lucette ne vend ni outils ni déco' : undefined}
               onClick={() => onBuy(item.id)}
             >
               {item.price} sous

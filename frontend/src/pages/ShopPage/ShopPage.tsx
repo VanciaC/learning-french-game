@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
 import DecorAisle from '../../components/DecorAisle/DecorAisle'
 import ItemDetails from '../../components/ItemDetails/ItemDetails'
@@ -13,8 +12,8 @@ import { useDay } from '../../hooks/useDay'
 import { useShop } from '../../hooks/useShop'
 import type { ItemCode } from '../../shop/goods'
 import { useMusic } from '../../sound/SoundContext'
-import { GUIDE } from '../../tutorial/guide'
-import { SHOP_CLOSED } from '../../village/places'
+import { SLEEPY_GUIDE } from '../../tutorial/guide'
+import { SHOP_NIGHT } from '../../village/places'
 
 type Aisle = 'tools' | 'materials' | 'decor'
 
@@ -50,8 +49,8 @@ function ShopPage() {
     >
       {isNight ? (
         <>
-          <Speech {...GUIDE} text={SHOP_CLOSED} />
-          <Link className="main-button night-button" to="/atelier">Coudre à l’atelier</Link>
+          <Speech {...SLEEPY_GUIDE} text={SHOP_NIGHT} />
+          <MaterialAisle coins={coins} onCoinsChange={updateCoins} />
         </>
       ) : (
         <>

@@ -7,6 +7,7 @@ import './ShopRoom.css'
 type ShopRoomProps = {
   items: Item[]
   selectedCode: ItemCode
+  /** La nuit, les outils restent dans la vitrine : on ne peut pas les choisir. */
   isNight?: boolean
   onSelect: (code: ItemCode) => void
 }
@@ -28,7 +29,8 @@ function ShopRoom({ items, selectedCode, isNight = false, onSelect }: ShopRoomPr
               type="button"
               className="good"
               aria-label={name}
-              aria-pressed={code === selectedCode}
+              aria-pressed={!isNight && code === selectedCode}
+              disabled={isNight}
               onClick={() => onSelect(code)}
               style={position}
             >

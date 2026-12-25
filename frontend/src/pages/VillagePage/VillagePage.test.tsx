@@ -207,15 +207,33 @@ it('laisse tomber la nuit quand la tournée est finie', async () => {
 
   fireEvent.click(await screen.findByRole('button', { name: 'Laisser tomber la nuit' }))
 
+  // Lucette prévient d'abord : rien n'est encore décidé.
+  const closing = within(screen.getByRole('dialog', { name: 'La mercerie va fermer' }))
+  expect(closing.getByRole('link', { name: 'Passer à la mercerie' })).toHaveAttribute('href', '/mercerie')
+  expect(fetchMock).not.toHaveBeenCalledWith('/api/courses/fr-c1/day/end', expect.anything())
+  fireEvent.click(closing.getByRole('button', { name: 'J’ai tout, bonne nuit' }))
+  expect(screen.queryByRole('dialog', { name: 'La mercerie va fermer' })).not.toBeInTheDocument()
+
   expect(await screen.findByRole('button', { name: 'C’est la nuit' })).toBeInTheDocument()
   expect(fetchMock).toHaveBeenCalledWith('/api/courses/fr-c1/day/end', expect.objectContaining({ method: 'POST' }))
   expect(container.querySelector('.village-night')).toHaveClass('village-night-falling')
   expect(screen.getByRole('link', { name: 'Clouer à la lanterne' })).toHaveAttribute('href', '/pont')
 
-  // La mercerie dort.
-  fireEvent.click(screen.getByRole('button', { name: 'La mercerie, fermée la nuit' }))
-  expect(screen.getByText(/Les volets sont tirés/)).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Fermée jusqu’au matin' })).toBeDisabled()
+  // La mercerie dort, mais elle a une sonnette.
+  fireEvent.click(screen.getByRole('button', { name: 'La mercerie, sonnette de nuit' }))
+  expect(await screen.findByRole('link', { name: 'Sonner à la porte' })).toHaveAttribute('href', '/mercerie')
+})
+
+it('laisse le temps de réfléchir avant la nuit', async () => {
+  const fetchMock = mockApi({ quest: { ...QUEST, place: 'bridge' }, day: { isNight: false, placesLeft: [] } })
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Laisser tomber la nuit' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Pas tout de suite' }))
+
+  expect(screen.queryByRole('dialog', { name: 'La mercerie va fermer' })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Laisser tomber la nuit' })).toBeInTheDocument()
+  expect(fetchMock).not.toHaveBeenCalledWith('/api/courses/fr-c1/day/end', expect.anything())
 })
 
 it('revient au village de nuit sans rejouer la tombée de la nuit', async () => {

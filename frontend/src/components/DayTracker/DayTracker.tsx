@@ -1,9 +1,10 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import moon from '../../assets/ui/sky-night.png'
 import sun from '../../assets/ui/sky-sun.png'
 import sunset from '../../assets/ui/sky-sunset.png'
 import type { Day } from '../../types/Day'
 import { getPlace, type PlaceId } from '../../village/places'
+import ClosingDialog from '../ClosingDialog/ClosingDialog'
 import './DayTracker.css'
 
 type DayTrackerProps = {
@@ -28,6 +29,7 @@ function getSky({ isNight, placesLeft }: Day): string {
 /** Le ciel du village, dans un coin de la carte : où en est la tournée, et ce que la nuit change. */
 function DayTracker({ day, onSelect, onEndDay }: DayTrackerProps) {
   const id = useId()
+  const [isClosing, setIsClosing] = useState(false)
   const { isNight, placesLeft } = day
   const isDone = !isNight && placesLeft.length === 0
 
@@ -40,7 +42,7 @@ function DayTracker({ day, onSelect, onEndDay }: DayTrackerProps) {
 
       <section id={id} popover="auto" className="day-sheet" aria-label="La journée au village">
         {isNight ? (
-          <p>Tous les lieux sont ouverts pour t’entraîner, sans limite et sans sous. Seul l’examen de l’académie reste payé, une fois par jour. La mercerie est fermée, et les clientes dorment. Le jour se lève à 4 h.</p>
+          <p>Tous les lieux sont ouverts pour t’entraîner, sans limite et sans sous. Seul l’examen de l’académie reste payé, une fois par jour. À la mercerie, sonne pour des tissus, du fil ou des boutons : ils coûtent 20 % de plus. Les outils, la déco et les clientes attendent le matin. Le jour se lève à 4 h.</p>
         ) : (
           <p>Finis une série dans chaque lieu où l’on apprend, et tu pourras laisser tomber la nuit : ils rouvrent alors pour s’entraîner sans limite. Le champ et l’académie ne comptent pas, tu y vas quand tu veux. Une nouvelle journée commence chaque matin à 4 h.</p>
         )}
@@ -62,11 +64,12 @@ function DayTracker({ day, onSelect, onEndDay }: DayTrackerProps) {
           type="button"
           className="main-button night-button day-end"
           title="La nuit, plus aucune série n’est payée"
-          onClick={onEndDay}
+          onClick={() => setIsClosing(true)}
         >
           Laisser tomber la nuit
         </button>
       )}
+      {isClosing && <ClosingDialog onEndDay={onEndDay} onClose={() => setIsClosing(false)} />}
     </div>
   )
 }

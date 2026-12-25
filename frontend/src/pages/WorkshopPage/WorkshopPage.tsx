@@ -97,7 +97,7 @@ function WorkshopPage() {
           garment={garment}
           coins={coins}
           isBenchFull={garments.workbench !== null && started >= garments.workbench.capacity}
-          isShopClosed={isNight}
+          isNight={isNight}
           onCoinsChange={updateCoins}
           onChange={setGarment}
           onStart={(id) => navigate(`/atelier/creations/${id}`)}

@@ -44,7 +44,7 @@ function mockApi() {
   })
 }
 
-function Workbench({ coins = 100, isBenchFull = false, isShopClosed = false, onCoinsChange = vi.fn(), onStart = vi.fn(), onOpenGarments = vi.fn() }) {
+function Workbench({ coins = 100, isBenchFull = false, isNight = false, onCoinsChange = vi.fn(), onStart = vi.fn(), onOpenGarments = vi.fn() }) {
   const [garment, setGarment] = useState<Garment>({
     pattern: 'scarf',
     fabric: 'cotton',
@@ -59,7 +59,7 @@ function Workbench({ coins = 100, isBenchFull = false, isShopClosed = false, onC
       garment={garment}
       coins={coins}
       isBenchFull={isBenchFull}
-      isShopClosed={isShopClosed}
+      isNight={isNight}
       onCoinsChange={onCoinsChange}
       onChange={setGarment}
       onStart={onStart}
@@ -194,11 +194,11 @@ it('attend la fin d’un vêtement quand l’établi est plein', async () => {
   expect(onOpenGarments).toHaveBeenCalled()
 })
 
-it('n’achète rien la nuit', async () => {
+it('achète encore la nuit, au tarif de nuit', async () => {
   mockApi()
-  render(<Workbench isShopClosed />)
+  render(<Workbench isNight />)
 
   fireEvent.click(await screen.findByRole('button', { name: 'Gilet' }))
 
-  expect(screen.getByRole('button', { name: /Mercerie fermée la nuit/ })).toBeDisabled()
+  expect(screen.getByRole('button', { name: /Réveiller Lucette, au tarif de nuit/ })).toBeEnabled()
 })

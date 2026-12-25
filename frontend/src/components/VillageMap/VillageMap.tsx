@@ -66,7 +66,7 @@ function VillageMap({ isNight, isNightFalling, quests, selectedId, guidedId, wal
 
         {PLACES.map(({ id, name, area, door }) => {
           const quest = quests.find((candidate) => candidate.place === id)
-          const status = quest ? getStatus(quest, isNight) : isNight && id === 'shop' && 'fermée la nuit'
+          const status = quest ? getStatus(quest, isNight) : isNight && id === 'shop' && 'sonnette de nuit'
 
           return (
             <button

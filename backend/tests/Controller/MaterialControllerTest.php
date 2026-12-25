@@ -121,6 +121,29 @@ class MaterialControllerTest extends WebTestCase
         self::assertSame(13, $this->material('merino')['resalePrice']);
     }
 
+    public function testMaterialsCostTwentyPercentMoreAtNight(): void
+    {
+        $this->buyItem('wheel');
+        $this->letNightFall();
+        $coins = $this->coins();
+
+        self::assertSame(24, $this->material('cotton')['price']);
+        // 27 sous avec le rouet, puis 32,4 la nuit : Lucette arrondit au sou le plus proche.
+        self::assertSame(32, $this->material('merino')['price']);
+
+        $this->buyMaterial('cotton', 'sage', 2);
+
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame($coins - 48, $this->coins());
+    }
+
+    public function testNightDoesNotRaiseTheResalePrice(): void
+    {
+        $this->letNightFall();
+
+        self::assertSame(10, $this->material('cotton')['resalePrice']);
+    }
+
     public function testDiscardingGivesNothingBack(): void
     {
         $this->buyMaterial('cotton', 'sage', 2);
@@ -149,6 +172,20 @@ class MaterialControllerTest extends WebTestCase
         $this->removeMaterial('sell', 'cotton', 'sage', -1);
 
         self::assertResponseStatusCodeSame(422);
+    }
+
+    private function letNightFall(): void
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->getRepository(User::class)->findOneBy([])->letNightFall();
+        $em->flush();
+    }
+
+    private function coins(): int
+    {
+        $this->send('GET', '/api/me');
+
+        return $this->responseData()['coins'];
     }
 
     private function removeMaterial(string $action, string $code, string $color, int $quantity): void

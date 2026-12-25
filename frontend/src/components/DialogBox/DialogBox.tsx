@@ -4,8 +4,10 @@ import { GAMES } from '../../exercises/games'
 import { useHero } from '../../hero/HeroContext'
 import type { Day } from '../../types/Day'
 import type { Quest } from '../../types/Quest'
+import { useSound } from '../../sound/SoundContext'
+import { SLEEPY_GUIDE } from '../../tutorial/guide'
 import { getHost } from '../../village/hosts'
-import { SHOP_CLOSED, type Place } from '../../village/places'
+import { SHOP_ASLEEP, type Place } from '../../village/places'
 import Coins from '../Coins/Coins'
 import DailyTickets from '../DailyTickets/DailyTickets'
 import Speech from '../Speech/Speech'
@@ -26,32 +28,45 @@ type DialogDoorProps = {
   /** Ce que dit la pancarte, ou null si c'est ouvert. */
   closedLabel: string | null
   nightLabel?: string
+  onOpen?: () => void
 }
 
-function DialogDoor({ path, arrived, closedLabel, nightLabel }: DialogDoorProps) {
+function DialogDoor({ path, arrived, closedLabel, nightLabel, onOpen }: DialogDoorProps) {
   if (!path) return null
   if (closedLabel || !arrived) {
     return <button type="button" className="main-button" disabled>{closedLabel ?? 'En chemin…'}</button>
   }
 
-  return <Link className={nightLabel ? 'main-button night-button' : 'main-button'} to={path}>{nightLabel ?? 'Entrer'}</Link>
+  return (
+    <Link className={nightLabel ? 'main-button night-button' : 'main-button'} to={path} onClick={onOpen}>
+      {nightLabel ?? 'Entrer'}
+    </Link>
+  )
 }
 
 function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
+  const { playEffect } = useSound()
   const { hero, portrait } = useHero()
-  const speaker = getHost(place.id) ?? { name: hero.name, portrait }
   const game = GAMES.find(({ placeId }) => placeId === place.id)
   const night = game?.night
   const isNight = day?.isNight ?? false
   const isFree = game !== undefined && isTraining(game, isNight)
   const isClosed = !isFree && quest?.paidSeriesLeft === 0
   const isShopAsleep = isNight && place.id === 'shop'
+  const host = isShopAsleep ? SLEEPY_GUIDE : getHost(place.id)
+  const speaker = host ?? { name: hero.name, portrait }
 
   function getText(): string {
-    if (isShopAsleep) return SHOP_CLOSED
+    if (isShopAsleep) return SHOP_ASLEEP
     if (quest && night && isClosed) return night.closed
 
     return quest && night && isNight ? night.story : place.text
+  }
+
+  function getNightLabel(): string | undefined {
+    if (isShopAsleep) return 'Sonner à la porte'
+
+    return isNight && quest ? night?.action : undefined
   }
 
   return (
@@ -78,8 +93,9 @@ function DialogBox({ place, quest, error, day, arrived }: DialogBoxProps) {
         <DialogDoor
           path={place.path}
           arrived={arrived}
-          closedLabel={isClosed ? 'Fini pour aujourd’hui' : isShopAsleep ? 'Fermée jusqu’au matin' : null}
-          nightLabel={isNight && quest ? night?.action : undefined}
+          closedLabel={isClosed ? 'Fini pour aujourd’hui' : null}
+          nightLabel={getNightLabel()}
+          onOpen={isShopAsleep ? () => playEffect('bell') : undefined}
         />
       </div>
     </section>
