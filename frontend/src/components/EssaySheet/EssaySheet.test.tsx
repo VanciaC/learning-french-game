@@ -20,6 +20,7 @@ const QUESTION: SeriesExercise = {
   place: 'mill',
   document: SUBJECT,
   ideasNeeded: null,
+  minWords: null,
   ideas: null,
 }
 

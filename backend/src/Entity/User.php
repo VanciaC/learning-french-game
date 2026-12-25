@@ -44,6 +44,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Hero $hero = null;
 
+    /** La dernière fois que la joueuse a laissé tomber la nuit. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $nightFellAt = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -150,6 +154,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         $this->coins -= $amount;
+    }
+
+    public function getNightFellAt(): ?\DateTimeImmutable
+    {
+        return $this->nightFellAt;
+    }
+
+    public function letNightFall(): void
+    {
+        $this->nightFellAt = new \DateTimeImmutable();
     }
 
     public function getWallpaper(): Wallpaper

@@ -51,6 +51,18 @@ class ShopControllerTest extends WebTestCase
         self::assertTrue($this->item('gauge')['owned']);
     }
 
+    public function testToolsWaitForTheMorning(): void
+    {
+        $gauge = $this->item('gauge');
+        $this->letNightFall();
+
+        $this->buy($gauge);
+
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(500, $this->coins());
+        self::assertFalse($this->item('gauge')['owned']);
+    }
+
     public function testBuyTwicePaysOnlyOnce(): void
     {
         // Le deuxième achat doit échouer parce qu'elle a déjà l'objet, pas par manque de sous.
@@ -84,6 +96,13 @@ class ShopControllerTest extends WebTestCase
     {
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->getRepository(User::class)->findOneBy([])->earnCoins($amount);
+        $em->flush();
+    }
+
+    private function letNightFall(): void
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->getRepository(User::class)->findOneBy([])->letNightFall();
         $em->flush();
     }
 

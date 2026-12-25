@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import nightImage from '../../assets/village/map-night.png'
 import mapImage from '../../assets/village/map.png'
 import type { Quest } from '../../types/Quest'
 import { getPlace, MAP, PLACES, type PlaceId } from '../../village/places'
@@ -8,6 +9,9 @@ import PixelClock from '../PixelClock/PixelClock'
 import './VillageMap.css'
 
 type VillageMapProps = {
+  isNight: boolean
+  /** On vient de laisser tomber la nuit : elle arrive doucement, une seule fois. */
+  isNightFalling: boolean
   quests: Quest[]
   selectedId: PlaceId
   /** Le lieu que montre la flèche du tutoriel. */
@@ -16,16 +20,28 @@ type VillageMapProps = {
   onSelect: (id: PlaceId) => void
 }
 
+/** Sous les pieds du personnage quand il est devant la porte : l'étiquette ne le cache pas. */
+const NAME_BELOW_DOOR = 10
+
 const percentX = (x: number) => `${(x / MAP.width) * 100}%`
 const percentY = (y: number) => `${(y / MAP.height) * 100}%`
 
-function getStatus({ paidSeriesLeft }: Quest): string {
-  if (paidSeriesLeft === 0) return 'fini pour aujourd’hui'
-
-  return paidSeriesLeft === 1 ? 'encore 1 série payée' : `encore ${paidSeriesLeft} séries payées`
+/** Un seul par jour : c'est l'examen. On peut le passer même la nuit. */
+function isExam({ paidSeriesPerDay }: Quest): boolean {
+  return paidSeriesPerDay === 1
 }
 
-function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
+function getStatus(quest: Quest, isNight: boolean): string {
+  const { paidSeriesLeft } = quest
+
+  if (isExam(quest)) return paidSeriesLeft === 1 ? 'examen du jour' : 'examen passé'
+  if (isNight) return 'ouvert pour s’entraîner'
+  if (paidSeriesLeft === 0) return 'fini pour aujourd’hui'
+
+  return paidSeriesLeft === 1 ? 'encore 1 série' : `encore ${paidSeriesLeft} séries`
+}
+
+function VillageMap({ isNight, isNightFalling, quests, selectedId, guidedId, walk, onSelect }: VillageMapProps) {
   const viewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,13 +59,14 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
 
   return (
     <div className="village-view" ref={viewRef}>
-      <div className="village-land">
+      <div className={isNight ? 'village-land village-asleep' : 'village-land'}>
         <img className="village-image" src={mapImage} alt="" />
+        {isNight && <img className={isNightFalling ? 'village-image village-night village-night-falling' : 'village-image village-night'} src={nightImage} alt="" />}
         <PixelClock radius={8} className="academy-tower-clock" />
 
-        {PLACES.map(({ id, name, area }) => {
+        {PLACES.map(({ id, name, area, door }) => {
           const quest = quests.find((candidate) => candidate.place === id)
-          const status = quest && getStatus(quest)
+          const status = quest ? getStatus(quest, isNight) : isNight && id === 'shop' && 'sonnette de nuit'
 
           return (
             <button
@@ -69,9 +86,9 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
               {id === guidedId ? (
                 <span className="guide-arrow" />
               ) : (
-                quest && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
+                quest && (!isNight || isExam(quest)) && <span className="task-sign" style={{ '--left': quest.paidSeriesLeft } as CSSProperties} />
               )}
-              <span className="place-name">
+              <span className="place-name" style={{ top: `${((door.y + NAME_BELOW_DOOR - area.y) / area.height) * 100}%` }}>
                 {name}
                 {status && <small>{status}</small>}
               </span>
@@ -89,7 +106,7 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
         >
           <div className={walk.facingLeft ? 'hero-sprite hero-left' : 'hero-sprite'} />
         </div>
-        <Ambience id="village" width={MAP.width} />
+        <Ambience id="village" isNight={isNight} width={MAP.width} />
       </div>
     </div>
   )

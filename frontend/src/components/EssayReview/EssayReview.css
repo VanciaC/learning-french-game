@@ -1,0 +1,81 @@
+.essay-review {
+  border-color: var(--teal);
+}
+
+.essay-copies {
+  display: grid;
+  gap: 12px;
+}
+
+.essay-copies section {
+  padding: 12px 14px;
+  border: 3px solid var(--paper-edge);
+  background: var(--cream);
+}
+
+.essay-copies .essay-model {
+  border-color: var(--teal);
+}
+
+.essay-copies h5 {
+  margin: 0 0 6px;
+  color: var(--teal-dark);
+  font-size: 1em;
+  font-weight: 400;
+}
+
+.essay-copies section p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.essay-copies section p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-grid {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  background: #fdf0c0;
+}
+
+.essay-grid legend {
+  padding: 0 6px;
+  background: #fdf0c0;
+}
+
+.essay-grid label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.essay-grid p {
+  margin: 0;
+}
+
+/* Une case en pixels, comme le reste du jeu. */
+.essay-grid input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  appearance: none;
+  cursor: pointer;
+}
+
+.essay-grid input:checked {
+  background: var(--teal);
+  box-shadow: inset 0 0 0 3px var(--cream);
+}
+
+.essay-grid input:focus-visible {
+  outline: 3px solid var(--gold);
+}

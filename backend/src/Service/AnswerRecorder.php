@@ -39,10 +39,11 @@ final readonly class AnswerRecorder
     private function finish(User $user, Series $series): void
     {
         $quest = $series->getQuest();
-        $coins = $this->pricer->getPrice($series, $this->allowance->countLeft($user, $quest) > 0);
+        $rate = $this->allowance->getPayRate($user, $quest);
+        $coins = $this->pricer->getPrice($series, $rate);
 
         $this->payer->pay($user, $quest, $coins);
-        $series->finish($coins);
+        $series->finish($coins, $rate);
 
         if (!$this->completions->findOneBy(['user' => $user, 'quest' => $quest])) {
             $this->em->persist(new QuestCompletion($user, $quest, $coins));

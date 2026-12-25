@@ -1,0 +1,78 @@
+.closing-dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100svh - 24px);
+  padding: clamp(12px, 3vw, 22px);
+  overflow: auto;
+  border: 5px solid var(--wood);
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.closing-dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+
+.closing-dialog::backdrop {
+  background: rgb(43 42 69 / 60%);
+}
+
+.closing-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.closing-actions .main-button {
+  font-size: 24px;
+}
+
+.closing-later {
+  justify-self: center;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--brick-dark);
+  font-size: 22px;
+  text-decoration: underline;
+}
+
+/* Sur un petit écran, tout tient sans faire défiler. */
+@media (max-width: 480px), (max-height: 500px) {
+  .closing-dialog {
+    padding: 10px 12px 6px;
+  }
+
+  .closing-dialog[open] {
+    gap: 8px;
+  }
+
+  .closing-dialog h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .closing-dialog blockquote {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+
+  .closing-actions {
+    gap: 8px;
+  }
+
+  .closing-actions .main-button {
+    min-height: 42px;
+    padding-block: 4px 7px;
+    font-size: 21px;
+  }
+
+  .closing-later {
+    padding-block: 0;
+    font-size: 19px;
+  }
+}

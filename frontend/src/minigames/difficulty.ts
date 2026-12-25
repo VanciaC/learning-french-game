@@ -37,14 +37,15 @@ const GARMENT_MARGINS: Record<string, number> = {
   coat: 0.75,
 }
 
-/** Le même coup de pouce pour tous les outils : assez fort pour se voir et se sentir. */
-const TOOL: Difficulty = { tempo: 0.7, margin: 1.8 }
+/** Le même coup de pouce pour tous les outils : il se voit et se sent, mais il ne joue pas à ta place. */
+const TOOL: Difficulty = { tempo: 0.8, margin: 1.5 }
 const NONE: Difficulty = { tempo: 1, margin: 1 }
 
 /** La marge offerte à tout le monde, quelle que soit la difficulté. */
-const BASE_MARGIN = 1.25
+const BASE_MARGIN = 1.15
 
-const FALL_OFF = 8
+/** En pixels, au bord de la zone : de quoi se rattraper, sans doubler la bande claire. */
+const FALL_OFF = 7
 
 /** Le tissu et le vêtement compliquent la partie, l'outil la facilite. */
 export function getDifficulty({ garment, hasTool }: GameOptions): Difficulty {
@@ -59,8 +60,8 @@ export function getDifficulty({ garment, hasTool }: GameOptions): Difficulty {
 
 export const MAX_LEVEL = 10
 /** Le chouchou en coton avec l'outil, et le manteau en soie sans l'outil. */
-const EASIEST = 0.142
-const HARDEST = 1.9
+const EASIEST = 0.211
+const HARDEST = 2.071
 
 /** La difficulté à afficher, de 1 à 10 : plus vite et moins de marge, donc plus dur. */
 export function getLevel(options: GameOptions): number {

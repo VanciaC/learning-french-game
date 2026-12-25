@@ -3,8 +3,10 @@
 namespace App\Tests\Controller;
 
 use App\Entity\Exercise;
+use App\Entity\Quest;
 use App\Entity\Series;
 use App\Entity\User;
+use App\Enum\Place;
 use App\Service\ExerciseImporter;
 use App\ValueObject\ExerciseContent;
 use App\ValueObject\Rubric;
@@ -14,7 +16,10 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class SeriesControllerTest extends WebTestCase
 {
+    private const string DAY_URI = '/api/courses/fr-c1/day';
     private const int SERIES_SIZE = 6;
+    /** Le même nombre que dans SeriesAllowance. */
+    private const int SERIES_PER_DAY = 3;
 
     private KernelBrowser $client;
     private string $token;
@@ -44,7 +49,7 @@ class SeriesControllerTest extends WebTestCase
 
     public function testNoSeriesBeforeStarting(): void
     {
-        self::assertSame(['series' => null, 'paidSeriesLeft' => 3], $this->send('GET', $this->seriesUri));
+        self::assertSame(['series' => null, 'paidSeriesLeft' => self::SERIES_PER_DAY], $this->send('GET', $this->seriesUri));
     }
 
     public function testStartGivesSixNewExercisesWithoutTheSolution(): void
@@ -140,6 +145,7 @@ class SeriesControllerTest extends WebTestCase
         $missedId = null;
 
         for ($i = 0; $i < intdiv(count($this->solutions), self::SERIES_SIZE); ++$i) {
+            $this->sleepUntilTomorrow();
             $series = $this->start();
             $ids = array_column($series['exercises'], 'id');
 
@@ -161,28 +167,91 @@ class SeriesControllerTest extends WebTestCase
     public function testThePlaceClosesAfterThreeSeriesUntilTomorrow(): void
     {
         $coins = $left = [];
-        for ($i = 0; $i < 4; ++$i) {
+        for ($i = 0; $i < self::SERIES_PER_DAY; ++$i) {
             $response = $this->play($this->start());
             $coins[] = $response['series']['coinsEarned'];
             $left[] = $response['paidSeriesLeft'];
         }
+        self::assertSame([20, 10, 10], $coins);
+        self::assertSame([2, 1, 0], $left);
 
-        self::assertSame([20, 20, 20, 0], $coins);
-        self::assertSame([2, 1, 0, 0], $left);
+        // La nuit n'est pas tombée : ni série payée, ni entraînement ici.
+        $this->start();
+        self::assertResponseStatusCodeSame(409);
 
         // Seul ce lieu est fermé.
         $quests = $this->send('GET', '/api/courses/fr-c1/quests');
-        self::assertSame([0, 3], [$quests[0]['paidSeriesLeft'], $quests[1]['paidSeriesLeft']]);
+        self::assertSame([0, self::SERIES_PER_DAY], [$quests[0]['paidSeriesLeft'], $quests[1]['paidSeriesLeft']]);
 
         $this->sleepUntilTomorrow();
 
-        self::assertSame(3, $this->send('GET', $this->seriesUri)['paidSeriesLeft']);
+        self::assertSame(self::SERIES_PER_DAY, $this->send('GET', $this->seriesUri)['paidSeriesLeft']);
         self::assertSame(20, $this->play($this->start())['series']['coinsEarned']);
+    }
+
+    public function testNightFallsWhenThePlayerWantsOnceEveryPlaceIsVisited(): void
+    {
+        self::assertFalse($this->day()['isNight']);
+        // Le champ et l'académie ne comptent pas dans la tournée.
+        self::assertEqualsCanonicalizing(
+            ['bridge', 'library', 'radio', 'gazette', 'mill', 'stage', 'market', 'cafe'],
+            $this->day()['placesLeft'],
+        );
+
+        $this->visitEveryOtherPlace();
+        self::assertSame(['isNight' => false, 'placesLeft' => ['bridge']], $this->day());
+        $this->send('POST', self::DAY_URI.'/end');
+        self::assertResponseStatusCodeSame(409);
+
+        // Une série suffit, et il en reste deux de payées tant que la nuit n'est pas tombée.
+        self::assertSame(2, $this->play($this->start())['paidSeriesLeft']);
+        self::assertSame(['isNight' => false, 'placesLeft' => []], $this->day());
+
+        self::assertSame(['isNight' => true, 'placesLeft' => []], $this->send('POST', self::DAY_URI.'/end'));
+
+        // On s'entraîne sans être payé, et une erreur ne fait pas revenir le jour.
+        $series = $this->start();
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame(0, $this->play($series, $series['exercises'][0]['id'])['series']['coinsEarned']);
+        self::assertTrue($this->day()['isNight']);
+        self::assertSame(0, $this->send('GET', '/api/me/creations')['clients']);
+
+        $this->sleepUntilTomorrow();
+
+        self::assertFalse($this->day()['isNight']);
+        self::assertCount(8, $this->day()['placesLeft']);
+        self::assertGreaterThan(0, $this->send('GET', '/api/me/creations')['clients']);
+    }
+
+    public function testTheExamIsTakenOnceADayEvenAtNight(): void
+    {
+        $this->visitEveryOtherPlace();
+        $this->play($this->start());
+        $this->send('POST', self::DAY_URI.'/end');
+
+        $exam = array_column($this->send('GET', '/api/courses/fr-c1/quests'), null, 'place')['academy'];
+        self::assertSame([1, 1, 180], [$exam['paidSeriesLeft'], $exam['paidSeriesPerDay'], $exam['nextRewardCoins']]);
+
+        $this->seriesUri = '/api/quests/'.$exam['id'].'/series';
+        $series = $this->start();
+        foreach ($series['exercises'] as $exercise) {
+            $response = $this->answer($series, $exercise['id'], $exercise['choices'][0] ?? 'Certes.');
+        }
+        self::assertSame(0, $response['paidSeriesLeft']);
+
+        // Même de nuit, l'examen est payé : l'essai validé vaut un cinquième des sous.
+        $essayId = array_column($series['exercises'], 'id', 'place')['academy'];
+        $claimed = $this->send('POST', '/api/series/'.$series['id'].'/claims', ['exerciseId' => $essayId]);
+        self::assertEqualsWithDelta(36, $claimed['series']['coinsEarned'] - $response['series']['coinsEarned'], 1);
+
+        $this->start();
+        self::assertResponseStatusCodeSame(409);
     }
 
     public function testReviewsArePaidHalf(): void
     {
         $this->markEveryExerciseAsSeen();
+        $this->sleepUntilTomorrow();
 
         self::assertSame(10, $this->play($this->start())['series']['coinsEarned']);
     }
@@ -219,10 +288,29 @@ class SeriesControllerTest extends WebTestCase
         $exercises = $this->start()['exercises'];
 
         self::assertSame(
-            ['radio' => 6, 'library' => 6, 'gazette' => 3, 'mill' => 3, 'stage' => 6],
+            ['radio' => 6, 'library' => 6, 'gazette' => 3, 'mill' => 3, 'academy' => 1, 'stage' => 6],
             array_count_values(array_column($exercises, 'place')),
         );
         self::assertCount(1, array_unique(array_column(array_slice($exercises, 0, 6), 'document'), \SORT_REGULAR));
+    }
+
+    public function testAnEssayWaitsForThePlayersOwnVerdict(): void
+    {
+        $quests = $this->send('GET', '/api/courses/fr-c1/quests');
+        $this->seriesUri = '/api/quests/'.array_column($quests, 'id', 'place')['academy'].'/series';
+        $series = $this->start();
+        $essay = array_column($series['exercises'], null, 'place')['academy'];
+        self::assertSame(250, $essay['minWords']);
+
+        $copy = str_repeat('Certes, il faut nuancer. ', 100);
+        $response = $this->answer($series, $essay['id'], $copy);
+        $answered = array_column($response['series']['exercises'], null, 'place')['academy'];
+
+        self::assertSame($copy, $answered['answer']);
+        self::assertFalse($answered['correct']);
+
+        $response = $this->send('POST', '/api/series/'.$series['id'].'/claims', ['exerciseId' => $essay['id']]);
+        self::assertTrue(array_column($response['series']['exercises'], null, 'place')['academy']['correct']);
     }
 
     public function testAWrittenAnswerIsCheckedThenClaimed(): void
@@ -321,6 +409,33 @@ class SeriesControllerTest extends WebTestCase
         static::getContainer()->get(EntityManagerInterface::class)
             ->createQuery('UPDATE '.Series::class.' s SET s.finishedAt = :yesterday WHERE s.finishedAt IS NOT NULL')
             ->execute(['yesterday' => new \DateTimeImmutable('-1 day')]);
+        static::getContainer()->get(EntityManagerInterface::class)
+            ->createQuery('UPDATE '.User::class.' u SET u.nightFellAt = NULL')
+            ->execute();
+    }
+
+    /** Toute la tournée, sauf le pont et le champ. */
+    private function visitEveryOtherPlace(): void
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $user = $em->getRepository(User::class)->findOneBy([]);
+
+        foreach ($em->getRepository(Quest::class)->findAll() as $quest) {
+            if (Place::Bridge === $quest->getActivity()->getPlace() || !$quest->getActivity()->getPlace()->isPartOfRound()) {
+                continue;
+            }
+
+            $series = new Series($user, $quest);
+            $series->finish(0);
+            $em->persist($series);
+        }
+
+        $em->flush();
+    }
+
+    private function day(): array
+    {
+        return $this->send('GET', self::DAY_URI);
     }
 
     private function createPlayer(string $email): string

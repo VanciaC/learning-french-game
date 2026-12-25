@@ -33,6 +33,15 @@ export const PLACES: Place[] = [
   { id: 'stage', name: 'L’estrade', text: 'Psst, {name} ! Le public s’installe, et j’ai besoin de toi sur scène. Choisis les bonnes formules pour tenir un exposé et répondre aux questions du jury.', path: '/estrade', door: { x: 590, y: LOW_STREET }, area: { x: 548, y: 191, width: 84, height: 76 } },
 ]
 
+/** Ce que dit Lucette avant que la nuit tombe. */
+export const LAST_CALL = '{name}, je tire bientôt les volets ! Pour les outils et la déco, c’est maintenant ou demain matin. Cette nuit, je n’ouvre que pour des tissus, du fil ou des boutons, 20 % plus cher.'
+
+/** Ce que dit Lucette, la nuit, derrière ses volets tirés. */
+export const SHOP_ASLEEP = 'Hein… {name}, à cette heure-ci ? Sonne, et je descends. Mais seulement pour des tissus, du fil ou des boutons !'
+
+/** Ce que dit Lucette quand on l'a réveillée. */
+export const SHOP_NIGHT = 'Me voilà, {name}… en robe de chambre ! La nuit, c’est 20 % plus cher. Les outils et la déco attendront le lever du jour, à 4 h.'
+
 export function getPlace(id: PlaceId): Place {
   return PLACES.find((place) => place.id === id)!
 }

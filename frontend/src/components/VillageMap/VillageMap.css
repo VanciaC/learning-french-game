@@ -1,4 +1,6 @@
 .village {
+  --dialog-height: 278px;
+  --dialog-width: 330px;
   position: relative;
   height: 100svh;
   min-height: 560px;
@@ -27,6 +29,20 @@
   image-rendering: pixelated;
 }
 
+/* La nuit se pose par-dessus le jour. Elle ne tombe en quelques paliers que la première fois. */
+.village-night {
+  position: absolute;
+  inset: 0;
+}
+
+.village-night-falling {
+  animation: night-falls 2.4s steps(12);
+}
+
+.village-asleep .hero-sprite {
+  filter: brightness(0.72) saturate(0.8) hue-rotate(-12deg);
+}
+
 .place {
   position: absolute;
   padding: 0;
@@ -36,7 +52,6 @@
 
 .place-name {
   position: absolute;
-  top: 100%;
   left: 50%;
   transform: translateX(-50%);
   padding: 2px 9px 3px;
@@ -147,18 +162,74 @@
   50% { background-position: 100% 0; }
 }
 
+@keyframes night-falls {
+  from { opacity: 0; }
+}
+
 @keyframes marker-bob {
   to { transform: translateY(-7px); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (max-height: 500px) {
+  .village {
+    background: #3f6b3a;
+  }
+
+  .village:has(.village-asleep) {
+    background: #22304a;
+  }
+
+  /* Le haut du village ne passe plus sous la barre. */
   .village-view {
-    bottom: 166px;
+    top: 74px;
   }
 
   .village-guide {
-    top: 82px;
+    top: 80px;
     right: 14px;
+    left: 14px;
+    justify-content: flex-end;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .village-guide > * {
+    pointer-events: auto;
+  }
+}
+
+/* Les derniers petits téléphones : le texte le plus long prend une ligne de plus. */
+@media (max-width: 340px) {
+  .village {
+    --dialog-height: 296px;
+  }
+}
+
+/* La carte s'arrête où commence la boîte de dialogue : aucun lieu ne reste caché dessous. */
+@media (max-width: 760px), (max-height: 500px) {
+  .village {
+    min-height: 0;
+  }
+
+  .village-view {
+    bottom: var(--dialog-height);
+  }
+
+  .village-land {
+    height: max(100%, 56.25vw, 440px);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .village-view {
+    top: 80px;
+    right: var(--dialog-width);
+    bottom: 0;
+  }
+
+  .village-guide {
+    top: 86px;
+    right: calc(var(--dialog-width) + 14px);
   }
 }
 
@@ -172,6 +243,7 @@
   }
 
   .guide-arrow,
+  .village-night-falling,
   .hero-walking .hero-sprite {
     animation: none;
   }

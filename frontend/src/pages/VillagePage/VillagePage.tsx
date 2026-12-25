@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import DayTracker from '../../components/DayTracker/DayTracker'
 import DialogBox from '../../components/DialogBox/DialogBox'
 import InfoBubble from '../../components/InfoBubble/InfoBubble'
 import TutorialNotice from '../../components/TutorialNotice/TutorialNotice'
 import VillageMap from '../../components/VillageMap/VillageMap'
+import { useDay } from '../../hooks/useDay'
 import { useQuests } from '../../hooks/useQuests'
 import { useTutorial } from '../../hooks/useTutorial'
 import { useHero } from '../../hero/HeroContext'
@@ -17,7 +19,9 @@ import { useMusic } from '../../sound/SoundContext'
 const START: PlaceId = 'bridge'
 
 function VillagePage() {
-  useMusic('village')
+  const { day, isNightFalling, error: dayError, end } = useDay()
+  const isNight = day?.isNight ?? false
+  useMusic(isNight ? 'night' : 'village')
   const { hero } = useHero()
   const { quests, error } = useQuests(COURSE_CODE)
   const progress = useTutorial()
@@ -38,9 +42,18 @@ function VillagePage() {
 
   return (
     <div className="village">
-      <VillageMap quests={quests} selectedId={selectedId} guidedId={step?.placeId} walk={walk} onSelect={handleSelect} />
+      <VillageMap
+        isNight={isNight}
+        isNightFalling={isNightFalling}
+        quests={quests}
+        selectedId={selectedId}
+        guidedId={step?.placeId}
+        walk={walk}
+        onSelect={handleSelect}
+      />
 
       <div className="village-guide">
+        {day && <DayTracker day={day} onSelect={handleSelect} onEndDay={end} />}
         {step && (
           <TutorialNotice step={step} isThere={step.placeId === selectedId} onGo={() => handleSelect(step.placeId)} />
         )}
@@ -52,6 +65,11 @@ function VillagePage() {
             Avec tes sous, tu achètes chez moi de quoi coudre, et tu vends ce que tu as cousu.
             Plus tu travailles ton français, plus les clientes viennent !
           </p>
+          <p>
+            Dans chaque lieu, une série suffit pour ta tournée du jour, et tu peux en faire trois payées.
+            Le champ des révisions et l’académie n’en font pas partie : tu y vas quand tu veux, avec un seul examen par jour.
+            Quand la tournée est finie, tu laisses tomber la nuit si tu veux, et tu t’entraînes partout sans limite.
+          </p>
           <p>Touche un lieu sur la carte pour t’y rendre, puis choisis «&nbsp;Entrer&nbsp;».</p>
         </InfoBubble>
       </div>
@@ -59,7 +77,8 @@ function VillagePage() {
       <DialogBox
         place={place}
         quest={quest}
-        error={error}
+        error={error ?? dayError}
+        day={day}
         arrived={walk.seconds === 0}
       />
     </div>

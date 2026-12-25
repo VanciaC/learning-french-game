@@ -19,6 +19,7 @@ type StepGameProps = {
   step: SewingStep
   info: GameInfo
   tool: Item | undefined
+  isNight?: boolean
   onNext: (creation: Creation) => void
 }
 
@@ -30,7 +31,7 @@ function getComment(score: number): string {
   return 'Aïe, il faudra cacher ça sous une broche.'
 }
 
-function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
+function StepGame({ creation, step, info, tool, isNight, onNext }: StepGameProps) {
   const { playEffect, playNotes } = useSound()
   const hasTool = tool?.owned ?? false
   const createGame = () => info.create({ garment: creation, hasTool, playNotes })
@@ -71,6 +72,7 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
     <RoomLayout
       title={STEP_NAMES[step]}
       placeId="workshop"
+      isNight={isNight}
       room={
         <MiniGameCanvas
           game={game}

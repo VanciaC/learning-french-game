@@ -16,13 +16,18 @@ const USER: User = {
 
 afterEach(() => {
   cleanup()
+  sessionStorage.clear()
   vi.restoreAllMocks()
   localStorage.clear()
 })
 
+const DEFAULTS: Record<string, { status: number; body: unknown }> = {
+  '/api/courses/fr-c1/day': { status: 200, body: { isNight: false, placesLeft: ['gazette'] } },
+}
+
 function mockApi(responses: Record<string, { status: number; body: unknown }>) {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
-    const { status, body } = responses[String(url)] ?? { status: 200, body: [] }
+    const { status, body } = responses[String(url)] ?? DEFAULTS[String(url)] ?? { status: 200, body: [] }
     return new Response(JSON.stringify(body), { status })
   })
 }
@@ -108,12 +113,12 @@ it('garde la joueuse sur ses quêtes après un rechargement', async () => {
     '/api/me': { status: 200, body: USER },
     '/api/courses/fr-c1/quests': {
       status: 200,
-      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', place: 'gazette', rewardCoins: 15, completed: false, paidSeriesLeft: 1 }],
+      body: [{ id: 1, title: 'Synthèse express', description: 'Rédige une synthèse.', skill: 'écrit', place: 'gazette', rewardCoins: 15, completed: false, paidSeriesLeft: 1, paidSeriesPerDay: 3 }],
     },
   })
   renderApp('/')
 
-  expect(await screen.findByRole('button', { name: 'La gazette, encore 1 série payée' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'La gazette, encore 1 série' })).toBeInTheDocument()
 })
 
 it('met les sorties d’un lieu dans la barre du haut', async () => {

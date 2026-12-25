@@ -1,0 +1,23 @@
+.garment-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.garment-chalk,
+.garment-done {
+  position: absolute;
+  inset: 0;
+}
+
+/* Le patron : plus de couleur, juste la forme, comme de la craie. */
+.garment-chalk {
+  filter: grayscale(1) brightness(1.7);
+  opacity: 0.45;
+}
+
+/* 8 % de marge : le dessin ne touche ni le haut ni le bas de son cadre. */
+.garment-done {
+  clip-path: inset(calc(8% + (1 - var(--done)) * 84%) 0 0);
+}

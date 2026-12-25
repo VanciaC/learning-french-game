@@ -1,0 +1,50 @@
+.night-notice {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  border: 3px solid var(--ink);
+  background: #2b2a55;
+  color: var(--cream);
+  text-align: left;
+}
+
+.night-notice h3 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.night-notice p {
+  font-size: 21px;
+}
+
+.night-notice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night-notice a {
+  display: inline-block;
+  padding: 4px 10px 6px;
+  border: 2px solid #6673b8;
+  background: #3a3f78;
+  color: var(--cream);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.night-notice a:hover {
+  border-color: var(--gold);
+}
+
+.night-notice .night-notice-village {
+  justify-self: start;
+  border-color: var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}

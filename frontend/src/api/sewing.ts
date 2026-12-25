@@ -55,6 +55,13 @@ export async function completeStep(creationId: number, step: SewingStep, score: 
   return res.json()
 }
 
+/** Jette un vêtement commencé. Ses matières sont perdues. */
+export async function abandonCreation(creationId: number): Promise<void> {
+  const res = await authFetch(`/api/me/creations/${creationId}`, 'DELETE')
+
+  if (!res.ok) throw new Error('Impossible d’abandonner ce vêtement')
+}
+
 export async function sellCreation(creationId: number): Promise<SaleReceipt> {
   const res = await authFetch(`/api/me/creations/${creationId}/sell`, 'POST')
 

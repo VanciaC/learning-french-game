@@ -47,3 +47,20 @@
     font-size: 18px;
   }
 }
+
+/* Cinq onglets ne tiennent plus sur la ligne d'un téléphone : trois, puis deux. */
+.tabs:has(button:nth-child(5)) button {
+  font-size: 18px;
+}
+
+@media (max-width: 480px) {
+  .tabs:has(button:nth-child(5)) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tabs:has(button:nth-child(5)) button {
+    flex: 1 1 30%;
+    font-size: 20px;
+  }
+}

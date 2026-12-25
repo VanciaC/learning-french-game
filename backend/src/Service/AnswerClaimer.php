@@ -27,16 +27,16 @@ final readonly class AnswerClaimer
 
             $item = $series->find($exerciseId) ?? throw new UnknownExerciseException();
 
-            // Une série payée l'a été à son prix de jour. De nuit, elle a rapporté zéro, et ça ne change pas.
-            $wasPaid = $series->isFinished() && $series->getCoinsEarned() === $this->pricer->getPrice($series, true);
-
             $item->claim();
 
-            if ($wasPaid) {
-                $missing = $this->pricer->getPrice($series, true) - $series->getCoinsEarned();
-                $this->payer->pay($user, $series->getQuest(), $missing);
-                $series->raise($missing);
+            // Une série en cours sera payée à la fin, avec cette réponse.
+            if (!$series->isFinished()) {
+                return;
             }
+
+            $missing = $this->pricer->getPrice($series, $series->getPayRate()) - $series->getCoinsEarned();
+            $this->payer->pay($user, $series->getQuest(), $missing);
+            $series->raise($missing);
         });
     }
 }

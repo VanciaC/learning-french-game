@@ -1,0 +1,88 @@
+.garment-rack {
+  --night-light: url('../../assets/workshop/light-bench.png') 0 0 / 100% 100%;
+  position: relative;
+  isolation: isolate;
+  width: min(62vw, calc((100svh - 118px) * 320 / 270));
+  aspect-ratio: 320 / 270;
+  box-shadow: 0 0 0 3px var(--ink);
+  background: url('../../assets/sewing/wardrobe.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.rack-spot {
+  position: absolute;
+  isolation: isolate;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Ce qui tient le vêtement est dessiné derrière lui, à la hauteur où il est accroché. Les tailles suivent celle du
+   vêtement, dessiné sur 72 pixels. */
+.rack-hanger::before,
+.rack-peg::before,
+.rack-mat::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--anchor, 0) * 100% / 72);
+  left: 50%;
+  background: center / 100% 100% no-repeat;
+}
+
+.rack-hanger::before {
+  width: 50%;
+  aspect-ratio: 36 / 28;
+  background-image: url('../../assets/sewing/hanger.png');
+  transform: translate(-50%, -57%);
+}
+
+.rack-peg::before {
+  width: 14%;
+  aspect-ratio: 8 / 9;
+  background-image: url('../../assets/sewing/peg.png');
+  transform: translate(-50%, -30%);
+}
+
+.rack-mat::before {
+  width: 100%;
+  aspect-ratio: 60 / 64;
+  background-image: url('../../assets/sewing/mat.png');
+  transform: translateX(-50%);
+}
+
+/* Quand la rangée est serrée, le vêtement qu'on regarde passe devant. */
+.rack-garment:hover,
+.rack-garment:focus-visible,
+.rack-garment[aria-pressed='true'] {
+  z-index: 1;
+}
+
+.rack-garment:hover .garment-icon,
+.rack-garment:hover .garment-preview {
+  transform: translateY(-3%);
+}
+
+.rack-garment[aria-pressed='true'] .garment-icon,
+.rack-garment[aria-pressed='true'] .garment-preview {
+  filter: drop-shadow(0 0 0 var(--gold)) drop-shadow(0 3px 0 var(--gold)) drop-shadow(0 -3px 0 var(--gold));
+}
+
+/* Les étoiles et les mouches sont placées pour le grand écran de couture : on garde la même échelle. */
+.rack-garment .quality-effect {
+  inset: -32% auto auto -61%;
+  width: 222%;
+  aspect-ratio: 320 / 270;
+}
+
+/* Les rayons dorés rempliraient le trou d'un chouchou : ici, les étoiles suffisent. */
+.rack-garment .quality-masterpiece::before {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .garment-rack {
+    width: 100%;
+  }
+}

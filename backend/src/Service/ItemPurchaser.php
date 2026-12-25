@@ -6,6 +6,7 @@ use App\Entity\Item;
 use App\Entity\User;
 use App\Entity\UserItem;
 use App\Exception\ItemAlreadyOwnedException;
+use App\Exception\ShopClosedException;
 use App\Repository\UserItemRepository;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
@@ -13,6 +14,7 @@ use Doctrine\ORM\EntityManagerInterface;
 final readonly class ItemPurchaser
 {
     public function __construct(
+        private VillageDay $day,
         private UserItemRepository $userItems,
         private EntityManagerInterface $em,
     ) {
@@ -22,6 +24,10 @@ final readonly class ItemPurchaser
     {
         return $this->em->wrapInTransaction(function () use ($user, $item): UserItem {
             $this->em->refresh($user, LockMode::PESSIMISTIC_WRITE);
+
+            if ($this->day->isNightFor($user)) {
+                throw new ShopClosedException();
+            }
 
             if ($this->userItems->findOneBy(['user' => $user, 'item' => $item])) {
                 throw new ItemAlreadyOwnedException();

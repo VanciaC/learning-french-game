@@ -25,6 +25,8 @@ final readonly class SeriesExerciseResponse
         public ?DocumentResponse $document,
         /** Le nombre d'idées à donner dans une réponse rédigée. Vide quand il suffit de choisir. */
         public ?int $ideasNeeded,
+        /** La longueur demandée, pour un essai. */
+        public ?int $minWords,
         /** La grille du correcteur, une fois la réponse donnée. */
         public ?array $ideas,
     ) {
@@ -50,6 +52,7 @@ final readonly class SeriesExerciseResponse
             $exercise->getQuest()->getActivity()->getPlace()->value,
             $document ? DocumentResponse::fromDocument($document) : null,
             $exercise->getRubric()?->needed,
+            $exercise->getRubric()?->minWords,
             $answered ? self::describeIdeas($item) : null,
         );
     }

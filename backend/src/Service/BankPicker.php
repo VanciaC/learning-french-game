@@ -80,7 +80,8 @@ final readonly class BankPicker implements ExercisePicker
 
         if (null === $document) {
             $alone = array_filter($sorted, fn (Exercise $exercise) => null === $exercise->getDocument());
-            $picked = array_slice($alone, 0, self::SERIES_SIZE);
+            $others = array_filter($alone, fn (Exercise $exercise) => $exercise !== $first);
+            $picked = array_slice([...array_filter([$first]), ...$others], 0, self::SERIES_SIZE);
             shuffle($picked);
 
             return $picked;

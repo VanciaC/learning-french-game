@@ -17,7 +17,7 @@ export type Host = {
   portrait: string
 }
 
-/** Après les séries payées du jour, le lieu ferme. On peut encore s'y entraîner, sans gagner de sous. */
+/** Après les séries payées du jour, le lieu ferme. La nuit, il rouvre pour s'entraîner, sans gagner de sous. */
 export type Night = {
   /** Ce que dit l'hôte devant la porte fermée. */
   closed: string
@@ -25,6 +25,11 @@ export type Night = {
   action: string
   /** Son accueil, une fois à l'intérieur. */
   story: string
+}
+
+/** La nuit, on s'entraîne sans gagner de sous. L'examen du jour, lui, reste un vrai examen. */
+export function isTraining({ isExam }: ExerciseGame, isNight: boolean): boolean {
+  return isNight && !isExam
 }
 
 /** Tout ce qui change d'un lieu à l'autre. Le reste (questions, corrections, sous) est commun. */
@@ -40,7 +45,7 @@ export type ExerciseGame = {
   isSpoken: boolean
   /** Le lieu ne propose que des questions déjà vues : elles y sont payées en entier. */
   isReview?: boolean
-  /** Rien n'est corrigé avant la fin, et le résultat est un relevé de notes. */
+  /** Rien n'est corrigé avant la fin, et le résultat est un relevé de notes. Un seul par jour, même la nuit. */
   isExam?: boolean
   /** Ce que dit l'hôte quand il n'a aucun exercice à donner. */
   nothingToDo?: string

@@ -19,7 +19,8 @@ class Exercise
     #[ORM\Column(type: Types::TEXT)]
     private string $sentence;
 
-    #[ORM\Column(length: 255)]
+    /** Un essai modèle tient sur une page. */
+    #[ORM\Column(type: Types::TEXT)]
     private string $answer;
 
     /** @var string[] */
@@ -39,7 +40,7 @@ class Exercise
     /**
      * Ce qu'on attend d'une réponse rédigée. Vide quand il suffit de choisir.
      *
-     * @var array{needed: int, ideas: list<array{label: string, clues: list<string>}>}|null
+     * @var array{needed: int, ideas: list<array{label: string, clues: list<string>}>, minWords?: int|null}|null
      */
     #[ORM\Column(nullable: true)]
     private ?array $rubric = null;

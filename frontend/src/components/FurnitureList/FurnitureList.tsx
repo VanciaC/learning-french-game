@@ -6,11 +6,13 @@ type FurnitureListProps = {
   items: Furnishing[]
   coins: number
   busy: boolean
+  /** La nuit, on ne peut rien acheter. */
+  isShopClosed?: boolean
   onBuy: (itemId: number) => void
   onMove: (itemId: number, placed: boolean) => void
 }
 
-function FurnitureList({ items, coins, busy, onBuy, onMove }: FurnitureListProps) {
+function FurnitureList({ items, coins, busy, isShopClosed = false, onBuy, onMove }: FurnitureListProps) {
   return (
     <ul className="furniture-list">
       {items.map((item) => (
@@ -35,7 +37,8 @@ function FurnitureList({ items, coins, busy, onBuy, onMove }: FurnitureListProps
               type="button"
               className="furniture-buy"
               aria-label={`Acheter : ${item.name}, ${item.price} sous`}
-              disabled={busy || coins < item.price}
+              disabled={busy || isShopClosed || coins < item.price}
+              title={isShopClosed ? 'La nuit, Lucette ne vend ni outils ni déco' : undefined}
               onClick={() => onBuy(item.id)}
             >
               {item.price} sous

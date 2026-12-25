@@ -3,11 +3,12 @@ import { useAuth } from '../../auth/AuthContext'
 import DailyTickets from '../../components/DailyTickets/DailyTickets'
 import ExerciseCard from '../../components/ExerciseCard/ExerciseCard'
 import InfoBubble from '../../components/InfoBubble/InfoBubble'
+import NightNotice from '../../components/NightNotice/NightNotice'
 import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
 import Speech from '../../components/Speech/Speech'
-import type { ExerciseGame } from '../../exercises/ExerciseGame'
+import { isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
 import { useMusic } from '../../sound/SoundContext'
 import './ExercisePage.css'
@@ -21,10 +22,14 @@ function Rules({ game, rewardCoins }: RulesProps) {
   return (
     <RuleList rules={game.rules}>
       <p>Un sans-faute rapporte {rewardCoins} sous, et chaque erreur en fait perdre une part. Seule ta première réponse compte.</p>
-      <p>
-        {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Après
-        3 séries dans la journée, le lieu ferme jusqu’au lendemain.
-      </p>
+      {game.isExam ? (
+        <p>L’essai pèse lourd dans le gain, comme dans la note. Un seul examen par jour, quand tu veux, même la nuit. Le suivant arrive à 4 h du matin.</p>
+      ) : (
+        <p>
+          {game.isReview ? 'Ici, tes révisions sont payées en entier.' : 'Une question déjà vue rapporte moitié.'} Chaque
+          ticket paie une série : la première du jour en entier, les suivantes à moitié. Sans ticket, le lieu ferme, puis rouvre la nuit pour t’entraîner sans limite.
+        </p>
+      )}
     </RuleList>
   )
 }
@@ -32,18 +37,28 @@ function Rules({ game, rewardCoins }: RulesProps) {
 function ExercisePage({ game }: { game: ExerciseGame }) {
   const { placeId, title, host, night, isSpoken, door, Practice, Scene } = game
   const { updateCoins } = useAuth()
-  const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, claim, next } =
+  const { quest, series, paidSeriesLeft, isAtWelcome, day, hasNothingToDo, current, error, busy, start, answer, claim, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
+
+  const { isNight } = day
+  const isFree = isTraining(game, isNight)
+  /** Les séries du jour sont faites, et on ne peut pas encore s'entraîner. */
+  const isClosed = !isFree && !series && paidSeriesLeft === 0
 
   useMusic(isNight ? 'night' : placeId)
 
-  const story = isNight ? night.story : game.story
   const rules = quest && <Rules game={game} rewardCoins={quest.rewardCoins} />
 
   // À l'accueil, le décor attend : on ne montre pas encore le texte d'une série en cours.
   const isPlaying = !isAtWelcome && !hasNothingToDo
   const exercises = isPlaying && series ? series.exercises : []
   const shown = isPlaying ? current : null
+
+  function getStory(): string {
+    if (isClosed) return night.closed
+
+    return isNight ? night.story : game.story
+  }
 
   function getStartLabel(): string {
     if (series) return 'Reprendre ma série'
@@ -69,11 +84,14 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
 
       {quest && isAtWelcome && !hasNothingToDo && (
         <>
-          <Speech {...host} text={story} />
-          <DailyTickets left={paidSeriesLeft} />
-          <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
-            {getStartLabel()}
-          </button>
+          <Speech {...host} text={getStory()} />
+          {!isFree && <DailyTickets left={paidSeriesLeft} total={quest.paidSeriesPerDay} />}
+          {isClosed && !game.isExam && <NightNotice day={day} />}
+          {!isClosed && (
+            <button type="button" className={isNight ? 'main-button night-button' : 'main-button'} disabled={busy} onClick={start}>
+              {getStartLabel()}
+            </button>
+          )}
           {door && <Link to={door.path} className="exercise-door">{door.label}</Link>}
           <section className="exercise-rules">
             <h3 className="ribbon">Comment jouer</h3>
@@ -97,8 +115,8 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
         />
       )}
 
-      {isPlaying && series?.finished && !shown && (
-        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} onClaim={claim} />
+      {isPlaying && quest && series?.finished && !shown && (
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} paidSeriesPerDay={quest.paidSeriesPerDay} day={day} busy={busy} onRestart={start} onClaim={claim} />
       )}
     </RoomLayout>
   )

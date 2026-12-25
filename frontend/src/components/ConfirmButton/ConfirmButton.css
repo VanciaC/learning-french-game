@@ -1,0 +1,29 @@
+.confirm-button {
+  min-height: 44px;
+  padding: 2px 12px 5px;
+  border: 3px solid var(--ink);
+  background: var(--gold);
+  font-size: 22px;
+}
+
+.confirm-button.confirm-quiet {
+  background: var(--paper);
+}
+
+.confirm-button:hover:enabled {
+  filter: brightness(1.06);
+}
+
+.confirm-button:disabled {
+  opacity: 0.5;
+}
+
+.confirm-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.confirm-choice p {
+  flex: 1 1 100%;
+}

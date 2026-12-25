@@ -7,6 +7,7 @@ use App\Entity\Series;
 use App\Entity\User;
 use App\Exception\NoExerciseException;
 use App\Exception\NotEnrolledException;
+use App\Exception\PlaceClosedException;
 use App\Exception\SeriesInProgressException;
 use App\Repository\EnrollmentRepository;
 use App\Repository\SeriesRepository;
@@ -19,6 +20,8 @@ final readonly class SeriesStarter
         private PickerSelector $pickers,
         private SeriesRepository $series,
         private EnrollmentRepository $enrollments,
+        private SeriesAllowance $allowance,
+        private VillageDay $day,
         private EntityManagerInterface $em,
     ) {
     }
@@ -36,6 +39,10 @@ final readonly class SeriesStarter
                 throw new SeriesInProgressException();
             }
 
+            if ($this->isClosed($user, $quest)) {
+                throw new PlaceClosedException();
+            }
+
             $picks = $this->pickers->select($quest)->pick($user, $quest);
             if ([] === $picks) {
                 throw new NoExerciseException();
@@ -50,5 +57,13 @@ final readonly class SeriesStarter
 
             return $series;
         });
+    }
+
+    /** Sans série payée, un lieu ferme. La nuit le rouvre pour s'entraîner, mais l'examen n'a qu'une session par jour. */
+    private function isClosed(User $user, Quest $quest): bool
+    {
+        $isTraining = $this->day->isNightFor($user) && !$quest->getActivity()->getPlace()->isExam();
+
+        return !$isTraining && 0 === $this->allowance->countLeft($user, $quest);
     }
 }

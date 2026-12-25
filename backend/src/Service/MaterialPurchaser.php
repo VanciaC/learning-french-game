@@ -18,6 +18,7 @@ final readonly class MaterialPurchaser
     public function __construct(
         private UserItemRepository $userItems,
         private UserMaterialRepository $userMaterials,
+        private MaterialPricer $pricer,
         private EntityManagerInterface $em,
     ) {
     }
@@ -38,7 +39,7 @@ final readonly class MaterialPurchaser
                 throw new StorageFullException();
             }
 
-            $user->spendCoins($material->getPriceWith($ownedItemCodes) * $quantity);
+            $user->spendCoins($this->pricer->getPrice($user, $material, $ownedItemCodes) * $quantity);
 
             $stock = $this->userMaterials->findOneBy([
                 'user' => $user,

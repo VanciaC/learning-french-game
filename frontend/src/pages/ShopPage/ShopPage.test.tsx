@@ -18,6 +18,7 @@ const SCISSORS = {
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  sessionStorage.clear()
 })
 
 function mockApi() {
@@ -108,4 +109,20 @@ it('vend un papier peint, puis le pose au mur', async () => {
     '/api/me/workshop',
     expect.objectContaining({ body: JSON.stringify({ wallpaper: 'night' }) }),
   )
+})
+
+it('ne vend que des matières la nuit, au prix que donne le serveur', async () => {
+  const thread = { id: 1, code: 'thread', type: 'thread', name: 'Fil', description: 'Une bobine.', price: 6, resalePrice: 2, lockedBy: null, stock: {}, extraSpools: 0 }
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    const path = String(url)
+    if (path.endsWith('/day')) return new Response(JSON.stringify({ isNight: true, placesLeft: [] }))
+    if (path.endsWith('/materials')) return new Response(JSON.stringify({ capacities: { fabric: 2, thread: 4, button: 5 }, materials: [thread] }))
+    return new Response(JSON.stringify([SCISSORS]))
+  })
+  renderShop(500)
+
+  expect(await screen.findByRole('button', { name: 'Fil, 6 sous, 0 en stock' })).toBeInTheDocument()
+  expect(screen.getByText(/en robe de chambre/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Déco' })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Ciseaux de tailleur' })).toBeDisabled()
 })

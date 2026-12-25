@@ -6,6 +6,7 @@ use App\Entity\Course;
 use App\Entity\Quest;
 use App\Entity\SeriesExercise;
 use App\Entity\User;
+use App\Enum\Place;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -36,6 +37,7 @@ class SeriesExerciseRepository extends ServiceEntityRepository
 
     /**
      * Les réponses données dans tous les lieux du parcours, de la plus ancienne à la plus récente.
+     * Sans les essais : une page entière se réécrit à l'académie, pas entre deux questions de révision.
      *
      * @return list<array{exerciseId: int, theme: string, correct: bool}>
      */
@@ -45,7 +47,9 @@ class SeriesExerciseRepository extends ServiceEntityRepository
             ->innerJoin('e.quest', 'q')
             ->innerJoin('q.activity', 'a')
             ->andWhere('a.course = :course')
+            ->andWhere('a.place != :academy')
             ->setParameter('course', $course)
+            ->setParameter('academy', Place::Academy)
             ->getQuery()
             ->getArrayResult();
     }

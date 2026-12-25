@@ -143,15 +143,45 @@
         "code": "synthesis-009",
         "document": "file-01",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit fidèlement les documents 1 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 3 : que disent-ils ensemble du travail chez soi ?",
         "answer": "Travailler plusieurs jours chez soi favorise la concentration, mais l’isolement en limite les bienfaits",
-        "distractors": [
-            "Le document 1 présente une étude, et ensuite le document 3 donne la parole à Clarisse",
-            "Travailler chez soi est plus agréable et plus efficace, et rien ne justifie donc de revenir au bureau chaque semaine",
-            "Le télétravail augmente la productivité de 30 % et améliore toujours la vie de famille"
-        ],
-        "explanation": "Une synthèse fond les idées dans une même phrase, elle ne présente pas les documents l’un après l’autre. La troisième proposition contredit Clarisse, qui tient à son mardi. La dernière transforme « de 5 à 30 % » en 30 %, et « toujours » est faux : Clarisse lisait ses messages à table.",
-        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail"
+        "distractors": [],
+        "explanation": "Une synthèse fond les deux idées dans une même phrase, elle ne présente pas les documents l’un après l’autre. Le mot « mais » tient ensemble l’avantage et sa limite. Évite « toujours » : aucun des deux documents ne va aussi loin.",
+        "source": "https://www.vie-publique.fr/en-bref/277379-les-effets-economiques-du-teletravail",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "un avantage : on se concentre mieux, on est plus efficace",
+                    "clues": [
+                        "concentr",
+                        "productiv",
+                        "efficac",
+                        "calme",
+                        "gagn",
+                        "avantage",
+                        "bienfait",
+                        "trajet",
+                        "temps"
+                    ]
+                },
+                {
+                    "label": "une limite : l’isolement, la coupure perdue, le dosage",
+                    "clues": [
+                        "isol",
+                        "seul",
+                        "limite",
+                        "coupure",
+                        "collegue",
+                        "lien",
+                        "fatigu",
+                        "equilibr",
+                        "dos",
+                        "modere"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-010",
@@ -337,15 +367,39 @@
         "code": "synthesis-021",
         "document": "file-02",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 2 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 2 : quel est l’effet de la loi, et quelle est sa limite ?",
         "answer": "La loi a multiplié les dons, sans toujours donner aux associations les moyens de les gérer",
-        "distractors": [
-            "La loi a multiplié les dons, et les associations n’ont donc plus aucune difficulté",
-            "D’abord la loi oblige les grands magasins à donner, puis Rachida Meunier donne son opinion",
-            "Les associations refusent la loi, car elle les oblige à acheter des camions"
-        ],
-        "explanation": "La phrase juste associe un effet (plus de dons) et sa limite (peu de moyens), en croisant les deux textes. La deuxième efface la limite. La troisième résume l’un puis l’autre. La quatrième invente : la loi n’oblige pas les associations à s’équiper.",
-        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire"
+        "distractors": [],
+        "explanation": "La phrase associe un effet (plus de dons) et sa limite (peu de moyens), en croisant les deux textes. Attention à ne rien inventer : la loi n’oblige pas les associations à s’équiper.",
+        "source": "https://agriculture.gouv.fr/la-france-pionniere-de-la-lutte-contre-le-gaspillage-alimentaire",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la loi a fait augmenter les dons",
+                    "clues": [
+                        "don",
+                        "donn",
+                        "loi",
+                        "distribu"
+                    ]
+                },
+                {
+                    "label": "les associations manquent de moyens pour les gérer",
+                    "clues": [
+                        "moyen",
+                        "association",
+                        "camion",
+                        "manqu",
+                        "difficul",
+                        "organis",
+                        "prevu",
+                        "stock",
+                        "transport"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-022",
@@ -536,15 +590,41 @@
         "code": "synthesis-033",
         "document": "file-03",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les trois documents ?",
+        "sentence": "En une seule phrase, réunis les trois documents : que cherchent les enseignants face à cet outil ?",
         "answer": "L’outil étant déjà présent, les enseignants cherchent à préserver l’effort et l’esprit critique",
-        "distractors": [
-            "L’outil étant déjà présent, les enseignants ont renoncé à noter les travaux écrits",
-            "Un rapport a été remis en mai 2025, une professeure s’inquiète et un professeur fait des essais",
-            "Tous les enseignants sont d’accord pour commencer le plus tôt possible avec l’outil"
-        ],
-        "explanation": "Elle prend le constat du document 1, l’effort cher au document 2 et l’esprit critique du document 3. La troisième phrase aligne trois résumés. La deuxième est fausse, et la dernière gomme le désaccord entre les deux enseignants.",
-        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires"
+        "distractors": [],
+        "explanation": "Le modèle prend le constat du document 1, l’effort cher au document 2 et l’esprit critique du document 3. Ne gomme pas le désaccord : les deux enseignants ne placent pas l’outil au même moment.",
+        "source": "https://www.vie-publique.fr/rapport/299222-lintelligence-artificielle-dans-les-etablissements-scolaires",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "l’outil est déjà là, on ne peut plus l’ignorer",
+                    "clues": [
+                        "outil",
+                        "machine",
+                        "intelligence artificielle",
+                        "ia",
+                        "present",
+                        "deja",
+                        "utilis"
+                    ]
+                },
+                {
+                    "label": "il faut préserver l’effort et l’esprit critique",
+                    "clues": [
+                        "effort",
+                        "critique",
+                        "reflech",
+                        "reflexion",
+                        "penser",
+                        "apprendre",
+                        "mefi",
+                        "verifi"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-034",
@@ -730,15 +810,40 @@
         "code": "synthesis-045",
         "document": "file-04",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 3 ?",
+        "sentence": "En une seule phrase, explique le document 1 par le document 3 : pourquoi les étiquettes ne suffisent-elles pas ?",
         "answer": "Informer l’acheteur ne suffit pas lorsque son budget décide à sa place",
-        "distractors": [
-            "Informer l’acheteur suffit, puisque Sabrina connaît déjà les chiffres",
-            "L’Ademe donne des chiffres, tandis que Sabrina a deux garçons",
-            "Les familles modestes polluent davantage que les autres"
-        ],
-        "explanation": "Le document 1 doute des étiquettes ; Sabrina explique pourquoi : elle sait, mais elle ne peut pas. La phrase explique donc l’un par l’autre. La troisième colle deux faits sans lien, et la dernière invente une accusation.",
-        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable"
+        "distractors": [],
+        "explanation": "Le document 1 doute des étiquettes ; Sabrina explique pourquoi : elle sait, mais elle ne peut pas. Relier, c’est expliquer un texte par l’autre, et non coller deux faits avec « et ».",
+        "source": "https://www.vie-publique.fr/video/278069-video-pollution-textile-les-impacts-de-la-mode-jetable",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "l’information, les étiquettes ne suffisent pas",
+                    "clues": [
+                        "inform",
+                        "etiquet",
+                        "savoir",
+                        "sait",
+                        "suffi",
+                        "affich",
+                        "connait"
+                    ]
+                },
+                {
+                    "label": "c’est le budget qui décide",
+                    "clues": [
+                        "budget",
+                        "prix",
+                        "argent",
+                        "cher",
+                        "moyens",
+                        "revenu",
+                        "payer"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-046",
@@ -921,15 +1026,40 @@
         "code": "synthesis-057",
         "document": "file-05",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 2 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 2 et 3 : quels sont les deux effets contraires du tourisme ?",
         "answer": "S’il fait vivre les communes, le tourisme peut aussi en chasser les habitants",
-        "distractors": [
-            "Le tourisme fait vivre les communes, donc chacun y trouve un logement",
-            "Un hôtelier défend son métier et une lectrice écrit un courrier au journal",
-            "Les hôteliers sont responsables du manque de logements à l’année"
-        ],
-        "explanation": "« S’il… il peut aussi… » tient ensemble les deux effets contraires. La deuxième phrase tire une conséquence fausse. La troisième décrit les auteurs au lieu de leurs idées. La dernière accuse les hôteliers, alors que la lectrice parle des locations de vacances.",
-        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse"
+        "distractors": [],
+        "explanation": "« S’il… il peut aussi… » tient ensemble deux effets contraires, sans choisir un camp. Reste fidèle aux textes : la lectrice accuse les locations de vacances, pas les hôteliers.",
+        "source": "https://www.vie-publique.fr/video/294907-decryptage-le-tourisme-de-masse",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "il fait vivre la commune, il donne du travail",
+                    "clues": [
+                        "emploi",
+                        "travail",
+                        "vivre",
+                        "economi",
+                        "revenu",
+                        "commerce",
+                        "jeunes"
+                    ]
+                },
+                {
+                    "label": "il empêche des habitants de se loger",
+                    "clues": [
+                        "log",
+                        "habit",
+                        "chass",
+                        "loyer",
+                        "location",
+                        "maison",
+                        "partir"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-058",
@@ -1118,15 +1248,40 @@
         "code": "synthesis-069",
         "document": "file-06",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les trois documents ?",
+        "sentence": "En une seule phrase, réunis les trois documents : qui doit agir contre les fausses informations, et comment ?",
         "answer": "La vérification professionnelle reste indispensable, mais elle suppose des citoyens formés et prudents",
-        "distractors": [
-            "La vérification professionnelle est inutile, puisque les élèves ne croient plus à rien",
-            "Un article parle du dodo, une professeure d’une photo spectaculaire et un retraité de son hôpital",
-            "Seule l’école peut faire disparaître les fausses informations"
-        ],
-        "explanation": "« Professionnelle » vient du document 1, « formés » du 2, « prudents » du 3. La troisième phrase énumère des exemples. La dernière exagère : la professeure dit que l’école peut agir avant, pas qu’elle règle tout.",
-        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation"
+        "distractors": [],
+        "explanation": "« Professionnelle » vient du document 1, « formés » du 2, « prudents » du 3. N’exagère pas : la professeure dit que l’école peut agir avant la rumeur, pas qu’elle règle tout.",
+        "source": "https://www.culture.gouv.fr/actualites/Vrai-ou-infox-l-audiovisuel-public-fait-front-commun-contre-la-desinformation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des professionnels vérifient",
+                    "clues": [
+                        "verifi",
+                        "journalis",
+                        "professionnel",
+                        "media",
+                        "redaction"
+                    ]
+                },
+                {
+                    "label": "le public doit être formé et prudent",
+                    "clues": [
+                        "ecole",
+                        "form",
+                        "eleve",
+                        "citoyen",
+                        "prud",
+                        "apprend",
+                        "educat",
+                        "public",
+                        "chacun"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-070",
@@ -1312,15 +1467,38 @@
         "code": "synthesis-081",
         "document": "file-07",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 3 : qu’est-ce qui peut aider quand les médecins manquent ?",
         "answer": "La présence d’autres soignants, comme les infirmiers, peut compenser en partie le manque de médecins",
-        "distractors": [
-            "Le manque de médecins est désormais réglé, puisque chacun peut consulter à distance depuis une pharmacie",
-            "Un rapport donne des chiffres en 2022, et Élodie appelle vingt-trois cabinets",
-            "Les infirmiers devraient remplacer définitivement tous les médecins de campagne"
-        ],
-        "explanation": "L’équipe du rapport et l’infirmière de la pharmacie expriment la même idée. « Peut » et « en partie » évitent d’exagérer. La deuxième et la dernière phrase vont beaucoup trop loin, la troisième juxtapose deux faits.",
-        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins"
+        "distractors": [],
+        "explanation": "L’équipe du rapport et l’infirmière de la pharmacie expriment la même idée. « Peut » et « en partie » évitent d’exagérer : personne ne dit qu’on peut se passer des médecins.",
+        "source": "https://www.vie-publique.fr/en-bref/286224-soins-de-proximite-mieux-garantir-lacces-des-patients-aux-medecins",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "les médecins manquent",
+                    "clues": [
+                        "medecin",
+                        "docteur",
+                        "manque",
+                        "penurie",
+                        "desert"
+                    ]
+                },
+                {
+                    "label": "d’autres soignants peuvent aider",
+                    "clues": [
+                        "infirmi",
+                        "soignant",
+                        "pharmaci",
+                        "equipe",
+                        "professionnel",
+                        "aide",
+                        "compens"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-082",
@@ -1508,15 +1686,39 @@
         "code": "synthesis-093",
         "document": "file-08",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les trois documents ?",
+        "sentence": "En une seule phrase, réunis les trois documents : qui peut lutter contre l’isolement ?",
         "answer": "Professionnels, bénévoles ou colocataires peuvent, chacun à leur façon, rompre l’isolement",
-        "distractors": [
-            "L’État doit payer des étudiants pour vivre chez les personnes âgées",
-            "Une mesure date de 2024, une bénévole répond au téléphone, un étudiant loue une chambre",
-            "Les personnes isolées préfèrent la compagnie des jeunes à celle des professionnels"
-        ],
-        "explanation": "Elle nomme les trois types d’acteurs et leur but commun. La deuxième phrase mélange les documents et invente une mesure. La troisième aligne des faits. La dernière établit une préférence que personne n’exprime.",
-        "source": "https://solidarites.gouv.fr/heuresdeliensocial"
+        "distractors": [],
+        "explanation": "Le modèle nomme les trois types d’acteurs et leur but commun. N’en préfère aucun : aucun document ne dit que l’un vaut mieux que l’autre, et ton avis n’a pas sa place dans une synthèse.",
+        "source": "https://solidarites.gouv.fr/heuresdeliensocial",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "plusieurs personnes agissent : professionnels, bénévoles, colocataires",
+                    "clues": [
+                        "professionnel",
+                        "benevol",
+                        "colocat",
+                        "aide",
+                        "ecout",
+                        "voisin",
+                        "etudiant",
+                        "chacun"
+                    ]
+                },
+                {
+                    "label": "elles rompent la solitude",
+                    "clues": [
+                        "isol",
+                        "solitude",
+                        "seul",
+                        "lien",
+                        "compagnie"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-094",
@@ -1699,15 +1901,37 @@
         "code": "synthesis-105",
         "document": "file-09",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 2 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 2 et 3 : qu’est-ce qui marche mieux qu’une interdiction ?",
         "answer": "Comprendre le fonctionnement des écrans aide davantage qu’une interdiction mal acceptée",
-        "distractors": [
-            "Interdire le téléphone le soir suffit toujours à régler le problème du sommeil",
-            "Une pédiatre reçoit des parents, tandis qu’un adolescent range son téléphone",
-            "Les médecins et les adolescents pensent que les parents sont toujours beaucoup trop sévères"
-        ],
-        "explanation": "La pédiatre veut qu’on parle de ce que l’enfant regarde ; Hugo a changé après une explication, pas après des cris. « Toujours » rend la deuxième phrase fausse : lui-même « craque » le week-end.",
-        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121"
+        "distractors": [],
+        "explanation": "La pédiatre veut qu’on parle de ce que l’enfant regarde ; Hugo a changé après une explication, pas après des cris. Garde une nuance : Hugo lui-même « craque » encore le week-end.",
+        "source": "https://www.education.gouv.fr/bien-grandir-avec-les-ecrans-des-reperes-pour-chaque-age-451121",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "expliquer, parler, comprendre",
+                    "clues": [
+                        "expliqu",
+                        "compren",
+                        "parl",
+                        "dialog",
+                        "discut"
+                    ]
+                },
+                {
+                    "label": "interdire marche moins bien",
+                    "clues": [
+                        "interdi",
+                        "cris",
+                        "punition",
+                        "puni",
+                        "suppr",
+                        "priver"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-106",
@@ -1892,15 +2116,40 @@
         "code": "synthesis-117",
         "document": "file-10",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 3 : lit-on encore, et comment ?",
         "answer": "Si beaucoup se disent lecteurs, la lecture longue, elle, recule",
-        "distractors": [
-            "Si beaucoup se disent lecteurs, c’est grâce aux dix minutes de silence",
-            "Le baromètre date de 2023, et Olivier Tessier enseigne dans un lycée",
-            "Les Français lisent quarante et une minutes par jour de messages"
-        ],
-        "explanation": "L’article distingue « se dire lecteur » et « lire » ; le professeur distingue lire des messages et lire longtemps. La phrase juste croise ces deux nuances. La dernière mélange deux informations qui n’ont rien à voir.",
-        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023"
+        "distractors": [],
+        "explanation": "L’article distingue « se dire lecteur » et « lire » ; le professeur distingue lire des messages et lire longtemps. Une bonne phrase croise ces deux nuances, avec « si… » ou « bien que… ».",
+        "source": "https://www.vie-publique.fr/en-bref/289051-les-evolutions-des-pratiques-de-lecture-en-2023",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "beaucoup se disent lecteurs, on lit encore",
+                    "clues": [
+                        "lecteur",
+                        "lisent",
+                        "lit",
+                        "dise",
+                        "encore",
+                        "messages"
+                    ]
+                },
+                {
+                    "label": "la lecture longue recule",
+                    "clues": [
+                        "long",
+                        "recul",
+                        "baiss",
+                        "diminu",
+                        "moins",
+                        "livre",
+                        "duree",
+                        "profond"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-118",
@@ -2087,15 +2336,37 @@
         "code": "synthesis-129",
         "document": "file-11",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les trois documents ?",
+        "sentence": "En une seule phrase, réunis les trois documents : comment garder le français vivant ?",
         "answer": "Loi, clarté au travail et création de mots nouveaux contribuent, ensemble, à garder le français vivant",
-        "distractors": [
-            "La loi de 1994 a fait disparaître les mots anglais des bureaux et des laboratoires",
-            "L’article cite la Constitution, l’employé critique une réunion et la linguiste parle de « week-end »",
-            "Les trois auteurs demandent que l’on se moque des mots anglais"
-        ],
-        "explanation": "Chaque terme de la première phrase vient d’un document. La deuxième est fausse : le bureau de Benoît en est la preuve. La troisième énumère. La dernière contredit la linguiste : « ne pas se moquer ».",
-        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais"
+        "distractors": [],
+        "explanation": "Chaque terme du modèle vient d’un document : la loi, la clarté, la création. Ne te moque pas de ceux qui emploient des mots anglais : la linguiste demande justement de ne pas le faire.",
+        "source": "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la loi et la clarté au travail aident",
+                    "clues": [
+                        "loi",
+                        "travail",
+                        "clair",
+                        "clarte",
+                        "entreprise",
+                        "bureau",
+                        "comprend"
+                    ]
+                },
+                {
+                    "label": "on crée des mots nouveaux",
+                    "clues": [
+                        "nouveau",
+                        "invent",
+                        "mots",
+                        "equivalent"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-130",
@@ -2277,15 +2548,38 @@
         "code": "synthesis-141",
         "document": "file-12",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 2 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 2 et 3 : que proposent-ils pour que l’orientation soit moins subie ?",
         "answer": "Découvrir les métiers plus tôt et pouvoir changer de voie rendraient l’orientation moins subie",
-        "distractors": [
-            "Découvrir les métiers plus tôt éviterait à tous les élèves de se tromper",
-            "Juliette fabrique des escaliers et un proviseur a vu une élève devenir boulangère",
-            "Les élèves de la voie professionnelle deviennent tous ingénieurs ou artisans quelques années plus tard"
-        ],
-        "explanation": "« Plus tôt » vient de Juliette, « changer de voie » du proviseur, « moins subie » des deux. La deuxième phrase contredit le proviseur, pour qui l’erreur est normale. Les deux dernières racontent ou généralisent à tort.",
-        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367"
+        "distractors": [],
+        "explanation": "« Plus tôt » vient de Juliette, « changer de voie » du proviseur, « moins subie » des deux. Pour le proviseur, l’erreur est normale : ne la présente pas comme un échec.",
+        "source": "https://www.education.gouv.fr/depp/l-orientation-en-fin-de-troisieme-reste-marquee-par-de-fortes-disparites-scolaires-et-sociales-452367",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "découvrir les métiers plus tôt",
+                    "clues": [
+                        "decouvr",
+                        "tot",
+                        "visit",
+                        "atelier",
+                        "cinquieme",
+                        "connaitre"
+                    ]
+                },
+                {
+                    "label": "pouvoir changer de voie",
+                    "clues": [
+                        "chang",
+                        "erreur",
+                        "voie",
+                        "trompe",
+                        "passerelle",
+                        "revenir"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-142",
@@ -2470,15 +2764,34 @@
         "code": "synthesis-153",
         "document": "file-13",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 3 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 3 : quel est l’obstacle, et quelle solution voit-on ?",
         "answer": "La location des terres permet de contourner le coût trop élevé d’un rachat",
-        "distractors": [
-            "La location des terres a permis d’arrêter la baisse du nombre de fermes",
-            "Le rapport propose des avantages fiscaux, et Bernard se lève à cinq heures",
-            "La location des terres rapporte davantage aux vendeurs qu’une vente"
-        ],
-        "explanation": "L’article donne l’obstacle (le prix) et la piste du rapport (louer), Bernard en offre un exemple concret. Rien ne dit que la baisse s’est arrêtée, et Bernard admet qu’il aurait pu gagner plus.",
-        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles"
+        "distractors": [],
+        "explanation": "L’article donne l’obstacle (le prix) et la piste du rapport (louer) ; Bernard en offre un exemple concret. Le général et le cas particulier se répondent : c’est le meilleur moyen de relier deux documents.",
+        "source": "https://www.vie-publique.fr/en-bref/296110-les-freins-au-renouvellement-des-generations-dexploitants-agricoles",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "la terre coûte trop cher à acheter",
+                    "clues": [
+                        "prix",
+                        "cher",
+                        "achat",
+                        "achet",
+                        "rachat",
+                        "cout"
+                    ]
+                },
+                {
+                    "label": "on peut la louer",
+                    "clues": [
+                        "lou",
+                        "location"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-154",
@@ -2667,15 +2980,38 @@
         "code": "synthesis-165",
         "document": "file-14",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les trois documents ?",
+        "sentence": "En une seule phrase, réunis les trois documents : la protection des troupeaux suffit-elle ?",
         "answer": "Des protections existent, mais elles demandent aux bergers un effort qu’ils ne peuvent porter seuls",
-        "distractors": [
-            "Des protections existent, et les attaques ont donc totalement cessé dans les alpages",
-            "Un rapport date de 2020, un éleveur a des chiens et une biologiste étudie la forêt",
-            "Les bergers refusent les protections qu’on leur propose, car ils préfèrent obtenir des autorisations de tir"
-        ],
-        "explanation": "Les protections viennent de l’article, l’effort du berger de la tribune, le besoin d’aide des trois. La deuxième phrase contredit l’article (« sans faire disparaître les attaques »), et la dernière contredit l’éleveur, qui a « fait tout ce que l’on [lui] a demandé ».",
-        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation"
+        "distractors": [],
+        "explanation": "Les protections viennent de l’article, l’effort du berger de la tribune, le besoin d’aide des trois. Ne dis pas que les attaques ont disparu : l’article précise le contraire.",
+        "source": "https://www.vie-publique.fr/en-bref/276084-loup-et-elevage-dans-les-hautes-alpes-une-difficile-cohabitation",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "des protections existent",
+                    "clues": [
+                        "protection",
+                        "proteg",
+                        "chien",
+                        "cloture",
+                        "mesure"
+                    ]
+                },
+                {
+                    "label": "les bergers et les éleveurs ne peuvent pas porter cet effort seuls",
+                    "clues": [
+                        "effort",
+                        "seul",
+                        "berger",
+                        "eleveur",
+                        "aide",
+                        "fatigu",
+                        "soutien"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-166",
@@ -2862,15 +3198,41 @@
         "code": "synthesis-177",
         "document": "file-15",
         "theme": "merging",
-        "sentence": "Quelle phrase réunit les documents 1 et 2 ?",
+        "sentence": "En une seule phrase, réunis les documents 1 et 2 : les gens veulent-ils aider, et que faut-il changer ?",
         "answer": "L’envie d’aider est répandue ; aux associations de proposer des formes d’engagement plus souples",
-        "distractors": [
-            "L’envie d’aider est répandue ; les associations refusent donc des candidats chaque année",
-            "L’envie d’aider est répandue, et Odile Marchand tient chaque automne un stand sur la place du village",
-            "L’envie d’aider a disparu depuis que les bénévoles ne viennent plus chaque semaine"
-        ],
-        "explanation": "Le chiffre du document 1 et la solution du document 2 se répondent : une envie, une porte à ouvrir. La deuxième phrase contredit la tribune, où l’on cherche du monde. La dernière contredit l’enquête.",
-        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/"
+        "distractors": [],
+        "explanation": "Le chiffre du document 1 et la solution du document 2 se répondent : une envie, une porte à ouvrir. Dans une synthèse, un point-virgule peut suffire à relier deux idées.",
+        "source": "https://injep.fr/publication/quatre-collegiens-sur-cinq-envisagent-de-devenir-benevoles-dans-une-association/",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "l’envie d’aider est là",
+                    "clues": [
+                        "envie",
+                        "aider",
+                        "volont",
+                        "souhait",
+                        "pret",
+                        "veul",
+                        "engage"
+                    ]
+                },
+                {
+                    "label": "les associations doivent proposer des formes plus souples",
+                    "clues": [
+                        "souple",
+                        "adapt",
+                        "association",
+                        "court",
+                        "ponctuel",
+                        "libre",
+                        "forme",
+                        "propos"
+                    ]
+                }
+            ]
+        }
     },
     {
         "code": "synthesis-178",

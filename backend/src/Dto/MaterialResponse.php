@@ -27,7 +27,7 @@ final readonly class MaterialResponse
      * @param list<string>       $ownedItemCodes
      * @param array<string, int> $stock
      */
-    public static function fromMaterial(Material $material, array $ownedItemCodes, array $stock): self
+    public static function fromMaterial(Material $material, int $price, array $ownedItemCodes, array $stock): self
     {
         return new self(
             $material->getId(),
@@ -35,7 +35,7 @@ final readonly class MaterialResponse
             $material->getType()->value,
             $material->getName(),
             $material->getDescription(),
-            $material->getPriceWith($ownedItemCodes),
+            $price,
             $material->getResalePriceWith($ownedItemCodes),
             $material->isUnlockedWith($ownedItemCodes) ? null : $material->getRequiredItem()?->getName(),
             $stock,

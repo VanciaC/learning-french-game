@@ -2338,5 +2338,2194 @@
         ],
         "explanation": "C’est une tradition venue du théâtre : dire « bonne chance » porterait malheur. Le mot reste grossier, gardez-le pour les proches.",
         "source": "https://www.dictionnaire-academie.fr/article/A9M1779"
+    },
+    {
+        "code": "talk-181",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Faut-il interdire le téléphone à l’école ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Ce matin, combien de fois avez-vous regardé votre téléphone ? Nos enfants font la même chose. Faut-il donc le leur interdire à l’école ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "telephone",
+                        "portable",
+                        "ecran",
+                        "ecole"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-182",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Peut-on être heureux sans travailler ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "« Que faites-vous dans la vie ? » C’est souvent la première question que l’on nous pose, comme si notre métier disait qui nous sommes. Peut-on être heureux sans travailler ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "travail",
+                        "metier",
+                        "heureu",
+                        "bonheur"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-183",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Faut-il rendre les transports gratuits ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Dans certaines villes, on monte dans le bus sans ticket. Ce rêve a pourtant un prix. Faut-il rendre les transports gratuits partout ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "transport",
+                        "bus",
+                        "train",
+                        "ticket",
+                        "gratuit",
+                        "metro"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-184",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Les robots vont-ils nous rapprocher ou nous isoler ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Imaginez qu’un robot vienne parler chaque jour à votre grand-mère. Serait-elle moins seule ? Je me demande si les machines peuvent vraiment nous rapprocher.",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "robot",
+                        "machine",
+                        "seul",
+                        "isol",
+                        "rapproch"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-185",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Doit-on manger moins de viande ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Dimanche dernier, ma nièce a refusé le rôti de sa grand-mère, et toute la table s’est mise à débattre. Doit-on vraiment manger moins de viande ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "viande",
+                        "manger",
+                        "repas",
+                        "assiette",
+                        "aliment"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-186",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « La ville est-elle encore un lieu où il fait bon vivre ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Beaucoup de citadins rêvent d’un jardin, puis hésitent à quitter leur quartier. Pourquoi restons-nous ? La ville est-elle encore un lieu où il fait bon vivre ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "ville",
+                        "citadin",
+                        "quartier",
+                        "campagne",
+                        "urbain"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-187",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Faut-il apprendre à perdre ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "On apprend aux enfants à gagner, à réussir, à être les premiers. Mais qui leur apprend à perdre ? C’est la question que je vous propose d’examiner.",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "perd",
+                        "echec",
+                        "echou",
+                        "gagn",
+                        "defaite"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-188",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Peut-on tout dire au nom de l’humour ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Une plaisanterie fait rire dix personnes et en blesse une. Est-ce une bonne plaisanterie ? Demandons-nous si l’on peut tout dire au nom de l’humour.",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "humour",
+                        "rire",
+                        "plaisant",
+                        "blague",
+                        "drole",
+                        "moqu"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-189",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Les voyages forment-ils encore la jeunesse ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Autrefois, on partait pour découvrir le monde. Aujourd’hui, on l’a déjà vu en photo avant de partir. Les voyages forment-ils encore la jeunesse ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "voyage",
+                        "partir",
+                        "monde",
+                        "jeune",
+                        "touris"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-190",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Faut-il vivre avec son temps ou lui résister ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Mon père refuse toujours d’avoir un téléphone portable, et il se porte très bien. Est-il en retard, ou plus libre que nous ? Faut-il vivre avec son temps ou lui résister ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "temps",
+                        "epoque",
+                        "modern",
+                        "resist",
+                        "progres"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-191",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Une bonne note prouve-t-elle que l’on a compris ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Qui n’a jamais appris une leçon le soir pour l’oublier le lendemain, avec une excellente note entre les deux ? Une bonne note prouve-t-elle que l’on a compris ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "note",
+                        "ecole",
+                        "compri",
+                        "eleve",
+                        "examen",
+                        "lecon"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-192",
+        "theme": "opening",
+        "sentence": "Ton sujet d’exposé : « Doit-on tout conserver du passé ? » Dis tes premières phrases au jury : une accroche, puis la question que tu poses.",
+        "answer": "Chez ma tante, rien ne se jette : trois greniers sont pleins de souvenirs. Une société doit-elle, elle aussi, tout conserver de son passé ?",
+        "distractors": [],
+        "explanation": "Une accroche part d’un fait, d’une scène ou d’une question que chacun reconnaît. La question du sujet vient juste après : le jury sait alors où tu l’emmènes. Évite « Je vais vous parler de… », qui n’éveille aucune curiosité.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu parles du sujet dès le début",
+                    "clues": [
+                        "passe",
+                        "conserv",
+                        "souvenir",
+                        "memoire",
+                        "histoire",
+                        "patrimoine"
+                    ]
+                },
+                {
+                    "label": "tu poses clairement la question de ton exposé",
+                    "clues": [
+                        "faut-il",
+                        "peut-on",
+                        "peut-elle",
+                        "peuvent",
+                        "est-ce",
+                        "est-elle",
+                        "est-il",
+                        "pourquoi",
+                        "comment",
+                        "doit-on",
+                        "doit-elle",
+                        "vont-ils",
+                        "forment-ils",
+                        "prouve-t-elle",
+                        "question",
+                        "demand",
+                        "jusqu'ou",
+                        "a quelles conditions",
+                        "devons-nous",
+                        "sommes-nous",
+                        "en quoi",
+                        "qui leur"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-193",
+        "theme": "opening",
+        "sentence": "Sujet : « Le télétravail est-il un progrès ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Je présenterai d’abord ce qu’il apporte aux salariés, puis je parlerai de ses limites, et je terminerai par les conditions à réunir.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "teletravail",
+                        "salarie",
+                        "avantage",
+                        "apport",
+                        "limite",
+                        "condition",
+                        "distance",
+                        "bureau"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-194",
+        "theme": "opening",
+        "sentence": "Sujet : « Faut-il supprimer les notes à l’école ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Dans un premier temps, je rappellerai à quoi servent les notes. Je montrerai ensuite le stress qu’elles provoquent, avant de proposer une autre manière d’évaluer.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "note",
+                        "evalu",
+                        "eleve",
+                        "stress",
+                        "ecole"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-195",
+        "theme": "opening",
+        "sentence": "Sujet : « Peut-on encore vivre sans Internet ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Nous verrons d’abord pourquoi Internet est devenu presque obligatoire, puis qui en est exclu, et enfin comment garder le choix de s’en passer.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "internet",
+                        "ligne",
+                        "connect",
+                        "numerique",
+                        "exclu",
+                        "choix"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-196",
+        "theme": "opening",
+        "sentence": "Sujet : « La culture doit-elle être gratuite ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Je commencerai par les raisons de défendre la gratuité. Je m’interrogerai ensuite sur son financement. Pour finir, je proposerai une solution intermédiaire.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "cultur",
+                        "gratuit",
+                        "musee",
+                        "financ",
+                        "artiste",
+                        "public"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-197",
+        "theme": "opening",
+        "sentence": "Sujet : « Faut-il limiter la vitesse en ville ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Tout d’abord, je parlerai de la sécurité et du bruit. Dans un deuxième temps, j’examinerai les difficultés pour ceux qui travaillent en voiture. Enfin, je donnerai ma position.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "vitesse",
+                        "ville",
+                        "voiture",
+                        "securit",
+                        "bruit",
+                        "pieton"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-198",
+        "theme": "opening",
+        "sentence": "Sujet : « Les jeunes s’intéressent-ils encore à la politique ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Je partirai d’un constat : beaucoup de jeunes ne votent pas. Puis je montrerai qu’ils s’engagent autrement. Je terminerai par ce que les élus pourraient changer.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "jeune",
+                        "politique",
+                        "vot",
+                        "engag",
+                        "elu"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-199",
+        "theme": "opening",
+        "sentence": "Sujet : « Doit-on apprendre un métier manuel à l’école ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "J’expliquerai en premier lieu ce que le travail des mains enseigne, ensuite ce qui freine cette idée, et enfin la place qu’on pourrait lui donner.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "manuel",
+                        "main",
+                        "metier",
+                        "ecole",
+                        "eleve"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-200",
+        "theme": "opening",
+        "sentence": "Sujet : « Le bonheur au travail est-il un droit ? » Annonce ton plan au jury, en deux ou trois phrases.",
+        "answer": "Je définirai d’abord ce que l’on attend d’un travail. Ensuite, je distinguerai ce qui dépend de l’entreprise et ce qui dépend de chacun. Je conclurai par deux propositions.",
+        "distractors": [],
+        "explanation": "À l’oral, le jury n’a pas ton texte sous les yeux. Les mots « d’abord », « ensuite » et « enfin » lui servent de panneaux. Un bon plan avance : un constat, une difficulté, une proposition.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu annonces ta première partie, avec « d’abord » ou « dans un premier temps »",
+                    "clues": [
+                        "d'abord",
+                        "premier",
+                        "commenc",
+                        "partirai",
+                        "pour debuter"
+                    ]
+                },
+                {
+                    "label": "tu annonces la suite, avec « ensuite », « puis » ou « enfin »",
+                    "clues": [
+                        "ensuite",
+                        "puis",
+                        "deuxieme",
+                        "second",
+                        "enfin",
+                        "terminer",
+                        "conclur",
+                        "pour finir",
+                        "avant de"
+                    ]
+                },
+                {
+                    "label": "chaque partie parle du sujet",
+                    "clues": [
+                        "travail",
+                        "bonheur",
+                        "heureu",
+                        "entreprise",
+                        "salarie"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-201",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Sans voiture, votre ville sera morte ! » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Je comprends votre inquiétude, et il est vrai que certains commerces craignent de perdre des clients. Cependant, une rue calme donne aussi envie de se promener et d’acheter.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "voiture",
+                        "rue",
+                        "ville",
+                        "commerc",
+                        "client",
+                        "transport",
+                        "bus",
+                        "velo"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-202",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Vous voulez donc revenir à l’école d’autrefois ? » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Pas du tout. Certes, je défends l’effort et la mémoire, mais on peut les associer à des méthodes plus vivantes.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "ecole",
+                        "eleve",
+                        "effort",
+                        "method",
+                        "enseign",
+                        "apprend"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-203",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Tout le monde n’a pas les moyens de manger bio. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Vous avez raison, le prix reste un obstacle. Pourtant, on peut déjà mieux manger en cuisinant des légumes de saison, qui sont souvent moins chers.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "bio",
+                        "prix",
+                        "cher",
+                        "manger",
+                        "legume",
+                        "cuisin",
+                        "moyens"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-204",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Les jeunes d’aujourd’hui ne lisent plus. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Il est vrai qu’ils lisent moins de romans. Néanmoins, ils lisent tous les jours sur leur téléphone, et beaucoup dévorent des mangas.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "lisent",
+                        "lire",
+                        "lecture",
+                        "livre",
+                        "roman",
+                        "jeune"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-205",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Votre solution coûterait bien trop cher. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "C’est une vraie question, et je reconnais que la dépense serait importante au début. Mais ne rien faire coûterait encore plus cher dans dix ans.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "cout",
+                        "cher",
+                        "depense",
+                        "argent",
+                        "prix",
+                        "budget",
+                        "financ"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-206",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Une loi ne changera jamais les habitudes. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Sans doute, une loi seule ne suffit pas. Elle peut toutefois donner l’exemple, et les habitudes changent ensuite peu à peu.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "loi",
+                        "habitude",
+                        "regle",
+                        "chang",
+                        "obligat"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-207",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Ce que vous dites n’est vrai que dans les grandes villes. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Vous avez raison de le préciser : à la campagne, la situation est différente. En revanche, le besoin est le même, et c’est la solution qu’il faut adapter.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "ville",
+                        "campagne",
+                        "village",
+                        "situation",
+                        "partout",
+                        "rural"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-208",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Le bénévolat, c’est du travail gratuit ! » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Je vous l’accorde, certaines associations demandent beaucoup. Mais la plupart des bénévoles choisissent librement leur mission et peuvent s’arrêter quand ils le veulent.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "benevol",
+                        "association",
+                        "travail",
+                        "gratuit",
+                        "mission",
+                        "aider"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-209",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Vous êtes trop optimiste. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Peut-être, et je ne nie pas les difficultés. Cependant, je m’appuie sur des exemples qui fonctionnent déjà, comme les ateliers de réparation.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "optimis",
+                        "difficult",
+                        "exemple",
+                        "espoir",
+                        "realis",
+                        "possible",
+                        "fonctionne"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-210",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « L’art ne sert à rien quand on a faim. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Bien sûr, manger passe avant tout. Il n’en reste pas moins que, même dans les moments difficiles, les gens chantent, dessinent et se racontent des histoires.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "art",
+                        "cultur",
+                        "manger",
+                        "faim",
+                        "music",
+                        "chant",
+                        "dessin",
+                        "histoire"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-211",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « On ne peut pas comparer hier et aujourd’hui. » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Je reconnais que les époques sont différentes. Comparer permet pourtant de comprendre ce qui a vraiment changé, et ce qui dure.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "epoque",
+                        "compar",
+                        "hier",
+                        "aujourd",
+                        "passe",
+                        "chang"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-212",
+        "theme": "reply",
+        "sentence": "Pendant le débat, un membre du jury te lance : « Et si c’était à vos propres enfants que cela arrivait ? » Réponds-lui poliment, sans abandonner ton avis.",
+        "answer": "Je comprends votre question, et je serais certainement inquiet pour eux. Mais une règle doit être juste pour tous les enfants, pas seulement pour les miens.",
+        "distractors": [],
+        "explanation": "Le jury ne t’attaque pas, il regarde comment tu défends une idée. Donne-lui raison sur un point, puis montre que cela ne suffit pas. Répondre « non, c’est faux » ferme la discussion.",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 3,
+            "ideas": [
+                {
+                    "label": "tu reconnais ce qu’il y a de juste, avec « certes », « il est vrai que » ou « je comprends »",
+                    "clues": [
+                        "certes",
+                        "il est vrai",
+                        "c'est vrai",
+                        "sans doute",
+                        "bien sur",
+                        "bien entendu",
+                        "evidemment",
+                        "je reconnais",
+                        "je comprends",
+                        "vous avez raison",
+                        "je vous l'accorde",
+                        "peut-etre",
+                        "je ne nie",
+                        "vraie question",
+                        "meme si",
+                        "bien que",
+                        "malgre",
+                        "d'accord",
+                        "en effet",
+                        "j'admets"
+                    ]
+                },
+                {
+                    "label": "tu réponds, avec « mais », « cependant » ou « pourtant »",
+                    "clues": [
+                        "mais",
+                        "cependant",
+                        "toutefois",
+                        "pourtant",
+                        "neanmoins",
+                        "en revanche",
+                        "il n'en reste",
+                        "il n'empeche",
+                        "meme si",
+                        "bien que",
+                        "malgre"
+                    ]
+                },
+                {
+                    "label": "tu restes dans le sujet",
+                    "clues": [
+                        "enfant",
+                        "regle",
+                        "parent",
+                        "juste",
+                        "famille",
+                        "fils",
+                        "fille"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-213",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « Le sport crée des liens entre des gens qui ne se seraient jamais parlé. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Par exemple, dans mon club de marche, une infirmière, un maçon et un retraité se retrouvent chaque dimanche.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "club",
+                        "equipe",
+                        "match",
+                        "sport",
+                        "marche",
+                        "course",
+                        "entrain"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-214",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « Faire les choses soi-même donne confiance. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Prenons le cas d’une amie qui a cousu sa première jupe : depuis, elle ose réparer, bricoler et même proposer ses idées au travail.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "cou",
+                        "cuisin",
+                        "repar",
+                        "brico",
+                        "fabriq",
+                        "jupe",
+                        "meuble",
+                        "jardin",
+                        "confian"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-215",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « Une petite règle peut changer une habitude. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "C’est le cas du sac payant à la caisse : quelques centimes ont suffi pour que nous apportions notre propre sac.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "sac",
+                        "regle",
+                        "payant",
+                        "amende",
+                        "interdi",
+                        "caisse",
+                        "habitude",
+                        "bouteille",
+                        "tabac"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-216",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « On apprend mieux en se trompant. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Je pense à mon premier gâteau, complètement brûlé. Je n’ai plus jamais oublié de régler le four.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "erreur",
+                        "tromp",
+                        "rate",
+                        "brul",
+                        "faute",
+                        "echou",
+                        "oubli",
+                        "recommenc"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-217",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « La technologie peut exclure les personnes âgées. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Ma voisine de quatre-vingts ans, par exemple, ne peut plus prendre rendez-vous seule, parce que tout se fait en ligne.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "ligne",
+                        "internet",
+                        "ordinateur",
+                        "telephone",
+                        "application",
+                        "site",
+                        "guichet",
+                        "numerique"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-218",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « Un voyage n’a pas besoin d’être lointain pour dépayser. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "L’été dernier, notamment, j’ai marché deux jours autour de ma ville, et j’ai découvert un village dont j’ignorais le nom.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "ville",
+                        "village",
+                        "region",
+                        "proche",
+                        "marche",
+                        "velo",
+                        "kilometre",
+                        "quartier",
+                        "campagne"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-219",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « La publicité crée des besoins que nous n’avions pas. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Prenons l’exemple du téléphone : le mien fonctionnait très bien, jusqu’à ce qu’une affiche me donne envie du nouveau modèle.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "affiche",
+                        "publicit",
+                        "telephone",
+                        "achet",
+                        "envie",
+                        "modele",
+                        "marque"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "talk-220",
+        "theme": "reply",
+        "sentence": "Tu viens de dire : « Un petit geste peut avoir de grands effets. » Le jury te demande : « Avez-vous un exemple ? » Donne-le.",
+        "answer": "Dans mon immeuble, par exemple, quelqu’un a posé une étagère avec trois livres dans l’entrée. Aujourd’hui, tout le monde s’y arrête et se parle.",
+        "distractors": [],
+        "explanation": "Un bon exemple est précis : une personne, un lieu, un moment. Il prouve l’idée au lieu de la répéter. Une seule scène concrète vaut mieux que « il y a beaucoup de gens qui… ».",
+        "source": "https://france-education-international.fr/diplome/dalf/exemples-sujets?langue=fr",
+        "rubric": {
+            "needed": 2,
+            "ideas": [
+                {
+                    "label": "tu introduis ton exemple, avec « par exemple », « prenons le cas de » ou un souvenir",
+                    "clues": [
+                        "exemple",
+                        "prenons",
+                        "c'est le cas",
+                        "le cas d",
+                        "notamment",
+                        "je pense a",
+                        "imagin",
+                        "ainsi",
+                        "comme",
+                        "l'ete dernier",
+                        "l'an dernier",
+                        "chez moi",
+                        "dans mon",
+                        "dans ma",
+                        "mon ",
+                        "ma "
+                    ]
+                },
+                {
+                    "label": "ton exemple illustre bien ton idée",
+                    "clues": [
+                        "geste",
+                        "livre",
+                        "voisin",
+                        "immeuble",
+                        "sourire",
+                        "bonjour",
+                        "aide",
+                        "merci",
+                        "entree"
+                    ]
+                }
+            ]
+        }
     }
 ]

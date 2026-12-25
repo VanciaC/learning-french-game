@@ -22,6 +22,8 @@ export type SeriesExercise = {
   document: SeriesDocument | null
   /** Le nombre d'idées à donner dans une réponse rédigée. Vide quand il suffit de choisir. */
   ideasNeeded: number | null
+  /** Le nombre de mots demandés, pour un essai. */
+  minWords: number | null
   /** La grille du correcteur, une fois la réponse donnée. */
   ideas: Idea[] | null
 }

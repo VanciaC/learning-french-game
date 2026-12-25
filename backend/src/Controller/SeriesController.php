@@ -12,6 +12,7 @@ use App\Exception\ExerciseAlreadyAnsweredException;
 use App\Exception\NoExerciseException;
 use App\Exception\NotEnrolledException;
 use App\Exception\NothingToClaimException;
+use App\Exception\PlaceClosedException;
 use App\Exception\SeriesInProgressException;
 use App\Exception\UnknownChoiceException;
 use App\Exception\UnknownExerciseException;
@@ -53,6 +54,8 @@ final class SeriesController extends AbstractController
             return $this->json(['error' => 'Tu ne suis pas ce parcours'], Response::HTTP_FORBIDDEN);
         } catch (SeriesInProgressException) {
             return $this->json(['error' => 'Finis d’abord ta série en cours'], Response::HTTP_CONFLICT);
+        } catch (PlaceClosedException) {
+            return $this->json(['error' => 'Ce lieu rouvre la nuit, ou demain matin'], Response::HTTP_CONFLICT);
         } catch (NoExerciseException) {
             return $this->json(['error' => 'Il n’y a pas encore d’exercice ici'], Response::HTTP_NOT_FOUND);
         }

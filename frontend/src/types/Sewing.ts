@@ -43,7 +43,8 @@ export type CreationStore = {
   capacity: number
   /** Les clientes qui attendent : chacune achète un vêtement. */
   clients: number
-  coinsBeforeNextClient: number
+  /** null quand tout est acheté : il vient toujours une cliente. */
+  coinsBeforeNextClient: number | null
   creations: Creation[]
 }
 

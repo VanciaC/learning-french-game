@@ -33,3 +33,17 @@
 .academy-wrong {
   background-position-x: 100%;
 }
+
+/* L'essai n'est pas un carreau : il allume un cadre autour du blason. */
+.academy-essay {
+  top: 41%;
+  left: 45%;
+  width: 10%;
+  aspect-ratio: 32 / 43;
+  background: none;
+  box-shadow: 0 0 0 0.6cqw #8fb7c4;
+}
+
+.academy-essay.academy-right {
+  box-shadow: 0 0 0 0.6cqw var(--gold), 0 0 0 1.2cqw rgb(255 224 130 / 45%);
+}

@@ -1,0 +1,722 @@
+[
+    {
+        "code": "writing-01",
+        "document": "subject-01",
+        "theme": "essay",
+        "sentence": "Votre entreprise envisage de passer à la semaine de quatre jours, sans réduire le nombre d’heures. La direction demande l’avis de chacun. Rédigez, pour le journal interne, un texte argumenté dans lequel vous prenez position (250 mots au moins).",
+        "answer": "Depuis quelques semaines, une idée circule dans nos couloirs : travailler quatre jours au lieu de cinq. L’enthousiasme est visible, et je le comprends. Avant de fêter ce vendredi libre, demandons-nous pourtant à quelles conditions il profiterait à tous.\n\nLe premier avantage est évident. Un jour libre en semaine permet de consulter un médecin, de régler des papiers ou simplement de souffler, sans prendre de congé. Une collègue qui élève seule ses enfants me confiait qu’elle passe ses samedis à courir. Elle arriverait sans doute plus reposée le lundi, et l’équipe entière y gagnerait.\n\nCertes, nos journées seraient plus longues, puisque le nombre d’heures ne changerait pas. Or la fatigue ne se partage pas également : une heure de plus devant un écran n’a rien à voir avec une heure de plus à porter des cartons. De même, un salarié sans enfant s’accommodera mieux d’une sortie tardive qu’un père attendu à la crèche. Imposer le même rythme à tout le monde reviendrait donc à remplacer une contrainte par une autre.\n\nC’est pourquoi je défends une solution souple. Proposons la semaine de quatre jours à ceux qui la souhaitent, pendant six mois, puis mesurons ensemble les effets sur la fatigue, les absences et la qualité du travail. Laissons aussi à chacun la possibilité de revenir en arrière, sans avoir à se justifier.\n\nEn définitive, je suis favorable à ce projet, à condition qu’il reste un choix. Le temps libre n’a de valeur que si l’on ne l’a pas payé d’un épuisement. Donnons-nous les moyens d’essayer, et l’honnêteté de corriger ce qui ne marchera pas.",
+        "distractors": [],
+        "explanation": "Le plan avance : un avantage, une limite, une solution. Le texte s’adresse à des collègues : « nos couloirs », « proposons ». À réutiliser : « reviendrait à », « à condition que », « avant de… demandons-nous ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-02",
+        "document": "subject-02",
+        "theme": "essay",
+        "sentence": "Votre commune se félicite de ses bons résultats en matière de tri. Vous écrivez au courrier des lecteurs du journal local pour donner votre avis : le tri suffit-il à protéger la planète ? (250 mots au moins)",
+        "answer": "Madame, Monsieur,\n\nJ’ai lu avec plaisir votre article sur les progrès du tri dans notre commune. Nous pouvons en être fiers. Je crains toutefois que cette fierté ne nous fasse oublier l’essentiel : le meilleur déchet est celui que l’on ne produit pas.\n\nLoin de moi l’idée de critiquer le tri. Le verre et le papier que nous séparons peuvent être utilisés de nouveau, ce qui épargne des ressources. En outre, ce geste simple rappelle chaque jour à toute la famille que nos poubelles ne disparaissent pas par magie. Les enfants l’ont souvent compris avant leurs parents.\n\nIl n’en reste pas moins que le tri arrive trop tard. Prenons la salade oubliée au fond du réfrigérateur : la mettre au compost vaut mieux que la jeter, mais il a déjà fallu de l’eau, du carburant et du travail pour l’amener jusqu’à nous. Pire encore, le bac de couleur peut nous donner bonne conscience. On achète sans compter, puisque l’on trie.\n\nIl me semble donc que l’effort doit commencer plus tôt, au moment de l’achat. Faire une liste, choisir des produits peu emballés, réparer avant de remplacer : ces habitudes ne coûtent rien, et font même des économies. La mairie pourrait les encourager en organisant des ateliers de cuisine des restes ou de réparation. Les commerçants ont, eux aussi, leur part à prendre.\n\nPour conclure, continuons à trier, mais cessons de croire que cela suffit. Une commune exemplaire ne serait pas celle qui remplit le mieux ses bacs, ce serait celle qui les sort le moins souvent.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.",
+        "distractors": [],
+        "explanation": "C’est une lettre : elle a une formule d’appel et une formule de politesse. La concession (« Loin de moi l’idée… Il n’en reste pas moins que… ») protège le texte des objections. À réutiliser : « il me semble que », « pire encore », « commencer plus tôt ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-03",
+        "document": "subject-03",
+        "theme": "essay",
+        "sentence": "Un magazine sur l’éducation publie un dossier intitulé « Faut-il interdire l’intelligence artificielle dans les devoirs ? ». Vous envoyez à la rédaction un article dans lequel vous défendez votre point de vue (250 mots au moins).",
+        "answer": "Une dissertation parfaite en dix secondes : ce rêve de lycéen est devenu réalité. Faut-il s’en réjouir ou l’interdire ? La question mérite mieux qu’un oui ou un non, car elle touche à ce que nous attendons vraiment d’un devoir.\n\nReconnaissons d’abord le danger. On n’écrit pas seulement pour rendre une copie, on écrit pour découvrir ce que l’on pense. Celui qui cherche ses mots met de l’ordre dans ses idées. L’élève qui délègue ce travail obtient une bonne note, mais il n’a rien appris. Il suffit de lui demander d’expliquer sa réponse à l’oral pour s’en rendre compte.\n\nFaut-il pour autant tout interdire ? Je n’y crois guère. D’une part, une telle règle serait presque impossible à faire respecter à la maison. D’autre part, elle pénaliserait les plus honnêtes. Enfin, ces outils feront partie de la vie professionnelle de nos enfants : mieux vaut qu’ils apprennent à s’en servir avec un adulte que seuls dans leur chambre.\n\nIl me paraît plus utile de changer les exercices. Pourquoi ne pas demander à la classe de corriger un texte produit par la machine, d’en vérifier les affirmations, d’en relever les banalités ? Un tel travail développe l’esprit critique. Parallèlement, une partie des devoirs peut se faire en classe, à la main, afin que chacun continue à s’exercer sans aide.\n\nEn somme, je ne défends ni l’interdiction ni le laisser-faire. L’école n’a pas à lutter contre une machine, elle a à former des esprits capables de la contredire. Encore faut-il donner aux enseignants le temps et la formation nécessaires pour y parvenir.",
+        "distractors": [],
+        "explanation": "L’accroche surprend, puis la question arrive dès la troisième phrase. « D’une part… d’autre part… enfin » range trois raisons sans les perdre. À réutiliser : « faut-il pour autant », « je n’y crois guère », « encore faut-il ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-04",
+        "document": "subject-04",
+        "theme": "essay",
+        "sentence": "Une amie ne jure que par les vêtements à très bas prix et s’étonne que vous n’en achetiez plus. Sur votre blog, vous publiez un texte argumenté : la mode à bas prix est-elle vraiment bon marché ? (250 mots au moins)",
+        "answer": "« À ce prix-là, je peux en prendre trois ! » Cette phrase, je l’ai entendue cent fois, et je l’ai souvent prononcée. Qui résisterait à un pull vendu moins cher qu’un repas ? Depuis que je couds, je me demande cependant qui paie ce que l’étiquette ne dit pas.\n\nSoyons justes : la mode à bas prix rend service. Une famille aux revenus modestes doit habiller des enfants qui grandissent vite, et personne n’a de leçon à lui donner. Avoir accès à des vêtements neufs et agréables n’est pas un luxe honteux. Je refuse donc de me moquer de ceux qui profitent d’une promotion.\n\nPourtant, l’économie est souvent trompeuse. Un pull qui se déforme au troisième lavage doit être remplacé, si bien que l’on finit par acheter trois mauvais articles au lieu d’un bon. À ce coût pour le porte-monnaie s’ajoute celui que l’on ne voit pas. Pour fabriquer un tee-shirt, il faut cultiver, teindre, coudre et transporter. Quand le prix final est aussi bas, il est difficile de croire que l’eau, la terre et les mains qui ont travaillé ont été respectées.\n\nQue faire, alors ? Il ne s’agit pas de culpabiliser les clients, mais de retrouver quelques réflexes : acheter moins, regarder les coutures, recoudre un bouton, échanger avec des amis. De leur côté, les marques devraient indiquer clairement où et comment elles produisent, car on ne choisit bien que lorsqu’on est informé.\n\nFinalement, un vêtement bon marché n’est pas celui qui coûte peu, c’est celui que l’on porte longtemps. Ma grand-mère possédait quatre robes. Elle n’a jamais eu l’impression d’être pauvre.",
+        "distractors": [],
+        "explanation": "Un blog autorise le « je » et l’anecdote, mais le raisonnement reste solide. L’introduction et la fin se répondent : le prix, puis la grand-mère. À réutiliser : « si bien que », « à ce coût s’ajoute », « il ne s’agit pas de… mais de… ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-05",
+        "document": "subject-05",
+        "theme": "essay",
+        "sentence": "Vous habitez une région très touristique. Le conseil municipal songe à limiter le nombre de visiteurs en été. Vous écrivez au maire pour lui exposer votre opinion et vos propositions (250 mots au moins).",
+        "answer": "Monsieur le Maire,\n\nJ’habite cette commune depuis quinze ans, et j’ai appris avec intérêt que le conseil étudiait la possibilité de limiter le nombre de visiteurs pendant l’été. Permettez-moi de vous faire part de mes réflexions.\n\nIl serait injuste d’oublier ce que nous devons au tourisme. Il fait vivre nos restaurants, nos artisans et beaucoup de jeunes qui, sans lui, seraient partis travailler ailleurs. Toute décision brutale les mettrait en difficulté.\n\nNous ne pouvons cependant plus fermer les yeux. En août, le sentier des falaises s’abîme sous les pas, les sauveteurs peinent à circuler et certains habitants n’osent plus sortir de chez eux. Un lieu que l’on use trop vite finit par ne plus attirer personne. Limiter l’accès aux endroits les plus fragiles, pendant quelques semaines, me paraît donc raisonnable.\n\nLa méthode, en revanche, mérite réflexion. Faire payer l’entrée serait la solution la plus simple, mais aussi la plus discutable : la beauté de nos paysages deviendrait un privilège réservé à ceux qui en ont les moyens. Je préférerais une réservation gratuite, sur le modèle de ce qui se pratique dans certains sites naturels. Vous pourriez également mettre en valeur les villages voisins, moins connus, et encourager les séjours au printemps, afin de répartir les visiteurs sur l’année.\n\nEn conclusion, je soutiens l’idée d’une limite, pourvu qu’elle protège les lieux sans trier les personnes. Une réunion publique permettrait à chacun, commerçants et saisonniers compris, de s’exprimer librement avant l’été prochain.\n\nJe vous prie d’agréer, Monsieur le Maire, l’expression de mes salutations respectueuses.",
+        "distractors": [],
+        "explanation": "Une lettre au maire : ton respectueux, propositions concrètes, formule finale adaptée. Le texte sépare le principe (limiter) et la méthode (sans faire payer). À réutiliser : « permettez-moi de vous faire part de », « en revanche », « pourvu que » suivi du subjonctif.",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-06",
+        "document": "subject-06",
+        "theme": "essay",
+        "sentence": "La médiathèque de votre ville prépare une exposition sur l’information. Elle publie sur son site des textes d’habitants. Rédigez le vôtre : peut-on encore croire ce que l’on voit sur Internet ? (250 mots au moins)",
+        "answer": "Autrefois, on disait volontiers : « Je l’ai vu de mes propres yeux. » L’argument semblait imparable. Aujourd’hui, une photo peut être fabriquée en quelques secondes et partagée par des milliers de personnes avant que quiconque ne se pose de questions. Faut-il en conclure que plus rien n’est vrai ?\n\nLe risque est réel. Les messages qui circulent le plus vite sont rarement les plus sérieux, parce que la colère et la peur donnent envie de partager tout de suite. Ainsi, après une tempête, on voit souvent réapparaître une image spectaculaire prise des années plus tôt, dans un autre pays. Ceux qui l’envoient ne mentent pas forcément : ils n’ont pas vérifié.\n\nTomber dans la méfiance générale serait pourtant une autre erreur. À force de répéter que tout le monde ment, on finit par mettre sur le même plan une enquête de plusieurs mois et la vidéo d’un inconnu. Or Internet donne aussi accès à des bibliothèques entières, à des archives et à des journaux de qualité. Refuser d’y croire, c’est se priver d’une richesse que nos grands-parents n’auraient pas imaginée.\n\nEntre la naïveté et le soupçon, il existe un chemin : le doute méthodique. Qui parle ? De quand date cette image ? Une autre source la confirme-t-elle ? Ces trois questions prennent une minute et évitent bien des erreurs. Elles s’apprennent à l’école, mais aussi en famille, et à tout âge.\n\nAinsi, oui, on peut encore croire ce que l’on voit, à condition de regarder deux fois. Et si nous commencions par attendre une minute avant de partager ?",
+        "distractors": [],
+        "explanation": "Deux dangers opposés, puis un chemin entre les deux : ce plan évite le « oui, mais non ». Finir par une question ouvre le sujet sans changer d’avis. À réutiliser : « à force de », « mettre sur le même plan », « faut-il en conclure que ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-07",
+        "document": "subject-07",
+        "theme": "essay",
+        "sentence": "Votre village cherche un médecin depuis deux ans. Certains voudraient obliger les jeunes diplômés à s’installer à la campagne. Vous intervenez par écrit sur le forum d’une association de patients (250 mots au moins).",
+        "answer": "Bonjour à toutes et à tous,\n\nJe lis vos messages avec attention, et je partage votre colère. Dans mon village, le cabinet est fermé depuis deux ans, et mes parents font une longue route pour une simple ordonnance. Faut-il pour autant obliger les jeunes médecins à venir chez nous ? J’ai longtemps répondu oui. J’en doute aujourd’hui.\n\nL’idée paraît logique. La santé est un droit, et la collectivité participe au coût des études de médecine. Il ne semble donc pas absurde de demander quelque chose en retour. Dans l’immédiat, une telle obligation soulagerait sans doute certains territoires.\n\nMais qu’arriverait-il ensuite ? Un médecin installé contre son gré partirait dès que possible, et tout serait à recommencer. Le lien entre un patient et son médecin demande du temps et de la confiance. On ne soigne pas bien là où l’on se sent puni. Par ailleurs, une contrainte trop forte pourrait décourager des étudiants de choisir la médecine générale, ce qui aggraverait le problème.\n\nJe crois davantage à des solutions qui donnent envie. Beaucoup de jeunes ne craignent pas la campagne, ils craignent d’y être seuls. Regroupons donc plusieurs soignants dans une même maison de santé, accueillons des stagiaires, aidons leur conjoint à trouver un emploi. Dans une commune proche, une étudiante venue en stage est revenue s’installer, justement parce qu’elle connaissait déjà les habitants.\n\nEn définitive, on peut forcer quelqu’un à ouvrir un cabinet, on ne peut pas le forcer à y rester. Écrivons plutôt ensemble à nos élus pour leur proposer ces pistes. Qu’en pensez-vous ?",
+        "distractors": [],
+        "explanation": "Le forum permet de s’adresser aux autres, mais le français reste soigné. Avouer que l’on a changé d’avis rend l’argument plus crédible. À réutiliser : « contre son gré », « il ne semble pas absurde de », « par ailleurs ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-08",
+        "document": "subject-08",
+        "theme": "essay",
+        "sentence": "Un journal en ligne invite ses lecteurs à débattre : « Les réseaux sociaux nous rapprochent-ils ? » Rédigez une contribution argumentée, en vous appuyant sur votre expérience (250 mots au moins).",
+        "answer": "J’ai trois cent douze « amis ». Le jour où j’ai déménagé, deux sont venus porter des cartons. Cette petite soustraction résume assez bien la question posée par votre journal : des contacts plus nombreux créent-ils des liens plus solides ?\n\nIl serait malhonnête de nier ce que ces outils apportent. Ma mère vit loin de ses petits-enfants. Grâce aux photos échangées chaque semaine, elle connaît leurs dessins, leurs copains et même leurs chagrins. Pour les personnes malades, isolées ou installées à l’étranger, un message peut maintenir un lien que la distance aurait brisé.\n\nNéanmoins, ces échanges ont leur fragilité. Un pouce levé demande une seconde et n’engage à rien. On croit avoir pris des nouvelles, alors que l’on a seulement regardé une image, souvent la plus flatteuse. Combien de fois ai-je découvert, en revoyant un ami, qu’il traversait une période difficile dont son profil ne disait pas un mot ? Certains finissent même par se sentir plus seuls, à force de comparer leur quotidien aux vacances des autres.\n\nTout dépend, me semble-t-il, de ce que l’on fait après avoir posé le téléphone. Si le message sert à proposer un café, à organiser un repas ou à demander de l’aide, il nous rapproche réellement. S’il remplace la rencontre, il ne fait que l’imiter. J’essaie désormais de suivre une règle simple : quand je pense à quelqu’un, je l’appelle au lieu de commenter sa photo.\n\nEn fin de compte, les réseaux sociaux sont un pont. Encore faut-il le traverser. À nous de décider si nous restons sur la rive, à nous faire signe de loin.",
+        "distractors": [],
+        "explanation": "L’accroche part d’un chiffre personnel, et l’image du pont ferme le texte. Les exemples sont précis : les dessins, le déménagement. À réutiliser : « il serait malhonnête de nier », « tout dépend de ce que », « à nous de ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-09",
+        "document": "subject-09",
+        "theme": "essay",
+        "sentence": "L’école de vos enfants organise une soirée sur les écrans et demande aux parents un texte pour préparer le débat. Faut-il, selon vous, interdire les écrans aux enfants ? (250 mots au moins)",
+        "answer": "Chers parents,\n\n« Pose cette tablette ! » Combien d’entre nous ont lancé cette phrase sans quitter leur propre téléphone des yeux ? Avant de débattre d’une interdiction, je vous propose de réfléchir à ce que nous voulons transmettre.\n\nDes règles sont nécessaires, c’est incontestable. Un petit enfant a besoin de courir, de manipuler, de s’ennuyer aussi. Le temps passé devant un écran est pris sur le sommeil, sur le jeu et sur les conversations. Pour les plus jeunes, je suis donc favorable à une limite très stricte, et je ne vois pas là une punition.\n\nEn revanche, une interdiction totale me paraît illusoire dès que l’enfant grandit. D’abord, il trouvera un écran chez un camarade ou dans la cour. Ensuite, il n’apprendra jamais à s’en servir avec mesure, puisque personne ne le lui aura montré. On n’enseigne pas la natation en interdisant la piscine : on accompagne l’enfant dans l’eau, puis on s’éloigne peu à peu.\n\nC’est là que notre rôle devient délicat, car les enfants imitent ce que nous faisons plus qu’ils n’écoutent ce que nous disons. Chez nous, nous avons décidé que tous les téléphones, y compris ceux des adultes, dormiraient dans une boîte pendant le dîner. Les premiers soirs furent silencieux. Depuis, on se raconte sa journée, et mon fils surveille la boîte avec beaucoup de sérieux.\n\nPour conclure, fixons des règles claires, adaptées à chaque âge, et respectons-les nous-mêmes. L’essentiel n’est pas de chasser les écrans de nos maisons, mais d’y laisser de la place pour tout le reste.\n\nAu plaisir d’en discuter avec vous !",
+        "distractors": [],
+        "explanation": "La comparaison avec la piscine fait comprendre l’idée en une ligne. Le destinataire est présent du début à la fin : « chers parents », « nous », « au plaisir ». À réutiliser : « c’est incontestable », « me paraît illusoire », « y compris ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-10",
+        "document": "subject-10",
+        "theme": "essay",
+        "sentence": "Une revue pour enseignants publie des avis de parents et d’élèves. Vous lui adressez un article : faut-il rendre la lecture obligatoire pour la faire aimer ? (250 mots au moins)",
+        "answer": "Il y a deux sortes de souvenirs de lecture : le livre dévoré en cachette, et celui dont il fallait rendre le résumé pour lundi. Curieusement, il s’agit parfois du même livre. Le goût de lire peut-il alors naître d’une obligation ?\n\nL’école a de bonnes raisons d’imposer des textes. Tous les enfants n’ont pas une bibliothèque chez eux. Sans un professeur pour leur mettre un roman entre les mains, certains n’en ouvriraient jamais. Je pense à un ami qui n’avait pas un seul livre à la maison, et qui doit sa passion à une pièce de théâtre étudiée au collège. L’obligation, ce jour-là, fut une chance.\n\nMalheureusement, elle peut aussi produire l’effet inverse. À force d’interroger les élèves sur la couleur d’un manteau ou le nom d’un personnage secondaire, on transforme une histoire en contrôle. Comment prendre plaisir à un récit lorsqu’on le lit un crayon à la main, avec la peur d’oublier un détail ? Beaucoup en retiennent que lire est un travail, et ils s’arrêtent le jour où la note disparaît.\n\nCes deux constats ne sont pas contradictoires. L’école doit continuer à faire découvrir quelques grandes œuvres, en les lisant à voix haute et en les expliquant. À côté de ces lectures communes, elle gagnerait à laisser une vraie liberté : choisir son livre, l’abandonner s’il ennuie, en parler sans être évalué. Une bande dessinée terminée vaut mieux qu’un chef-d’œuvre refermé à la page dix.\n\nEn somme, on peut obliger un élève à lire, on ne peut pas l’obliger à aimer. Ouvrons-lui la porte, puis laissons-le choisir la pièce.",
+        "distractors": [],
+        "explanation": "La thèse tient en une phrase : obliger à lire, oui, à aimer, non. L’exemple de l’ami prouve l’argument au lieu de le répéter. À réutiliser : « produire l’effet inverse », « elle gagnerait à », « ces deux constats ne sont pas contradictoires ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-11",
+        "document": "subject-11",
+        "theme": "essay",
+        "sentence": "Dans votre entreprise, les réunions se remplissent de mots anglais. Vous rédigez une note argumentée à l’attention de vos collègues et de la direction pour donner votre avis sur cette habitude (250 mots au moins).",
+        "answer": "Chers collègues,\n\nLa semaine dernière, une nouvelle employée m’a demandé à voix basse ce que signifiait « asap ». Elle avait passé la réunion entière sans oser poser la question. Cet épisode m’amène à vous proposer une réflexion sur les mots que nous employons.\n\nPrécisons-le d’emblée, je ne milite pas pour une langue pure. Le français a toujours emprunté à ses voisins, et nul ne songerait à bannir « week-end » ou « football ». Certains termes techniques n’ont d’ailleurs pas d’équivalent simple, et nos partenaires étrangers les comprennent immédiatement.\n\nLe problème apparaît lorsque l’emprunt n’ajoute rien. En quoi un « meeting » est-il plus efficace qu’une réunion ? Pourquoi « forwarder » un message que l’on pourrait transférer ? Ces mots donnent une impression de modernité, mais ils excluent ceux qui ne les maîtrisent pas : les nouveaux venus, les collègues d’autres services, parfois nos propres clients. Or une information mal comprise coûte cher. On hésite, on interprète, on se trompe, et personne n’ose l’avouer. J’ai vu un dossier refait deux fois à cause d’un seul mot mal compris.\n\nJe suggère donc une règle de bon sens. Quand un mot français clair existe, utilisons-le, en particulier dans les messages adressés à toute l’équipe. Quand un terme anglais est indispensable, expliquons-le une première fois. Nous pourrions rédiger ensemble une courte liste d’équivalents, affichée près de la machine à café, et l’enrichir avec humour.\n\nEn résumé, il ne s’agit ni d’interdire ni de se moquer, mais de se faire comprendre. Parler clairement est une forme de politesse. C’est aussi, me semble-t-il, une façon de gagner du temps.\n\nBien cordialement.",
+        "distractors": [],
+        "explanation": "Une note interne reste courtoise et finit par une proposition précise. « Précisons-le d’emblée » désamorce la critique la plus probable. À réutiliser : « nul ne songerait à », « en quoi… est-il… ? », « il ne s’agit ni de… ni de… ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-12",
+        "document": "subject-12",
+        "theme": "essay",
+        "sentence": "Un site consacré à l’éducation recueille des témoignages et des analyses. Vous lui proposez un article qui répond à cette question : l’école donne-t-elle les mêmes chances à tous ? (250 mots au moins)",
+        "answer": "Deux élèves, mêmes notes, même envie d’apprendre. L’un vise le lycée général, l’autre choisit une voie courte « parce que c’est plus sûr ». Personne ne les a forcés. On peut néanmoins se demander si l’école corrige les inégalités, ou si elle les laisse simplement passer.\n\nReconnaissons ce qu’elle accomplit. Elle est gratuite, ouverte à tous, et réunit dans la même salle des enfants qui, sans elle, ne se seraient jamais parlé. Pour beaucoup, elle demeure le meilleur moyen d’apprendre un métier et de choisir sa vie. Le travail des enseignants y est pour beaucoup.\n\nToutefois, ouvrir la même porte à tous ne suffit pas, car tout le monde n’arrive pas avec la même carte en main. Certaines familles connaissent les filières, relisent les dossiers et savent à qui écrire. D’autres découvrent les dates limites une fois qu’elles sont passées, ou n’osent pas demander un rendez-vous. L’enfant croit alors avoir choisi, alors qu’il a seulement renoncé à ce qu’il ne connaissait pas.\n\nDes solutions existent. On pourrait présenter chaque voie plus tôt, faire venir des adultes aux parcours variés, et surtout expliquer aux parents, dans des mots simples, comment se déroule l’orientation. Un élève qui se trompe devrait également pouvoir changer de route sans perdre une année. De telles mesures demandent du temps, mais elles coûtent moins cher qu’un talent gâché.\n\nEn conclusion, l’école donne une chance à chacun, mais pas encore la même. Pour que le mérite ait un sens, il faut que tous aient lu les règles du jeu avant de commencer la partie.",
+        "distractors": [],
+        "explanation": "L’accroche raconte deux destins en trois lignes, sans chiffre à retenir. L’image de la carte et celle du jeu portent toute la démonstration. À réutiliser : « on peut néanmoins se demander si », « y est pour beaucoup », « une fois que ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-13",
+        "document": "subject-13",
+        "theme": "essay",
+        "sentence": "La chambre d’agriculture de votre région lance une consultation : « Comment donner envie aux jeunes de devenir agriculteurs ? » Vous y répondez par un texte argumenté (250 mots au moins).",
+        "answer": "Madame, Monsieur,\n\nQuand on demande aux enfants quel métier les fait rêver, beaucoup citent les animaux et la nature. Quelques années plus tard, peu d’entre eux reprennent une ferme. Entre le rêve et l’installation, quelque chose se perd. C’est sur ce chemin que je voudrais attirer votre attention.\n\nContrairement à ce que l’on entend souvent, les jeunes ne manquent pas d’intérêt pour la terre. Certains, sans aucun parent agriculteur, cherchent un travail utile, concret, dont ils voient le résultat. Nourrir les autres a du sens, et cet argument vaut toutes les campagnes de publicité.\n\nEncore faut-il pouvoir vivre de ce métier. Le premier obstacle est l’accès à la terre : celui qui n’en hérite pas doit emprunter des sommes considérables avant d’avoir vendu un seul légume. Le deuxième est l’incertitude du revenu, qui dépend de la météo autant que des prix. Le troisième, plus discret, est la solitude. Une amie maraîchère me disait qu’elle supportait la pluie, mais pas l’absence de vacances depuis quatre ans.\n\nVotre chambre pourrait agir sur ces trois points. Louer des terres à des débutants, au lieu de les obliger à acheter, réduirait le risque. Organiser le remplacement d’un agriculteur pendant ses congés rendrait le métier plus humain. Enfin, confier un jeune à un exploitant proche de la retraite permettrait de transmettre à la fois une ferme et une expérience.\n\nAinsi, l’envie existe déjà : ce qu’il faut créer, ce sont les conditions. On ne convaincra pas les jeunes en leur parlant de vocation, mais en leur garantissant une vie digne.\n\nJe vous remercie de l’attention que vous porterez à cette contribution.",
+        "distractors": [],
+        "explanation": "Trois obstacles, puis trois réponses dans le même ordre : le lecteur ne se perd jamais. Le texte propose au lieu de se plaindre. À réutiliser : « contrairement à ce que l’on entend souvent », « encore faut-il pouvoir », « à la fois… et… ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-14",
+        "document": "subject-14",
+        "theme": "essay",
+        "sentence": "Une émission de radio invite ses auditeurs à écrire avant un débat sur le retour du loup. Donnez votre point de vue : peut-on vivre avec les animaux sauvages ? (250 mots au moins)",
+        "answer": "Vue de la ville, la question semble réglée : le loup est beau, il a sa place, qu’on le laisse tranquille. Vue d’un alpage, elle se pose chaque nuit. Comment protéger une espèce sans sacrifier ceux qui la côtoient ?\n\nLe retour des animaux sauvages est d’abord une bonne nouvelle. Il montre que la nature peut se réparer lorsqu’on lui en laisse le temps. Une montagne sans prédateur est une montagne incomplète, et nous n’avons pas à décider seuls quelles espèces méritent d’exister.\n\nCette conviction a néanmoins un prix, et ce ne sont pas ses défenseurs qui le paient. Pour l’éleveur, une attaque ne se résume pas à une perte d’argent. Ce sont des bêtes blessées, un troupeau affolé, des semaines de sommeil perdu. Des chiens, des clôtures et des bergers permettent de limiter les dégâts, mais ils exigent un travail supplémentaire que personne ne voit depuis son salon.\n\nLa cohabitation suppose donc un effort partagé. Si la société souhaite conserver le loup, elle doit financer la protection des troupeaux, indemniser rapidement les pertes et payer des bergers supplémentaires. Les promeneurs ont eux aussi un rôle à jouer, ne serait-ce qu’en gardant leurs distances avec les chiens de protection. Enfin, il serait temps que les uns et les autres se parlent ailleurs que sur les réseaux sociaux, où chacun caricature son voisin.\n\nEn définitive, on peut vivre avec les animaux sauvages, à condition de ne pas demander à quelques-uns de vivre avec eux à la place de tous les autres. Aimer la nature de loin est facile. La partager l’est moins.",
+        "distractors": [],
+        "explanation": "La première phrase oppose deux regards et contient déjà tout le débat. La réponse est nette : oui, avec une condition. À réutiliser : « ne se résume pas à », « ne serait-ce que », « la cohabitation suppose ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-15",
+        "document": "subject-15",
+        "theme": "essay",
+        "sentence": "Votre association manque de bénévoles. L’un de ses membres propose d’offrir des avantages (réductions, cadeaux) à ceux qui donnent leur temps. Vous écrivez au bureau de l’association pour prendre position (250 mots au moins).",
+        "answer": "Chers amis,\n\nLors de notre dernière réunion, une proposition a divisé la salle : remercier les bénévoles par des réductions et des cadeaux. Puisque chacun est invité à donner son avis, voici le mien. Un don garde-t-il son sens lorsqu’il est récompensé ?\n\nJe comprends l’intention. Nous sommes trop peu nombreux, les mêmes personnes portent tout, et la fatigue se fait sentir. Un avantage attirerait peut-être de nouveaux visages. Il aiderait aussi des étudiants qui aimeraient s’engager, mais qui doivent compter chaque trajet en bus.\n\nJe crains toutefois que cette récompense ne change la nature de notre engagement. Celle qui sert des repas le jeudi soir vient pour les rencontres et pour le sentiment d’être utile. Si nous lui offrons un bon d’achat, sa soirée prend un prix, et ce prix paraîtra vite trop bas. De plus, comment décider qui mérite quoi ? Nous passerions nos réunions à compter les heures au lieu de préparer nos actions.\n\nIl existe d’autres manières de reconnaître un effort. Rembourser les frais de transport me semble juste, car personne ne devrait payer pour aider. Proposer une formation, rédiger une attestation utile pour un futur employeur, prendre le temps de dire merci : voilà des gestes simples. Accueillons aussi ceux qui ne peuvent donner qu’une heure de temps en temps, au lieu de réclamer un engagement sur trois ans.\n\nEn résumé, je suis contre les cadeaux, et tout à fait pour la reconnaissance. Un bénévole ne demande pas à être payé, il demande à ne pas être oublié.\n\nBien amicalement.",
+        "distractors": [],
+        "explanation": "Le texte distingue deux mots proches, « récompense » et « reconnaissance » : définir ainsi les termes du sujet fait mûrir l’argument. À réutiliser : « je crains que… ne », « voilà des gestes simples », « prendre position ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-16",
+        "document": "subject-16",
+        "theme": "essay",
+        "sentence": "Un magazine pour consommateurs ouvre ses pages aux lecteurs. Vous y publiez un article qui répond à la question : réparer plutôt qu’acheter, est-ce une solution d’avenir ? (250 mots au moins)",
+        "answer": "Mon grille-pain est tombé en panne un dimanche. « Prenez-en un neuf, c’est plus simple », m’a conseillé un vendeur. Mon voisin l’a ouvert, a changé un simple fil, et l’appareil fonctionne toujours. Pourquoi un geste aussi évident est-il devenu presque original ?\n\nLes avantages de la réparation sautent aux yeux. Prolonger la vie d’un objet évite d’en fabriquer un autre, donc d’extraire des matières premières, de les transformer et de les transporter. Le porte-monnaie y gagne souvent. J’ajouterais un bénéfice moins connu : le plaisir de comprendre comment les choses fonctionnent, et la fierté de les avoir sauvées.\n\nPourquoi, dans ce cas, réparons-nous si peu ? Parce que tout semble fait pour nous en dissuader. Certains appareils sont collés au lieu d’être vissés, les pièces sont introuvables, et la main-d’œuvre coûte parfois plus cher qu’un produit neuf. Il serait trop facile d’accuser les consommateurs de paresse. Quand un téléphone ne peut pas être ouvert, la bonne volonté ne suffit plus.\n\nLa réparation n’a donc un avenir que si les règles changent. Les fabricants devraient vendre les pièces pendant de longues années et publier leurs notices. De leur côté, les villes peuvent soutenir les ateliers où l’on apprend à se servir d’un tournevis. L’école, enfin, pourrait redonner une place au travail manuel, trop souvent méprisé.\n\nEn somme, réparer n’est pas un retour en arrière, c’est une manière plus intelligente d’avancer. Reste à obtenir des objets qui méritent d’être sauvés. La prochaine fois que l’un des vôtres s’arrêtera, demandez-vous s’il est vraiment mort, ou seulement en panne.",
+        "distractors": [],
+        "explanation": "L’anecdote du début pose le problème sans l’annoncer, et la dernière phrase y revient. « Il serait trop facile de » écarte une explication paresseuse. À réutiliser : « sautent aux yeux », « nous en dissuader », « reste à obtenir ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-17",
+        "document": "subject-17",
+        "theme": "essay",
+        "sentence": "Le musée de votre ville demande à ses visiteurs s’il doit devenir entièrement gratuit. Vous répondez à la directrice par une lettre argumentée (250 mots au moins).",
+        "answer": "Madame la Directrice,\n\nVous invitez les visiteurs à se prononcer sur la gratuité du musée. Je vous remercie de cette consultation, et j’y réponds d’autant plus volontiers que, pendant des années, j’ai fait le tour de votre bâtiment sans jamais y entrer.\n\nLa gratuité a une valeur symbolique forte. Elle affirme que les œuvres appartiennent à tous, et non à ceux qui peuvent se les offrir. Elle change également la manière de visiter : on entre pour un seul tableau, on revient le lendemain, on ne se force pas à tout voir pour rentabiliser son billet. Pour une famille nombreuse, la différence est considérable.\n\nJe doute cependant que le prix soit le principal obstacle. Ce qui m’a fait hésiter si longtemps, ce n’est pas le tarif, c’est la peur de ne rien comprendre. Je me demandais où regarder, si j’avais le droit de parler, si les autres remarqueraient mon ignorance. Un billet gratuit n’aurait rien changé à ce malaise. Il risque même de profiter surtout à ceux qui viennent déjà.\n\nC’est pourquoi je vous suggère de travailler avant tout l’accueil. Des textes courts et vivants, des visites commentées par des habitants, des bancs devant les tableaux, un espace où les enfants dessinent : tout cela dit au visiteur qu’il est à sa place. La gratuité pourrait être réservée aux jeunes, aux personnes à faibles revenus et à certains dimanches, afin de préserver le budget nécessaire à ces actions.\n\nEn conclusion, ouvrez la porte, mais pensez surtout à ce qui attend le visiteur une fois qu’il l’a franchie.\n\nJe vous prie d’agréer, Madame la Directrice, mes salutations respectueuses.",
+        "distractors": [],
+        "explanation": "L’argument central vient d’une expérience vécue : la peur de ne pas comprendre. C’est plus fort qu’une généralité. À réutiliser : « d’autant plus volontiers que », « je doute que » suivi du subjonctif, « c’est pourquoi je vous suggère de ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-18",
+        "document": "subject-18",
+        "theme": "essay",
+        "sentence": "Après plusieurs étés de sécheresse, votre commune veut faire payer l’eau plus cher à ceux qui en consomment beaucoup. Rédigez un texte argumenté pour le bulletin municipal (250 mots au moins).",
+        "answer": "Remplir une piscine, laver ses enfants : la même eau, le même tarif. Est-ce juste lorsque la rivière est à sec ? Notre commune envisage un prix qui augmenterait avec la consommation. L’idée fait grincer des dents. Elle mérite pourtant d’être examinée calmement.\n\nSon premier mérite est de réveiller notre attention. Tant que l’eau coule sans que l’on y pense, chacun remet l’effort au lendemain. Une facture plus élevée fait réfléchir avant d’arroser une pelouse en plein midi. Surtout, ce système respecte une hiérarchie que tout le monde peut admettre : boire, cuisiner et se laver passent avant le confort.\n\nAppliqué sans précaution, il serait néanmoins injuste. Une famille de six personnes consomme forcément plus qu’un couple, sans gaspiller pour autant. Un locataire dont les tuyaux fuient paierait pour les négligences de son propriétaire. À l’inverse, un ménage très aisé pourrait continuer à remplir son bassin sans même remarquer la différence. Le prix, à lui seul, ne suffit donc pas à rendre le partage équitable.\n\nJe propose par conséquent trois garde-fous : tenir compte du nombre de personnes dans le logement, aider les foyers modestes à réparer leurs fuites, et interdire certains usages en période de sécheresse, quel que soit le revenu. L’argent récolté devrait servir à rénover le réseau, et chacun devrait pouvoir le vérifier.\n\nAinsi conçu, ce tarif serait un outil de solidarité, et non une punition. L’eau n’est pas une marchandise comme une autre : personne ne peut s’en passer. Nous l’avons empruntée à ceux qui viendront après nous, et ils nous demanderont des comptes.",
+        "distractors": [],
+        "explanation": "Le texte approuve l’idée, en montre les injustices, puis les corrige une par une. Chaque critique trouve sa réponse. À réutiliser : « sans gaspiller pour autant », « quel que soit », « ainsi conçu ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-19",
+        "document": "subject-19",
+        "theme": "essay",
+        "sentence": "Des habitants demandent la suppression de toute publicité dans les rues de votre ville. Vous participez à la consultation en ligne ouverte par la mairie (250 mots au moins).",
+        "answer": "Un journal, on peut le refermer. Une radio, on peut l’éteindre. Une rue, il faut bien la traverser. C’est pour cette raison que la publicité affichée en ville pose, à mes yeux, un problème particulier. Faut-il aller jusqu’à la supprimer ?\n\nL’espace public appartient à tous. Or, sur le chemin de l’école, nos enfants croisent chaque matin des écrans lumineux qui leur expliquent ce qu’il faut manger, porter et désirer. Personne ne leur a demandé leur avis, ni le nôtre. À cela s’ajoute l’énergie dépensée pour éclairer des affiches la nuit, alors que l’on nous invite à éteindre la lumière en quittant une pièce.\n\nSupprimer toute publicité du jour au lendemain aurait toutefois des conséquences. Les panneaux rapportent à la ville de l’argent qu’il faudrait trouver ailleurs, sans doute dans nos impôts. Par ailleurs, toutes les affiches ne se valent pas : l’artisan du quartier, le petit théâtre ou le club de sport n’ont guère d’autre moyen de se faire connaître. Les pénaliser serait un comble.\n\nIl me semble préférable d’avancer par étapes. Commençons par retirer les écrans lumineux, puis éloignons les panneaux des écoles. Réservons ensuite une partie des emplacements à la culture et aux associations. Dans deux ans, un bilan permettra de dire s’il convient d’aller plus loin, une fois les recettes remplacées.\n\nEn fin de compte, je ne rêve pas de murs vides, mais d’une ville qui s’adresse à des habitants plutôt qu’à des clients. Réduire la publicité, c’est nous rendre un peu de notre attention, et nous en avons grand besoin.",
+        "distractors": [],
+        "explanation": "Les trois premières phrases ont la même forme, et la troisième surprend : voilà une accroche. Le plan va du principe à l’action, par étapes. À réutiliser : « à cela s’ajoute », « ne se valent pas », « il me semble préférable de ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    },
+    {
+        "code": "writing-20",
+        "document": "subject-20",
+        "theme": "essay",
+        "sentence": "Un club sportif et un collège organisent un débat : « Le sport à l’école sert-il à former des champions ? » On vous demande d’écrire un texte d’introduction qui défende une position (250 mots au moins).",
+        "answer": "Deux capitaines choisissent leur équipe. À la fin, il reste toujours quelqu’un. Pour lui, le sport à l’école n’évoque ni la victoire ni le dépassement de soi, mais une longue attente au bord du terrain. Avant de nous demander comment former des champions, pensons donc à cet élève.\n\nLa compétition a des vertus, nul ne le conteste. Elle apprend à se préparer, à perdre sans se décourager, à respecter une règle et un adversaire. Pour certains jeunes, peu à l’aise dans les autres matières, le terrain est même l’endroit où ils découvrent enfin qu’ils ont du talent. Il serait dommage de les en priver.\n\nMais l’école s’adresse à tous, et la plupart des élèves ne monteront jamais sur un podium. Leur besoin est ailleurs. Une bonne partie de leurs journées se passe en position assise, et ce qu’ils apprendront à aimer à douze ans, ils le feront peut-être encore à quarante. À l’inverse, un enfant humilié devant ses camarades gardera longtemps l’idée que son corps n’est pas fait pour bouger. Le noter sur sa seule performance revient à récompenser ce qu’il savait déjà faire.\n\nJe plaide dès lors pour un enseignement qui valorise les progrès, qui varie les activités et qui laisse une place à la danse, à la marche ou à l’escalade. Les futurs champions ont les clubs pour s’entraîner davantage, et l’école peut les y encourager.\n\nEn définitive, sa mission n’est pas de fabriquer quelques vainqueurs, mais de donner à chacun l’envie de continuer. La plus belle victoire serait qu’il n’y ait plus de dernier choisi.",
+        "distractors": [],
+        "explanation": "Le dernier choisi ouvre et ferme le texte : l’introduction et la conclusion se répondent. La concession est sincère, ce qui rend la suite plus forte. À réutiliser : « nul ne le conteste », « revient à », « je plaide dès lors pour ».",
+        "source": "https://france-education-international.fr/document/grille-pe-c1",
+        "rubric": {
+            "needed": 4,
+            "ideas": [
+                {
+                    "label": "Mon avis est clair, avec des arguments développés et des exemples précis.",
+                    "clues": []
+                },
+                {
+                    "label": "On suit mon texte sans se perdre : une introduction, des paragraphes reliés, une conclusion.",
+                    "clues": []
+                },
+                {
+                    "label": "Le ton convient à la personne qui me lit, du début à la fin.",
+                    "clues": []
+                },
+                {
+                    "label": "Mon vocabulaire est varié et précis : je répète peu les mêmes mots.",
+                    "clues": []
+                },
+                {
+                    "label": "Ma grammaire est juste, même dans les phrases longues.",
+                    "clues": []
+                }
+            ],
+            "minWords": 250
+        }
+    }
+]

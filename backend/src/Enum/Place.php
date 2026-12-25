@@ -22,4 +22,25 @@ enum Place: string
     {
         return self::Field === $this;
     }
+
+    /**
+     * L'examen blanc fait la synthèse de tout le village : une fois par jour, de jour comme de nuit.
+     */
+    public function isExam(): bool
+    {
+        return self::Academy === $this;
+    }
+
+    /**
+     * La tournée du jour passe par les lieux où l'on apprend. Réviser et passer l'examen restent libres.
+     */
+    public function isPartOfRound(): bool
+    {
+        return !$this->isMadeForReview() && !$this->isExam();
+    }
+
+    public function getPaidSeriesPerDay(): int
+    {
+        return $this->isExam() ? 1 : 3;
+    }
 }

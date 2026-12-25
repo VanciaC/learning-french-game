@@ -112,6 +112,18 @@ class BankPickerTest extends TestCase
         self::assertSame(range(12, 17), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
     }
 
+    public function testTheExamAlwaysHasAWrittenQuestionWithoutAText(): void
+    {
+        $quest = $this->createStub(Quest::class);
+        $rubric = new Rubric(1, [['label' => 'une idée', 'clues' => ['idée']]]);
+        $bank = array_map(fn (int $id) => $this->createExercise($quest, $id, null, 39 === $id ? $rubric : null), range(0, 39));
+
+        $picked = $this->createPicker([], $bank)->pickForExam(new User(), $quest);
+
+        self::assertCount(6, $picked);
+        self::assertContains(39, array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
+    }
+
     /**
      * @param array<int, bool> $results numéro de l'exercice => bonne réponse ?
      * @param Exercise[]|null  $bank
