@@ -1,0 +1,272 @@
+[
+    {
+        "code": "file-01",
+        "title": "Bureau ou maison ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Depuis que je travaille chez moi trois jours par semaine, je dors mieux et je dîne avec mes enfants. Je rends mes dossiers à l’heure, et personne ne m’interrompt. Mon chat, lui, a pris du poids. Je ne vois qu’une ombre : quand un problème surgit, je le règle seule, faute de collègue à qui poser la question.",
+            "Dans mon équipe, la production n’a pas baissé, au contraire. Mais les plus jeunes apprennent moins vite, et les idées naissent plus rarement. Un responsable ne peut pas transmettre un métier par messages. J’ai donc demandé que chacun soit présent deux jours fixes, les mêmes pour tous."
+        ]
+    },
+    {
+        "code": "file-02",
+        "title": "Rien ne se perd ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Notre cantine a changé une seule chose : la taille de la louche. Les enfants se servent moins, et reviennent s’ils ont faim. En un trimestre, les poubelles se sont vidées. Le cuisinier, qui porte une toque bleue, dit n’avoir jamais reçu autant de compliments. Le plus difficile fut de convaincre les adultes.",
+            "On culpabilise beaucoup les familles. Or une partie des pertes a lieu bien avant l’assiette : fruits écartés pour leur forme, lots trop grands, dates mal comprises. Changer nos habitudes est utile. Mais sans effort des producteurs et des magasins, ces gestes resteront une goutte d’eau."
+        ]
+    },
+    {
+        "code": "file-03",
+        "title": "Le professeur et la machine",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’utilise l’intelligence artificielle pour préparer mes cours : elle propose, je trie. J’y gagne deux soirées par semaine, que je consacre à mes élèves en difficulté. Je leur montre aussi ses erreurs, et ils adorent la prendre en défaut. L’outil est bon si le maître reste dans la pièce.",
+            "Ma fille ne cherche plus : elle demande. Ses devoirs sont parfaits, ses contrôles catastrophiques. Je ne suis pas contre le progrès, j’ai moi-même appris à coder à quarante ans. Mais on a mis ces outils entre les mains des enfants avant de leur apprendre à s’en passer."
+        ]
+    },
+    {
+        "code": "file-04",
+        "title": "S’habiller sans compter",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Je couds des vêtements dans mon quartier depuis vingt ans. Une robe me demande deux jours. Quand une cliente me dit que c’est cher, je lui montre l’envers : les ourlets, les renforts, tout ce qui dure. Certaines reviennent dix ans plus tard pour une simple retouche. Mon atelier donne sur une cour pavée.",
+            "Étudiante, je vis avec peu. Les vêtements d’occasion sont devenus à la mode, donc plus chers, et les beaux tissus sont hors de ma portée. Alors, oui, j’achète parfois du neuf bon marché. On me fait la leçon, mais on oublie de me dire comment m’habiller autrement avec mon budget."
+        ]
+    },
+    {
+        "code": "file-05",
+        "title": "Trop de valises",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Je suis maire d’une île qui vit du tourisme quatre mois par an. Sans lui, l’école aurait fermé. Mais en août, l’eau manque, et mes enfants ne trouvent plus à se loger. Nous avons limité le nombre de bateaux. Certains commerçants m’en veulent encore : l’un d’eux ne me salue plus à la boulangerie.",
+            "Je voyage depuis toujours, et je refuse d’en avoir honte. Voyager m’a appris à me taire et à écouter. Seulement, je ne pars plus comme avant : hors saison, en train si je peux, et plus longtemps. Je dépense autant, mais ailleurs, et chez des gens qui ont le temps de parler."
+        ]
+    },
+    {
+        "code": "file-06",
+        "title": "Qui croire ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’enseigne dans un collège où chaque classe tient un journal. Les élèves découvrent vite qu’il est long de vérifier, et facile de se tromper. Une rumeur sur la cantine a failli finir en première page. Depuis, ils demandent d’abord : « Qui te l’a dit ? » La machine à café de la salle des professeurs, elle, est toujours en panne.",
+            "Je dirige une équipe qui vérifie les informations en ligne. Nous corrigeons, mais toujours après. Une fausse nouvelle surprend, amuse, met en colère ; un démenti ennuie. Former les jeunes est indispensable. Cela ne dispense pas les plateformes de revoir ce qu’elles mettent en avant."
+        ]
+    },
+    {
+        "code": "file-07",
+        "title": "Un médecin près de chez soi",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Je me suis installée à la campagne après mes études. On me croit héroïque : j’ai surtout trouvé une maison de santé, deux confrères et une secrétaire. Seule, je n’aurais pas tenu six mois. Je travaille beaucoup, mais je pars en vacances, car nous nous remplaçons. J’ai aussi appris à reconnaître les champignons.",
+            "Obliger les jeunes médecins à s’installer là où ils manquent ? L’idée revient souvent, et les habitants l’approuvent. Mais les étudiants menacent de changer de voie, et l’on ne soigne bien personne à contrecœur. À l’inverse, attendre leur bonne volonté, c’est demander aux malades d’être patients trop longtemps."
+        ]
+    },
+    {
+        "code": "file-08",
+        "title": "Seul au milieu des autres",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Tous les mercredis, j’appelle Yvonne. Nous ne nous sommes jamais vues. L’association nous a mises en relation, et nous parlons de tout, surtout de cuisine. Au début, je croyais lui rendre service. J’ai compris le jour où j’ai été malade, et où c’est elle qui a appelé. Sa recette de tarte est excellente.",
+            "Chercheur, je constate que la solitude ne touche pas seulement les plus âgés. Des étudiants, de jeunes parents, des salariés déplacés en souffrent, souvent sans oser le dire. Les appels de bénévoles soulagent. Mais une ville où l’on peut s’asseoir, se croiser et se parler sans payer reste le meilleur remède."
+        ]
+    },
+    {
+        "code": "file-09",
+        "title": "Une heure, pas plus ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Chez nous, les téléphones dorment dans un panier dès vingt heures, ceux de leur mère compris. Les premiers soirs furent affreux. Puis nous avons ressorti les cartes. Je ne prétends pas que mes enfants soient plus heureux, mais nous nous disputons pour de vraies raisons. Le panier vient du marché.",
+            "Mes recherches le montrent : compter les minutes rassure les parents, mais ne dit pas grand-chose. Une adolescente qui monte un film avec ses amis et une autre qui fait défiler des images seule, la nuit, passent le même temps devant un écran. Mieux vaut demander ce qu’ils y font, avec qui, et ce que cela remplace."
+        ]
+    },
+    {
+        "code": "file-10",
+        "title": "Parler comme avant",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’enseigne le basque à des adultes. Ils viennent pour un grand-père, pour un amoureux, pour comprendre les chansons. Peu deviendront bilingues, et ce n’est pas grave. Une langue vit quand on s’en sert, même mal. Le jeudi, on finit toujours par des gâteaux.",
+            "Je suis attaché à ma langue régionale, mais je refuse qu’on se raconte des histoires. Sans école, sans travail, sans télévision, elle deviendra un souvenir que l’on fête une fois par an. Les cours du soir sont sympathiques. Il faut surtout que des enfants puissent se disputer dans cette langue à la récréation."
+        ]
+    },
+    {
+        "code": "file-11",
+        "title": "La ville à pied",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Depuis que la place est piétonne, j’ai sorti trois tables, puis dix. On entend la fontaine. Mes livraisons, en revanche, arrivent à l’aube, et je me lève une heure plus tôt. Je signerais de nouveau, à condition qu’on m’écoute sur les horaires. Ma spécialité est la tarte aux noix.",
+            "Je suis infirmière à domicile. Une rue fermée, pour moi, ce sont dix minutes de marche avec mon matériel, et un patient de moins. Je comprends le besoin de calme. Je demande seulement que l’on pense à ceux qui travaillent dehors, avant les travaux et non après."
+        ]
+    },
+    {
+        "code": "file-12",
+        "title": "Le goût des livres",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Libraire, je vois revenir des adolescents par des chemins que l’on méprise : la bande dessinée, le roman conseillé en vidéo, l’histoire d’amour à couverture rose. Je ne fais jamais la grimace. On ne sait pas où mène un premier livre. Ma vitrine change le premier lundi du mois.",
+            "Professeur, je me réjouis qu’ils lisent, mais je veux aussi leur donner ce qu’ils ne choisiraient pas. Un texte difficile, lu ensemble, ouvre une porte que l’on n’aurait pas poussée seul. Le plaisir ne vient pas toujours en premier. Parfois, il se mérite, et on s’en souvient mieux."
+        ]
+    },
+    {
+        "code": "file-13",
+        "title": "À travail égal",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Dans mon entreprise, les salaires sont affichés. Les premiers jours, l’ambiance fut glaciale. Puis des erreurs ont été corrigées, presque toutes au profit de femmes. Aujourd’hui, on n’en parle plus. L’affiche est jaune, parce qu’il ne restait que cette couleur.",
+            "Je suis sociologue, et je reste prudente : afficher les chiffres ne règle pas le fond. Les métiers les plus féminins restent les moins bien payés, et ce sont encore les mères qui réduisent leurs horaires. On peut verser le même salaire à deux collègues et ne rien changer au fait que certaines n’arriveront jamais à ce poste."
+        ]
+    },
+    {
+        "code": "file-14",
+        "title": "S’engager autrement",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Je préside un club de quartier depuis douze ans, et je ne trouve personne pour me remplacer. Les volontaires ne manquent pas le jour de la fête. Mais les comptes, les assurances, les réunions du mardi, voilà ce qui fait tenir une association. Mon bureau est au fond du couloir.",
+            "J’ai aidé six associations l’an dernier, une ou deux fois chacune. Je choisis des missions courtes, près de chez moi, dont je vois le résultat. On me dit que ce n’est pas un vrai engagement. J’ai pourtant l’impression d’avoir été utile six fois."
+        ]
+    },
+    {
+        "code": "file-15",
+        "title": "Jeter ou réparer ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’ai fait réparer mon lave-linge. Trois semaines d’attente, deux visites, et une facture qui valait la moitié d’un neuf. Je ne regrette rien : il tourne encore. Mais je comprends ma voisine, qui a deux bébés et n’a pas attendu. Le réparateur sifflait en travaillant.",
+            "Un appareil réparable coûte un peu plus cher à concevoir. Nous l’avons fait, et nos ventes n’ont pas baissé : les clients gardent nos produits, puis nous les recommandent. Encore faut-il des pièces disponibles longtemps, et des réparateurs formés. Aujourd’hui, ils sont trop rares."
+        ]
+    },
+    {
+        "code": "file-16",
+        "title": "Dormir enfin",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Infirmier de nuit, je dors quand les autres vivent. Mes volets sont fermés à midi, mon téléphone est coupé, et mes amis ont fini par comprendre. Au bout de dix ans, je digère mal et je m’énerve pour rien. J’aime pourtant la nuit : on y soigne en parlant bas. Mes volets sont verts.",
+            "Nous parlons du sommeil comme d’un choix personnel : éteindre l’écran, se coucher tôt. C’est vrai pour beaucoup. Mais la nuit de l’infirmier, du boulanger ou du voisin de l’autoroute ne dépend pas de leur seule volonté. Bien dormir est aussi une question de travail et de logement."
+        ]
+    },
+    {
+        "code": "file-17",
+        "title": "Quatre jours",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Nous avons essayé la semaine de quatre jours pendant six mois. Les clients n’ont rien remarqué, sauf le vendredi, quand personne ne répondait. Nous avons donc formé deux équipes. C’est plus compliqué à organiser, mais je reçois trois fois plus de candidatures. La plante du hall est en plastique.",
+            "On me propose de travailler dix heures par jour pour gagner un vendredi. À vingt-cinq ans, j’aurais signé. J’en ai cinquante-huit, et je manutentionne des cartons. À la neuvième heure, mon dos ne lit pas le planning. Que chacun puisse choisir, voilà ce que je réclame."
+        ]
+    },
+    {
+        "code": "file-18",
+        "title": "Les mots des autres",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Dans mon métier, l’informatique, les mots anglais arrivent avec les outils. Les traduire prend du temps, et le mot français arrive parfois après la bataille. Quand il est bon, pourtant, il s’impose : tout le monde dit « logiciel ». Mon premier ordinateur pesait douze kilos.",
+            "Médecin, je bannis les mots anglais de mes consultations. Un patient qui ne comprend pas n’ose pas toujours le dire. Parler clairement, c’est soigner un peu. Entre confrères, c’est autre chose : nous avons notre jargon, et il nous fait gagner du temps."
+        ]
+    },
+    {
+        "code": "file-19",
+        "title": "Vivre ensemble",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Notre immeuble a une buanderie commune, une chambre d’amis et un règlement de quatorze pages. Nous l’avons conçu entre voisins. Il a fallu sept ans, et deux familles sont parties en route. J’y ai appris à céder. Mes enfants, eux, ont cinq portes où frapper. La buanderie sent la lavande.",
+            "Je suis urbaniste. L’habitat partagé fait rêver, et ses réussites sont réelles. Mais il réunit surtout des gens qui se ressemblent, et qui ont le temps des réunions. Pour qu’il cesse d’être une exception, il faudrait que les organismes de logement social s’en emparent, et que l’on simplifie les démarches."
+        ]
+    },
+    {
+        "code": "file-20",
+        "title": "Le musée pour qui ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Gardien de musée, je connais les tableaux, et surtout les visages. Certains entrent en s’excusant. J’ai commencé à leur parler, un peu, sans leçon. Une dame est revenue avec ses trois sœurs. On devrait nous former à cela plutôt qu’à dire « Ne touchez pas ». Mes chaussures grincent.",
+            "L’entrée gratuite a attiré du monde, c’est certain. Mais les études le montrent souvent : ceux qui viennent davantage sont d’abord ceux qui venaient déjà. Le prix n’est pas la seule barrière. Il y a aussi l’idée que « ce n’est pas pour nous », et celle-là ne se supprime pas à la caisse."
+        ]
+    },
+    {
+        "code": "file-21",
+        "title": "Partager l’eau",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Maraîcher, j’ai changé mes cultures. Je paille le sol, j’arrose la nuit, au goutte-à-goutte. J’utilise bien moins d’eau qu’avant. Mais l’investissement était lourd, et je n’aurais rien pu faire sans aide. On nous montre du doigt : je préférerais qu’on nous montre l’exemple. Mon chien s’appelle Navet.",
+            "Maire d’une commune de montagne, j’ai vu la source baisser. Nous avons fixé un prix faible pour les besoins essentiels, et plus élevé pour les piscines. On m’a traitée d’ennemie des vacances. L’eau n’est pas une marchandise comme une autre, mais sa gratuité nous l’avait fait oublier."
+        ]
+    },
+    {
+        "code": "file-22",
+        "title": "Choisir sa voie",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Conseillère d’orientation, je reçois trois cents élèves par an. Dix minutes chacun, parfois moins. Beaucoup citent les métiers de leur famille, ou ceux des séries. Mon rôle est d’ajouter des portes, pas d’en fermer. Encore faudrait-il avoir le temps d’ouvrir. J’écris toujours au stylo violet.",
+            "J’ai quitté le lycée pour un apprentissage en menuiserie. Mes professeurs ont parlé de gâchis. Dix ans après, j’ai mon atelier et deux salariés. Je ne dis pas que tout le monde doit faire comme moi. Je dis qu’on m’a présenté comme une punition ce qui était une chance."
+        ]
+    },
+    {
+        "code": "file-23",
+        "title": "Vivre avec le sauvage",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Bergère, je partage la montagne avec le loup. J’ai trois chiens, des clôtures, et le sommeil en miettes. Les aides existent, les papiers aussi. Je ne demande pas sa disparition. Je voudrais seulement que l’on ne me parle pas d’équilibre naturel à trois heures du matin. Mon bonnet est tricoté main.",
+            "Naturaliste, je suis le loup depuis quinze ans. Il régule les troupeaux sauvages, et son retour dit quelque chose de la santé d’un milieu. Mais protéger une espèce en oubliant ceux qui vivent à côté est une erreur, et mon camp l’a trop souvent commise. Les bergers savent des choses que mes jumelles ne voient pas."
+        ]
+    },
+    {
+        "code": "file-24",
+        "title": "Des murs qui parlent",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Notre ville a retiré la moitié de ses panneaux. Nous y avons perdu une recette, qu’il a fallu compenser. Les habitants l’ont à peine remarqué, puis ils ont demandé qu’on enlève le reste. J’hésite : les petites salles de spectacle n’ont que ces affiches pour se faire connaître. Je suis maire depuis mars.",
+            "Je tiens un théâtre de cinquante places. Sans affichage, qui saura que nous existons ? Les grandes marques, elles, iront ailleurs : sur les téléphones, dans les stades. On croit punir les géants, on fait taire les petits. Gardons des murs, mais pour la culture et les associations."
+        ]
+    },
+    {
+        "code": "file-25",
+        "title": "La science avec tous",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’ai compté des papillons tout l’été pour un programme de recherche. J’ai appris douze noms, et à rester immobile. Je me demande parfois si mes erreurs ne gênent pas les chercheurs. On m’a répondu que l’absence de papillon était aussi une information. Mon carnet a pris la pluie.",
+            "Je suis chercheuse, et ces programmes nous offrent des données inespérées. Mais ils ne remplacent pas les laboratoires, ni les postes. Il serait dangereux que l’enthousiasme des bénévoles serve d’excuse pour réduire les moyens. Et puis, nous devons leur rendre quelque chose : des résultats clairs, dans une langue claire."
+        ]
+    },
+    {
+        "code": "file-26",
+        "title": "Bouger, oui, mais comment ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Professeure de sport, j’ai supprimé les équipes choisies par les élèves. Nous grimpons, nous dansons, nous marchons en forêt. Les meilleurs râlent un peu. Ceux qui restaient sur le banc sont devenus bavards. Je note les progrès plutôt que les performances. Mon sifflet est perdu depuis janvier.",
+            "La compétition m’a construite. À douze ans, j’ai appris à perdre, et cela m’a servi toute ma vie. Je comprends que l’on protège les plus timides, mais supprimer tout classement serait dommage. Pourquoi ne pas laisser le choix : un groupe pour le jeu, un autre pour le défi ?"
+        ]
+    },
+    {
+        "code": "file-27",
+        "title": "Des noms sur les murs",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Historien, je ne crois pas que débaptiser une rue efface quoi que ce soit. Un nom de rue n’est pas une archive, c’est un hommage. Mais décider dans la colère produit de nouvelles erreurs. Je conseille aux villes de prendre un an, d’ouvrir les documents et d’écouter. J’habite rue des Lilas.",
+            "Notre conseil a choisi de garder la statue, et d’ajouter à côté un texte qui dit tout, le bien et le reste. Des classes viennent maintenant l’étudier. Certains habitants auraient préféré la voir partir, et je les comprends. Aucune solution ne contentera tout le monde."
+        ]
+    },
+    {
+        "code": "file-28",
+        "title": "Reprendre la ferme",
+        "genre": "Dossier",
+        "paragraphs": [
+            "J’ai soixante-trois ans, cent vingt vaches et aucun repreneur. Mes enfants ont vu mes dimanches. Je pourrais vendre au voisin, qui s’agrandit. J’aimerais mieux deux jeunes, même sans tradition paysanne. Mais une ferme comme la mienne vaut le prix d’une usine. Ma vache préférée s’appelle Duchesse.",
+            "Nous sommes trois associés, et aucun n’est fils de paysan. À trois, on prend des vacances, et on partage les dettes. On nous a proposé d’immenses exploitations : nous avons cherché deux ans une ferme à notre taille. Il faudrait aider les anciens à diviser leurs terres, pas seulement les jeunes à emprunter."
+        ]
+    },
+    {
+        "code": "file-29",
+        "title": "Punir, et après ?",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Victime d’une agression, je ne voulais pas de rencontre. On me l’a proposée, j’ai dit non, et personne n’a insisté. Deux ans plus tard, j’ai rappelé. Je n’ai pas pardonné. J’ai posé mes questions, et j’ai rendu ma peur. La salle avait des rideaux orange.",
+            "Avocate, je soutiens ces rencontres, à trois conditions : qu’elles soient volontaires, bien préparées, et qu’elles n’allègent pas la peine en échange. Sans cela, elles deviendraient un marché. Elles ne conviennent pas à toutes les affaires. Mais elles donnent une place à celles et ceux que le procès laisse souvent muets."
+        ]
+    },
+    {
+        "code": "file-30",
+        "title": "Baisser d’un degré",
+        "genre": "Dossier",
+        "paragraphs": [
+            "Nous avons isolé notre immeuble. Les travaux ont duré un hiver, dans le bruit et la poussière. Depuis, on chauffe moins, et l’on a plus chaud. Le plus dur ne fut pas le chantier, mais le vote : il a fallu trois assemblées pour convaincre ceux qui payaient sans habiter là. L’échafaudage était rouge.",
+            "Les petits gestes ont une vertu : on peut commencer ce soir. Mettre un pull, fermer une porte, éteindre une veille. Ils ne remplacent pas les travaux, et l’on aurait tort de s’en contenter. Mais ils habituent à regarder ce que l’on consomme. C’est souvent par là que l’envie de travaux arrive."
+        ]
+    }
+]
