@@ -288,7 +288,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin et l'estrade se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade et la radio se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -307,10 +307,10 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL` et `STAGE` remplissent ce contrat. `exercises/games.ts` en fait une liste :
+`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL`, `STAGE` et `RADIO` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
 ```ts
-export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE]
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE, RADIO]
 ```
 
 `App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
@@ -327,7 +327,7 @@ export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MI
 
 **Pourquoi une liste ?** Avec une route écrite à la main par lieu, il fallait modifier `App.tsx` à chaque fois, et on pouvait l'oublier. Un test parcourt aussi `GAMES` : l'histoire d'un nouveau lieu est vérifiée sans écrire de test.
 
-`Scene` est la partie la plus proche d'un vrai Strategy : c'est un composant, rangé dans l'objet comme une valeur. `ExercisePage` affiche `<Scene … />` sans savoir si c'est un pont, un marché ou un café. Tous reçoivent les mêmes props, `SceneProps`. La bibliothèque a demandé une prop de plus, `document`, le texte à lire. La gazette s'en sert aussi. Elle vaut `null` ailleurs, et les autres décors l'ignorent.
+`Scene` est la partie la plus proche d'un vrai Strategy : c'est un composant, rangé dans l'objet comme une valeur. `ExercisePage` affiche `<Scene … />` sans savoir si c'est un pont, un marché ou un café. Tous reçoivent les mêmes props, `SceneProps`. La bibliothèque a demandé une prop de plus, `document`, le texte à lire. La gazette et la radio s'en servent aussi. Elle vaut `null` ailleurs, et les autres décors l'ignorent.
 
 **Et la `key` ?** Il y en a deux. Celle de `Route` est demandée par React pour toute liste. Celle d'`ExercisePage` sert à autre chose : React garde l'état d'un composant quand il reste à la même place. Elle lui dit que le pont et le marché sont deux pages différentes : en passant de l'une à l'autre, on repart de zéro.
 
@@ -475,6 +475,47 @@ La dernière famille sert à deux choses : comprendre ce que disent des amis, et
 
 **Ce que les sources ne prouvent pas.** Comme au moulin, la page définit un mot. Elle ne prouve pas un conseil de méthode, comme regarder le jury ou garder une phrase calme. Et pour cinq expressions entre amis, elle donne le mot, mais pas cet emploi : « ça craint », « tu m'étonnes », « ça marche » pour dire d'accord, « genre » comme tic de langage, et « merde » pour souhaiter bonne chance.
 
+### La radio : écouter avant de lire
+
+La radio a 30 émissions inventées : des dialogues courts, avec le français qu'on parle vraiment. Chacune a six questions, toujours dans le même ordre, comme à l'épreuve orale du DALF : le sujet, l'opinion, un détail, le ton, une expression, et ce qu'on comprend sans que ce soit dit.
+
+**D'où vient la voix ?** Du navigateur. Il sait lire un texte à voix haute avec [`speechSynthesis`](https://developer.mozilla.org/fr/docs/Web/API/Window/speechSynthesis).
+
+| Solution | Avantage | Problème |
+| --- | --- | --- |
+| Des fichiers audio | Une belle voix, toujours la même | 30 enregistrements à faire, et à refaire à chaque correction du texte |
+| Un service de voix en ligne | Une belle voix | Payant, et le jeu dépend de lui |
+| **La voix du navigateur** | Gratuite, sans fichier, et toujours d'accord avec le texte | La qualité dépend des voix installées sur l'appareil |
+
+**Le hook `useSpeech`** cache tout ça. Le composant connaît seulement `canSpeak`, `isPlaying`, `play` et `stop`. Le jour où l'on veut de vrais enregistrements, c'est ce fichier qu'on change, pas l'écran. Il règle quatre détails :
+
+- **qui parle ?** Chaque personne a sa hauteur de voix (`PITCHES`). On les distingue même s'il n'y a qu'une voix française sur l'appareil ;
+- **les voix arrivent en retard.** Chrome les charge après la page. Le hook écoute l'événement `voiceschanged` et met la liste à jour ;
+- **un texte trop long peut être coupé** par certains navigateurs. `splitSentences` l'envoie donc phrase par phrase ;
+- **une lecture arrêtée peut encore prévenir de sa fin.** Le hook retient la lecture en cours dans une `ref`, et ignore les autres. Une `ref` garde une valeur sans redessiner l'écran.
+
+**Le texte se cache, mais il n'est jamais perdu.** On écoute d'abord. Le texte s'affiche après la dernière question, ou avec le bouton « Je préfère lire le texte ». Sans voix française, il s'affiche tout de suite. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition.
+
+**`transcript.ts` connaît seul le format d'une réplique**, comme `sentence.ts` pour les phrases. `parseTurn` sépare « Inès : Bonjour ! » en un nom et une réplique : on ne lit pas le nom à voix haute. Ce sont des fonctions pures, testées sans navigateur.
+
+**À l'écran**, `RadioScene` montre le studio : les bobines du magnétophone tournent pendant l'écoute. Une bonne réponse range une bobine, une erreur emmêle la bande. Rosalie, la preneuse de son, accueille la joueuse.
+
+**Ce que les sources ne prouvent pas.** Pour trois expressions, la page ne donne pas exactement l'emploi de l'émission. « Coûter un bras » mène à « coûter les yeux de la tête », qui veut dire la même chose. « Dormir en pointillé » mène à « pointillé ». Et « mais alors » y est dans une question, pas pour renforcer un mot.
+
+### Une table à la place des `if`
+
+**Le problème.** `Explanation` choisissait le texte du lien avec un `if` par site. L'Académie a deux sites, puis il y a eu le Trésor de la langue française, puis Larousse : un `if` de plus à chaque fois.
+
+**La solution** est une table, qui associe une adresse à un texte :
+
+```ts
+return SOURCE_LABELS[hostname] ?? `En savoir plus sur ce thème : …`
+```
+
+Ajouter un dictionnaire, c'est ajouter une ligne de données, sans toucher à la règle. Et on compare l'adresse exacte du site, au lieu d'en chercher un morceau : `dictionnaire-academie.fr` et `academie-francaise.fr` ne peuvent plus être confondus.
+
+Larousse sert pour une seule expression, « manger son chapeau » : elle n'est ni à l'Académie, ni dans le Trésor.
+
 ### Supprimer le code qui ne sert plus
 
 **Le problème.** Au début, aucun lieu n'avait d'exercices. Un bouton « Terminer la quête » payait la joueuse, sans rien vérifier. L'estrade était la dernière quête à l'utiliser.
@@ -525,7 +566,7 @@ La dernière famille sert à deux choses : comprendre ce que disent des amis, et
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin, nuance ou faute à l'estrade… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin, nuance ou faute à l'estrade, ton ou sous-entendu à la radio… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
 - **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
@@ -534,7 +575,7 @@ Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `Exercise
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque et à la gazette, où il faut d'abord lire. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1541,14 +1582,15 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 
 ## Limites connues
 
-- **Trois lieux n'ont pas encore de quête : la radio, le champ et l'académie.** On peut les choisir sur la carte. La boîte de dialogue affiche alors leur nom et leur texte, sans bouton.
-- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque et à la gazette, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
+- **La voix de la radio dépend de l'appareil.** Elle peut être belle ou robotique. Le jeu a été testé avec une fausse voix, il faut encore l'écouter sur de vrais appareils.
+- **Deux lieux n'ont pas encore de quête : le champ et l'académie.** On peut les choisir sur la carte. La boîte de dialogue affiche alors leur nom et leur texte, sans bouton.
+- **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Sept lieux ont des exercices.** En trente séries nouvelles, la bibliothèque et la gazette rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les deux premières, 30 au pont, au moulin et à l'estrade, et 15 dans les deux autres.
+- **Huit lieux ont des exercices.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, et 15 dans les deux autres.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1560,7 +1602,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
 - **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.

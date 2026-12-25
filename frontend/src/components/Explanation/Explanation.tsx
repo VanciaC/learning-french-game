@@ -5,13 +5,19 @@ type ExplanationProps = {
   exercise: SeriesExercise
 }
 
-/** Un mot renvoie à sa page de dictionnaire, une règle à celle de l’Académie. Le thème d'un texte s'approfondit sur un site public. */
-function getSourceLabel(source: string): string {
-  if (source.includes('dictionnaire-academie.fr')) return 'Voir le mot dans le dictionnaire de l’Académie française'
-  if (source.includes('academie-francaise.fr')) return 'Lire la règle sur le site de l’Académie française'
-  if (source.includes('cnrtl.fr')) return 'Voir le mot dans le Trésor de la langue française (CNRS)'
+/** Un mot renvoie à sa page de dictionnaire, une règle à celle de l’Académie. */
+const SOURCE_LABELS: Record<string, string> = {
+  'www.dictionnaire-academie.fr': 'Voir le mot dans le dictionnaire de l’Académie française',
+  'www.academie-francaise.fr': 'Lire la règle sur le site de l’Académie française',
+  'www.cnrtl.fr': 'Voir le mot dans le Trésor de la langue française (CNRS)',
+  'www.larousse.fr': 'Voir le mot dans le dictionnaire Larousse',
+}
 
-  return `En savoir plus sur ce thème : ${new URL(source).hostname.replace('www.', '')}`
+/** Le thème d'un texte, lui, s'approfondit sur un site public. */
+function getSourceLabel(source: string): string {
+  const { hostname } = new URL(source)
+
+  return SOURCE_LABELS[hostname] ?? `En savoir plus sur ce thème : ${hostname.replace('www.', '')}`
 }
 
 /** L'explication d'une phrase : verte si la réponse était juste, orange sinon. */

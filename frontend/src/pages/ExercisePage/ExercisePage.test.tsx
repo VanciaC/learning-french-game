@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -11,6 +11,7 @@ import { GAZETTE } from '../../exercises/gazette'
 import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
 import { MILL } from '../../exercises/mill'
+import { RADIO } from '../../exercises/radio'
 import { STAGE } from '../../exercises/stage'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import ExercisePage from './ExercisePage'
@@ -53,6 +54,7 @@ const FINISHED: Series = { id: 5, finished: true, coinsEarned: 0, exercises: [AN
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 function renderBridge(savedSeries: Series | null, updateCoins = vi.fn()) {
@@ -210,6 +212,48 @@ it('fait applaudir le public pour une bonne réponse, et l’endort pour une err
   expect(container.querySelectorAll('.spectator-clapping')).toHaveLength(1)
   expect(container.querySelectorAll('.spectator-asleep')).toHaveLength(1)
   expect(container.querySelectorAll('.spectator-waiting')).toHaveLength(4)
+})
+
+const SHOW = { title: 'La girafe du parking', genre: 'Émission', paragraphs: ['Sami\u00a0: Pardon\u00a0?', 'Léa\u00a0: La photo est vraie.'] }
+
+function mockSpeech() {
+  const speak = vi.fn()
+  vi.stubGlobal('speechSynthesis', { getVoices: () => [{ lang: 'en-US' }, { lang: 'fr-FR' }], speak, cancel: vi.fn() })
+  vi.stubGlobal('SpeechSynthesisUtterance', class {
+    text: string
+    constructor(text: string) {
+      this.text = text
+    }
+  })
+  return speak
+}
+
+it('fait écouter l’émission sans montrer le texte', () => {
+  const speak = mockSpeech()
+  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+
+  expect(screen.queryByText('La photo est vraie.')).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Écouter' }))
+
+  expect(speak.mock.calls.map(([{ text }]) => text)).toEqual(['Pardon\u00a0?', 'La photo est vraie.'])
+  expect(speak.mock.calls[0][0].voice.lang).toBe('fr-FR')
+
+  act(() => speak.mock.calls[1][0].onend())
+  expect(screen.getByRole('button', { name: 'Écouter' })).toBeInTheDocument()
+})
+
+it('montre le texte de l’émission quand toutes les réponses sont données', () => {
+  mockSpeech()
+  render(<RADIO.Scene exercises={[ANSWERED]} current={null} document={SHOW} />)
+
+  expect(screen.getByText('La photo est vraie.')).toBeInTheDocument()
+})
+
+it('donne le texte à lire si l’appareil n’a pas de voix française', () => {
+  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+
+  expect(screen.getByText('La photo est vraie.')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {

@@ -134,7 +134,7 @@ arrived={walk.seconds === 0}
 
 **Pourquoi un bouton, puis un lien ?** Un lien ne peut pas être désactivé en HTML. Pendant la marche, on affiche donc un vrai bouton désactivé.
 
-Un lieu a ce bouton s'il a un `path` dans `places.ts`. Aujourd'hui, le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade, la mercerie et l'atelier en ont un.
+Un lieu a ce bouton s'il a un `path` dans `places.ts`. Aujourd'hui, seuls le champ et l'académie n'en ont pas.
 
 ### L'héroïne ressort devant la bonne porte
 
