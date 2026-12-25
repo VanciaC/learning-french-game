@@ -5,6 +5,8 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
+import { CAFE } from '../../exercises/cafe'
+import { GAMES } from '../../exercises/games'
 import { MARKET } from '../../exercises/market'
 import ExercisePage from './ExercisePage'
 
@@ -130,7 +132,7 @@ it('sert les clients au bon étal du marché', async () => {
   expect(container.querySelectorAll('.client-served .client-basket')).toHaveLength(1)
 })
 
-it.each([BRIDGE, MARKET])('raconte l’histoire du lieu avant de commencer ($title)', async (game) => {
+it.each(GAMES)('raconte l’histoire du lieu avant de commencer ($title)', async (game) => {
   const quest = { ...QUEST, place: game.placeId }
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
     new Response(JSON.stringify(String(url).endsWith('/quests') ? [quest] : { series: null, paidReviewsLeft: 3 })),
@@ -146,6 +148,27 @@ it.each([BRIDGE, MARKET])('raconte l’histoire du lieu avant de commencer ($tit
   // Le texte a des espaces insécables : on le compare tel quel.
   expect(await screen.findByText(game.story, { normalizer: (text) => text })).toBeInTheDocument()
   expect(screen.getByText(new RegExp(game.host.name))).toBeInTheDocument()
+})
+
+it('sert les habitués du café, et renverse la tasse en cas d’erreur', () => {
+  const next = { ...EXERCISE, id: 12 }
+  const { container } = render(
+    <CAFE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }, next]} current={next} />,
+  )
+
+  expect(screen.getByRole('img', { name: 'Le café : 2 sur 3 habitués servis' })).toBeInTheDocument()
+  expect(container.querySelectorAll('.cafe-cup')).toHaveLength(1)
+  expect(container.querySelectorAll('.cafe-spill')).toHaveLength(1)
+  expect(container.querySelector('.cafe-hero-1')).toBeInTheDocument()
+})
+
+it('demande le sens d’une expression au lieu d’un mot manquant', async () => {
+  const idiom = { ...EXERCISE, sentence: 'Il *a ri jaune*.', choices: ['rire fort', 'rire gêné'] }
+  renderBridge({ ...STARTED, exercises: [idiom] })
+
+  expect(await screen.findByText('a ri jaune')).toBeInTheDocument()
+  expect(screen.getByText('Que veut dire l’expression soulignée ?')).toBeInTheDocument()
+  expect(screen.queryByRole('img', { name: 'mot à trouver' })).not.toBeInTheDocument()
 })
 
 it('ne demande de nouveaux exercices que si la joueuse clique', async () => {

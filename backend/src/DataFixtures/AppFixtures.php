@@ -53,6 +53,7 @@ class AppFixtures extends Fixture
             [Place::Gazette, 'Synthèse express', 'Rédige une synthèse de 220 à 240 mots.'],
             [Place::Stage, 'Exposé du jury', 'Prépare un plan pour un exposé de 10 minutes.'],
             [Place::Market, 'Le mot juste', 'Trouve le mot qui manque à 6 clients du marché.'],
+            [Place::Cafe, 'Les habitués du café', 'Comprends les expressions de 6 habitués.'],
         ];
 
         foreach ($quests as [$place, $title, $description]) {

@@ -290,7 +290,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont et le marché se jouent pareil : six phrases, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché et le café se jouent pareil : six phrases, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -309,17 +309,31 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE` et `MARKET` remplissent ce contrat. La route donne le bon objet à la page :
+`BRIDGE`, `MARKET` et `CAFE` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
-```tsx
-<Route path="/marche" element={<ExercisePage key="market" game={MARKET} />} />
+```ts
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE]
 ```
 
-`Scene` est la partie la plus proche d'un vrai Strategy : c'est un composant, rangé dans l'objet comme une valeur. `ExercisePage` affiche `<Scene … />` sans savoir si c'est un pont ou un marché. Les deux reçoivent les mêmes props, `SceneProps`.
+`App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
 
-**Et la `key` ?** React garde l'état d'un composant quand il reste à la même place. La `key` lui dit que le pont et le marché sont deux pages différentes : en passant de l'une à l'autre, on repart de zéro.
+```tsx
+{GAMES.map((game) => (
+  <Route
+    key={game.placeId}
+    path={getPlace(game.placeId).path}
+    element={<ExercisePage key={game.placeId} game={game} />}
+  />
+))}
+```
 
-**Pour ajouter un lieu** : un fichier JSON pour les phrases, une quête dans une migration et dans les fixtures, un décor, un objet `ExerciseGame`, une route et un `path` dans `places.ts`. `ExercisePage`, `useSeries` et l'API ne changent pas. C'est le « O » de SOLID.
+**Pourquoi une liste ?** Avec une route écrite à la main par lieu, il fallait modifier `App.tsx` à chaque fois, et on pouvait l'oublier. Un test parcourt aussi `GAMES` : l'histoire d'un nouveau lieu est vérifiée sans écrire de test.
+
+`Scene` est la partie la plus proche d'un vrai Strategy : c'est un composant, rangé dans l'objet comme une valeur. `ExercisePage` affiche `<Scene … />` sans savoir si c'est un pont, un marché ou un café. Tous reçoivent les mêmes props, `SceneProps`.
+
+**Et la `key` ?** Il y en a deux. Celle de `Route` est demandée par React pour toute liste. Celle d'`ExercisePage` sert à autre chose : React garde l'état d'un composant quand il reste à la même place. Elle lui dit que le pont et le marché sont deux pages différentes : en passant de l'une à l'autre, on repart de zéro.
+
+**Pour ajouter un lieu** : un fichier JSON pour les phrases, une quête dans une migration et dans les fixtures, un décor, un objet `ExerciseGame`, une ligne dans `GAMES` et un `path` dans `places.ts`. `App`, `ExercisePage`, `useSeries` et l'API ne changent pas. C'est le « O » de SOLID, le principe **ouvert/fermé** : on ajoute du code, sans modifier celui qui marche déjà.
 
 ### Fonction pure
 
@@ -345,7 +359,7 @@ On aurait pu demander à une IA d'inventer des phrases pendant le jeu. On ne l'a
 
 Chaque lieu a 180 phrases, soit trente séries sans jamais revoir la même. Le tirage change à chaque fois : la joueuse a l'impression d'exercices infinis, alors que la réserve est fixe.
 
-**Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : un seul trou, quatre choix différents, une explication, un thème et une source.
+**Pourquoi des fichiers JSON ?** Ils se relisent et se corrigent comme du code, et Git garde leur histoire. Ajouter un lieu, c'est ajouter un fichier, sans toucher au PHP. `ExerciseFilesTest` vérifie chaque phrase : un seul trou ou une seule expression entre étoiles, quatre choix différents, une explication, un thème et une source.
 
 ### Deux étals au marché : l'examen et la vie de tous les jours
 
@@ -358,6 +372,29 @@ Le marché a 180 mots : 120 sur les grands thèmes du DALF (travail, environneme
 **D'où viennent les sources ?** On cherche d'abord dans le dictionnaire de l'Académie. Quelques mots familiers n'y sont pas, ou pas dans le bon sens : on utilise alors le Trésor de la langue française. On a vérifié le **sens**, pas seulement le mot, car « bide », « veine » ou « boîte » en ont plusieurs.
 
 L'argot très récent, comme « kiffer » ou « relou », n'est dans aucun des deux. Il est donc laissé de côté : on préfère un mot en moins à un mot sans source.
+
+### Le café : comprendre une expression, pas la traduire
+
+Le café a 180 expressions idiomatiques, comme « rire jaune » ou « couper la poire en deux ». Traduites mot à mot, elles ne veulent rien dire : on apprend leur sens grâce à la phrase autour.
+
+**Deux façons de jouer.** Pour 121 phrases, on lit l'expression en entier et on choisit son sens. Pour les 59 autres, l'expression a un trou, et on retrouve le mot. Comprendre et se souvenir sont deux exercices différents.
+
+**Pourquoi donner le registre ?** Chaque explication dit si l'expression est courante, familière ou soutenue. « Avoir la gueule de bois » se dit entre amis, pas dans une copie.
+
+**Chaque expression est vérifiée** dans le dictionnaire de l'Académie, ou dans le Trésor de la langue française quand il est plus précis. On a contrôlé le sens, et aussi l'origine quand l'explication en donne une. Une origine non confirmée a été retirée. Une expression introuvable, « la cerise sur le gâteau », a été remplacée. Comme au marché, l'argot récent sans source est laissé de côté.
+
+**À l'écran**, `CafeScene` montre six habitués, un par phrase. Une bonne réponse sert la tasse, une erreur la renverse. C'est Marius, le patron, qui accueille la joueuse.
+
+### Un seul fichier connaît le format des phrases
+
+**Le problème.** Une phrase a un trou (`___`) ou une expression entre étoiles (`*rire jaune*`). Deux composants doivent le savoir : `ExerciseCard`, qui affiche la phrase, et `SeriesResult`, qui affiche les corrections. Si chacun découpe le texte de son côté, un changement de format en casse un sur deux.
+
+**L'intérêt.** `exercises/sentence.ts` est le seul endroit qui connaît `___` et `*`. Il contient deux fonctions pures, testées sans écran :
+
+- `parseSentence(phrase)` renvoie ce qui est avant, l'expression (ou `null` s'il y a un trou), et ce qui est après ;
+- `getCorrectedSentence(phrase, solution)` écrit la correction : la phrase complétée, ou « expression » : son sens.
+
+**Pourquoi ne pas ajouter un champ « type » en base ?** La phrase dit déjà tout : un trou ou des étoiles. Un champ en plus pourrait la contredire. Ainsi, le café n'a demandé aucun changement dans l'API ni dans la base, à part sa quête.
 
 ### Une série commence par ce qu'on n'a jamais vu
 
@@ -372,7 +409,7 @@ L'argot très récent, comme « kiffer » ou « relou », n'est dans aucun des d
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
 - **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
@@ -381,7 +418,7 @@ Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `Exercise
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, 10 au marché, où l'activité est plus facile. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, 10 au marché et au café, où l'activité est plus facile. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1388,13 +1425,13 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 
 ## Limites connues
 
-- **Hors du pont et du marché, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
+- **Hors du pont, du marché et du café, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque source a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Deux lieux seulement ont des exercices.** En trente séries nouvelles, le pont rapporte jusqu'à 600 sous et le marché 300. Ensuite, réviser rapporte jusqu'à 30 et 15 sous par jour. Les deux autres quêtes, faisables une seule fois, rapportent 270 sous.
+- **Trois lieux seulement ont des exercices.** En trente séries nouvelles, le pont rapporte jusqu'à 600 sous, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 30 sous au pont, et 15 dans les deux autres. Les deux autres quêtes, faisables une seule fois, rapportent 270 sous.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1406,7 +1443,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Refaire une quête sans exercices ne rapporte rien.** La contrainte unique l'interdit, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.

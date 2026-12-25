@@ -35,7 +35,7 @@ class QuestControllerTest extends WebTestCase
 
         $quests = json_decode($this->client->getResponse()->getContent(), true);
 
-        self::assertCount(4, $quests);
+        self::assertCount(5, $quests);
         self::assertArrayHasKey('title', $quests[0]);
         self::assertArrayHasKey('rewardCoins', $quests[0]);
         self::assertSame(20, $quests[0]['rewardCoins']);
@@ -46,6 +46,8 @@ class QuestControllerTest extends WebTestCase
         self::assertFalse($quests[1]['hasExercises']);
         self::assertSame('market', $quests[3]['place']);
         self::assertTrue($quests[3]['hasExercises']);
+        self::assertSame('cafe', $quests[4]['place']);
+        self::assertTrue($quests[4]['hasExercises']);
     }
 
     private function createToken(): string

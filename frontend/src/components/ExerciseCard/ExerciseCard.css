@@ -34,13 +34,13 @@
 }
 
 /* Les réponses sont alors des ardoises. */
-.exercise-spoken + .exercise-choices .choice:not(.choice-correct, .choice-wrong) {
+.exercise-spoken ~ .exercise-choices .choice:not(.choice-correct, .choice-wrong) {
   background: #48494f;
   box-shadow: inset 0 0 0 3px #a87850;
   color: var(--cream);
 }
 
-.exercise-spoken + .exercise-choices .choice:hover:enabled {
+.exercise-spoken ~ .exercise-choices .choice:hover:enabled {
   filter: brightness(1.25);
 }
 

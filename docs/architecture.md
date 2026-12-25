@@ -219,7 +219,7 @@ En mots :
 - une activité regroupe des **quêtes** (`Quest`) ;
 - une **inscription** (`Enrollment`) relie une joueuse à un parcours ;
 - une **quête terminée** (`QuestCompletion`) relie une joueuse à une quête, avec la date et le gain ;
-- un **exercice** (`Exercise`) est une phrase à trou : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
+- un **exercice** (`Exercise`) est une phrase, avec un trou ou une expression à comprendre : sa réponse, trois mauvais choix, une explication, un thème et un lien vers une source ;
 - une **série** (`Series`) est un groupe de six phrases tirées pour une joueuse, avec ce qu'elle a rapporté ;
 - une **phrase de série** (`SeriesExercise`) dit ce que la joueuse a répondu, si c'était juste, et si elle voyait cette phrase pour la première fois. C'est l'historique : on ne l'efface jamais, et le tirage suivant s'en sert ;
 - un **objet** (`Item`) est un outil, une décoration ou un papier peint ;
@@ -274,7 +274,7 @@ Le détail du calcul et de la marche, avec un exemple complet, est dans [deplace
 
 ## Le trajet d'une requête : terminer une quête
 
-Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont et du marché se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases-à-compléter).
+Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché et du café se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
 
 ```mermaid
 sequenceDiagram
@@ -315,15 +315,15 @@ sequenceDiagram
 7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée ou si elle a des exercices, 403 si la joueuse ne suit pas le parcours.
 8. **`useQuests`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
 
-## Le trajet d'une série : six phrases à compléter
+## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. On les joue par séries de six.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -336,6 +336,15 @@ Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercise
     "source": "https://www.dictionnaire-academie.fr/article/A9D1707"
 }
 ```
+
+**Une phrase a deux formes possibles.** Soit elle a un trou, écrit `___`, et on cherche le mot qui manque. Soit elle a une expression entre étoiles, et on cherche ce qu'elle veut dire :
+
+```json
+"sentence": "Depuis son divorce, il *broie du noir*.",
+"answer": "avoir des idées tristes"
+```
+
+L'API envoie la phrase telle quelle. C'est le front qui la découpe, avec `exercises/sentence.ts` : voir [un seul fichier connaît le format des phrases](choix-techniques.md#un-seul-fichier-connaît-le-format-des-phrases).
 
 La commande `app:exercises:import` les copie en base. Le `code` ne change jamais : c'est lui qui dit s'il faut créer la phrase ou la mettre à jour. On peut donc relancer la commande sans créer de doublon, et sans toucher à l'historique des joueuses.
 

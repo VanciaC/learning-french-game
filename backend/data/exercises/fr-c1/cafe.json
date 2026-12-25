@@ -1,0 +1,2342 @@
+[
+    {
+        "code": "expression-001",
+        "theme": "feelings",
+        "sentence": "Depuis son divorce, il *broie du noir*.",
+        "answer": "avoir des idées tristes",
+        "distractors": [
+            "travailler la nuit",
+            "boire trop de café",
+            "garder un secret"
+        ],
+        "explanation": "Courant, et tout à fait possible à l’écrit. On peut aussi dire « avoir le moral au plus bas ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0525"
+    },
+    {
+        "code": "expression-002",
+        "theme": "feelings",
+        "sentence": "Elle a eu son diplôme : elle *est aux anges* !",
+        "answer": "être très heureuse",
+        "distractors": [
+            "être très croyante",
+            "être fatiguée",
+            "être très gentille"
+        ],
+        "explanation": "Courant. On dit aussi « être au septième ciel ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A1741"
+    },
+    {
+        "code": "expression-003",
+        "theme": "feelings",
+        "sentence": "Depuis la naissance de sa fille, il *est sur un petit nuage*.",
+        "answer": "être fou de bonheur",
+        "distractors": [
+            "être distrait au travail",
+            "manquer de sommeil",
+            "voyager en avion"
+        ],
+        "explanation": "Courant. À ne pas confondre avec « être dans les nuages », qui veut dire être distrait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0770"
+    },
+    {
+        "code": "expression-004",
+        "theme": "feelings",
+        "sentence": "Quand il a vu la facture, il *est sorti de ses gonds*.",
+        "answer": "se mettre très en colère",
+        "distractors": [
+            "quitter la maison",
+            "éclater de rire",
+            "ouvrir la porte"
+        ],
+        "explanation": "Courant. Les gonds tiennent une porte : quand elle en sort, elle ne se contrôle plus.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0999"
+    },
+    {
+        "code": "expression-005",
+        "theme": "feelings",
+        "sentence": "Attention, *la moutarde lui monte au nez* !",
+        "answer": "il commence à se fâcher",
+        "distractors": [
+            "il est enrhumé",
+            "il a trop mangé",
+            "il va éternuer"
+        ],
+        "explanation": "Familier. L’image est claire : la moutarde forte pique le nez, comme la colère.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M3051"
+    },
+    {
+        "code": "expression-006",
+        "theme": "feelings",
+        "sentence": "Appelle ta mère, elle *se fait du mauvais sang*.",
+        "answer": "être très inquiète",
+        "distractors": [
+            "être malade",
+            "être jalouse",
+            "s’ennuyer beaucoup"
+        ],
+        "explanation": "Courant. On dit aussi « se faire un sang d’encre ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0355"
+    },
+    {
+        "code": "expression-007",
+        "theme": "feelings",
+        "sentence": "Tout ira bien, ne *te fais pas de bile*.",
+        "answer": "s’inquiéter",
+        "distractors": [
+            "se presser",
+            "manger trop vite",
+            "se moquer"
+        ],
+        "explanation": "Familier. On croyait autrefois que la bile rendait les gens soucieux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1110"
+    },
+    {
+        "code": "expression-008",
+        "theme": "feelings",
+        "sentence": "Il prête tout à tout le monde, il *a le cœur sur la main*.",
+        "answer": "être très généreux",
+        "distractors": [
+            "être amoureux",
+            "être malade du cœur",
+            "mentir facilement"
+        ],
+        "explanation": "Courant. Parfait pour faire un compliment.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0222"
+    },
+    {
+        "code": "expression-009",
+        "theme": "feelings",
+        "sentence": "Je vais l’appeler pour *en avoir le cœur net*.",
+        "answer": "savoir enfin la vérité",
+        "distractors": [
+            "lui demander pardon",
+            "me sentir en forme",
+            "lui avouer mon amour"
+        ],
+        "explanation": "Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2813"
+    },
+    {
+        "code": "expression-010",
+        "theme": "feelings",
+        "sentence": "Elle n’a rien dit, mais elle *en a gros sur le cœur*.",
+        "answer": "avoir beaucoup de peine",
+        "distractors": [
+            "avoir beaucoup d’amis",
+            "être trop fière",
+            "avoir trop mangé"
+        ],
+        "explanation": "Courant. On dit aussi « en avoir gros sur la patate », plus familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1592"
+    },
+    {
+        "code": "expression-011",
+        "theme": "feelings",
+        "sentence": "Ne lui parle pas, il *s’est levé du pied gauche*.",
+        "answer": "être de mauvaise humeur",
+        "distractors": [
+            "être en retard",
+            "s’être blessé",
+            "être gaucher"
+        ],
+        "explanation": "Courant. On dit aussi « se lever du mauvais pied ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2279"
+    },
+    {
+        "code": "expression-012",
+        "theme": "feelings",
+        "sentence": "Depuis qu’elle fait du sport, elle *est bien dans sa peau*.",
+        "answer": "se sentir à l’aise avec soi-même",
+        "distractors": [
+            "avoir bonne mine",
+            "avoir minci",
+            "aimer se montrer"
+        ],
+        "explanation": "Courant. Le contraire est « être mal dans sa peau ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1110"
+    },
+    {
+        "code": "expression-013",
+        "theme": "feelings",
+        "sentence": "Tu es toute pâle, tu *n’es pas dans ton assiette* ?",
+        "answer": "ne pas se sentir bien",
+        "distractors": [
+            "ne pas avoir faim",
+            "ne pas aimer le plat",
+            "ne pas être chez soi"
+        ],
+        "explanation": "Courant. Ici, « l’assiette » est l’équilibre du cavalier sur son cheval, pas la vaisselle.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2844"
+    },
+    {
+        "code": "expression-014",
+        "theme": "feelings",
+        "sentence": "À la fin du film, elle *pleurait à chaudes larmes*.",
+        "answer": "pleurer beaucoup",
+        "distractors": [
+            "pleurer de rire",
+            "faire semblant de pleurer",
+            "retenir ses larmes"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0352"
+    },
+    {
+        "code": "expression-015",
+        "theme": "feelings",
+        "sentence": "Quand on lui a annoncé le prix, il *a ri jaune*.",
+        "answer": "rire pour cacher sa gêne",
+        "distractors": [
+            "rire très fort",
+            "rire d’un inconnu",
+            "rire sans s’arrêter"
+        ],
+        "explanation": "Courant. C’est un rire forcé, sans joie.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R2696"
+    },
+    {
+        "code": "expression-016",
+        "theme": "feelings",
+        "sentence": "Sans nouvelles de lui, ses parents *étaient aux cent coups*.",
+        "answer": "être très inquiets",
+        "distractors": [
+            "être très occupés",
+            "être furieux",
+            "être ruinés"
+        ],
+        "explanation": "Un peu vieilli, mais on le lit encore dans la presse et les romans.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4558"
+    },
+    {
+        "code": "expression-017",
+        "theme": "feelings",
+        "sentence": "Quand j’ai appris leur mariage, je *suis tombée des nues*.",
+        "answer": "être très surprise",
+        "distractors": [
+            "être très déçue",
+            "tomber malade",
+            "tomber amoureuse"
+        ],
+        "explanation": "Courant et plutôt soigné. « Les nues » sont les nuages.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1379"
+    },
+    {
+        "code": "expression-018",
+        "theme": "feelings",
+        "sentence": "Après trois refus, il n’a pas *baissé les bras*.",
+        "answer": "se décourager",
+        "distractors": [
+            "saluer",
+            "se reposer",
+            "demander de l’aide"
+        ],
+        "explanation": "Courant, très utile dans un essai : « il ne faut pas baisser les bras ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B2031"
+    },
+    {
+        "code": "expression-019",
+        "theme": "character",
+        "sentence": "Il ne range jamais rien, il *a un poil dans la main*.",
+        "answer": "être très paresseux",
+        "distractors": [
+            "être très malin",
+            "être maladroit",
+            "être mal rasé"
+        ],
+        "explanation": "Familier. On le dit d’une personne qui évite toujours de travailler.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0222"
+    },
+    {
+        "code": "expression-020",
+        "theme": "character",
+        "sentence": "Tu peux lui confier l’argent, elle *a la tête sur les épaules*.",
+        "answer": "être raisonnable",
+        "distractors": [
+            "être grande",
+            "être riche",
+            "être orgueilleuse"
+        ],
+        "explanation": "Courant. C’est un compliment.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0867"
+    },
+    {
+        "code": "expression-021",
+        "theme": "character",
+        "sentence": "Depuis qu’il passe à la télé, il *a la grosse tête*.",
+        "answer": "être devenu prétentieux",
+        "distractors": [
+            "avoir mal à la tête",
+            "être très intelligent",
+            "avoir trop de travail"
+        ],
+        "explanation": "Familier. À l’écrit, on dit « être imbu de soi-même ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0867"
+    },
+    {
+        "code": "expression-022",
+        "theme": "character",
+        "sentence": "Avec elle, on ne s’ennuie jamais, elle *a la langue bien pendue*.",
+        "answer": "parler beaucoup",
+        "distractors": [
+            "parler plusieurs langues",
+            "garder les secrets",
+            "aimer cuisiner"
+        ],
+        "explanation": "Courant. Se dit d’une personne bavarde, qui a toujours une réponse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0264"
+    },
+    {
+        "code": "expression-023",
+        "theme": "character",
+        "sentence": "Je lui ai demandé trois fois, mais il *fait la sourde oreille*.",
+        "answer": "faire semblant de ne pas entendre",
+        "distractors": [
+            "avoir une otite",
+            "écouter aux portes",
+            "parler trop fort"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0682"
+    },
+    {
+        "code": "expression-024",
+        "theme": "character",
+        "sentence": "Ses plantes sont magnifiques, elle *a la main verte*.",
+        "answer": "être douée pour le jardinage",
+        "distractors": [
+            "aimer l’écologie",
+            "faire de la peinture",
+            "être débutante"
+        ],
+        "explanation": "Courant. En français c’est la main, dans d’autres langues c’est le pouce.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0222"
+    },
+    {
+        "code": "expression-025",
+        "theme": "character",
+        "sentence": "C’est une rêveuse, mais son mari *a les pieds sur terre*.",
+        "answer": "être réaliste",
+        "distractors": [
+            "être agriculteur",
+            "être de petite taille",
+            "détester l’avion"
+        ],
+        "explanation": "Courant. Le contraire : « avoir la tête dans les nuages ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2279"
+    },
+    {
+        "code": "expression-026",
+        "theme": "character",
+        "sentence": "Demande au maire, il *est connu comme le loup blanc*.",
+        "answer": "être connu de tout le monde",
+        "distractors": [
+            "être très dangereux",
+            "vivre tout seul",
+            "avoir les cheveux blancs"
+        ],
+        "explanation": "Courant. Se dit d’une personne que tout le monde connaît dans un lieu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1266"
+    },
+    {
+        "code": "expression-027",
+        "theme": "character",
+        "sentence": "N’essaie pas de le convaincre, il *est têtu comme une mule*.",
+        "answer": "ne jamais changer d’avis",
+        "distractors": [
+            "être très fort",
+            "être bête",
+            "travailler sans arrêt"
+        ],
+        "explanation": "Courant. On dit aussi « avoir la tête dure ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M3119"
+    },
+    {
+        "code": "expression-028",
+        "theme": "character",
+        "sentence": "Pourquoi tu cries ? *Quelle mouche te pique* ?",
+        "answer": "pourquoi t’énerves-tu soudain",
+        "distractors": [
+            "où as-tu mal",
+            "qui t’a parlé",
+            "de quoi as-tu envie"
+        ],
+        "explanation": "Courant. On le dit à quelqu’un qui se fâche sans raison visible.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2960"
+    },
+    {
+        "code": "expression-029",
+        "theme": "character",
+        "sentence": "La porte s’est refermée : on *est faits comme des rats* !",
+        "answer": "être pris au piège",
+        "distractors": [
+            "être très sales",
+            "avoir très faim",
+            "être de bons amis"
+        ],
+        "explanation": "Familier. On l’entend beaucoup dans les films policiers.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R0565"
+    },
+    {
+        "code": "expression-030",
+        "theme": "character",
+        "sentence": "Je ne voudrais pas *être mauvaise langue*, mais il ment souvent.",
+        "answer": "dire du mal des gens",
+        "distractors": [
+            "parler mal français",
+            "manger de tout",
+            "garder le silence"
+        ],
+        "explanation": "Courant. On le dit souvent juste avant de critiquer quelqu’un !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0264"
+    },
+    {
+        "code": "expression-031",
+        "theme": "character",
+        "sentence": "Fais attention à ce que tu dis, il *est très soupe au lait*.",
+        "answer": "se mettre vite en colère",
+        "distractors": [
+            "être très doux",
+            "être gourmand",
+            "tomber souvent malade"
+        ],
+        "explanation": "Courant. Le lait qui bout déborde d’un seul coup, comme sa colère.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S2286"
+    },
+    {
+        "code": "expression-032",
+        "theme": "character",
+        "sentence": "Elle a traversé l’Afrique à vélo, elle *n’a pas froid aux yeux*.",
+        "answer": "être courageuse",
+        "distractors": [
+            "bien voir",
+            "supporter le soleil",
+            "être insensible"
+        ],
+        "explanation": "Courant. Se dit d’une personne qui ose.",
+        "source": "https://www.cnrtl.fr/definition/%C5%93il"
+    },
+    {
+        "code": "expression-033",
+        "theme": "character",
+        "sentence": "Il s’occupe de ses voisins âgés, il *a un cœur d’or*.",
+        "answer": "être très bon",
+        "distractors": [
+            "être très riche",
+            "être fragile",
+            "aimer les bijoux"
+        ],
+        "explanation": "Courant. Très beau compliment.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2813"
+    },
+    {
+        "code": "expression-034",
+        "theme": "character",
+        "sentence": "Il a trop fêté le Nouvel An, il *a la gueule de bois*.",
+        "answer": "être mal le lendemain d’une fête",
+        "distractors": [
+            "avoir la bouche brûlée",
+            "être muet",
+            "avoir mal aux dents"
+        ],
+        "explanation": "Familier : entre amis seulement. « Gueule » est un mot vulgaire pour la bouche ou le visage.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1464"
+    },
+    {
+        "code": "expression-035",
+        "theme": "character",
+        "sentence": "Il trouvera une solution, il *a plus d’un tour dans son sac*.",
+        "answer": "être très malin",
+        "distractors": [
+            "voyager beaucoup",
+            "être désordonné",
+            "tricher aux cartes"
+        ],
+        "explanation": "Courant. Se dit d’une personne rusée, qui trouve toujours un moyen.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0048"
+    },
+    {
+        "code": "expression-036",
+        "theme": "character",
+        "sentence": "Elle est avocate et musicienne : elle *a plusieurs cordes à son arc*.",
+        "answer": "avoir plusieurs talents",
+        "distractors": [
+            "avoir plusieurs maisons",
+            "hésiter souvent",
+            "pratiquer le tir à l’arc"
+        ],
+        "explanation": "Courant, parfait dans une lettre ou un entretien.",
+        "source": "https://www.cnrtl.fr/definition/corde"
+    },
+    {
+        "code": "expression-037",
+        "theme": "speech",
+        "sentence": "Je ne trouve pas la réponse, je *donne ma langue au chat*.",
+        "answer": "renoncer à deviner",
+        "distractors": [
+            "me taire par politesse",
+            "parler pour rien",
+            "raconter un secret"
+        ],
+        "explanation": "Courant, surtout pour les devinettes.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1757"
+    },
+    {
+        "code": "expression-038",
+        "theme": "speech",
+        "sentence": "Arrête de *tourner autour du pot* et dis-moi ce qui se passe.",
+        "answer": "éviter le sujet",
+        "distractors": [
+            "marcher sans but",
+            "préparer le repas",
+            "répéter la même chose"
+        ],
+        "explanation": "Courant. Le contraire : « aller droit au but ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3650"
+    },
+    {
+        "code": "expression-039",
+        "theme": "speech",
+        "sentence": "Je n’ai que cinq minutes, alors je vais *aller droit au but*.",
+        "answer": "parler sans détour",
+        "distractors": [
+            "marquer un point",
+            "partir en premier",
+            "marcher tout droit"
+        ],
+        "explanation": "Courant, très utile à l’oral d’un examen.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B2476"
+    },
+    {
+        "code": "expression-040",
+        "theme": "speech",
+        "sentence": "Il a parlé du divorce devant elle : il *a mis les pieds dans le plat*.",
+        "answer": "aborder un sujet gênant",
+        "distractors": [
+            "manger salement",
+            "arriver en retard",
+            "casser la vaisselle"
+        ],
+        "explanation": "Courant. Souvent par maladresse, parfois exprès.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2279"
+    },
+    {
+        "code": "expression-041",
+        "theme": "speech",
+        "sentence": "Elle ne voulait rien dire, j’ai dû lui *tirer les vers du nez*.",
+        "answer": "la faire parler avec adresse",
+        "distractors": [
+            "la soigner",
+            "la faire pleurer",
+            "me moquer d’elle"
+        ],
+        "explanation": "Courant. On obtient l’information petit à petit, à force de questions.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0391"
+    },
+    {
+        "code": "expression-042",
+        "theme": "speech",
+        "sentence": "Ne le crois pas, il *raconte des salades*.",
+        "answer": "dire des mensonges",
+        "distractors": [
+            "donner des recettes",
+            "parler de ses vacances",
+            "faire des compliments"
+        ],
+        "explanation": "Familier. À l’examen, on écrit « mentir ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0200"
+    },
+    {
+        "code": "expression-043",
+        "theme": "speech",
+        "sentence": "On ne peut pas suivre, il *passe du coq à l’âne*.",
+        "answer": "changer de sujet sans lien",
+        "distractors": [
+            "imiter les animaux",
+            "parler trop vite",
+            "se contredire"
+        ],
+        "explanation": "Courant. À éviter dans un exposé !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4185"
+    },
+    {
+        "code": "expression-044",
+        "theme": "speech",
+        "sentence": "Attends, j’*ai son nom sur le bout de la langue* !",
+        "answer": "être sur le point de m’en souvenir",
+        "distractors": [
+            "ne pas vouloir le dire",
+            "l’avoir mal prononcé",
+            "l’avoir noté"
+        ],
+        "explanation": "Courant. Très pratique quand un mot t’échappe à l’oral.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1888"
+    },
+    {
+        "code": "expression-045",
+        "theme": "speech",
+        "sentence": "La critique du journal *ne mâche pas ses mots*.",
+        "answer": "parler avec franchise",
+        "distractors": [
+            "parler trop vite",
+            "parler tout bas",
+            "faire des fautes"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0027"
+    },
+    {
+        "code": "expression-046",
+        "theme": "speech",
+        "sentence": "Pour s’entendre, chacun doit *mettre de l’eau dans son vin*.",
+        "answer": "modérer ses exigences",
+        "distractors": [
+            "boire moins d’alcool",
+            "faire des économies",
+            "avouer ses fautes"
+        ],
+        "explanation": "Courant. Excellent dans un essai sur le compromis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0003"
+    },
+    {
+        "code": "expression-047",
+        "theme": "speech",
+        "sentence": "Il avait déjà raison, mais il a voulu *enfoncer le clou*.",
+        "answer": "insister encore",
+        "distractors": [
+            "faire du bricolage",
+            "changer d’avis",
+            "s’excuser"
+        ],
+        "explanation": "Courant, très présent dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2666"
+    },
+    {
+        "code": "expression-048",
+        "theme": "speech",
+        "sentence": "C’est son silence qui m’*a mis la puce à l’oreille*.",
+        "answer": "éveiller mes soupçons",
+        "distractors": [
+            "me donner mal à la tête",
+            "me rassurer",
+            "m’empêcher de dormir"
+        ],
+        "explanation": "Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.cnrtl.fr/definition/puce"
+    },
+    {
+        "code": "expression-049",
+        "theme": "speech",
+        "sentence": "Parle plus fort, grand-père est *dur de la feuille*.",
+        "answer": "un peu sourd",
+        "distractors": [
+            "très sévère",
+            "mauvais lecteur",
+            "de mauvaise humeur"
+        ],
+        "explanation": "Familier. La « feuille » est l’oreille.",
+        "source": "https://www.cnrtl.fr/definition/feuille"
+    },
+    {
+        "code": "expression-050",
+        "theme": "speech",
+        "sentence": "C’était une surprise, mais il *a vendu la mèche*.",
+        "answer": "révéler le secret",
+        "distractors": [
+            "couper ses cheveux",
+            "gagner de l’argent",
+            "éteindre la bougie"
+        ],
+        "explanation": "Courant. La mèche était celle d’un explosif, qu’on découvrait.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1469"
+    },
+    {
+        "code": "expression-051",
+        "theme": "speech",
+        "sentence": "Ce ministre pratique *la langue de bois*.",
+        "answer": "un discours vague qui évite la vérité",
+        "distractors": [
+            "une langue très ancienne",
+            "un accent étranger",
+            "un discours trop violent"
+        ],
+        "explanation": "Courant dans la presse. À connaître pour la compréhension du DALF.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1464"
+    },
+    {
+        "code": "expression-052",
+        "theme": "speech",
+        "sentence": "Ce restaurant s’est fait connaître par *le bouche-à-oreille*.",
+        "answer": "les conseils donnés entre gens",
+        "distractors": [
+            "la publicité à la radio",
+            "les critiques des journaux",
+            "les réseaux professionnels"
+        ],
+        "explanation": "Courant et neutre, possible à l’écrit.",
+        "source": "https://www.cnrtl.fr/definition/bouche"
+    },
+    {
+        "code": "expression-053",
+        "theme": "speech",
+        "sentence": "Dans l’ascenseur, on *parle de la pluie et du beau temps*.",
+        "answer": "parler de choses sans importance",
+        "distractors": [
+            "présenter la météo",
+            "se disputer",
+            "parler de ses problèmes"
+        ],
+        "explanation": "Courant. C’est une conversation banale, pour être poli.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2948"
+    },
+    {
+        "code": "expression-054",
+        "theme": "speech",
+        "sentence": "Il t’avait promis de l’argent ? Il t’*a mené en bateau* !",
+        "answer": "te tromper",
+        "distractors": [
+            "t’inviter en vacances",
+            "t’aider",
+            "te faire attendre"
+        ],
+        "explanation": "Courant. On le fait souvent avec une histoire inventée.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0592"
+    },
+    {
+        "code": "expression-055",
+        "theme": "speech",
+        "sentence": "On l’a critiquée, et elle *a répondu du tac au tac*.",
+        "answer": "répondre aussitôt sur le même ton",
+        "distractors": [
+            "répondre en pleurant",
+            "ne rien répondre",
+            "répondre par écrit"
+        ],
+        "explanation": "Courant. « Tac » imite le bruit des épées.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T0047"
+    },
+    {
+        "code": "expression-056",
+        "theme": "difficulty",
+        "sentence": "J’ai perdu les clés du patron, me voilà *dans de beaux draps* !",
+        "answer": "dans une situation gênante",
+        "distractors": [
+            "dans un lit confortable",
+            "dans une bonne équipe",
+            "dans une belle maison"
+        ],
+        "explanation": "Courant et ironique : les draps ne sont pas beaux du tout.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3225"
+    },
+    {
+        "code": "expression-057",
+        "theme": "difficulty",
+        "sentence": "Il reste dix cartons : on *n’est pas au bout de nos peines*.",
+        "answer": "avoir encore des difficultés",
+        "distractors": [
+            "avoir presque fini",
+            "ne plus être tristes",
+            "ne pas être punis"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1225"
+    },
+    {
+        "code": "expression-058",
+        "theme": "difficulty",
+        "sentence": "Ses collègues lui *mettent des bâtons dans les roues*.",
+        "answer": "lui créer des obstacles",
+        "distractors": [
+            "l’aider à réparer son vélo",
+            "le faire tomber",
+            "lui faire des cadeaux"
+        ],
+        "explanation": "Courant, très présent dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0630"
+    },
+    {
+        "code": "expression-059",
+        "theme": "difficulty",
+        "sentence": "Sa remarque *est arrivée comme un cheveu sur la soupe*.",
+        "answer": "tomber au mauvais moment",
+        "distractors": [
+            "faire rire tout le monde",
+            "être très attendue",
+            "être très fine"
+        ],
+        "explanation": "Familier. Se dit d’une chose qui n’a rien à faire là.",
+        "source": "https://www.cnrtl.fr/definition/cheveu"
+    },
+    {
+        "code": "expression-060",
+        "theme": "difficulty",
+        "sentence": "Cet examen, elle *s’en fait une montagne*.",
+        "answer": "en exagérer la difficulté",
+        "distractors": [
+            "le préparer avec soin",
+            "le trouver passionnant",
+            "le reporter"
+        ],
+        "explanation": "Courant. À se rappeler avant le DALF !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2734"
+    },
+    {
+        "code": "expression-061",
+        "theme": "difficulty",
+        "sentence": "Ce dernier retard, c’est *la goutte d’eau qui fait déborder le vase*.",
+        "answer": "le détail qui rend tout insupportable",
+        "distractors": [
+            "la première erreur",
+            "une petite chance",
+            "un accident à la maison"
+        ],
+        "explanation": "Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D0233"
+    },
+    {
+        "code": "expression-062",
+        "theme": "difficulty",
+        "sentence": "Je n’ai pas le temps de t’écouter, j’*ai d’autres chats à fouetter*.",
+        "answer": "avoir des choses plus importantes",
+        "distractors": [
+            "être méchante",
+            "garder des animaux",
+            "être en colère"
+        ],
+        "explanation": "Familier. À l’écrit : « avoir d’autres priorités ».",
+        "source": "https://www.cnrtl.fr/definition/chat"
+    },
+    {
+        "code": "expression-063",
+        "theme": "difficulty",
+        "sentence": "Trois dossiers pour demain : on *a du pain sur la planche*.",
+        "answer": "avoir beaucoup de travail",
+        "distractors": [
+            "avoir de quoi manger",
+            "avoir gagné assez",
+            "avoir fini à temps"
+        ],
+        "explanation": "Courant, au bureau comme entre amis.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0082"
+    },
+    {
+        "code": "expression-064",
+        "theme": "difficulty",
+        "sentence": "Avec cette loi, le ministre *s’est mis à dos* tous les médecins.",
+        "answer": "s’en faire des ennemis",
+        "distractors": [
+            "les faire travailler",
+            "leur tourner le dos",
+            "les prendre pour modèles"
+        ],
+        "explanation": "Courant, fréquent dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3081"
+    },
+    {
+        "code": "expression-065",
+        "theme": "difficulty",
+        "sentence": "Moins il dort, plus il stresse, et moins il dort : c’est *un cercle vicieux*.",
+        "answer": "un problème qui s’entretient tout seul",
+        "distractors": [
+            "un groupe de gens méchants",
+            "un exercice difficile",
+            "un jeu dangereux"
+        ],
+        "explanation": "Courant et neutre. Très utile dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/cercle"
+    },
+    {
+        "code": "expression-066",
+        "theme": "difficulty",
+        "sentence": "Il ne peut plus reculer, il *est au pied du mur*.",
+        "answer": "être obligé d’agir",
+        "distractors": [
+            "être près de chez lui",
+            "être en prison",
+            "être très fatigué"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.cnrtl.fr/definition/mur"
+    },
+    {
+        "code": "expression-067",
+        "theme": "difficulty",
+        "sentence": "Avec cette politique, on *va droit dans le mur*.",
+        "answer": "courir à la catastrophe",
+        "distractors": [
+            "avancer vite",
+            "construire du neuf",
+            "gagner du temps"
+        ],
+        "explanation": "Courant, très fréquent dans les débats.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M3182"
+    },
+    {
+        "code": "expression-068",
+        "theme": "difficulty",
+        "sentence": "Excuse ma voix, j’*ai un chat dans la gorge*.",
+        "answer": "être enroué",
+        "distractors": [
+            "être timide",
+            "avoir trop mangé",
+            "avoir peur"
+        ],
+        "explanation": "Courant. À connaître pour l’oral !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1757"
+    },
+    {
+        "code": "expression-069",
+        "theme": "difficulty",
+        "sentence": "Retrouver sa bague sur la plage, c’est *chercher une aiguille dans une botte de foin*.",
+        "answer": "chercher une chose presque introuvable",
+        "distractors": [
+            "faire un travail de couture",
+            "perdre son temps en vacances",
+            "se disputer pour rien"
+        ],
+        "explanation": "Courant. Une aiguille est minuscule, une botte de foin est énorme.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A0986"
+    },
+    {
+        "code": "expression-070",
+        "theme": "difficulty",
+        "sentence": "L’inspecteur a fini par *découvrir le pot aux roses*.",
+        "answer": "découvrir la vérité cachée",
+        "distractors": [
+            "trouver un trésor",
+            "tomber amoureux",
+            "planter des fleurs"
+        ],
+        "explanation": "Courant. Attention à l’écrit : on dit bien « aux roses ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3650"
+    },
+    {
+        "code": "expression-071",
+        "theme": "difficulty",
+        "sentence": "Malgré la crise, l’entreprise *tire son épingle du jeu*.",
+        "answer": "bien s’en sortir",
+        "distractors": [
+            "abandonner",
+            "tricher",
+            "vendre des bijoux"
+        ],
+        "explanation": "Courant et journalistique, parfait dans une synthèse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2251"
+    },
+    {
+        "code": "expression-072",
+        "theme": "difficulty",
+        "sentence": "Pour lui, tous les politiques *sont dans le même sac*.",
+        "answer": "avoir les mêmes défauts",
+        "distractors": [
+            "travailler ensemble",
+            "être riches",
+            "être amis"
+        ],
+        "explanation": "Familier. On dit surtout « mettre tout le monde dans le même sac ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0048"
+    },
+    {
+        "code": "expression-073",
+        "theme": "difficulty",
+        "sentence": "Encore le métro en retard ? Il *a bon dos*, le métro !",
+        "answer": "servir d’excuse facile",
+        "distractors": [
+            "être solide",
+            "rendre service",
+            "être confortable"
+        ],
+        "explanation": "Familier. On l’utilise quand on ne croit pas à l’excuse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3081"
+    },
+    {
+        "code": "expression-074",
+        "theme": "relations",
+        "sentence": "Ces deux sœurs *sont comme les deux doigts de la main*.",
+        "answer": "être très proches",
+        "distractors": [
+            "se ressembler",
+            "se disputer",
+            "avoir le même âge"
+        ],
+        "explanation": "Courant. Se dit d’amis ou de frères et sœurs inséparables.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2952"
+    },
+    {
+        "code": "expression-075",
+        "theme": "relations",
+        "sentence": "Depuis la dispute, ils *se regardent en chiens de faïence*.",
+        "answer": "se fixer froidement sans parler",
+        "distractors": [
+            "se faire des cadeaux",
+            "jouer ensemble",
+            "se regarder avec amour"
+        ],
+        "explanation": "Courant. L’image vient des statuettes qu’on posait face à face.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1994"
+    },
+    {
+        "code": "expression-076",
+        "theme": "relations",
+        "sentence": "Entre eux, ça *a été le coup de foudre*.",
+        "answer": "l’amour au premier regard",
+        "distractors": [
+            "une violente dispute",
+            "un orage",
+            "une grosse surprise"
+        ],
+        "explanation": "Courant. On peut aussi avoir un coup de foudre pour une maison.",
+        "source": "https://www.cnrtl.fr/definition/foudre"
+    },
+    {
+        "code": "expression-077",
+        "theme": "relations",
+        "sentence": "Dès le premier jour, on *a eu des atomes crochus*.",
+        "answer": "se sentir proches",
+        "distractors": [
+            "se disputer",
+            "étudier la chimie",
+            "se blesser"
+        ],
+        "explanation": "Courant. On croyait que les atomes s’accrochaient entre eux.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2986"
+    },
+    {
+        "code": "expression-078",
+        "theme": "relations",
+        "sentence": "Dans les moments durs, il faut *se serrer les coudes*.",
+        "answer": "s’entraider",
+        "distractors": [
+            "se serrer la main",
+            "se taire",
+            "travailler seul"
+        ],
+        "explanation": "Courant. Utile dans un essai sur la solidarité.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4504"
+    },
+    {
+        "code": "expression-079",
+        "theme": "relations",
+        "sentence": "Il *a coupé les ponts* avec sa famille.",
+        "answer": "cesser toute relation",
+        "distractors": [
+            "déménager près d’elle",
+            "partager l’argent",
+            "passer les vacances"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3379"
+    },
+    {
+        "code": "expression-080",
+        "theme": "relations",
+        "sentence": "Je ne sais pas pourquoi, mais elle *a une dent contre moi*.",
+        "answer": "m’en vouloir",
+        "distractors": [
+            "m’admirer",
+            "me ressembler",
+            "avoir besoin de moi"
+        ],
+        "explanation": "Courant. On garde contre l’autre une petite rancune.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1388"
+    },
+    {
+        "code": "expression-081",
+        "theme": "relations",
+        "sentence": "Si tu crois qu’il va payer, tu *te mets le doigt dans l’œil* !",
+        "answer": "se tromper complètement",
+        "distractors": [
+            "se faire mal",
+            "faire semblant",
+            "être très gentil"
+        ],
+        "explanation": "Familier. À l’écrit : « se tromper lourdement ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0219"
+    },
+    {
+        "code": "expression-082",
+        "theme": "relations",
+        "sentence": "Fatiguée, ma mémoire m’*a joué un mauvais tour*.",
+        "answer": "me tromper",
+        "distractors": [
+            "m’aider",
+            "me faire rire",
+            "m’apprendre un jeu"
+        ],
+        "explanation": "Courant. Une personne peut aussi jouer un mauvais tour.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1598"
+    },
+    {
+        "code": "expression-083",
+        "theme": "relations",
+        "sentence": "Ses parents se disputent, et elle est *entre le marteau et l’enclume*.",
+        "answer": "coincée entre deux camps",
+        "distractors": [
+            "chez le forgeron",
+            "bien protégée",
+            "très en colère"
+        ],
+        "explanation": "Courant et plutôt soigné.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E1365"
+    },
+    {
+        "code": "expression-084",
+        "theme": "relations",
+        "sentence": "Arrête avec tes questions, tu me *casses les pieds* !",
+        "answer": "m’ennuies",
+        "distractors": [
+            "me blesses",
+            "m’intéresses",
+            "me fais courir"
+        ],
+        "explanation": "Familier. À l’écrit : « importuner ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2279"
+    },
+    {
+        "code": "expression-085",
+        "theme": "relations",
+        "sentence": "Ses enfants la *font tourner en bourrique*.",
+        "answer": "la rendre folle",
+        "distractors": [
+            "la font danser",
+            "l’aident à la ferme",
+            "la font voyager"
+        ],
+        "explanation": "Familier. Une « bourrique » est une ânesse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1862"
+    },
+    {
+        "code": "expression-086",
+        "theme": "relations",
+        "sentence": "Tu veux vingt, je propose dix : *coupons la poire en deux*.",
+        "answer": "faisons un compromis",
+        "distractors": [
+            "partageons le dessert",
+            "arrêtons de discuter",
+            "reparlons-en demain"
+        ],
+        "explanation": "Courant. Chacun fait un effort égal.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3110"
+    },
+    {
+        "code": "expression-087",
+        "theme": "relations",
+        "sentence": "Elle *a pris sous son aile* le nouveau stagiaire.",
+        "answer": "le protéger et le guider",
+        "distractors": [
+            "le surveiller",
+            "le remplacer",
+            "le licencier"
+        ],
+        "explanation": "Courant. L’image vient des oiseaux et de leurs petits.",
+        "source": "https://www.cnrtl.fr/definition/aile"
+    },
+    {
+        "code": "expression-088",
+        "theme": "relations",
+        "sentence": "Je vous *sais gré* de votre patience.",
+        "answer": "suis reconnaissante",
+        "distractors": [
+            "demande",
+            "excuse",
+            "reproche"
+        ],
+        "explanation": "Soutenu. Parfait dans une lettre : « je vous saurais gré de… ». C’est le verbe « savoir », pas « être ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1362"
+    },
+    {
+        "code": "expression-089",
+        "theme": "time_money",
+        "sentence": "Ce manteau *coûte les yeux de la tête*.",
+        "answer": "être très cher",
+        "distractors": [
+            "être très beau",
+            "être mal cousu",
+            "attirer les regards"
+        ],
+        "explanation": "Courant. On dit aussi « coûter un bras », plus familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0219"
+    },
+    {
+        "code": "expression-090",
+        "theme": "time_money",
+        "sentence": "Encore une montre ? Il *jette l’argent par les fenêtres*.",
+        "answer": "dépenser sans compter",
+        "distractors": [
+            "donner aux pauvres",
+            "cacher ses économies",
+            "perdre ses affaires"
+        ],
+        "explanation": "Courant. Le contraire : être économe.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0457"
+    },
+    {
+        "code": "expression-091",
+        "theme": "time_money",
+        "sentence": "Avec ce salaire, elle a du mal à *joindre les deux bouts*.",
+        "answer": "finir le mois sans dette",
+        "distractors": [
+            "garder deux emplois",
+            "faire de la couture",
+            "réunir sa famille"
+        ],
+        "explanation": "Courant. Très utile pour parler du pouvoir d’achat.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1888"
+    },
+    {
+        "code": "expression-092",
+        "theme": "time_money",
+        "sentence": "Après la faillite, il s’est retrouvé *sur la paille*.",
+        "answer": "ruiné",
+        "distractors": [
+            "à la campagne",
+            "en vacances",
+            "à l’hôpital"
+        ],
+        "explanation": "Familier. À l’écrit : « ruiné » ou « dans la misère ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0066"
+    },
+    {
+        "code": "expression-093",
+        "theme": "time_money",
+        "sentence": "Ils voyagent beaucoup, mais ils *ne roulent pas sur l’or*.",
+        "answer": "ne pas être riches",
+        "distractors": [
+            "ne pas avoir de voiture",
+            "ne pas aimer l’or",
+            "ne jamais s’arrêter"
+        ],
+        "explanation": "Courant. « Rouler sur l’or », c’est être très riche. On l’emploie souvent à la forme négative.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0610"
+    },
+    {
+        "code": "expression-094",
+        "theme": "time_money",
+        "sentence": "Il te rendra ton argent *la semaine des quatre jeudis*.",
+        "answer": "jamais",
+        "distractors": [
+            "chaque jeudi",
+            "dans un mois",
+            "très bientôt"
+        ],
+        "explanation": "Familier et drôle : cette semaine-là n’existe pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S1112"
+    },
+    {
+        "code": "expression-095",
+        "theme": "time_money",
+        "sentence": "Il fera la vaisselle *quand les poules auront des dents*.",
+        "answer": "jamais",
+        "distractors": [
+            "au printemps",
+            "après le repas",
+            "très tôt le matin"
+        ],
+        "explanation": "Familier et drôle. On dit aussi « à la saint-glinglin ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3744"
+    },
+    {
+        "code": "expression-096",
+        "theme": "time_money",
+        "sentence": "C’est simple, ne *cherche pas midi à quatorze heures*.",
+        "answer": "compliquer les choses",
+        "distractors": [
+            "arriver en retard",
+            "manger trop tard",
+            "poser des questions"
+        ],
+        "explanation": "Courant. Très utile quand quelqu’un complique tout.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M2097"
+    },
+    {
+        "code": "expression-097",
+        "theme": "time_money",
+        "sentence": "Il appelle sa mère *tous les trente-six du mois*.",
+        "answer": "presque jamais",
+        "distractors": [
+            "chaque mois",
+            "tous les jours",
+            "une fois par an exactement"
+        ],
+        "explanation": "Familier : le 36 du mois n’existe pas.",
+        "source": "https://www.cnrtl.fr/definition/trente-six"
+    },
+    {
+        "code": "expression-098",
+        "theme": "time_money",
+        "sentence": "J’aime marcher *entre chien et loup*.",
+        "answer": "à la tombée du jour",
+        "distractors": [
+            "en pleine nuit",
+            "dans la forêt",
+            "avec des amis"
+        ],
+        "explanation": "Littéraire. À cette heure, on ne distingue plus un chien d’un loup.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1994"
+    },
+    {
+        "code": "expression-099",
+        "theme": "time_money",
+        "sentence": "Le dimanche, je *fais la grasse matinée*.",
+        "answer": "me lever tard",
+        "distractors": [
+            "faire un bon petit-déjeuner",
+            "faire le ménage",
+            "aller au marché"
+        ],
+        "explanation": "Courant. « Grasse » donne ici l’idée d’un temps long et agréable.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1362"
+    },
+    {
+        "code": "expression-100",
+        "theme": "time_money",
+        "sentence": "Le projet *a été remis aux calendes grecques*.",
+        "answer": "être reporté à une date qui n’arrivera pas",
+        "distractors": [
+            "être confié à la Grèce",
+            "être accepté",
+            "être fini en avance"
+        ],
+        "explanation": "Soutenu. Les calendes étaient romaines : les Grecs n’en avaient pas.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0285"
+    },
+    {
+        "code": "expression-101",
+        "theme": "time_money",
+        "sentence": "Elle a réparé la lampe *en un clin d’œil*.",
+        "answer": "très vite",
+        "distractors": [
+            "en souriant",
+            "sans regarder",
+            "avec une grande précision"
+        ],
+        "explanation": "Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2604"
+    },
+    {
+        "code": "expression-102",
+        "theme": "time_money",
+        "sentence": "S’il ment encore, il va *passer un mauvais quart d’heure*.",
+        "answer": "se faire gronder",
+        "distractors": [
+            "attendre longtemps",
+            "s’ennuyer",
+            "manquer le train"
+        ],
+        "explanation": "Courant. Le « quart d’heure » n’est pas à prendre au mot : c’est un moment pénible.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9Q0091"
+    },
+    {
+        "code": "expression-103",
+        "theme": "time_money",
+        "sentence": "Ils ont acheté cette ferme *pour une bouchée de pain*.",
+        "answer": "pour presque rien",
+        "distractors": [
+            "pour nourrir la famille",
+            "à crédit",
+            "pour la revendre"
+        ],
+        "explanation": "Courant. Le contraire : « à prix d’or ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1662"
+    },
+    {
+        "code": "expression-104",
+        "theme": "time_money",
+        "sentence": "Il reste une minute et on perd 4 à 0 : *les carottes sont cuites*.",
+        "answer": "il n’y a plus d’espoir",
+        "distractors": [
+            "le repas est prêt",
+            "on va gagner",
+            "il fait trop chaud"
+        ],
+        "explanation": "Familier. Une fois cuites, on ne peut plus revenir en arrière : c’est perdu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0881"
+    },
+    {
+        "code": "expression-105",
+        "theme": "time_money",
+        "sentence": "À l’entendre, il *a un pied dans la tombe*, mais il court tous les matins.",
+        "answer": "être près de mourir",
+        "distractors": [
+            "travailler au cimetière",
+            "boiter",
+            "avoir peur du noir"
+        ],
+        "explanation": "Courant et un peu ironique.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2279"
+    },
+    {
+        "code": "expression-106",
+        "theme": "success",
+        "sentence": "Elle a réussi son permis *les doigts dans le nez*.",
+        "answer": "très facilement",
+        "distractors": [
+            "en se moquant",
+            "sans respect",
+            "avec un rhume"
+        ],
+        "explanation": "Familier. À l’écrit : « sans aucune difficulté ».",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D2952"
+    },
+    {
+        "code": "expression-107",
+        "theme": "success",
+        "sentence": "En y allant à vélo, je *fais d’une pierre deux coups*.",
+        "answer": "obtenir deux résultats à la fois",
+        "distractors": [
+            "casser deux fenêtres",
+            "changer d’avis",
+            "recommencer"
+        ],
+        "explanation": "Courant, et possible à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P2313"
+    },
+    {
+        "code": "expression-108",
+        "theme": "success",
+        "sentence": "Choisir la peinture avant d’acheter, c’est *mettre la charrue avant les bœufs*.",
+        "answer": "faire les choses dans le mauvais ordre",
+        "distractors": [
+            "travailler trop dur",
+            "aimer la campagne",
+            "aller trop lentement"
+        ],
+        "explanation": "Courant. Idéal pour critiquer un projet dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/charrue"
+    },
+    {
+        "code": "expression-109",
+        "theme": "success",
+        "sentence": "Les vélos électriques *ont le vent en poupe*.",
+        "answer": "avoir beaucoup de succès",
+        "distractors": [
+            "aller très vite",
+            "coûter trop cher",
+            "disparaître"
+        ],
+        "explanation": "Courant et journalistique. La « poupe » est l’arrière du bateau.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3761"
+    },
+    {
+        "code": "expression-110",
+        "theme": "success",
+        "sentence": "Chez nous, tout le monde *met la main à la pâte*.",
+        "answer": "participer au travail",
+        "distractors": [
+            "faire du pain",
+            "se servir à table",
+            "se disputer"
+        ],
+        "explanation": "Courant. Même le chef travaille avec les autres.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0222"
+    },
+    {
+        "code": "expression-111",
+        "theme": "success",
+        "sentence": "Sa proposition *est passée comme une lettre à la poste*.",
+        "answer": "être acceptée sans problème",
+        "distractors": [
+            "arriver en retard",
+            "être envoyée par courrier",
+            "être oubliée"
+        ],
+        "explanation": "Courant. Se dit d’une chose acceptée sans aucune difficulté.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L0622"
+    },
+    {
+        "code": "expression-112",
+        "theme": "success",
+        "sentence": "L’examen *a marché comme sur des roulettes*.",
+        "answer": "très bien se passer",
+        "distractors": [
+            "aller trop vite",
+            "être reporté",
+            "être fatigant"
+        ],
+        "explanation": "Courant. Ce qu’on te souhaite pour le DALF !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3085"
+    },
+    {
+        "code": "expression-113",
+        "theme": "success",
+        "sentence": "Travailler moins et gagner plus ? Tu *veux le beurre et l’argent du beurre* !",
+        "answer": "vouloir tous les avantages",
+        "distractors": [
+            "vouloir ouvrir une crémerie",
+            "être pauvre",
+            "vouloir aider tout le monde"
+        ],
+        "explanation": "Courant. Très bon argument à l’oral.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0965"
+    },
+    {
+        "code": "expression-114",
+        "theme": "success",
+        "sentence": "Cet été, on *a dormi à la belle étoile*.",
+        "answer": "dormir dehors",
+        "distractors": [
+            "dormir dans un grand hôtel",
+            "dormir très bien",
+            "ne pas dormir"
+        ],
+        "explanation": "Courant. C’est passer la nuit en plein air.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2938"
+    },
+    {
+        "code": "expression-115",
+        "theme": "success",
+        "sentence": "Pour un premier essai, tu *places la barre trop haut*.",
+        "answer": "être trop exigeant",
+        "distractors": [
+            "être trop fort",
+            "construire trop grand",
+            "parler trop fort"
+        ],
+        "explanation": "Courant. La « barre » est ici la limite à atteindre.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0478"
+    },
+    {
+        "code": "expression-116",
+        "theme": "success",
+        "sentence": "C’est fini, il faut *tourner la page*.",
+        "answer": "oublier et passer à autre chose",
+        "distractors": [
+            "lire la suite",
+            "écrire un livre",
+            "raconter ce qui s’est passé"
+        ],
+        "explanation": "Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P0045"
+    },
+    {
+        "code": "expression-117",
+        "theme": "success",
+        "sentence": "J’ai envoyé ma démission : *les dés sont jetés*.",
+        "answer": "on ne peut plus revenir en arrière",
+        "distractors": [
+            "le jeu commence",
+            "c’est une erreur",
+            "tout est à refaire"
+        ],
+        "explanation": "Courant et plutôt soigné. C’est, dit-on, le mot de César : « alea jacta est ».",
+        "source": "https://www.cnrtl.fr/definition/d%C3%A9"
+    },
+    {
+        "code": "expression-118",
+        "theme": "success",
+        "sentence": "Elle hésitait à parler, puis elle *s’est jetée à l’eau*.",
+        "answer": "oser se lancer",
+        "distractors": [
+            "aller nager",
+            "s’enfuir",
+            "se fâcher"
+        ],
+        "explanation": "Courant. Parfait pour l’oral : jette-toi à l’eau !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0003"
+    },
+    {
+        "code": "expression-119",
+        "theme": "success",
+        "sentence": "Avec une heure de retard, il *est arrivé comme une fleur*.",
+        "answer": "arriver sans gêne",
+        "distractors": [
+            "arriver bien habillé",
+            "arriver avec un cadeau",
+            "arriver très fatigué"
+        ],
+        "explanation": "Familier. Il fait comme si tout était normal.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0983"
+    },
+    {
+        "code": "expression-120",
+        "theme": "success",
+        "sentence": "À l’oral, elle *a fait des étincelles*.",
+        "answer": "être brillante",
+        "distractors": [
+            "se fâcher",
+            "avoir trop chaud",
+            "allumer un feu"
+        ],
+        "explanation": "Courant. C’est un beau compliment.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2915"
+    },
+    {
+        "code": "expression-121",
+        "theme": "success",
+        "sentence": "Et maintenant, il pleut ! *C’est le bouquet* !",
+        "answer": "il ne manquait plus que ça",
+        "distractors": [
+            "comme c’est joli",
+            "enfin une bonne nouvelle",
+            "ça sent bon"
+        ],
+        "explanation": "Familier et ironique. C’est le dernier ennui d’une longue série.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B1793"
+    },
+    {
+        "code": "expression-122",
+        "theme": "gaps",
+        "sentence": "Au lieu de répondre, le ministre a noyé le ___.",
+        "answer": "poisson",
+        "distractors": [
+            "canard",
+            "chat",
+            "bateau"
+        ],
+        "explanation": "« Noyer le poisson », c’est embrouiller une question pour ne pas y répondre. Courant dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0766"
+    },
+    {
+        "code": "expression-123",
+        "theme": "gaps",
+        "sentence": "Il ne veut fâcher personne : il ménage la chèvre et le ___.",
+        "answer": "chou",
+        "distractors": [
+            "loup",
+            "foin",
+            "berger"
+        ],
+        "explanation": "« Ménager la chèvre et le chou », c’est éviter de choisir entre deux camps. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1953"
+    },
+    {
+        "code": "expression-124",
+        "theme": "gaps",
+        "sentence": "Ce petit succès est l’arbre qui cache la ___.",
+        "answer": "forêt",
+        "distractors": [
+            "maison",
+            "route",
+            "montagne"
+        ],
+        "explanation": "« L’arbre qui cache la forêt », c’est le détail qui empêche de voir l’ensemble. Excellent dans un essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9A2380"
+    },
+    {
+        "code": "expression-125",
+        "theme": "gaps",
+        "sentence": "Avec la grève, nos vacances sont tombées à l’___.",
+        "answer": "eau",
+        "distractors": [
+            "air",
+            "ombre",
+            "envers"
+        ],
+        "explanation": "« Tomber à l’eau », c’est échouer avant d’avoir commencé. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E0003"
+    },
+    {
+        "code": "expression-126",
+        "theme": "gaps",
+        "sentence": "Ces chiffres ne montrent que la partie émergée de l’___.",
+        "answer": "iceberg",
+        "distractors": [
+            "océan",
+            "île",
+            "épave"
+        ],
+        "explanation": "« La partie émergée de l’iceberg », c’est la petite partie visible d’un gros problème. Très utile à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9I0012"
+    },
+    {
+        "code": "expression-127",
+        "theme": "gaps",
+        "sentence": "Son mensonge était cousu de fil ___.",
+        "answer": "blanc",
+        "distractors": [
+            "noir",
+            "rouge",
+            "doré"
+        ],
+        "explanation": "« Cousu de fil blanc » se dit d’une ruse trop visible. Une expression faite pour l’atelier !",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "expression-128",
+        "theme": "gaps",
+        "sentence": "Pour son entretien, il était tiré à quatre ___.",
+        "answer": "épingles",
+        "distractors": [
+            "boutons",
+            "aiguilles",
+            "rubans"
+        ],
+        "explanation": "« Tiré à quatre épingles » veut dire habillé avec beaucoup de soin. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2251"
+    },
+    {
+        "code": "expression-129",
+        "theme": "gaps",
+        "sentence": "Lire, c’est facile. Écrire, c’est une autre paire de ___.",
+        "answer": "manches",
+        "distractors": [
+            "gants",
+            "chaussettes",
+            "lunettes"
+        ],
+        "explanation": "« C’est une autre paire de manches » veut dire « c’est bien plus difficile ». Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0446"
+    },
+    {
+        "code": "expression-130",
+        "theme": "gaps",
+        "sentence": "Tu veux me faire croire ça ? La ___ est un peu grosse !",
+        "answer": "ficelle",
+        "distractors": [
+            "laine",
+            "corde",
+            "manche"
+        ],
+        "explanation": "« La ficelle est un peu grosse » veut dire qu’on voit la ruse. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0665"
+    },
+    {
+        "code": "expression-131",
+        "theme": "gaps",
+        "sentence": "Avant l’élection, le député a retourné sa ___.",
+        "answer": "veste",
+        "distractors": [
+            "chemise",
+            "cravate",
+            "poche"
+        ],
+        "explanation": "« Retourner sa veste », c’est changer de camp par intérêt. Courant dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0621"
+    },
+    {
+        "code": "expression-132",
+        "theme": "gaps",
+        "sentence": "Toute l’équipe s’est trompée, mais c’est lui qui a porté le ___.",
+        "answer": "chapeau",
+        "distractors": [
+            "manteau",
+            "costume",
+            "tablier"
+        ],
+        "explanation": "« Porter le chapeau », c’est être accusé à la place des autres. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1627"
+    },
+    {
+        "code": "expression-133",
+        "theme": "gaps",
+        "sentence": "Cette robe te va comme un ___.",
+        "answer": "gant",
+        "distractors": [
+            "bas",
+            "bonnet",
+            "bouton"
+        ],
+        "explanation": "« Aller comme un gant », c’est aller parfaitement. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0212"
+    },
+    {
+        "code": "expression-134",
+        "theme": "gaps",
+        "sentence": "Pour lui annoncer la nouvelle, il a fallu prendre des ___.",
+        "answer": "gants",
+        "distractors": [
+            "bonnets",
+            "manteaux",
+            "foulards"
+        ],
+        "explanation": "« Prendre des gants », c’est parler avec beaucoup de précautions. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0212"
+    },
+    {
+        "code": "expression-135",
+        "theme": "gaps",
+        "sentence": "Avec la hausse des prix, on doit se serrer la ___.",
+        "answer": "ceinture",
+        "distractors": [
+            "chemise",
+            "cravate",
+            "veste"
+        ],
+        "explanation": "« Se serrer la ceinture », c’est se priver pour économiser. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1233"
+    },
+    {
+        "code": "expression-136",
+        "theme": "gaps",
+        "sentence": "À quarante ans, il a enfin trouvé ___ à son pied.",
+        "answer": "chaussure",
+        "distractors": [
+            "chaussette",
+            "tapis",
+            "caillou"
+        ],
+        "explanation": "« Trouver chaussure à son pied », c’est rencontrer la personne qui convient. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C1834"
+    },
+    {
+        "code": "expression-137",
+        "theme": "gaps",
+        "sentence": "Défends-toi, ne te laisse pas manger la ___ sur le dos !",
+        "answer": "laine",
+        "distractors": [
+            "soupe",
+            "peau",
+            "soie"
+        ],
+        "explanation": "« Se laisser manger la laine sur le dos », c’est se laisser exploiter. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D3081"
+    },
+    {
+        "code": "expression-138",
+        "theme": "gaps",
+        "sentence": "On a parlé du quartier, puis, de fil en ___, de toute sa vie.",
+        "answer": "aiguille",
+        "distractors": [
+            "bouton",
+            "bobine",
+            "laine"
+        ],
+        "explanation": "« De fil en aiguille » veut dire petit à petit, une chose menant à l’autre. Courant, à l’oral comme à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "expression-139",
+        "theme": "gaps",
+        "sentence": "Cet exercice m’a donné du fil à ___.",
+        "answer": "retordre",
+        "distractors": [
+            "coudre",
+            "couper",
+            "tricoter"
+        ],
+        "explanation": "« Donner du fil à retordre », c’est causer beaucoup de difficultés. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0738"
+    },
+    {
+        "code": "expression-140",
+        "theme": "gaps",
+        "sentence": "Ce critique est brutal, il ne fait pas dans la ___.",
+        "answer": "dentelle",
+        "distractors": [
+            "broderie",
+            "laine",
+            "soie"
+        ],
+        "explanation": "« Ne pas faire dans la dentelle », c’est agir sans délicatesse. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9D1399"
+    },
+    {
+        "code": "expression-141",
+        "theme": "gaps",
+        "sentence": "Elle décide vite et bien : elle a l’___ d’une chef.",
+        "answer": "étoffe",
+        "distractors": [
+            "écharpe",
+            "ourlet",
+            "aiguille"
+        ],
+        "explanation": "« Avoir l’étoffe de », c’est avoir les qualités pour devenir quelqu’un. Courant et soigné.",
+        "source": "https://www.cnrtl.fr/definition/%C3%A9toffe"
+    },
+    {
+        "code": "expression-142",
+        "theme": "gaps",
+        "sentence": "Il a cherché du travail partout, mais il a fait chou ___.",
+        "answer": "blanc",
+        "distractors": [
+            "vert",
+            "rouge",
+            "gris"
+        ],
+        "explanation": "« Faire chou blanc », c’est échouer, revenir sans rien. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2156"
+    },
+    {
+        "code": "expression-143",
+        "theme": "gaps",
+        "sentence": "Le bébé a pleuré, on a passé une nuit ___.",
+        "answer": "blanche",
+        "distractors": [
+            "rouge",
+            "grise",
+            "verte"
+        ],
+        "explanation": "« Passer une nuit blanche », c’est ne pas dormir de la nuit. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9N0803"
+    },
+    {
+        "code": "expression-144",
+        "theme": "gaps",
+        "sentence": "Le week-end, ils quittent Paris pour se mettre au ___.",
+        "answer": "vert",
+        "distractors": [
+            "bleu",
+            "gris",
+            "rose"
+        ],
+        "explanation": "« Se mettre au vert », c’est se reposer à la campagne. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0570"
+    },
+    {
+        "code": "expression-145",
+        "theme": "gaps",
+        "sentence": "Quand on insulte sa famille, il voit ___.",
+        "answer": "rouge",
+        "distractors": [
+            "jaune",
+            "gris",
+            "vert"
+        ],
+        "explanation": "« Voir rouge », c’est entrer dans une grande colère. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3054"
+    },
+    {
+        "code": "expression-146",
+        "theme": "gaps",
+        "sentence": "Les maths, c’est ma bête ___.",
+        "answer": "noire",
+        "distractors": [
+            "rouge",
+            "grise",
+            "bleue"
+        ],
+        "explanation": "« La bête noire », c’est la chose ou la personne qu’on déteste le plus. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9B0942"
+    },
+    {
+        "code": "expression-147",
+        "theme": "gaps",
+        "sentence": "Depuis leur rencontre, elle voit la vie en ___.",
+        "answer": "rose",
+        "distractors": [
+            "bleu",
+            "blanc",
+            "vert"
+        ],
+        "explanation": "« Voir la vie en rose », c’est être optimiste, parfois trop. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V1094"
+    },
+    {
+        "code": "expression-148",
+        "theme": "gaps",
+        "sentence": "Il a une peur ___ des araignées.",
+        "answer": "bleue",
+        "distractors": [
+            "verte",
+            "rouge",
+            "grise"
+        ],
+        "explanation": "« Une peur bleue » est une très grande peur. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P1874"
+    },
+    {
+        "code": "expression-149",
+        "theme": "gaps",
+        "sentence": "Pour la décoration, je te donne carte ___.",
+        "answer": "blanche",
+        "distractors": [
+            "rouge",
+            "jaune",
+            "grise"
+        ],
+        "explanation": "« Donner carte blanche », c’est laisser quelqu’un décider librement. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0930"
+    },
+    {
+        "code": "expression-150",
+        "theme": "gaps",
+        "sentence": "Pour l’État, l’automobiliste est une vache à ___.",
+        "answer": "lait",
+        "distractors": [
+            "foin",
+            "cuir",
+            "beurre"
+        ],
+        "explanation": "« Une vache à lait », c’est quelqu’un dont on tire toujours de l’argent. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9V0017"
+    },
+    {
+        "code": "expression-151",
+        "theme": "gaps",
+        "sentence": "À table ! J’ai une faim de ___.",
+        "answer": "loup",
+        "distractors": [
+            "lapin",
+            "chien",
+            "renard"
+        ],
+        "explanation": "« Avoir une faim de loup », c’est avoir très faim. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9L1266"
+    },
+    {
+        "code": "expression-152",
+        "theme": "gaps",
+        "sentence": "Mets ton bonnet, il fait un froid de ___.",
+        "answer": "canard",
+        "distractors": [
+            "chat",
+            "poule",
+            "pigeon"
+        ],
+        "explanation": "« Un froid de canard » est un froid très vif. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C0454"
+    },
+    {
+        "code": "expression-153",
+        "theme": "gaps",
+        "sentence": "Prends ton parapluie, il pleut des ___ !",
+        "answer": "cordes",
+        "distractors": [
+            "cailloux",
+            "ficelles",
+            "rivières"
+        ],
+        "explanation": "« Il pleut des cordes » veut dire qu’il pleut très fort. Courant.",
+        "source": "https://www.cnrtl.fr/definition/corde"
+    },
+    {
+        "code": "expression-154",
+        "theme": "gaps",
+        "sentence": "Choisis un seul projet : on ne court pas deux ___ à la fois.",
+        "answer": "lièvres",
+        "distractors": [
+            "renards",
+            "cerfs",
+            "chevaux"
+        ],
+        "explanation": "« Courir deux lièvres à la fois », c’est poursuivre deux buts en même temps. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4628"
+    },
+    {
+        "code": "expression-155",
+        "theme": "gaps",
+        "sentence": "Il est temps de prendre le ___ par les cornes.",
+        "answer": "taureau",
+        "distractors": [
+            "bouc",
+            "cerf",
+            "diable"
+        ],
+        "explanation": "« Prendre le taureau par les cornes », c’est affronter un problème directement. Courant, utile dans un essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C4276"
+    },
+    {
+        "code": "expression-156",
+        "theme": "gaps",
+        "sentence": "J’ai eu un mal de ___ à trouver ta rue.",
+        "answer": "chien",
+        "distractors": [
+            "chat",
+            "rat",
+            "cheval"
+        ],
+        "explanation": "« Avoir un mal de chien à », c’est avoir beaucoup de difficulté. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M0277"
+    },
+    {
+        "code": "expression-157",
+        "theme": "gaps",
+        "sentence": "Ne le console pas, ce sont des larmes de ___.",
+        "answer": "crocodile",
+        "distractors": [
+            "serpent",
+            "singe",
+            "renard"
+        ],
+        "explanation": "« Des larmes de crocodile » sont des larmes fausses, faites pour tromper. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5038"
+    },
+    {
+        "code": "expression-158",
+        "theme": "gaps",
+        "sentence": "Le climat change, et certains font encore l’___.",
+        "answer": "autruche",
+        "distractors": [
+            "escargot",
+            "oie",
+            "éléphant"
+        ],
+        "explanation": "« Faire l’autruche », c’est refuser de voir un danger. Très utile dans un essai.",
+        "source": "https://www.cnrtl.fr/definition/autruche"
+    },
+    {
+        "code": "expression-159",
+        "theme": "gaps",
+        "sentence": "Ce dernier album fut son chant du ___.",
+        "answer": "cygne",
+        "distractors": [
+            "coq",
+            "rossignol",
+            "merle"
+        ],
+        "explanation": "« Le chant du cygne » est la dernière grande œuvre de quelqu’un. Soutenu.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C5424"
+    },
+    {
+        "code": "expression-160",
+        "theme": "gaps",
+        "sentence": "Après trois heures de train, j’ai des ___ dans les jambes.",
+        "answer": "fourmis",
+        "distractors": [
+            "abeilles",
+            "souris",
+            "mouches"
+        ],
+        "explanation": "« Avoir des fourmis dans les jambes », c’est sentir des picotements, ou avoir envie de bouger. Courant.",
+        "source": "https://www.cnrtl.fr/definition/fourmi"
+    },
+    {
+        "code": "expression-161",
+        "theme": "gaps",
+        "sentence": "Classer ces dix mille photos, c’est un travail de ___.",
+        "answer": "fourmi",
+        "distractors": [
+            "mouche",
+            "chat",
+            "cigale"
+        ],
+        "explanation": "« Un travail de fourmi » est un travail long et minutieux. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1424"
+    },
+    {
+        "code": "expression-162",
+        "theme": "gaps",
+        "sentence": "Tu verras, cet exercice, c’est du ___ !",
+        "answer": "gâteau",
+        "distractors": [
+            "pain",
+            "sel",
+            "riz"
+        ],
+        "explanation": "« C’est du gâteau » veut dire « c’est très facile ». Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G0329"
+    },
+    {
+        "code": "expression-163",
+        "theme": "gaps",
+        "sentence": "Ne mets pas tous tes ___ dans le même panier.",
+        "answer": "œufs",
+        "distractors": [
+            "fruits",
+            "pains",
+            "légumes"
+        ],
+        "explanation": "« Mettre tous ses œufs dans le même panier », c’est tout risquer dans une seule affaire. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0253"
+    },
+    {
+        "code": "expression-164",
+        "theme": "gaps",
+        "sentence": "Il faut toujours qu’il mette son grain de ___.",
+        "answer": "sel",
+        "distractors": [
+            "poivre",
+            "sable",
+            "riz"
+        ],
+        "explanation": "« Mettre son grain de sel », c’est donner son avis sans qu’on l’ait demandé. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9G1174"
+    },
+    {
+        "code": "expression-165",
+        "theme": "gaps",
+        "sentence": "Ils se disputaient déjà, n’ajoute pas d’___ sur le feu.",
+        "answer": "huile",
+        "distractors": [
+            "ail",
+            "herbe",
+            "encre"
+        ],
+        "explanation": "« Jeter de l’huile sur le feu », c’est aggraver une dispute. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F0588"
+    },
+    {
+        "code": "expression-166",
+        "theme": "gaps",
+        "sentence": "Il faisait si chaud qu’elle est tombée dans les ___.",
+        "answer": "pommes",
+        "distractors": [
+            "fraises",
+            "prunes",
+            "cerises"
+        ],
+        "explanation": "« Tomber dans les pommes », c’est s’évanouir. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P3311"
+    },
+    {
+        "code": "expression-167",
+        "theme": "gaps",
+        "sentence": "Ce mot est à la mode, on le met à toutes les ___.",
+        "answer": "sauces",
+        "distractors": [
+            "pages",
+            "tables",
+            "modes"
+        ],
+        "explanation": "« Mettre à toutes les sauces », c’est utiliser partout et tout le temps. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9S0558"
+    },
+    {
+        "code": "expression-168",
+        "theme": "gaps",
+        "sentence": "Le magasin était fermé, on est venus pour des ___.",
+        "answer": "prunes",
+        "distractors": [
+            "pommes",
+            "poires",
+            "noix"
+        ],
+        "explanation": "« Pour des prunes » veut dire « pour rien ». Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9P4858"
+    },
+    {
+        "code": "expression-169",
+        "theme": "gaps",
+        "sentence": "Si l’ordinateur tombe en panne, c’est la fin des ___.",
+        "answer": "haricots",
+        "distractors": [
+            "navets",
+            "lentilles",
+            "pommes"
+        ],
+        "explanation": "« C’est la fin des haricots » veut dire « tout est perdu ». Familier et drôle.",
+        "source": "https://www.cnrtl.fr/definition/haricot"
+    },
+    {
+        "code": "expression-170",
+        "theme": "gaps",
+        "sentence": "Ces heures en plus mettent du ___ dans les épinards.",
+        "answer": "beurre",
+        "distractors": [
+            "miel",
+            "sucre",
+            "lait"
+        ],
+        "explanation": "« Mettre du beurre dans les épinards », c’est améliorer un peu ses revenus. Familier.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2238"
+    },
+    {
+        "code": "expression-171",
+        "theme": "gaps",
+        "sentence": "Il se bat contre des moulins à ___.",
+        "answer": "vent",
+        "distractors": [
+            "eau",
+            "café",
+            "huile"
+        ],
+        "explanation": "« Se battre contre des moulins à vent », c’est lutter contre des ennemis imaginaires. L’image vient de Don Quichotte.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M3005"
+    },
+    {
+        "code": "expression-172",
+        "theme": "gaps",
+        "sentence": "Je ne peux pas être au four et au ___ !",
+        "answer": "moulin",
+        "distractors": [
+            "marché",
+            "bureau",
+            "jardin"
+        ],
+        "explanation": "« Être au four et au moulin », c’est faire deux choses à la fois, à deux endroits. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9F1400"
+    },
+    {
+        "code": "expression-173",
+        "theme": "gaps",
+        "sentence": "Cette réforme n’a rien changé : un coup d’épée dans l’___.",
+        "answer": "eau",
+        "distractors": [
+            "air",
+            "ombre",
+            "âme"
+        ],
+        "explanation": "« Un coup d’épée dans l’eau » est un effort sans résultat. Très utile dans une synthèse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2134"
+    },
+    {
+        "code": "expression-174",
+        "theme": "gaps",
+        "sentence": "Cette dette est une ___ de Damoclès au-dessus de sa tête.",
+        "answer": "épée",
+        "distractors": [
+            "hache",
+            "couronne",
+            "flèche"
+        ],
+        "explanation": "« L’épée de Damoclès » est un danger qui menace à tout moment. Soigné, bien à l’écrit.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9E2134"
+    },
+    {
+        "code": "expression-175",
+        "theme": "gaps",
+        "sentence": "Internet est une arme à double ___.",
+        "answer": "tranchant",
+        "distractors": [
+            "visage",
+            "fond",
+            "sens"
+        ],
+        "explanation": "« À double tranchant » se dit de ce qui peut aider ou nuire. Excellent dans un essai.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9T1827"
+    },
+    {
+        "code": "expression-176",
+        "theme": "gaps",
+        "sentence": "Son livre a jeté un ___ dans la mare.",
+        "answer": "pavé",
+        "distractors": [
+            "caillou",
+            "rocher",
+            "filet"
+        ],
+        "explanation": "« Un pavé dans la mare » est une révélation qui dérange tout le monde. Courant dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9M1063"
+    },
+    {
+        "code": "expression-177",
+        "theme": "gaps",
+        "sentence": "Ton argument est solide, il tient la ___.",
+        "answer": "route",
+        "distractors": [
+            "porte",
+            "rue",
+            "cave"
+        ],
+        "explanation": "« Tenir la route » veut dire être solide et sérieux. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9R3120"
+    },
+    {
+        "code": "expression-178",
+        "theme": "gaps",
+        "sentence": "Faute de clients, le café a mis la ___ sous la porte.",
+        "answer": "clé",
+        "distractors": [
+            "lettre",
+            "table",
+            "caisse"
+        ],
+        "explanation": "« Mettre la clé sous la porte », c’est fermer définitivement. Courant, fréquent dans la presse.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9C2564"
+    },
+    {
+        "code": "expression-179",
+        "theme": "gaps",
+        "sentence": "La parole est d’argent, mais le silence est d’___.",
+        "answer": "or",
+        "distractors": [
+            "acier",
+            "ivoire",
+            "ébène"
+        ],
+        "explanation": "Le proverbe dit qu’il vaut souvent mieux se taire que parler. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9O0610"
+    },
+    {
+        "code": "expression-180",
+        "theme": "gaps",
+        "sentence": "Ne le juge pas sur sa veste : l’habit ne fait pas le ___.",
+        "answer": "moine",
+        "distractors": [
+            "roi",
+            "prêtre",
+            "soldat"
+        ],
+        "explanation": "Ce proverbe dit qu’il ne faut pas se fier aux apparences. Courant.",
+        "source": "https://www.dictionnaire-academie.fr/article/A9H0017"
+    }
+]

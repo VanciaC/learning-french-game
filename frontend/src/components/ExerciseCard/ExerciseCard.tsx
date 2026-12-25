@@ -1,3 +1,4 @@
+import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import Explanation from '../Explanation/Explanation'
 import './ExerciseCard.css'
@@ -21,7 +22,7 @@ function getChoiceClass(exercise: SeriesExercise, choice: string): string {
 
 function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onNext }: ExerciseCardProps) {
   const isAnswered = exercise.answer !== null
-  const [before, after] = exercise.sentence.split('___')
+  const { before, expression, after } = parseSentence(exercise.sentence)
 
   return (
     <section className="exercise">
@@ -29,9 +30,13 @@ function ExerciseCard({ exercise, position, total, isSpoken, busy, onAnswer, onN
 
       <p className={isSpoken ? 'exercise-sentence exercise-spoken' : 'exercise-sentence'}>
         {before}
-        {isAnswered ? <strong>{exercise.solution}</strong> : <span className="exercise-gap" role="img" aria-label="mot à trouver" />}
+        {expression && <strong>{expression}</strong>}
+        {!expression && isAnswered && <strong>{exercise.solution}</strong>}
+        {!expression && !isAnswered && <span className="exercise-gap" role="img" aria-label="mot à trouver" />}
         {after}
       </p>
+
+      {expression && <p>Que veut dire l’expression soulignée ?</p>}
 
       <div className="exercise-choices" role="group" aria-label="Réponses">
         {exercise.choices.map((choice) => (

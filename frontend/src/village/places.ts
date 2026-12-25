@@ -28,7 +28,7 @@ export const PLACES: Place[] = [
   { id: 'mill', name: 'Moulin à idées', text: 'Ici, on fait tourner ses arguments pour écrire un essai.', door: { x: 655, y: HIGH_STREET }, area: { x: 625, y: 66, width: 60, height: 87 } },
   { id: 'field', name: 'Champ des révisions', text: 'Ce que tu as raté repousse ici.', door: { x: 60, y: LOW_STREET }, area: { x: 12, y: 206, width: 96, height: 58 } },
   { id: 'market', name: 'Marché aux mots', text: 'Ici, on remplit son panier de vocabulaire.', path: '/marche', door: { x: 178, y: LOW_STREET }, area: { x: 136, y: 206, width: 95, height: 61 } },
-  { id: 'cafe', name: 'Café des expressions', text: 'Ici, on écoute parler les habitués.', door: { x: 324, y: LOW_STREET }, area: { x: 306, y: 196, width: 76, height: 69 } },
+  { id: 'cafe', name: 'Café des expressions', text: 'Ici, on écoute parler les habitués.', path: '/cafe', door: { x: 324, y: LOW_STREET }, area: { x: 306, y: 196, width: 76, height: 69 } },
   { id: 'gazette', name: 'La gazette', text: 'Ici, la rédaction écrit des synthèses.', door: { x: 456, y: LOW_STREET }, area: { x: 412, y: 196, width: 88, height: 69 } },
   { id: 'stage', name: 'L’estrade', text: 'Ici, on prépare ses exposés.', door: { x: 590, y: LOW_STREET }, area: { x: 548, y: 191, width: 84, height: 76 } },
 ]
