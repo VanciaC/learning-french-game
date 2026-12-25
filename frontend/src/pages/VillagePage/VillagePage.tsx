@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useAuth } from '../../auth/AuthContext'
 import DialogBox from '../../components/DialogBox/DialogBox'
 import VillageMap from '../../components/VillageMap/VillageMap'
 import { useQuests } from '../../hooks/useQuests'
@@ -11,8 +10,7 @@ import { COURSE_CODE } from '../../village/course'
 const START: PlaceId = 'bridge'
 
 function VillagePage() {
-  const { updateCoins } = useAuth()
-  const { quests, error, completing, complete } = useQuests(COURSE_CODE, updateCoins)
+  const { quests, error } = useQuests(COURSE_CODE)
   const location = useLocation()
   const start: PlaceId = location.state?.from ?? START
   const [selectedId, setSelectedId] = useState<PlaceId>(start)
@@ -33,9 +31,7 @@ function VillagePage() {
         place={place}
         quest={quest}
         error={error}
-        completing={completing}
         arrived={walk.seconds === 0}
-        onComplete={complete}
       />
     </div>
   )

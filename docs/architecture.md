@@ -43,13 +43,13 @@ Ce proxy n'existe qu'en développement. En production, il faudra que le serveur 
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, terminer une quête, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
+├── Service/        Les règles du jeu : inscrire, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses, le contenu d'un exercice.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
-├── Exception/      Les refus prévus (email déjà pris, quête déjà terminée, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
+├── Exception/      Les refus prévus (email déjà pris, série pas finie, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
 ├── Command/        Les commandes à lancer dans le terminal : importer les exercices.
 └── DataFixtures/   Les données de départ.
 ```
@@ -242,7 +242,7 @@ Il y a deux compteurs, à ne pas confondre :
 - `User.coins` est le **porte-monnaie** : ce que la joueuse possède ;
 - `Enrollment.totalEarned` est le **total gagné** dans un parcours.
 
-Terminer une quête ou une série d'exercices augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais. Vendre un vêtement augmente seulement le porte-monnaie : le total ne compte que le français, et c'est lui qui fait venir les clientes.
+Une série d'exercices augmente les deux. Un achat à la mercerie baisse seulement le porte-monnaie : le total gagné ne diminue jamais. Vendre un vêtement augmente seulement le porte-monnaie : le total ne compte que le français, et c'est lui qui fait venir les clientes.
 
 ## Le trajet d'un clic : choisir un lieu
 
@@ -280,58 +280,54 @@ Si la joueuse change d'avis pendant la marche, l'héroïne finit le tronçon en 
 
 Le détail du calcul et de la marche, avec un exemple complet, est dans [deplacement.md](deplacement.md).
 
-## Le trajet d'une requête : terminer une quête
+## Le trajet d'une requête : afficher les quêtes
 
-Ce trajet concerne les quêtes qui n'ont pas encore d'exercices. Celles du pont, du marché, du café, de la bibliothèque, de la gazette et du moulin se terminent en jouant une série : voir [plus bas](#le-trajet-dune-série--six-phrases).
+C'est le trajet le plus simple : lire des données, sans rien changer. Tous les autres suivent le même chemin, avec des règles en plus.
 
 ```mermaid
 sequenceDiagram
     actor J as Joueuse
-    participant Q as DialogBox
+    participant V as VillagePage
     participant H as useQuests
     participant A as api/quests.ts
     participant S as Sécurité Symfony
-    participant C as QuestCompletionController
-    participant M as QuestCompleter
+    participant C as QuestController
     participant D as MySQL
 
-    J->>Q: clique sur « Terminer la quête »
-    Q->>H: onComplete(id)
-    H->>A: completeQuest(id)
-    A->>S: POST /api/quests/id/complete + token
+    J->>V: ouvre le village
+    V->>H: useQuests(fr-c1)
+    H->>A: fetchQuests(fr-c1)
+    A->>S: GET /api/courses/fr-c1/quests + token
     S->>D: charge la joueuse du token
-    S->>C: joueuse reconnue, quête chargée
-    C->>M: complete(user, quest)
-    M->>D: ouvre la transaction, verrouille la joueuse
-    M->>D: quête déjà terminée ? inscrite au parcours ?
-    M->>D: enregistre les gains et la quête terminée
-    M-->>C: QuestCompletion
-    C-->>A: 201, coinsEarned et coins
-    A-->>H: le nouveau solde
-    H-->>Q: quête terminée
-    Q-->>J: « ✓ Terminée » et le menu à jour
+    S->>C: joueuse reconnue, parcours chargé
+    C->>D: les quêtes du parcours, et celles déjà terminées
+    C-->>A: 200, une QuestResponse par quête
+    A-->>H: la liste des quêtes
+    H-->>V: quests
+    V-->>J: les marqueurs sur la carte, et la quête du lieu choisi
 ```
 
 Étape par étape :
 
-1. **`DialogBox`** prévient `VillagePage`, qui passe la demande à **`useQuests`**. Le bouton est désactivé pendant l'envoi.
+1. **`VillagePage`** s'affiche et appelle **`useQuests`**, qui charge les quêtes une seule fois.
 2. **`api/quests.ts`** envoie la requête avec le token dans l'en-tête `Authorization`.
 3. **La sécurité Symfony** vérifie le token. S'il est absent ou invalide, la réponse est 401 et le contrôleur n'est jamais appelé.
-4. **Symfony** charge la quête à partir de l'`id` de l'adresse. Si elle n'existe pas, la réponse est 404.
-5. **`QuestCompletionController`** appelle le service. Il ne contient aucune règle.
-6. **`QuestCompleter`** refuse d'abord une quête qui a des exercices. Il applique ensuite les règles dans une transaction : pas deux fois la même quête, et il faut suivre le parcours. **`RewardPayer`** ajoute les gains.
-7. **Le contrôleur** traduit le résultat : 201 si tout va bien, 409 si la quête est déjà terminée ou si elle a des exercices, 403 si la joueuse ne suit pas le parcours.
-8. **`useQuests`** marque la quête comme terminée et transmet le nouveau solde avec `onCoinsChange`. Le menu se met à jour sans recharger la page.
+4. **Symfony** charge le parcours à partir du `code` de l'adresse. S'il n'existe pas, la réponse est 404.
+5. **`QuestController`** demande deux choses aux repositories : les quêtes du parcours, et celles que la joueuse a déjà terminées. Il n'a pas besoin de service : il n'y a aucune règle à appliquer.
+6. **`QuestResponse`** réunit les deux : une quête, et `completed`.
+7. **`VillagePage`** donne la quête du lieu choisi à **`DialogBox`**, qui affiche son titre, son gain et « ✓ Terminée » si c'est fait.
+
+Une quête ne se termine pas d'un clic : il faut y jouer une série. C'est le trajet suivant.
 
 ## Le trajet d'une série : six phrases
 
-Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode.
+Le pont (`/pont`) propose des phrases qui ont perdu leur connecteur. Au marché (`/marche`), il leur manque un mot de vocabulaire. Au café (`/cafe`), elles contiennent une expression, à comprendre ou à compléter. On les joue par séries de six. À la bibliothèque (`/bibliotheque`), on lit un texte, et la série est faite de ses six questions. À la gazette (`/gazette`), c'est pareil, avec un dossier de deux documents. Au moulin (`/moulin`), on complète une phrase d'essai, ou on répond à une question de méthode. À l'estrade (`/estrade`), on prépare son exposé et le débat avec le jury.
 
 **Le trajet est le même pour tous les lieux.** Une seule page, `ExercisePage`, reçoit un objet `ExerciseGame` qui décrit le lieu : son habitant, son histoire, ses règles et son décor. Voir [un objet par lieu](choix-techniques.md#strategy-en-version-légère--un-objet-par-lieu).
 
 ### Où vivent les phrases
 
-Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette, `mill.json` pour le moulin. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
+Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercises/fr-c1/bridge.json` pour le pont, `market.json` pour le marché, `cafe.json` pour le café, `library.json` pour la bibliothèque, `gazette.json` pour la gazette, `mill.json` pour le moulin, `stage.json` pour l'estrade. Le dossier donne le parcours, le nom du fichier donne le lieu, avec le code de l'enum `Place`.
 
 ```json
 {
@@ -352,7 +348,7 @@ Elles sont écrites dans des fichiers JSON, un par lieu : `backend/data/exercise
 "answer": "avoir des idées tristes"
 ```
 
-Soit elle n'a ni trou ni étoiles : c'est une simple question, sur un texte ou sur la méthode de l'essai.
+Soit elle n'a ni trou ni étoiles : c'est une simple question, sur un texte ou sur la méthode de l'essai et de l'exposé.
 
 **Les textes ont leur propre fichier**, avec le même nom : `library.json` et `gazette.json`, dans `backend/data/documents/fr-c1/`. Chaque question donne le code de son texte, dans `document` :
 

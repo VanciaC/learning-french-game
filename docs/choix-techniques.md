@@ -13,12 +13,10 @@ Un **design pattern** est une solution connue à un problème qui revient souven
 **Comment ça marche ici.** Symfony lit les types du constructeur et passe les bons objets. C'est l'autowiring.
 
 ```php
-final readonly class QuestCompleter
+final readonly class RewardPayer
 {
-    public function __construct(
-        private QuestCompletionRepository $completions,
-        private EntityManagerInterface $em,
-    ) {
+    public function __construct(private EnrollmentRepository $enrollments)
+    {
     }
 ```
 
@@ -97,7 +95,7 @@ Pour aller plus loin : [Value Object, par Martin Fowler](https://martinfowler.co
 
 **L'intérêt.** Le nom de l'exception donne la raison, et l'oubli se voit : une exception ignorée provoque une erreur.
 
-**Comment ça marche ici.** Le service lance `QuestAlreadyCompletedException`, et le contrôleur la traduit en 409. La règle reste dans le service, le HTTP reste dans le contrôleur.
+**Comment ça marche ici.** Le service lance `SeriesInProgressException`, et le contrôleur la traduit en 409. La règle reste dans le service, le HTTP reste dans le contrôleur.
 
 **Une exception par refus.** L'achat d'une matière peut échouer pour trois raisons : `MaterialLockedException`, `StorageFullException` et `NotEnoughCoinsException`. Les trois donnent un 409, mais chacune a son message. Avec une seule exception, le contrôleur devrait lire un texte pour deviner la raison.
 
@@ -290,7 +288,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette et le moulin se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin et l'estrade se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -309,10 +307,10 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE` et `MILL` remplissent ce contrat. `exercises/games.ts` en fait une liste :
+`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL` et `STAGE` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
 ```ts
-export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL]
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE]
 ```
 
 `App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
@@ -409,6 +407,7 @@ Les règles de tri choisissent donc le texte : d'abord un texte jamais lu, puis 
 **Un lien pour aller plus loin, pas une preuve.** Les textes sont inventés pour le jeu : aucune page ne peut les « prouver ». `Explanation` choisit donc son texte selon l'adresse :
 
 - pour un mot en contexte, « Voir le mot dans le dictionnaire… » ;
+- pour une faute courante, au moulin et à l'estrade, « Lire la règle sur le site de l'Académie française » ;
 - pour les autres questions, « En savoir plus sur ce thème », avec un lien vers un site public, le plus souvent du gouvernement. La page parle du même sujet, elle ne confirme pas ce que dit le texte. L'explication, elle, renvoie au passage qui donne la réponse.
 
 ### La gazette : une synthèse, étape par étape
@@ -455,6 +454,37 @@ Les trois premières sont des phrases à trou, les trois autres de simples quest
 
 **La limite.** On choisit des réponses, on n'écrit pas encore d'essai.
 
+### L'estrade : parler devant un jury
+
+À l'oral du DALF, on fait un exposé, puis on débat avec le jury. L'estrade a 180 exercices, en six familles de 30 :
+
+| Famille | Exemple |
+| --- | --- |
+| Relier ses idées | « J'**aborderai** d'abord la question du coût. » |
+| Nuancer | « Il serait **réducteur** de tout expliquer par l'argent. » |
+| Les fautes qui s'entendent | « après que » est suivi de l'indicatif |
+| Commencer et finir | Quel plan répond le mieux à la question ? |
+| Répondre au jury | Que dire quand on a besoin de réfléchir ? |
+| Entre amis, ou devant un jury | « J'ai trop la flemme » devient « Je manque de motivation » |
+
+La dernière famille sert à deux choses : comprendre ce que disent des amis, et savoir ce qu'il ne faut pas dire à un examen.
+
+**« Vous » dans les questions, « tu » dans le reste.** À l'estrade, on répète devant un jury, donc les questions vouvoient. Séraphine, elle, tutoie la joueuse comme tous les habitants.
+
+**À l'écran**, `StageScene` montre six personnes dans le public, une par question. Une bonne réponse la fait applaudir, une erreur l'endort. Une seule image contient les six personnes (en colonnes) et leurs trois attitudes (en lignes) : le CSS la décale pour montrer la bonne case, avec la variable `--seat`. Séraphine, la souffleuse, accueille la joueuse.
+
+**Ce que les sources ne prouvent pas.** Comme au moulin, la page définit un mot. Elle ne prouve pas un conseil de méthode, comme regarder le jury ou garder une phrase calme. Et pour cinq expressions entre amis, elle donne le mot, mais pas cet emploi : « ça craint », « tu m'étonnes », « ça marche » pour dire d'accord, « genre » comme tic de langage, et « merde » pour souhaiter bonne chance.
+
+### Supprimer le code qui ne sert plus
+
+**Le problème.** Au début, aucun lieu n'avait d'exercices. Un bouton « Terminer la quête » payait la joueuse, sans rien vérifier. L'estrade était la dernière quête à l'utiliser.
+
+**Ce qui est parti** : le bouton, la route `POST /api/quests/{id}/complete`, `QuestCompletionController`, `QuestCompleter`, ses deux exceptions, son test, et le champ `hasExercises` de l'API.
+
+**Pourquoi ne pas le garder « au cas où » ?** Du code inutile doit quand même être lu, testé et corrigé. Ici, il laissait aussi une route qui donne des sous sans travail. S'il fallait le retrouver, il est dans l'historique de Git.
+
+**Ce qui reste** : l'entité `QuestCompletion`. `AnswerRecorder` la crée à la fin de la première série, et c'est elle qui affiche « ✓ Terminée ».
+
 ### Factoriser au deuxième usage : `DeskLayout`
 
 **Le problème.** La bibliothèque et la gazette ont la même pièce : un mur avec un décor, un bureau avec ce qu'on lit, et une phrase tant qu'il n'y a rien à lire. Copier ce CSS et ce HTML obligerait à corriger chaque défaut deux fois.
@@ -495,7 +525,7 @@ Les trois premières sont des phrases à trou, les trois autres de simples quest
 
 Dans chaque groupe, l'ordre est mélangé avec `shuffle()`. Deux règles s'ajoutent :
 
-- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
+- **le thème faible passe devant.** `ThemeAnalyzer` cherche le thème le plus raté : cause, condition ou but au pont, travail ou santé au marché, émotions au café, sous-entendu ou ton à la bibliothèque, accord ou plan à la gazette, verbe ou ton au moulin, nuance ou faute à l'estrade… Il faut au moins trois réponses pour juger, et moins de 80 % de réussite. Dans chaque groupe, deux phrases de ce thème passent en premier ;
 - **pas deux fois la même réponse** dans une série, tant que c'est possible : la deuxième phrase serait trop facile.
 
 **L'ordre de ces règles compte.** Les réponses répétées sont repoussées à la fin **de leur groupe**, pas à la fin de toute la liste. Sinon, vers la trentième série, une phrase jamais vue passait derrière une phrase déjà réussie, seulement parce que sa réponse était déjà prise. C'est ce que vérifie `testNewSentencesComeFirstEvenWithTheSameConnector`.
@@ -504,7 +534,7 @@ Il n'y a pas de design pattern ici, juste « une classe, un rôle » : `Exercise
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont et au moulin, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque et à la gazette, où il faut d'abord lire. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque et à la gazette, où il faut d'abord lire. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1478,7 +1508,7 @@ Pour aller plus loin : [File Structure](https://legacy.reactjs.org/docs/faq-stru
 
 ### Pas d'interface quand il n'y a qu'une version
 
-Une interface sert quand plusieurs classes font la même chose de façons différentes. `QuestCompleter`, `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer`, `CreationSeller`, `ExercisePicker` et `AnswerRecorder` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
+Une interface sert quand plusieurs classes font la même chose de façons différentes. `ItemPurchaser`, `MaterialPurchaser`, `GarmentPlanner`, `CreationStarter`, `GarmentPricer`, `CreationSeller`, `ExercisePicker` et `AnswerRecorder` n'ont qu'une version : une interface ajouterait un fichier sans rien apporter. On la créera le jour où une deuxième version existera.
 
 `MiniGame` est l'exception, et elle se justifie : deux jeux existent, cinq autres sont prévus, et `MiniGameCanvas` doit pouvoir tous les faire tourner.
 
@@ -1511,14 +1541,14 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 
 ## Limites connues
 
-- **À l'estrade, le bouton croit la joueuse sur parole.** « Terminer la quête » verse les sous sans vérifier le travail. Il disparaît dès qu'une quête a des exercices.
+- **Trois lieux n'ont pas encore de quête : la radio, le champ et l'académie.** On peut les choisir sur la carte. La boîte de dialogue affiche alors leur nom et leur texte, sans bouton.
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque et à la gazette, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Six lieux ont des exercices.** En trente séries nouvelles, la bibliothèque et la gazette rapportent jusqu'à 900 sous chacune, le pont et le moulin 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les deux premières, 30 au pont et au moulin, et 15 dans les deux autres. La quête de l'estrade, faisable une seule fois, rapporte 120 sous.
+- **Sept lieux ont des exercices.** En trente séries nouvelles, la bibliothèque et la gazette rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les deux premières, 30 au pont, au moulin et à l'estrade, et 15 dans les deux autres.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1530,8 +1560,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
-- **Refaire une quête sans exercices ne rapporte rien.** La contrainte unique l'interdit, même si les activités ont un objectif (`goal`) de plusieurs répétitions.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
 - **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.

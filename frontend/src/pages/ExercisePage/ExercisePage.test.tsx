@@ -11,6 +11,7 @@ import { GAZETTE } from '../../exercises/gazette'
 import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
 import { MILL } from '../../exercises/mill'
+import { STAGE } from '../../exercises/stage'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import ExercisePage from './ExercisePage'
 
@@ -22,7 +23,6 @@ const QUEST = {
   place: 'bridge',
   rewardCoins: 20,
   completed: false,
-  hasExercises: true,
 }
 
 const EXERCISE: SeriesExercise = {
@@ -201,6 +201,15 @@ it('fait tourner le moulin après une bonne réponse, et l’arrête après une 
 
   expect(container.querySelector('.mill-sails-turning')).not.toBeInTheDocument()
   expect(container.querySelectorAll('.mill-torn')).toHaveLength(1)
+})
+
+it('fait applaudir le public pour une bonne réponse, et l’endort pour une erreur', () => {
+  const right = { ...ANSWERED, correct: true }
+  const { container } = render(<STAGE.Scene exercises={[right, ANSWERED, EXERCISE]} current={EXERCISE} document={null} />)
+
+  expect(container.querySelectorAll('.spectator-clapping')).toHaveLength(1)
+  expect(container.querySelectorAll('.spectator-asleep')).toHaveLength(1)
+  expect(container.querySelectorAll('.spectator-waiting')).toHaveLength(4)
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {
