@@ -1,0 +1,95 @@
+.info-button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.info-button img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.info-button:hover img {
+  animation: info-hop 0.5s steps(4) infinite;
+}
+
+/* La même boîte de dialogue qu'au village, posée en bas de l'écran. */
+.info-bubble {
+  inset: auto 0 22px;
+  box-sizing: border-box;
+  width: min(1010px, calc(100vw - 24px));
+  max-height: calc(100svh - 44px);
+  margin: 0 auto;
+  padding: clamp(10px, 1.4vw, 18px);
+  border: 6px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.info-bubble:popover-open {
+  display: flex;
+  align-items: center;
+  gap: 14px 22px;
+  animation: info-open 0.25s steps(5);
+}
+
+.info-portrait {
+  width: clamp(76px, 8vw, 112px);
+  border: 3px solid var(--ink);
+  image-rendering: pixelated;
+}
+
+.info-text {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.info-text h3 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.info-bubble .main-button {
+  flex: none;
+}
+
+@keyframes info-hop {
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes info-open {
+  from { transform: translateY(40px); }
+}
+
+@media (max-width: 860px) {
+  .info-bubble {
+    bottom: 11px;
+    border-width: 4px;
+  }
+
+  .info-bubble:popover-open {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .info-portrait {
+    display: none;
+  }
+
+  .info-text {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-button:hover img,
+  .info-bubble:popover-open {
+    animation: none;
+  }
+}

@@ -27,7 +27,14 @@
   font-size: 34px;
 }
 
+.room-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .room-nav {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

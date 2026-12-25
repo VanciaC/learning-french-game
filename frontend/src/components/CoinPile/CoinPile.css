@@ -1,0 +1,72 @@
+.coin-pile {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.coin-heap {
+  position: relative;
+  width: 224px;
+  height: calc(32px + (var(--rows) - 1) * 20px);
+  margin-top: 6px;
+}
+
+.coin-heap img {
+  position: absolute;
+  bottom: calc(var(--row) * 20px);
+  left: calc(50% - 16px + var(--column) * 30px);
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+/* Une pièce toutes les 70 ms, qui rebondit en touchant le tas. */
+.coin-pile-animated .coin-heap img {
+  animation: coin-fall 0.55s calc(var(--order) * 70ms) backwards;
+}
+
+/* La somme apparaît quand la dernière pièce est tombée. */
+.coin-pile-animated .coins {
+  animation: coin-total 0.4s calc(var(--coins) * 70ms + 0.4s) steps(6) backwards;
+}
+
+.coin-sparkle {
+  position: absolute;
+  width: 24px;
+  aspect-ratio: 1;
+  background: url('../../assets/sewing/sparkle.png') center / contain no-repeat;
+  image-rendering: pixelated;
+  animation: coin-twinkle 1.6s calc(var(--coins) * 70ms + 0.4s) steps(6) infinite backwards;
+}
+
+.coin-sparkle:nth-last-child(1) { left: -6px; top: 40%; }
+.coin-sparkle:nth-last-child(2) { right: -4px; top: 24%; animation-duration: 1.9s; }
+.coin-sparkle:nth-last-child(3) { left: 44px; top: -10px; animation-duration: 2.1s; }
+.coin-sparkle:nth-last-child(4) { right: 48px; top: -6px; animation-duration: 1.7s; }
+.coin-sparkle:nth-last-child(5) { left: 100px; top: 46%; animation-duration: 2.3s; }
+
+@keyframes coin-fall {
+  0% { transform: translateY(-190px); opacity: 0; animation-timing-function: ease-in; }
+  15% { opacity: 1; }
+  60% { transform: translateY(0); animation-timing-function: ease-out; }
+  78% { transform: translateY(-14px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+
+@keyframes coin-total {
+  from { transform: scale(0); }
+  70% { transform: scale(1.3); }
+}
+
+@keyframes coin-twinkle {
+  0%, 100% { transform: scale(0); }
+  50% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-pile-animated .coin-heap img,
+  .coin-pile-animated .coins,
+  .coin-sparkle {
+    animation: none;
+  }
+}
