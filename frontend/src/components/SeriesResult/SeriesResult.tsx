@@ -14,6 +14,7 @@ type SeriesResultProps = {
   paidSeriesLeft: number
   busy: boolean
   onRestart: () => void
+  onClaim: (exerciseId: number) => void
 }
 
 function getComment(comments: ExerciseGame['comments'], score: number, total: number): string {
@@ -23,7 +24,7 @@ function getComment(comments: ExerciseGame['comments'], score: number, total: nu
   return comments.hard
 }
 
-function SeriesResult({ series, game, paidSeriesLeft, busy, onRestart }: SeriesResultProps) {
+function SeriesResult({ series, game, paidSeriesLeft, busy, onRestart, onClaim }: SeriesResultProps) {
   const { host, comments, night, isExam } = game
   const { exercises } = series
   const coins = series.coinsEarned ?? 0
@@ -52,7 +53,13 @@ function SeriesResult({ series, game, paidSeriesLeft, busy, onRestart }: SeriesR
       <h3 className="ribbon">Corrections</h3>
       <ul className="series-recap" aria-label="Corrections">
         {exercises.map((exercise, index) => (
-          <CorrectionCard key={exercise.id} exercise={exercise} position={index + 1} />
+          <CorrectionCard
+            key={exercise.id}
+            exercise={exercise}
+            position={index + 1}
+            busy={busy}
+            onClaim={() => onClaim(exercise.id)}
+          />
         ))}
       </ul>
     </>

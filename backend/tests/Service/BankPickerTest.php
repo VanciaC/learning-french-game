@@ -12,6 +12,7 @@ use App\Service\BankPicker;
 use App\Service\ThemeAnalyzer;
 use App\ValueObject\ExerciseContent;
 use App\ValueObject\PickedExercise;
+use App\ValueObject\Rubric;
 use PHPUnit\Framework\TestCase;
 
 class BankPickerTest extends TestCase
@@ -95,6 +96,22 @@ class BankPickerTest extends TestCase
         }
     }
 
+    public function testTheExamPrefersATextWhereThePlayerWrites(): void
+    {
+        // Seul le troisième texte a une question ouverte. En série ordinaire, le hasard décide.
+        $quest = $this->createStub(Quest::class);
+        $texts = array_map(fn (int $number) => new Document('text-'.$number, '', '', []), range(0, 2));
+        $rubric = new Rubric(1, [['label' => 'une idée', 'clues' => ['idée']]]);
+        $bank = array_map(
+            fn (int $id) => $this->createExercise($quest, $id, $texts[intdiv($id, 6)], 17 === $id ? $rubric : null),
+            range(0, 17),
+        );
+
+        $picked = $this->createPicker([], $bank)->pickForExam(new User(), $quest);
+
+        self::assertSame(range(12, 17), array_map(fn (PickedExercise $pick) => $pick->exercise->getId(), $picked));
+    }
+
     /**
      * @param array<int, bool> $results numéro de l'exercice => bonne réponse ?
      * @param Exercise[]|null  $bank
@@ -104,8 +121,17 @@ class BankPickerTest extends TestCase
     private function pick(array $results, ?array $bank = null): array
     {
         $quest = $this->createStub(Quest::class);
-
         $bank ??= array_map(fn (int $id) => $this->createExercise($quest, $id), range(0, 39));
+
+        return $this->createPicker($results, $bank)->pick(new User(), $quest);
+    }
+
+    /**
+     * @param array<int, bool> $results
+     * @param Exercise[]       $bank
+     */
+    private function createPicker(array $results, array $bank): BankPicker
+    {
         $exercises = $this->createStub(ExerciseRepository::class);
         $exercises->method('findBy')->willReturn($bank);
 
@@ -116,13 +142,13 @@ class BankPickerTest extends TestCase
         $seriesExercises = $this->createStub(SeriesExerciseRepository::class);
         $seriesExercises->method('findAnswers')->willReturn($answers);
 
-        return (new BankPicker($exercises, $seriesExercises, new ThemeAnalyzer()))->pick(new User(), $quest);
+        return new BankPicker($exercises, $seriesExercises, new ThemeAnalyzer());
     }
 
-    private function createExercise(Quest $quest, int $id, ?Document $document = null): Exercise
+    private function createExercise(Quest $quest, int $id, ?Document $document = null, ?Rubric $rubric = null): Exercise
     {
         // Deux phrases par connecteur : 0 et 20, 1 et 21…
-        $content = new ExerciseContent(self::THEMES[$id % 5], '___', 'connecteur '.$id % 20, [], '', '', $document);
+        $content = new ExerciseContent(self::THEMES[$id % 5], '___', 'connecteur '.$id % 20, [], '', '', $document, $rubric);
         $exercise = new Exercise($quest, sprintf('test-%02d', $id), $content);
         (new \ReflectionProperty(Exercise::class, 'id'))->setValue($exercise, $id);
 

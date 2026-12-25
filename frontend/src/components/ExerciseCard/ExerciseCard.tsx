@@ -3,6 +3,7 @@ import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import { getPlace } from '../../village/places'
 import ChoiceList from '../ChoiceList/ChoiceList'
+import ClaimButton from '../ClaimButton/ClaimButton'
 import Explanation from '../Explanation/Explanation'
 import IdeaList from '../IdeaList/IdeaList'
 import OpenAnswer from '../OpenAnswer/OpenAnswer'
@@ -17,7 +18,6 @@ type ExerciseCardProps = {
   showsPlace: boolean
   busy: boolean
   onAnswer: (choice: string) => void
-  /** La correction n'a pas reconnu une idée pourtant écrite. */
   onClaim: () => void
   onNext: () => void
   /** Ce que le lieu propose après la correction. */
@@ -65,11 +65,7 @@ function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, o
               <>
                 <p className="exercise-written">{exercise.answer}</p>
                 <IdeaList ideas={ideas} needed={ideasNeeded} />
-                {!exercise.correct && (
-                  <button type="button" className="main-button exercise-claim" disabled={busy} onClick={onClaim}>
-                    Si, je l’ai dit avec d’autres mots
-                  </button>
-                )}
+                {!exercise.correct && <ClaimButton busy={busy} onClaim={onClaim} />}
                 <p>Une réponse possible : « {exercise.solution} »</p>
               </>
             )}

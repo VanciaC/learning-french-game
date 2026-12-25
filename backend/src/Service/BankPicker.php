@@ -29,12 +29,35 @@ final readonly class BankPicker implements ExercisePicker
      */
     public function pick(User $user, Quest $quest): array
     {
+        return $this->compose($user, $quest, fn (array $sorted) => $sorted[0] ?? null);
+    }
+
+    /**
+     * Pour l'examen : la série part d'une question où l'on rédige, si le lieu en a une.
+     *
+     * @return list<PickedExercise>
+     */
+    public function pickForExam(User $user, Quest $quest): array
+    {
+        return $this->compose($user, $quest, fn (array $sorted) => array_find(
+            $sorted,
+            fn (Exercise $exercise) => null !== $exercise->getRubric(),
+        ) ?? $sorted[0] ?? null);
+    }
+
+    /**
+     * @param \Closure(Exercise[]): ?Exercise $chooseFirst
+     *
+     * @return list<PickedExercise>
+     */
+    private function compose(User $user, Quest $quest, \Closure $chooseFirst): array
+    {
         $exercises = $this->exercises->findBy(['quest' => $quest]);
         $answers = $this->seriesExercises->findAnswers($user, $quest);
         $history = AnswerHistory::fromAnswers($answers);
 
         $sorted = $this->sort($exercises, $history, $this->themes->findWeakest($answers));
-        $picked = $this->choose($sorted);
+        $picked = $this->choose($sorted, $chooseFirst($sorted));
 
         return array_map(
             fn (Exercise $exercise) => new PickedExercise($exercise, !$history->hasSeen($exercise->getId())),
@@ -51,9 +74,9 @@ final readonly class BankPicker implements ExercisePicker
      *
      * @return Exercise[]
      */
-    private function choose(array $sorted): array
+    private function choose(array $sorted, ?Exercise $first): array
     {
-        $document = ($sorted[0] ?? null)?->getDocument();
+        $document = $first?->getDocument();
 
         if (null === $document) {
             $alone = array_filter($sorted, fn (Exercise $exercise) => null === $exercise->getDocument());
@@ -66,7 +89,7 @@ final readonly class BankPicker implements ExercisePicker
         $questions = array_filter($sorted, fn (Exercise $exercise) => $exercise->getDocument() === $document);
         usort($questions, fn (Exercise $a, Exercise $b) => $a->getCode() <=> $b->getCode());
 
-        $position = (int) array_search($sorted[0], $questions, true);
+        $position = (int) array_search($first, $questions, true);
 
         return array_chunk($questions, self::SERIES_SIZE)[intdiv($position, self::SERIES_SIZE)];
     }

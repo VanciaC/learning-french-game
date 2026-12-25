@@ -98,7 +98,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
       )}
 
       {isPlaying && series?.finished && !shown && (
-        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} />
+        <SeriesResult series={series} game={game} paidSeriesLeft={paidSeriesLeft} busy={busy} onRestart={start} onClaim={claim} />
       )}
     </RoomLayout>
   )

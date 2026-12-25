@@ -1,5 +1,6 @@
 import { getCorrectedSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
+import ClaimButton from '../ClaimButton/ClaimButton'
 import Explanation from '../Explanation/Explanation'
 import IdeaList from '../IdeaList/IdeaList'
 import './CorrectionCard.css'
@@ -7,6 +8,8 @@ import './CorrectionCard.css'
 type CorrectionCardProps = {
   exercise: SeriesExercise
   position: number
+  busy: boolean
+  onClaim: () => void
 }
 
 function getExpectedLabel({ correct, ideas }: SeriesExercise): string {
@@ -16,7 +19,7 @@ function getExpectedLabel({ correct, ideas }: SeriesExercise): string {
 }
 
 /** Une question corrigée. Tout ce qui la concerne tient dans son cadre. */
-function CorrectionCard({ exercise, position }: CorrectionCardProps) {
+function CorrectionCard({ exercise, position, busy, onClaim }: CorrectionCardProps) {
   const { sentence, answer, solution, correct, ideas, ideasNeeded } = exercise
   const isGap = sentence.includes('___')
 
@@ -40,6 +43,7 @@ function CorrectionCard({ exercise, position }: CorrectionCardProps) {
         </div>
       </dl>
       {ideas && ideasNeeded !== null && <IdeaList ideas={ideas} needed={ideasNeeded} />}
+      {ideas && !correct && <ClaimButton busy={busy} onClaim={onClaim} />}
       <Explanation exercise={exercise} />
     </li>
   )

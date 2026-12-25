@@ -393,6 +393,35 @@ it('corrige une réponse rédigée avec la grille, et accepte une idée dite aut
   expect(fetchMock).toHaveBeenCalledWith('/api/series/5/claims', expect.objectContaining({ method: 'POST' }))
 })
 
+it('laisse réclamer une idée après l’examen, quand la correction s’affiche enfin', async () => {
+  const missed = {
+    ...EXERCISE,
+    answer: 'On jette moins.',
+    correct: false,
+    solution: 'Pour réduire les déchets.',
+    choices: [],
+    ideasNeeded: 1,
+    ideas: [{ label: 'réduire les déchets', found: false }],
+  }
+  const finish = (exercise: object) => ({ ...STARTED, finished: true, coinsEarned: 0, exercises: [exercise] })
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+    if (String(url).endsWith('/quests')) return new Response(JSON.stringify([{ ...QUEST, place: 'academy' }]))
+    const claimed = String(url).endsWith('/claims')
+    const series = String(url).endsWith('/answers') ? finish(missed) : { ...STARTED, exercises: [{ ...missed, answer: null, ideas: null }] }
+
+    return new Response(JSON.stringify({ series: claimed ? finish({ ...missed, correct: true }) : series, coins: 0, paidSeriesLeft: 3 }))
+  })
+  renderPage(ACADEMY)
+  await enter('Reprendre ma série')
+
+  fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'On jette moins.' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Valider ma réponse' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Si, je l’ai dit avec d’autres mots' }))
+
+  expect(await screen.findByText('✓ Juste')).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith('/api/series/5/claims', expect.objectContaining({ method: 'POST' }))
+})
+
 it('montre une vidéo sans la copier, et garde le texte pour la fin', () => {
   const document = { ...SHOW, publication: { ...SHOW.publication, file: null, video: 'abc123' } }
   render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={document} />)
