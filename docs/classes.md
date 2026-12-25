@@ -101,10 +101,11 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `AnswerClaimer` | Compte juste une réponse rédigée que la grille n’a pas reconnue, et paie la différence si la série est finie | `SeriesController` |
 | `SeriesPricer` | Le gain d'une série : une part par bonne réponse, la moitié pour une phrase déjà vue. Au champ, une part entière. Le tarif du moment (`PayRate`) s'applique à la fin | `AnswerRecorder` |
 | `SeriesAllowance` | Combien de séries sont encore payées aujourd'hui, et à quel tarif : `getPayRate()`, `countLeft()` pour une quête, `countLeftByQuest()` pour toute la carte | `SeriesController`, `QuestController`, `SeriesStarter`, `AnswerRecorder` |
-| `VillageDay` | Quand la journée a commencé (4 h à Paris), et s'il fait nuit pour une joueuse | `DayController`, `SeriesAllowance`, `VillageRound`, `SeriesStarter`, `Clientele` |
+| `VillageDay` | Quand la journée a commencé (4 h à Paris), et s'il fait nuit pour une joueuse | `DayController`, `SeriesAllowance`, `VillageRound`, `SeriesStarter`, `Clientele`, `MaterialPricer`, `ItemPurchaser` |
 | `VillageRound` | Les lieux qui manquent à la tournée, et `endDay()` pour laisser tomber la nuit | `DayController` |
 | `TutorialTracker` | Où en est la joueuse dans le tutoriel, d'après ce qu'elle a déjà fait | `TutorialController` |
-| `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
+| `ItemPurchaser` | Refuse la vente la nuit, vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
+| `MaterialPricer` | Le prix d'une matière à cet instant : 20 % de plus la nuit, arrondi au sou le plus proche | `MaterialController`, `MaterialPurchaser` |
 | `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController`, `GarmentSupplier` |
 | `MaterialStock` | `take()` retire une quantité du stock, et supprime la ligne arrivée à zéro | `CreationStarter`, `MaterialRemover` |
 | `MaterialRemover` | Vend une matière à moitié prix, ou la jette | `MaterialRemovalController` |
@@ -231,6 +232,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
 | `PlaceClosedException` | Les trois séries du jour sont faites, et il ne fait pas nuit | 409 |
 | `RoundNotFinishedException` | On demande la nuit avant la fin de la tournée | 409 |
+| `ShopClosedException` | On achète un outil ou de la déco la nuit | 409 |
 | `CreationAlreadyFinishedException` | On veut abandonner un vêtement déjà fini | 409 |
 | `NoExerciseException` | Il n'y a pas encore d'exercice ici | 404 |
 | `SeriesInProgressException` | La série précédente n'est pas finie | 409 |
@@ -348,7 +350,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses | `Entrance`, `VillagePage`, `hosts.ts` |
+| `guide.ts` | `GUIDE` : Lucette la mercière, qui accueille les nouvelles joueuses. `SLEEPY_GUIDE` : la même, en robe de chambre | `Entrance`, `VillagePage`, `hosts.ts` |
 | `steps.ts` | `TUTORIAL_STEPS` : le texte et le lieu des quatre étapes ; `getNextStep()` : la première qui manque | `VillagePage`, `TutorialNotice` |
 | `welcome.ts` | Ce que dit Lucette à l’arrivée, et ce qu’on lui répond | `WelcomePage` |
 
@@ -393,7 +395,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `instruments.ts` | `INSTRUMENTS` : les vingt-trois instruments, décrits par leurs harmoniques et leur façon d’arriver et de s’éteindre | `SoundBox`, `tunes.ts`, `score.ts` |
 | `score.ts` | `writeScore()` : transforme un air écrit en notes à jouer, avec son accompagnement. Et le type `Note` | `SoundBox`, `effects.ts`, `weaving/song.ts`, `MiniGame.ts` |
 | `notes.ts` | Le nom d'une note ou d'un accord donne sa hauteur, puis sa fréquence | `score.ts`, `SoundBox`, `weaving/song.ts` |
-| `effects.ts` | `EFFECTS` : les six bruitages, de tout petits airs | `SoundBox` |
+| `effects.ts` | `EFFECTS` : les sept bruitages, de tout petits airs | `SoundBox` |
 | `volumes.ts` | Lit et enregistre les volumes dans le navigateur | `SoundProvider` |
 
 ### ambience
@@ -473,7 +475,7 @@ Chaque composant a son dossier, avec son CSS.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les repères de quête, la flèche du tutoriel, l'horloge et l'héroïne | `VillagePage` |
-| `DialogBox/DialogBox.tsx` | L'habitant du lieu choisi présente sa quête, avec son gain et les tickets du jour. « En chemin… », puis « Entrer » à l'arrivée. Si le lieu est fermé, un bouton grisé et la porte de nuit | `VillagePage` |
+| `DialogBox/DialogBox.tsx` | L'habitant du lieu choisi présente sa quête, avec son gain et les tickets du jour. « En chemin… », puis « Entrer » à l'arrivée. Si le lieu est fermé, un bouton grisé et la porte de nuit. À la mercerie, la nuit, une sonnette | `VillagePage` |
 | `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse, ou suit la variable `--night-light` du décor | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
 | `Ambience/Ambience.tsx` | Dessine les petites choses qui bougent par-dessus un décor, douze fois par seconde | `RoomLayout`, `VillageMap` |
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
@@ -519,7 +521,8 @@ Chaque composant a son dossier, avec son CSS.
 | `OpenAnswer/OpenAnswer.tsx` | Une réponse à écrire, de 500 caractères au plus | `ExerciseCard` |
 | `EssayEditor/EssayEditor.tsx` | La feuille d'examen : un essai, son compteur de mots, son brouillon gardé, et la copie blanche | `ExerciseCard` |
 | `EssayReview/EssayReview.tsx` | L'essai rendu à côté de l'essai modèle, et la grille à cocher pour le valider | `SeriesResult` |
-| `DayTracker/DayTracker.tsx` | Sur la carte : le soleil, les lieux de la tournée, et le bouton pour laisser tomber la nuit | `VillageMap` |
+| `DayTracker/DayTracker.tsx` | Sur la carte : le soleil, les lieux de la tournée, et le bouton pour laisser tomber la nuit | `VillagePage` |
+| `ClosingDialog/ClosingDialog.tsx` | Avant la nuit : Lucette annonce qu'elle ferme, et propose de passer à la mercerie | `DayTracker` |
 | `NightNotice/NightNotice.tsx` | Dans un lieu : quels lieux manquent avant la nuit, ou comment la faire tomber | `ExercisePage`, `SeriesResult` |
 | `IdeaList/IdeaList.tsx` | La grille du correcteur : les idées attendues, trouvées ou non | `ExerciseCard`, `CorrectionCard` |
 | `ClaimButton/ClaimButton.tsx` | « Si, je l’ai dit avec d’autres mots » | `ExerciseCard`, `CorrectionCard` |
@@ -548,7 +551,7 @@ Chaque composant a son dossier, avec son CSS.
 | `StepGame/StepGame.tsx` | L'écran d'une étape : difficulté, règles, essai ou vraie partie, note et grosse erreur s'il y en a une, puis étape suivante | `SewingGamePage` |
 | `DifficultyMeter/DifficultyMeter.tsx` | La difficulté de la partie, de 1 à 10, et ce que l'outil enlève | `StepGame` |
 | `MiniGameCanvas/MiniGameCanvas.tsx` | Fait tourner un mini-jeu, quel qu'il soit : compte à rebours, images, souris, doigt, clavier, avancement et temps. Si le jeu a une musique, il la lance et suit son horloge | `StepGame` |
-| `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables | `ShopPage` |
+| `ShopRoom/ShopRoom.tsx` | Affiche la boutique et les outils encore à vendre, cliquables le jour | `ShopPage` |
 | `ItemList/ItemList.tsx` | Affiche tous les outils avec leur prix, ou « À toi » | `ShopPage` |
 | `ItemDetails/ItemDetails.tsx` | Affiche l'outil choisi, son effet, et le bouton « Acheter » ou les sous qui manquent | `ShopPage` |
 | `MaterialAisle/MaterialAisle.tsx` | Le rayon « Fils et tissus » : retient la matière, la couleur et la quantité, et dit ce qui empêche d'acheter | `ShopPage` |
@@ -565,7 +568,7 @@ Chaque composant a son dossier, avec son CSS.
 | `WelcomePage/WelcomePage.tsx` | L’arrivée au village : Lucette parle, demande le prénom, puis l’apparence | Toutes les pages, tant que le compte n’a pas de personnage |
 | `ExercisePage/ExercisePage.tsx` | Un lieu d'exercices, décrit par son `ExerciseGame` : relie la scène, la phrase en cours et le résultat. On arrive toujours à l'accueil, avec l'histoire, les tickets du jour et les règles. Pendant la série, les règles sont dans la bulle | `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie` |
 | `LessonsPage/LessonsPage.tsx` | Le rayon des leçons : la liste des fiches, et celle qu’on lit | `/bibliotheque/lecons` |
-| `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat | `/mercerie` |
+| `ShopPage/ShopPage.tsx` | La mercerie : retient le rayon ouvert et l'outil choisi, et relie la boutique, la liste, le détail et l'achat. La nuit, seulement les fils et les tissus | `/mercerie` |
 | `WorkshopPage/WorkshopPage.tsx` | L'atelier : retient l'onglet ouvert et le vêtement en préparation, et relie la pièce, la liste, le papier peint, la couture et la réserve. `?coin=couture` ouvre directement l'onglet « Couture » | `/atelier` |
 | `SewingGamePage.tsx` | Un vêtement : son mini-jeu, ou sa qualité et son prix de vente s'il est fini | `/atelier/creations/:id` |
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
@@ -604,9 +607,9 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `BankPickerTest` | Sans base de données : le thème raté revient, pas deux fois le même connecteur, les jamais vues d'abord, les réussies récentes attendent, une série ne porte que sur un seul texte, une question ne vient jamais sans le sien, et l'examen préfère un texte où l'on rédige |
 | `ThemeAnalyzerTest` | Sans base de données : quel thème est le plus raté, et quand il n'y en a pas |
 | `SeriesPricerTest` | Sans base de données : le gain selon les bonnes réponses, les phrases déjà vues et la limite du jour |
-| `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, pas assez de sous, token obligatoire |
+| `ShopControllerTest` | Liste triée par prix, achat, deuxième achat refusé, achat de nuit refusé, pas assez de sous, token obligatoire |
 | `WorkshopControllerTest` | Papier peint de départ, retenu, inconnu, à acheter d'abord ; décorations ; objet posé puis rangé ; objet pas encore acheté |
-| `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère, panier et bocal, soie débloquée, mérinos moitié prix, couleur inconnue ; vente à moitié prix, matière jetée, plus que le stock, quantité négative |
+| `MaterialControllerTest` | Place de départ, stock qui augmente, rangement plein, étagère, panier et bocal, soie débloquée, mérinos moitié prix, couleur inconnue ; vente à moitié prix, matière jetée, plus que le stock, quantité négative, prix de nuit |
 | `CreationControllerTest` | Les douze modèles, matières retirées du stock, deux couleurs, rien de retiré s'il manque du fil, bobine de plus pour la soie, boutons retirés du stock, manquants, oubliés ou ignorés, modèle bloqué, deux fois la même couleur, fil refusé comme tissu, vêtements d'un autre compte invisibles ; étape suivante, étape déjà faite, note trop haute, étape d'un autre compte ; un seul vêtement en cours, cinq avec l'étagère et le panier ; achat de ce qui manque, ou de rien si ça ne rentre pas |
 | `CreationTest` | Sans base de données : ordre des étapes, qualité et ses plafonds, étape refusée deux fois |
 | `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
@@ -628,7 +631,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `exits.test.ts` | Les sorties selon l'adresse |
 | `clock.test.ts` | Les aiguilles à une heure donnée |
 | `CoinPile.test.tsx` | Une pièce par sou, vingt-deux au plus |
-| `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé |
+| `ShopPage.test.tsx` | Achat et solde transmis, achat bloqué s'il manque des sous, API en panne, raccourci vers l'atelier, décoration achetée, papier peint acheté puis posé, seulement des matières la nuit |
 | `WorkshopPage.test.tsx` | Décoration achetée et posée, achat bloqué, outil rangé, papier peint retenu ou pas encore acheté, étagère et machine cliquables, vieille machine remplacée, sortie de la couture |
 | `MaterialAisle.test.tsx` | Achat de deux bobines d'une couleur, rangement plein, outil qui manque pour la soie |
 | `StoragePanel.test.tsx` | Seulement ce qu'on a, vente et solde transmis, confirmation avant de jeter |

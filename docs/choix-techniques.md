@@ -764,7 +764,7 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 
 **Le besoin.** Avant, chaque lieu ouvrait sa nuit dès que ses trois séries étaient faites. Il pouvait faire nuit au pont et jour au marché. On voulait une seule nuit, pour tout le village, qui récompense d'être passée partout.
 
-**La règle.** Une série finie dans chacun des huit lieux où l'on apprend termine la **tournée**. Alors seulement, un bouton propose de laisser tomber la nuit. Elle ne tombe jamais seule : on peut préférer rester en plein jour et finir ses séries payées. La nuit, on s'entraîne partout sans limite et sans sous, la mercerie est fermée, et les clientes dorment.
+**La règle.** Une série finie dans chacun des huit lieux où l'on apprend termine la **tournée**. Alors seulement, un bouton propose de laisser tomber la nuit. Elle ne tombe jamais seule : on peut préférer rester en plein jour et finir ses séries payées. La nuit, on s'entraîne partout sans limite et sans sous, les clientes dorment, et la mercerie n'ouvre plus qu'à la sonnette.
 
 **Deux lieux à part.** Le champ sert à réviser, et l'académie fait la synthèse de tout le reste : ils ne retiennent pas la nuit, et on y va quand on veut. L'examen se passe **une fois par jour**, de jour comme de nuit, et il est toujours payé en entier. C'est l'enum `Place` qui le dit, avec `isPartOfRound()`, `isExam()` et `getPaidSeriesPerDay()`. Les services lui posent la question, au lieu de comparer eux-mêmes le nom du lieu : si la règle change, elle change à un seul endroit.
 
@@ -785,6 +785,12 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 **À l'écran**, la carte de nuit est une deuxième image. Les animations changent avec elle : fenêtres allumées, phare, lucioles, ronflements. `ambiences.ts` les décrit toujours comme des données : il y a une liste pour le jour et une pour la nuit.
 
 **La nuit ne tombe qu'une fois.** L'animation se joue quand on appuie sur le bouton, et jamais en revenant d'un lieu. `lastDay.ts` garde dans `sessionStorage` la dernière réponse du serveur : chaque écran s'ouvre tout de suite de jour ou de nuit, puis vérifie. Sans cette mémoire, on verrait un éclair de jour à chaque changement de page. On l'efface à la déconnexion.
+
+**La sonnette de nuit.** Fermer la mercerie toute la nuit punissait un simple oubli : sans fil, plus de couture jusqu'au matin. Lucette se relève donc pour les tissus, le fil et les boutons, 20 % plus cher. Le jour reste le meilleur moment pour acheter, mais on n'est jamais bloqué. Les outils et la déco attendent le matin, et l'API refuse de les vendre la nuit (`ShopClosedException`, 409).
+
+`MaterialPricer` est le seul à connaître ce tarif. La liste affichée, l'achat à l'unité et l'achat de tout ce qui manque pour un vêtement passent par lui : le prix montré est toujours le prix payé, et React n'a aucun calcul à refaire. Le prix de revente, lui, ne bouge pas la nuit.
+
+**On prévient avant.** Le bouton « Laisser tomber la nuit » ouvre d'abord `ClosingDialog` : Lucette annonce qu'elle ferme, et propose d'y passer. C'est un vrai `<dialog>`, donc la touche Échap et le piège du focus sont gérés par le navigateur.
 
 **La lumière d'une pièce est une image.** `RoomLayout` multiplie le décor par une couleur : le blanc ne change rien, le bleu assombrit. Dans l'atelier, au lieu d'un bleu uni, chaque décor donne sa propre image avec la variable CSS `--night-light`, dorée autour de la lanterne et bleue dans les coins. Un nouveau décor n'a donc qu'une ligne de CSS à écrire. Le temps et l'avancement d'un mini-jeu restent en pleine lumière.
 

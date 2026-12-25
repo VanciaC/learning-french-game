@@ -144,6 +144,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Tutoriel : l'habitante qui accueille, et les quatre premières étapes, `GET /api/me/tutorial`
 - [x] Trois séries payées par jour et par lieu : la première en entier, les autres à moitié
 - [x] La tournée de huit lieux, puis la nuit sur tout le village pour s’entraîner sans limite, `GET /api/courses/{code}/day` et `POST /api/courses/{code}/day/end`
+- [x] La sonnette de nuit de la mercerie : tissus, fils et boutons, 20 % plus cher, et une annonce avant la fermeture
 - [x] Onglet « Vêtements » : une penderie, et un vêtement commencé peut être abandonné, matières perdues, `DELETE /api/me/creations/{id}`
 - [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
 - [x] Sons : un air par lieu, des bruitages, et des réglages pour les baisser ou les couper
