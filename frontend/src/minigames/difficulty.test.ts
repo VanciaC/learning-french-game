@@ -57,13 +57,23 @@ it('devient plus dur du chouchou au manteau, pour chaque tissu', () => {
   }
 })
 
-it('descend d’au moins deux niveaux avec l’outil', () => {
+it('descend d’au moins un niveau avec l’outil', () => {
   for (const pattern of PATTERNS) {
     for (const fabric of FABRICS) {
       const garment = { ...SHIRT, pattern, fabric }
 
-      expect(getLevel({ garment, hasTool: true })).toBeLessThanOrEqual(getLevel({ garment, hasTool: false }) - 2)
+      expect(getLevel({ garment, hasTool: true })).toBeLessThanOrEqual(getLevel({ garment, hasTool: false }) - 1)
     }
+  }
+})
+
+it('n’efface pas la difficulté avec l’outil : un tissu plus dur le reste', () => {
+  for (const pattern of PATTERNS) {
+    const silkWithTool = getSettings({ pattern, fabric: 'silk' }, true)
+    const cotton = getSettings({ pattern, fabric: 'cotton' })
+
+    expect(silkWithTool.margin).toBeLessThan(cotton.margin)
+    expect(silkWithTool.tempo).toBeGreaterThan(cotton.tempo)
   }
 })
 

@@ -37,8 +37,8 @@ it('punit plus un pli trop chaud qu’un pli trop froid', () => {
   const cold = new IroningGame({ garment: SCARF, hasTool: false })
   const burnt = new IroningGame({ garment: SCARF, hasTool: false })
 
-  ironEverything(cold, -8)
-  ironEverything(burnt, 8)
+  ironEverything(cold, -5)
+  ironEverything(burnt, 5)
 
   expect(burnt.score).toBeLessThan(cold.score!)
   expect(burnt.results.every(({ isBurnt }) => isBurnt)).toBe(true)

@@ -1568,7 +1568,7 @@ Chaque jeu dit seulement s'il y a eu une grosse erreur, avec `hasBigMistake`, et
 | Jeu | Grosse erreur |
 | --- | --- |
 | Tricot, tissage, boutons, broderie | Au moins 30 % du travail raté ou pas fait |
-| Coupe | Un long écart d'une traite (32 pixels), ou 30 % de tissu gâché ou jamais coupé |
+| Coupe | Un long écart d'une traite (44 pixels), ou 30 % de tissu gâché ou jamais coupé |
 | Piqûre | Un long écart d'une traite (60 pixels), ou 30 % de la ligne cousue à côté |
 | Repassage | Un seul pli vraiment brûlé |
 
@@ -1594,25 +1594,38 @@ tempo: fabric.tempo * tool.tempo,
 margin: BASE_MARGIN * fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
 ```
 
-`BASE_MARGIN` vaut 1,15 : c'est la marge offerte à tout le monde. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
+`BASE_MARGIN` vaut 0,8 : c'est la marge de tout le monde. Sous 1, un sans-faute se mérite. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
 
 **Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté :
 
 | Marge | Sans outil | Avec outil |
 | --- | --- | --- |
-| Bonnet en coton | 1,94 | 2,91 |
-| Chemise en lin | 1,21 | 1,81 |
-| Manteau en soie | 0,61 | 0,91 |
+| Bonnet en coton | 1,35 | 1,69 |
+| Chemise en lin | 0,84 | 1,05 |
+| Manteau en soie | 0,42 | 0,53 |
 
 L'outil aide partout autant, mais un manteau en soie reste plus exigeant qu'un bonnet en coton.
 
-**L'outil doit aider, pas jouer à notre place.** Au début, il élargissait la marge de 80 %. À la coupe, on ne pouvait plus la dépasser, et ce n'était plus un jeu. Il l'élargit maintenant de 50 %. Pour choisir ces nombres, trois mains simulées (soigneuse, moyenne, pressée) ont joué la coupe et la piqûre. À la coupe avec l'outil, sur une jupe en lin, la soigneuse obtient 100, la moyenne 93 et la pressée 48 : une petite erreur est pardonnée, la précipitation ne l'est pas.
+**L'outil doit aider, pas jouer à notre place.** Il a été réglé trois fois. Il élargissait d'abord la marge de 80 %, puis de 50 %, et il ralentissait en plus le jeu de 20 %. Les deux aides se multiplient : avec le matériel, on faisait 100 à chaque partie. Il donne maintenant 25 % de marge et seulement 5 % de vitesse en moins.
+
+**Des mains simulées pour choisir les nombres.** Trois joueuses (soigneuse, moyenne, pressée) ont joué 24 parties de chaque sorte dans six jeux. Avec l'outil et du lin, voici les notes moyennes, avant et après :
+
+| Avec l'outil, en lin | Soigneuse | Moyenne |
+| --- | --- | --- |
+| Boutons d'une chemise | 100 → 94 | 100 → 75 |
+| Repassage d'une jupe | 100 → 99 | 100 → 94 |
+| Tissage d'un coussin | 100 → 99 | 100 → 88 |
+| Coupe d'une jupe | 100 → 100 | 100 → 92 |
+| Tricot d'une écharpe | 100 → 100 | 100 → 92 |
+| Piqûre d'une jupe | 87 → 82 | 77 → 71 |
+
+La piqûre était déjà le jeu le plus exigeant : sa zone de départ a été élargie pour qu'elle ne devienne pas injuste. Ces mains sont un modèle, pas de vraies joueuses : elles servent à comparer deux réglages, pas à prédire une note. La broderie est un jeu de mémoire, elle n'est pas simulée : on y voit le motif moins longtemps.
 
 **Le hasard ne doit pas cacher le tissu.** Au début, la vitesse de chaque pli pouvait changer de plus de 50 % au hasard. Un pli en lin pouvait donc être plus dur qu'un pli en soie. `RANDOM_TEMPOS` limite maintenant ce hasard à 5 %, et les tissus sont plus écartés. Le hasard change surtout la place et le motif.
 
 **La difficulté s'affiche avant de jouer.** `getLevel()` transforme la vitesse et la marge en un niveau de 1 à 10. Il se sert du logarithme, car les réglages se multiplient : ainsi, l'outil enlève à peu près le même nombre de niveaux partout. `DifficultyMeter` montre ce niveau en dix cases, et en vert ce que l'outil enlève.
 
-**L'ordre est protégé par des tests.** `difficulty.test.ts` essaie les douze vêtements dans les quatre tissus. Du coton à la soie, et du chouchou au manteau, le niveau ne doit jamais baisser. L'outil doit enlever au moins deux niveaux. Si on change un réglage et que l'ordre se casse, le test échoue.
+**L'ordre est protégé par des tests.** `difficulty.test.ts` essaie les douze vêtements dans les quatre tissus. Du coton à la soie, et du chouchou au manteau, le niveau ne doit jamais baisser. L'outil doit enlever au moins un niveau, et un tissu dur avec l'outil reste plus dur qu'un tissu facile sans outil. Si on change un réglage et que l'ordre se casse, le test échoue.
 
 **Le rouet aide au tissage.** Le métier à tisser débloque le plaid et le coussin : toute personne qui tisse l'a déjà, donc son aide serait permanente et invisible. C'est le rouet qui joue le rôle de l'outil. La migration `Version20261224160500` change son texte à la mercerie, sans recharger les fixtures, qui effaceraient les comptes.
 

@@ -35,8 +35,8 @@ it('pardonne plus d’écarts avec les ciseaux de tailleur', () => {
   const without = new CuttingGame({ garment: TOTE, hasTool: false })
   const withTool = new CuttingGame({ garment: TOTE, hasTool: true })
 
-  cutEverything(without, 5)
-  cutEverything(withTool, 5)
+  cutEverything(without, 3)
+  cutEverything(withTool, 3)
 
   expect(withTool.score).toBeGreaterThan(without.score!)
 })

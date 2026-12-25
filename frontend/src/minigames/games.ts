@@ -29,7 +29,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Pars du rond jaune et suis le trait en gardant le doigt ou la souris appuyés. Tu peux lâcher, puis repartir du rond. Au clavier, utilise les flèches.',
     bigMistake: 'un grand coup de ciseaux loin du trait fait un trou',
     toolCode: 'scissors',
-    toolEffect: 'la bande claire autour du trait est moitié plus large, et tu as plus de temps.',
+    toolEffect: 'la bande claire autour du trait est un quart plus large, et tu as un peu plus de temps.',
     create: (options) => new CuttingGame(options),
   },
   stitching: {
@@ -38,7 +38,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Si la ligne part à droite, appuie sur la moitié droite de l’image ou sur la flèche droite. Si elle part à gauche, fais pareil à gauche. Relâche pour aller tout droit. Le voyant de la machine est vert quand tu es sur la ligne.',
     bigMistake: 'une couture qui reste longtemps loin de la bande s’ouvre',
     toolCode: 'machine',
-    toolEffect: 'la bande claire est moitié plus large, et le tissu avance moins vite.',
+    toolEffect: 'la bande claire est un quart plus large, et le tissu avance un peu moins vite.',
     create: (options) => new StitchingGame(options),
   },
   knitting: {
@@ -47,7 +47,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Garde le doigt ou la souris appuyés et guide l’aiguille droite de rond en rond, en un seul geste. Pour une maille envers (le tiret), le tour se fait dans l’autre sens. Au clavier, suis les flèches dessinées dans les ronds. Si tu lâches au milieu ou si tu tardes trop, la maille tombe et file : appuie vite dessus, ou sur la barre d’espace, pour la rattraper.',
     bigMistake: 'avec près d’un tiers des mailles perdues, le tricot est troué',
     toolCode: 'needles',
-    toolEffect: 'les ronds sont moitié plus grands, et tu as plus de temps par maille.',
+    toolEffect: 'les ronds sont un quart plus grands, et tu as un peu plus de temps par maille.',
     create: (options) => new KnittingGame(options),
   },
   buttons: {
@@ -56,7 +56,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Appuie n’importe où sur l’image, ou sur la barre d’espace. Pique les trous l’un après l’autre, puis le tissu glisse vers le bouton suivant. La place et la vitesse changent à chaque bouton.',
     bigMistake: 'avec près d’un tiers des trous manqués, les boutons ne tiennent plus',
     toolCode: 'gauge',
-    toolEffect: 'les trous jaunes sont plus grands, et l’aiguille va moins vite.',
+    toolEffect: 'les trous jaunes sont un quart plus grands, et l’aiguille va un peu moins vite.',
     create: (options) => new ButtonsGame(options),
   },
   ironing: {
@@ -65,7 +65,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Garde le doigt, la souris ou la barre d’espace appuyés pour chauffer, et relâche pour lever le fer. Pas assez chaud, le pli reste et le vêtement est froissé. Un peu trop chaud, le tissu roussit et tu perds des points. Beaucoup trop chaud, il brûle, et c’est bien plus grave. La zone et la vitesse changent à chaque pli.',
     bigMistake: 'un pli vraiment brûlé, fer beaucoup trop chaud, laisse une trace',
     toolCode: 'iron',
-    toolEffect: 'la zone verte est moitié plus grande, et il chauffe moins vite.',
+    toolEffect: 'la zone verte est un quart plus grande, et il chauffe un peu moins vite.',
     create: (options) => new IroningGame(options),
   },
   embroidery: {
@@ -74,7 +74,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Appuie sur une case pour y poser une croix, et appuie encore pour l’enlever. Au clavier, déplace-toi avec les flèches et brode avec la barre d’espace. La partie finit quand tu as posé toutes les croix : une croix mal placée coûte des points. Astuce : la moitié droite est le reflet de la gauche.',
     bigMistake: 'avec près d’un tiers du motif raté, on ne le reconnaît plus',
     toolCode: 'hoop',
-    toolEffect: 'tu vois le motif moitié plus longtemps, et tu as plus de temps pour le broder.',
+    toolEffect: 'tu vois le motif un tiers plus longtemps, et tu as un peu plus de temps pour le broder.',
     create: (options) => new EmbroideryGame(options),
   },
   weaving: {
@@ -83,7 +83,7 @@ export const GAMES: Record<SewingStep, GameInfo> = {
       'Les gestes descendent à droite de l’image. Joue-les quand ils touchent la ligne\u00a0: pédale gauche, peigne au milieu, ou pédale droite. Au clavier, ce sont la flèche gauche, la barre d’espace et la flèche droite. On compte jusqu’à quatre, puis c’est à toi. Gauche et droite n’ont pas le même rythme, et l’air change à chaque partie.',
     bigMistake: 'avec près d’un tiers des gestes ratés, le tissu est troué',
     toolCode: 'wheel',
-    toolEffect: 'ton fil est plus régulier. La musique est plus lente, et tu as moitié plus de marge à chaque geste.',
+    toolEffect: 'ton fil est plus régulier. La musique est un peu plus lente, et tu as un quart de marge en plus à chaque geste.',
     fabricNotes: {
       cotton: 'Coton : tout tombe bien sur les temps. L’idéal pour apprendre.',
       linen: 'Lin : le fil est raide, le peigne donne des coups secs et serrés.',
