@@ -290,7 +290,7 @@ cutting: {
 
 ### Strategy, en version légère : un objet par lieu
 
-**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade, la radio et le champ se jouent pareil : six questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
+**Le problème.** Le pont, le marché, le café, la bibliothèque, la gazette, le moulin, l'estrade, la radio, le champ et l'académie se jouent pareil : des questions, une correction, des sous. Mais le titre, l'habitant, l'histoire, les règles et le décor changent. Avec une page par lieu, on copierait tout le reste. Avec une seule page pleine de `if (lieu === 'market')`, chaque nouveau lieu risquerait de casser les autres.
 
 **L'intérêt.** On sépare ce qui change de ce qui ne change pas. La page commune ne connaît aucun lieu : on lui donne un objet, et elle l'affiche. C'est l'idée du pattern **Strategy**, comme pour les mini-jeux, mais sans classe : un objet suffit, car il n'y a presque que des textes.
 
@@ -309,10 +309,10 @@ export type ExerciseGame = {
 }
 ```
 
-`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL`, `STAGE`, `RADIO` et `FIELD` remplissent ce contrat. `exercises/games.ts` en fait une liste :
+`BRIDGE`, `MARKET`, `CAFE`, `LIBRARY`, `GAZETTE`, `MILL`, `STAGE`, `RADIO`, `FIELD` et `ACADEMY` remplissent ce contrat. `exercises/games.ts` en fait une liste :
 
 ```ts
-export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE, RADIO, FIELD]
+export const GAMES: ExerciseGame[] = [BRIDGE, MARKET, CAFE, LIBRARY, GAZETTE, MILL, STAGE, RADIO, FIELD, ACADEMY]
 ```
 
 `App.tsx` parcourt cette liste et crée une route par lieu. L'adresse vient du `path` de `places.ts`, qui sert déjà au bouton « Entrer » : elle n'est donc écrite qu'une fois.
@@ -356,15 +356,18 @@ classDiagram
     PickerSelector --> ExercisePicker : choisit
     ExercisePicker <|.. BankPicker : la réserve du lieu
     ExercisePicker <|.. MistakePicker : les erreurs de tous les lieux
+    ExercisePicker <|.. ExamPicker : les épreuves du DALF
+    ExamPicker --> BankPicker : tire dans chaque lieu
 ```
 
 1. **Le contrat.** `ExercisePicker` est une interface : elle dit *quoi* faire (`pick`, composer une série), pas *comment*.
-2. **Les stratégies.** `BankPicker` puise dans la réserve du lieu. `MistakePicker` cherche les questions ratées dans tout le parcours, et prend les plus anciennes.
+2. **Les stratégies.** `BankPicker` puise dans la réserve du lieu. `MistakePicker` cherche les questions ratées dans tout le parcours, et prend les plus anciennes. `ExamPicker` compose l'examen blanc.
 3. **Le choix.** `PickerSelector` est le seul à savoir quel lieu utilise quelle stratégie :
 
 ```php
 return match ($quest->getActivity()->getPlace()) {
     Place::Field => $this->mistakes,
+    Place::Academy => $this->exam,
     default => $this->bank,
 };
 ```
@@ -372,6 +375,10 @@ return match ($quest->getActivity()->getPlace()) {
 `SeriesStarter` ne connaît que le contrat. Il écrit `$this->pickers->select($quest)->pick($user, $quest)`, et ne sait pas quelle classe répond.
 
 **Pourquoi maintenant, et pas avant ?** Avec une seule façon de tirer, `ExercisePicker` était une simple classe : une interface aurait ajouté un fichier sans rien simplifier. Le champ est la deuxième façon. C'est le bon moment : on a deux vrais exemples, donc on sait ce qui est commun. C'est la même règle que pour [`DeskLayout`](#factoriser-au-deuxième-usage--desklayout).
+
+**L'académie, la preuve que ça marche.** L'examen blanc est arrivé juste après, comme troisième façon de tirer. Il a fallu une classe, `ExamPicker`, et une ligne dans `PickerSelector`. `BankPicker`, `MistakePicker` et `SeriesStarter` n'ont pas changé : c'est le principe **ouvert/fermé**.
+
+**Une stratégie peut se servir d'une autre.** `ExamPicker` ne recopie pas les règles de tirage : pour chaque épreuve, il demande des questions à `BankPicker`. L'examen propose donc lui aussi d'abord ce qu'on n'a jamais vu.
 
 **La différence avec les lieux côté React.** Là-bas, une stratégie est un objet rempli de textes (`ExerciseGame`), car les lieux changent surtout de contenu. Ici, c'est une classe, car c'est la règle qui change.
 
@@ -513,7 +520,7 @@ Les trois premières sont des phrases à trou, les trois autres de simples quest
 
 La dernière famille sert à deux choses : comprendre ce que disent des amis, et savoir ce qu'il ne faut pas dire à un examen.
 
-**« Vous » dans les questions, « tu » dans le reste.** À l'estrade, on répète devant un jury, donc les questions vouvoient. Séraphine, elle, tutoie la joueuse comme tous les habitants.
+**« Vous » dans les questions, « tu » dans le reste.** À l'estrade, on répète devant un jury, donc les questions vouvoient. Séraphine, elle, tutoie la joueuse.
 
 **À l'écran**, `StageScene` montre six personnes dans le public, une par question. Une bonne réponse la fait applaudir, une erreur l'endort. Une seule image contient les six personnes (en colonnes) et leurs trois attitudes (en lignes) : le CSS la décale pour montrer la bonne case, avec la variable `--seat`. Séraphine, la souffleuse, accueille la joueuse.
 
@@ -566,6 +573,32 @@ Une question ratée quelque part dans le village pousse au champ. On la reprend,
 **Quand il n'y a rien à réviser**, l'API répond 404. `startSeries()` renvoie alors `null` au lieu d'une erreur, et Gaspard, le jardinier, félicite la joueuse.
 
 **À l'écran**, `FieldScene` montre une pousse par erreur. Une bonne réponse donne une récolte, une erreur laisse l'herbe pousser.
+
+### L'académie : un examen blanc
+
+L'académie reprend les quatre épreuves du DALF C1, en 24 questions :
+
+| Épreuve | Questions | Viennent de |
+| --- | --- | --- |
+| Compréhension de l'oral | 6 | la radio |
+| Compréhension des écrits | 6 | la bibliothèque |
+| Production écrite | 3 + 3 | la gazette et le moulin |
+| Production orale | 6 | l'estrade |
+
+**Le barème est celui du vrai examen** : chaque épreuve est sur 25, il faut 50 sur 100, et au moins 5 à chaque épreuve. Il est donné par [France Éducation international](https://france-education-international.fr/en/article/dalf-c1), qui organise le DALF. Un très bon total ne suffit donc pas si une épreuve est ratée.
+
+**`exam.ts` contient ces règles**, dans des fonctions pures. `gradeExam` reçoit les réponses et renvoie les quatre notes, le total et le résultat. On teste les cas limites sans écran : 50 pile, ou un bon total avec une épreuve sous 5. Chaque note est arrondie : trois bonnes réponses sur six donnent 13 sur 25.
+
+**Aucune correction avant la fin.** `useSeries` reçoit `showsCorrections`, faux à l'académie : il passe tout de suite à la question suivante. Pendant l'examen, un carreau du vitrail dit seulement qu'on a répondu. À la fin, il se colore en juste ou en faux.
+
+**Un objet à la place de trois paramètres.** `useSeries` reçoit maintenant `{ placeId, showsCorrections, onCoinsChange }`. Avec `useSeries('academy', false, updateCoins)`, on ne sait pas ce que veut dire `false`. Avec des noms, l'appel se lit tout seul.
+
+**À l'écran**, `AcademyScene` montre la salle et ses quatre vitraux, un par épreuve. `ExamResult` affiche le relevé de notes. Hortense, la présidente du jury, vouvoie la joueuse : c'est un examen.
+
+**Les limites.**
+
+- **Ce n'est pas le vrai examen.** On choisit des réponses : on n'écrit pas de synthèse, et on ne parle pas devant un jury. Une bonne note dit qu'on connaît la méthode, pas qu'on aura le diplôme.
+- **La solution arrive quand même dans le navigateur** après chaque réponse, comme partout. C'est l'écran qui la cache. En ouvrant les outils du navigateur, on peut la lire, mais trop tard pour changer sa réponse.
 
 ### Une table à la place des `if`
 
@@ -620,7 +653,7 @@ Larousse sert pour une seule expression, « manger son chapeau » : elle n'est n
 
 ### Une série commence par ce qu'on n'a jamais vu
 
-Dans tous les lieux sauf le champ, `BankPicker` range toute la réserve, puis prend les six premières phrases :
+Dans les huit lieux qui ont leur réserve, `BankPicker` range toute la réserve, puis prend les six premières phrases :
 
 | Rang | Phrases | Pourquoi |
 | --- | --- | --- |
@@ -640,7 +673,7 @@ Chaque classe a un rôle : `BankPicker` range, `AnswerHistory` se souvient, `The
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Le champ rapporte 10 sous pour six erreurs corrigées. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Le champ rapporte 10 sous pour six erreurs corrigées, et un examen blanc parfait 90. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. L'académie passe de 330 à 30 minutes pour la même raison. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -1650,7 +1683,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 ## Limites connues
 
 - **La voix de la radio dépend de l'appareil.** Elle peut être belle ou robotique. Le jeu a été testé avec une fausse voix, il faut encore l'écouter sur de vrais appareils.
-- **Un lieu n'a pas encore de quête : l'académie.** On peut la choisir sur la carte. La boîte de dialogue affiche alors son nom et son texte, sans bouton.
+- **L'examen blanc n'est pas le vrai DALF.** Il n'y a ni production écrite, ni production orale. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la bibliothèque, à la gazette et à la radio, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **La moitié des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes sur 30, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
 - **Une série mixte compte comme une révision payée.** Il suffit d'une phrase déjà vue et d'un gain, même si les sous viennent des phrases nouvelles.
@@ -1658,7 +1691,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La limite des révisions est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
 - **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
-- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ.
+- **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent jusqu'à 900 sous chacune, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
 - **La note vient du navigateur.** Le serveur vérifie qu'elle est entre 0 et 100, mais quelqu'un pourrait envoyer 100 sans jouer. Cette note vaut maintenant de l'argent, car elle décide du prix de vente. Le nombre de clientes limite le gain, mais pour un vrai service en ligne, il faudrait vérifier la partie côté serveur.
@@ -1670,7 +1703,7 @@ Une idée est aussi notée pour plus tard : **du son dans les mini-jeux**. Le na
 - **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
-- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
+- **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.
 - **Le code du parcours est écrit en dur** dans `village/course.ts` (`COURSE_CODE`). Il faudra le rendre variable quand il y aura plusieurs parcours.
 - **Les noms et les textes des lieux sont écrits côté React**, en français. Il faudra les revoir pour un parcours dans une autre langue.
 - **Un lieu n'affiche qu'une quête à la fois.** S'il en a plusieurs, seule la première est visible, même si elle est terminée.
