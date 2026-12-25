@@ -16,7 +16,7 @@ function getPalette({ hairColor, skin, outfit, scarf }: Look): Record<string, st
   const wool = findOption(SCARVES, scarf ?? 'mustard')
 
   return {
-    o: '#3a2a2e', w: '#fffaf0', e: '#6b4634', m: '#a2452f', p: '#7a4a35',
+    o: '#3a2a2e', w: '#fffaf0', e: '#6b4634', m: '#a2452f', p: '#7a4a35', l: '#cfe6ea',
     h: hair.base, H: hair.light, j: hair.dark,
     s: face.base, S: face.dark, b: face.blush,
     c: cloth.base, C: cloth.dark,
@@ -54,7 +54,7 @@ function createImage(width: number, height: number, draw: (pen: CanvasRenderingC
 
 /** Le visage, pour les dialogues : on empile les calques, du dos jusqu'aux cheveux de devant. */
 export function drawPortrait(look: Look): string {
-  const { haircut, scarf } = look
+  const { haircut, scarf, glasses } = look
   const { gender } = findOption(HAIRCUTS, haircut)
   const { portrait } = layers
   const stack = [
@@ -62,6 +62,8 @@ export function drawPortrait(look: Look): string {
     portrait[`body-${gender}`],
     ...(scarf ? [portrait.scarf] : []),
     portrait[`face-${gender}`],
+    // Les lunettes passent sous les cheveux : une mèche peut les couvrir.
+    ...(glasses ? [layers.glasses.portrait] : []),
     portrait[`hair-${haircut}`],
   ]
 
@@ -77,6 +79,9 @@ export function drawSprite(look: Look): string {
 
   return createImage(SPRITE.width * poses.length, SPRITE.height, (pen) => {
     const palette = getPalette(look)
-    poses.forEach((pose, index) => paint(pen, pose, palette, index * SPRITE.width, SPRITE.width))
+    poses.forEach((pose, index) => {
+      const stack = look.glasses ? [pose, layers.glasses.walk[index]] : [pose]
+      stack.forEach((layer) => paint(pen, layer, palette, index * SPRITE.width, SPRITE.width))
+    })
   })
 }

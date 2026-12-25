@@ -8,6 +8,7 @@ export type Look = {
   skin: SkinCode
   outfit: OutfitCode
   scarf: ScarfCode | null
+  glasses: boolean
 }
 
 export type Hero = {

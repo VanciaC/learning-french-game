@@ -167,6 +167,7 @@ it('change de look depuis les réglages, sans pouvoir changer de genre', async (
 
   fireEvent.change(screen.getByLabelText('Mon prénom'), { target: { value: 'Louise' } })
   fireEvent.click(screen.getByRole('button', { name: 'Tresses' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Mes lunettes : Avec' }))
   fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Mon atelier' }))
 
@@ -174,6 +175,6 @@ it('change de look depuis les réglages, sans pouvoir changer de genre', async (
   expect(screen.getByRole('figure')).toHaveTextContent('Louise')
   expect(fetch).toHaveBeenCalledWith('/api/me/hero', expect.objectContaining({
     method: 'PATCH',
-    body: JSON.stringify({ name: 'Louise', look: { ...FIRST_LOOKS.woman, haircut: 'braids' } }),
+    body: JSON.stringify({ name: 'Louise', look: { ...FIRST_LOOKS.woman, haircut: 'braids', glasses: true } }),
   }))
 })

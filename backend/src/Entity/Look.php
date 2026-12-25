@@ -28,6 +28,9 @@ final readonly class Look
 
         #[ORM\Column(length: 20, nullable: true)]
         public ?Scarf $scarf = null,
+
+        #[ORM\Column(options: ['default' => false])]
+        public bool $glasses = false,
     ) {
     }
 }

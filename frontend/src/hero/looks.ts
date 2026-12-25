@@ -55,8 +55,8 @@ export type ScarfCode = (typeof SCARVES)[number]['code']
 
 /** L'apparence de départ. On la retouche ensuite dans l'éditeur. */
 export const FIRST_LOOKS: Record<Gender, Look> = {
-  woman: { haircut: 'bun', hairColor: 'brown', skin: 'fair', outfit: 'teal', scarf: 'mustard' },
-  man: { haircut: 'short', hairColor: 'brown', skin: 'fair', outfit: 'teal', scarf: 'mustard' },
+  woman: { haircut: 'bun', hairColor: 'brown', skin: 'fair', outfit: 'teal', scarf: 'mustard', glasses: false },
+  man: { haircut: 'short', hairColor: 'brown', skin: 'fair', outfit: 'teal', scarf: 'mustard', glasses: false },
 }
 
 /** Cherche une option par son code. */

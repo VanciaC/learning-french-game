@@ -12,7 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 class HeroControllerTest extends WebTestCase
 {
     private const array LOOK = [
-        'haircut' => 'bun', 'hairColor' => 'red', 'skin' => 'golden', 'outfit' => 'plum', 'scarf' => 'mint',
+        'haircut' => 'bun', 'hairColor' => 'red', 'skin' => 'golden', 'outfit' => 'plum', 'scarf' => 'mint', 'glasses' => true,
     ];
 
     private KernelBrowser $client;
@@ -65,7 +65,7 @@ class HeroControllerTest extends WebTestCase
     public function testLookChangesButGenderStays(): void
     {
         $this->createHero();
-        $look = ['haircut' => 'braids', 'scarf' => null] + self::LOOK;
+        $look = ['haircut' => 'braids', 'scarf' => null, 'glasses' => false] + self::LOOK;
 
         $this->send('PATCH', '/api/me/hero', ['name' => ' Lou ', 'gender' => 'man', 'look' => $look]);
         self::assertResponseIsSuccessful();

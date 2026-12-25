@@ -147,5 +147,13 @@
     ".2o9.6oh3H2h4o.5oh9o.6oh8o.6oh5s3o.6oh5s3o.6oh3s3os2o.5oh3s3os2o.6os8o.6os7o.7o2s6o.6of7Fo.5of8co.4oFo2c5C2o.5o.oc5C2o.7oc2s2cC2o.7oc2Sc2C2o.7op7o.7op7o.8o7.10op3o.11op4o.5"
    ]
   }
+ },
+ "glasses": {
+  "portrait": ".1878o7.7o7.42o2.5o2.5o2.5o2.41o.w.5o.5o.w.5o.38o4w.6o7w.6o3.39o.7o.5o.7o.41o.7o.5o.7o.41o.7o.5o.7o.41o.7o.5o.7o.41o2.5o2.5o2.5o2.42o7.7o7.1621",
+  "walk": [
+   ".83o3.2o3.8l.lo2l.l.8l.l.2l.l.8o3.2o3.213",
+   ".88o3.11o2l.l.13l.l.13o3.213",
+   ".88o3.11o2l.l.13l.l.13o3.213"
+  ]
  }
 }
