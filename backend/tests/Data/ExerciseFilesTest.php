@@ -14,7 +14,11 @@ class ExerciseFilesTest extends TestCase
             foreach (json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) as $row) {
                 $choices = [$row['answer'], ...$row['distractors']];
 
-                self::assertSame(1, substr_count($row['sentence'], '___'), $row['code'].' : il faut un seul trou');
+                self::assertMatchesRegularExpression(
+                    '/^[^*_]*(___|\*[^*_]+\*)[^*_]*$/u',
+                    $row['sentence'],
+                    $row['code'].' : il faut un seul trou, ou une seule expression entre étoiles',
+                );
                 self::assertCount(4, array_unique($choices), $row['code'].' : il faut 4 choix différents');
                 self::assertNotSame('', $row['explanation'], $row['code'].' : il faut une explication');
 
