@@ -7,6 +7,7 @@ import type { Series, SeriesExercise } from '../../types/Series'
 import { BRIDGE } from '../../exercises/bridge'
 import { CAFE } from '../../exercises/cafe'
 import { GAMES } from '../../exercises/games'
+import { GAZETTE } from '../../exercises/gazette'
 import { LIBRARY } from '../../exercises/library'
 import { MARKET } from '../../exercises/market'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
@@ -176,6 +177,17 @@ it('garde le texte sous les yeux pendant les questions', async () => {
   expect(await screen.findByRole('article')).toHaveTextContent('Je n’ai jamais ouvert un roman')
   expect(screen.getByText('Quel est le ton ?')).toBeInTheDocument()
   expect(screen.queryByRole('img', { name: 'mot à trouver' })).not.toBeInTheDocument()
+})
+
+it('présente les deux documents du dossier, et compose la une', () => {
+  const document = { title: 'Bureau ou maison ?', genre: 'Dossier', paragraphs: ['Je dors mieux.', 'On apprend moins vite.'] }
+  const { container } = render(
+    <GAZETTE.Scene exercises={[{ ...ANSWERED, correct: true }, { ...ANSWERED, id: 11 }]} current={null} document={document} />,
+  )
+
+  expect(screen.getByRole('heading', { name: 'Document 2' }).nextSibling).toHaveTextContent('On apprend moins vite.')
+  expect(screen.getByRole('img', { name: 'La une : 2 articles posés sur 2' })).toBeInTheDocument()
+  expect(container.querySelectorAll('.gazette-blot')).toHaveLength(1)
 })
 
 it('demande le sens d’une expression au lieu d’un mot manquant', async () => {
