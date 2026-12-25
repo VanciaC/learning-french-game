@@ -6,10 +6,10 @@ import { drawIroning } from './drawIroning'
 import { getFolds, type Fold } from './folds'
 
 /** La moitié de la zone verte, en degrés. */
-const TOLERANCE = 2.4
+const TOLERANCE = 3.1
 /** Trop chaud, la note baisse plus vite que trop froid. */
-const COLD_FALL_OFF = 10
-const BURN_FALL_OFF = 8
+const COLD_FALL_OFF = 11
+const BURN_FALL_OFF = 9
 const MAX_HEAT = 100
 /** En dessous, c'est un appui par erreur : il ne compte pas. */
 const MIN_HEAT = 8

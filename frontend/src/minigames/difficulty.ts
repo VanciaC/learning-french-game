@@ -12,10 +12,10 @@ export type Difficulty = {
  * L'écart entre deux tissus doit rester plus grand que le hasard d'une partie (RANDOM_TEMPOS).
  */
 const FABRICS: Record<string, Difficulty> = {
-  cotton: { tempo: 0.9, margin: 1.35 },
-  linen: { tempo: 1, margin: 1.1 },
-  merino: { tempo: 1.12, margin: 0.9 },
-  silk: { tempo: 1.25, margin: 0.7 },
+  cotton: { tempo: 0.85, margin: 1.35 },
+  linen: { tempo: 0.95, margin: 1.1 },
+  merino: { tempo: 1.07, margin: 0.9 },
+  silk: { tempo: 1.2, margin: 0.75 },
 }
 
 /** Le petit écart de vitesse tiré au sort pendant une partie, pour ne pas jouer de mémoire. */
@@ -37,12 +37,12 @@ const GARMENT_MARGINS: Record<string, number> = {
   coat: 0.75,
 }
 
-/** Le même coup de pouce pour tous les outils : surtout de la marge, et presque pas de vitesse, sinon tout devient trop facile. */
-const TOOL: Difficulty = { tempo: 0.95, margin: 1.25 }
+/** Le même coup de pouce pour tous les outils : surtout de la marge, et peu de vitesse, sinon tout devient trop facile. */
+const TOOL: Difficulty = { tempo: 0.9, margin: 1.3 }
 const NONE: Difficulty = { tempo: 1, margin: 1 }
 
-/** La marge de tout le monde, quelle que soit la difficulté : sous 1, un sans-faute se mérite. */
-const BASE_MARGIN = 0.8
+/** La marge de tout le monde, quelle que soit la difficulté : plus haut, tous les jeux s’adoucissent. */
+const BASE_MARGIN = 1
 
 /** Par défaut, au bord de la zone : de quoi se rattraper, sans doubler la bande claire. */
 const FALL_OFF = 7
@@ -60,8 +60,8 @@ export function getDifficulty({ garment, hasTool }: GameOptions): Difficulty {
 
 export const MAX_LEVEL = 10
 /** Le chouchou en coton avec l'outil, et le manteau en soie sans l'outil. */
-const EASIEST = 0.487
-const HARDEST = 2.976
+const EASIEST = 0.335
+const HARDEST = 2.133
 
 /** La difficulté à afficher, de 1 à 10 : plus vite et moins de marge, donc plus dur. */
 export function getLevel(options: GameOptions): number {

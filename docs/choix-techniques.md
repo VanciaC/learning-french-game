@@ -1594,32 +1594,32 @@ tempo: fabric.tempo * tool.tempo,
 margin: BASE_MARGIN * fabric.margin * (GARMENT_MARGINS[garment.pattern] ?? 1) * tool.margin,
 ```
 
-`BASE_MARGIN` vaut 0,8 : c'est la marge de tout le monde. Sous 1, un sans-faute se mérite. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
+`BASE_MARGIN` vaut 1 : c'est la marge de tout le monde. Pour rendre tous les jeux plus doux ou plus durs, c'est le seul nombre à changer.
 
 **Pourquoi multiplier ?** L'outil facilite la partie sans effacer la difficulté :
 
 | Marge | Sans outil | Avec outil |
 | --- | --- | --- |
-| Bonnet en coton | 1,35 | 1,69 |
-| Chemise en lin | 0,84 | 1,05 |
-| Manteau en soie | 0,42 | 0,53 |
+| Bonnet en coton | 1,69 | 2,19 |
+| Chemise en lin | 1,05 | 1,36 |
+| Manteau en soie | 0,56 | 0,73 |
 
 L'outil aide partout autant, mais un manteau en soie reste plus exigeant qu'un bonnet en coton.
 
-**L'outil doit aider, pas jouer à notre place.** Il a été réglé trois fois. Il élargissait d'abord la marge de 80 %, puis de 50 %, et il ralentissait en plus le jeu de 20 %. Les deux aides se multiplient : avec le matériel, on faisait 100 à chaque partie. Il donne maintenant 25 % de marge et seulement 5 % de vitesse en moins.
+**L'outil doit aider, pas jouer à notre place.** Il a été réglé plusieurs fois, en jouant. Il élargissait d'abord la marge de 80 %, puis de 50 %, et il ralentissait en plus le jeu de 20 %. Les deux aides se multiplient : avec le matériel, on faisait 100 à chaque partie. À l'inverse, avec 25 % de marge et 5 % de vitesse en moins sur des jeux plus serrés, c'était beaucoup trop dur. Le réglage retenu est entre les deux : 30 % de marge et 10 % de vitesse en moins.
 
-**Des mains simulées pour choisir les nombres.** Trois joueuses (soigneuse, moyenne, pressée) ont joué 24 parties de chaque sorte dans six jeux. Avec l'outil et du lin, voici les notes moyennes, avant et après :
+**Des mains simulées pour choisir les nombres.** Trois joueuses (soigneuse, moyenne, pressée) ont joué 24 parties de chaque sorte dans six jeux. Avec l'outil et du lin, voici les notes moyennes, au tout premier réglage et maintenant :
 
 | Avec l'outil, en lin | Soigneuse | Moyenne |
 | --- | --- | --- |
-| Boutons d'une chemise | 100 → 94 | 100 → 75 |
-| Repassage d'une jupe | 100 → 99 | 100 → 94 |
-| Tissage d'un coussin | 100 → 99 | 100 → 88 |
-| Coupe d'une jupe | 100 → 100 | 100 → 92 |
-| Tricot d'une écharpe | 100 → 100 | 100 → 92 |
-| Piqûre d'une jupe | 87 → 82 | 77 → 71 |
+| Boutons d'une chemise | 100 → 100 | 100 → 93 |
+| Repassage d'une jupe | 100 → 100 | 100 → 98 |
+| Tissage d'un coussin | 100 → 100 | 100 → 99 |
+| Coupe d'une jupe | 100 → 100 | 100 → 98 |
+| Tricot d'une écharpe | 100 → 100 | 100 → 98 |
+| Piqûre d'une jupe | 87 → 91 | 77 → 80 |
 
-La piqûre était déjà le jeu le plus exigeant : sa zone de départ a été élargie pour qu'elle ne devienne pas injuste. Ces mains sont un modèle, pas de vraies joueuses : elles servent à comparer deux réglages, pas à prédire une note. La broderie est un jeu de mémoire, elle n'est pas simulée : on y voit le motif moins longtemps.
+La moyenne semble proche, mais la joueuse moyenne ne fait plus 100 à chaque fois : à la coupe, au tricot ou au tissage, c'est moins d'une partie sur deux. Une joueuse pressée tombe entre 72 et 94. La piqûre était déjà le jeu le plus exigeant : sa zone de départ a été élargie pour qu'elle ne devienne pas injuste. Ces mains sont un modèle, pas de vraies joueuses : elles servent à comparer deux réglages, pas à prédire une note. La broderie est un jeu de mémoire, elle n'est pas simulée : on y voit le motif moins longtemps.
 
 **Le hasard ne doit pas cacher le tissu.** Au début, la vitesse de chaque pli pouvait changer de plus de 50 % au hasard. Un pli en lin pouvait donc être plus dur qu'un pli en soie. `RANDOM_TEMPOS` limite maintenant ce hasard à 5 %, et les tissus sont plus écartés. Le hasard change surtout la place et le motif.
 

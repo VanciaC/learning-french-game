@@ -5,11 +5,11 @@ import { getOutline, POINT_GAP } from './outlines'
 import { getDifficulty, ratePrecision } from '../difficulty'
 
 /** En pixels, de chaque côté du trait, puis au bord de la bande : de quoi se rattraper. */
-const TOLERANCE = 1.5
-const FALL_OFF = 5
+const TOLERANCE = 1.9
+const FALL_OFF = 6
 /** Le chemin à couper par seconde, compté en points du contour. */
-const PACE = 27
-const EXTRA_SECONDS = 3
+const PACE = 23
+const EXTRA_SECONDS = 4
 /** Ce qu'on peut couper d'une traite loin du trait, en pixels, avant de faire un trou. */
 const MAX_STRAY = 44
 

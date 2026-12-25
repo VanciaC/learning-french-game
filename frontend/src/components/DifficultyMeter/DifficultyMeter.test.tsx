@@ -21,12 +21,12 @@ it('montre ce que l’outil changerait quand on ne l’a pas', () => {
   render(<DifficultyMeter garment={COAT} tool={IRON} />)
 
   expect(screen.getByText('Difficulté : 10 / 10')).toBeInTheDocument()
-  expect(screen.getByText('Avec l’outil (Fer à vapeur) : 9 / 10')).toBeInTheDocument()
+  expect(screen.getByText('Avec l’outil (Fer à vapeur) : 8 / 10')).toBeInTheDocument()
 })
 
 it('montre ce que l’outil enlève quand on l’a', () => {
   const { container } = render(<DifficultyMeter garment={COAT} tool={{ ...IRON, owned: true }} />)
 
-  expect(screen.getByText('Difficulté : 9 / 10')).toBeInTheDocument()
-  expect(container.querySelectorAll('.is-saved')).toHaveLength(1)
+  expect(screen.getByText('Difficulté : 8 / 10')).toBeInTheDocument()
+  expect(container.querySelectorAll('.is-saved')).toHaveLength(2)
 })

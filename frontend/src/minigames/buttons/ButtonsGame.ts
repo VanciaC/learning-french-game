@@ -6,8 +6,8 @@ import { getButtonRow, type Button } from './buttonRow'
 import { drawButtons } from './drawButtons'
 
 /** En pixels, de chaque côté du trou. */
-const TOLERANCE = 2.4
-const FALL_OFF = 4
+const TOLERANCE = 2.8
+const FALL_OFF = 4.5
 const SECONDS_PER_HOLE = 2
 const SLIDE_SECONDS = 0.5
 /** L'aiguille va et vient de -80 à 80 autour du milieu de l'image. */

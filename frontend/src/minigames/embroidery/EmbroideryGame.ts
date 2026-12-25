@@ -8,8 +8,8 @@ import { COLUMNS, getMotif, type Motif } from './motifs'
 
 /** Le tambour aide surtout à mémoriser le motif. */
 const HOOP_LOOK_BONUS = 1.3
-const SECONDS_PER_CROSS = 0.65
-const EXTRA_SECONDS = 3
+const SECONDS_PER_CROSS = 0.72
+const EXTRA_SECONDS = 3.5
 
 const ARROWS: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },

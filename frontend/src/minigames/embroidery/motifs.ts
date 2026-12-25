@@ -12,9 +12,9 @@ export type Motif = {
 const LINES = ['..XX..', '.X..X.', 'X....X', 'X.XX.X', 'XX..XX', '.XXXX.']
 
 const SIZES: Record<string, { rows: number; lookSeconds: number }> = {
-  collar: { rows: 4, lookSeconds: 2.8 },
-  tote: { rows: 5, lookSeconds: 3 },
-  dress: { rows: 6, lookSeconds: 3.3 },
+  collar: { rows: 4, lookSeconds: 3.1 },
+  tote: { rows: 5, lookSeconds: 3.4 },
+  dress: { rows: 6, lookSeconds: 3.7 },
 }
 
 /** Tire les lignes au sort, sans jamais mettre deux fois la même à la suite. */
