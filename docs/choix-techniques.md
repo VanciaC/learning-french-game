@@ -744,7 +744,7 @@ Chaque classe a un rôle : `BankPicker` range, `AnswerHistory` se souvient, `The
 
 ### Combien rapporte une série
 
-Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Le champ rapporte 10 sous pour six erreurs corrigées, et un examen blanc parfait 90. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. L'académie passe de 330 à 30 minutes pour la même raison. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
+Une série parfaite rapporte le gain de la quête : 20 sous au pont, au moulin et à l'estrade, 10 au marché et au café, où l'activité est plus facile, et 30 à la bibliothèque, à la gazette et à la radio, où il faut d'abord lire ou écouter. Le champ rapporte 10 sous pour six erreurs corrigées, et un examen blanc parfait 180, dont un cinquième pour l'essai. Les sous suivent le temps passé : la compréhension écrite était prévue pour 30 minutes, l'écoute pour 20, l'exposé pour 60, la synthèse et l'essai pour 75. Mais lire et répondre à six questions prend environ 15 minutes, et six questions du moulin ou de l'estrade environ 10. Les migrations ont donc changé ces durées, sinon une série aurait payé 60 sous à la bibliothèque, 120 à l'estrade, et 150 à la gazette ou au moulin. L'académie est passée de 330 à 30 minutes pour la même raison, puis à 60 quand l'essai est arrivé. Avec les 20 sous du pont : chaque bonne réponse vaut une part égale, une erreur vaut zéro, et rien n'est jamais retiré.
 
 ```
 gain = arrondi(20 × parts gagnées / 6)
@@ -756,7 +756,7 @@ gain = arrondi(20 × parts gagnées / 6)
 
 Une phrase **déjà vue** vaut une demi-part, sauf [au champ](#le-champ--reprendre-ses-erreurs) : réviser reste utile, mais découvrir rapporte plus.
 
-**Trois séries payées par jour et par lieu, mais pas au même prix.** La première est payée en entier, les deux suivantes à moitié. On peut donc rejouer dans un lieu qu'on aime, sans que la journée rapporte trop : 540 sous au plus, au lieu de 810. L'enum `PayRate` porte ces tarifs (entier, moitié, rien), et `SeriesPricer` l'applique. Une série garde le tarif du jour où elle a été finie : une réponse réclamée le lendemain est payée au même prix.
+**Trois séries payées par jour et par lieu, mais pas au même prix.** La première est payée en entier, les deux suivantes à moitié. On peut donc rejouer dans un lieu qu'on aime, sans que la journée rapporte trop : 540 sous au plus, examen compris. L'enum `PayRate` porte ces tarifs (entier, moitié, rien), et `SeriesPricer` l'applique. Une série garde le tarif du jour où elle a été finie : une réponse réclamée le lendemain est payée au même prix.
 
 Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte celles qui sont finies depuis le matin. Il n'y a donc aucun compteur à remettre à zéro.
 
@@ -764,7 +764,9 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 
 **Le besoin.** Avant, chaque lieu ouvrait sa nuit dès que ses trois séries étaient faites. Il pouvait faire nuit au pont et jour au marché. On voulait une seule nuit, pour tout le village, qui récompense d'être passée partout.
 
-**La règle.** Une série finie dans chacun des dix lieux termine la **tournée**. Alors seulement, un bouton propose de laisser tomber la nuit. Elle ne tombe jamais seule : on peut préférer rester en plein jour et finir ses séries payées. La nuit, on s'entraîne partout sans limite et sans sous, la mercerie est fermée, et les clientes dorment.
+**La règle.** Une série finie dans chacun des huit lieux où l'on apprend termine la **tournée**. Alors seulement, un bouton propose de laisser tomber la nuit. Elle ne tombe jamais seule : on peut préférer rester en plein jour et finir ses séries payées. La nuit, on s'entraîne partout sans limite et sans sous, la mercerie est fermée, et les clientes dorment.
+
+**Deux lieux à part.** Le champ sert à réviser, et l'académie fait la synthèse de tout le reste : ils ne retiennent pas la nuit, et on y va quand on veut. L'examen se passe **une fois par jour**, de jour comme de nuit, et il est toujours payé en entier. C'est l'enum `Place` qui le dit, avec `isPartOfRound()`, `isExam()` et `getPaidSeriesPerDay()`. Les services lui posent la question, au lieu de comparer eux-mêmes le nom du lieu : si la règle change, elle change à un seul endroit.
 
 **Trois petites classes, une question chacune.**
 
@@ -1001,7 +1003,7 @@ Les vêtements commencés avant cette règle ont reçu leur valeur dans la migra
 
 ### Les clientes viennent grâce au français
 
-Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perdrait son but. Il faut donc une cliente pour vendre, et il en vient une **tous les 50 sous gagnés en français**, plus une première, curieuse, qui attend dès le début. Une tournée sans faute rapporte 270 sous, donc environ cinq clientes. Chacune achète un seul vêtement.
+Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perdrait son but. Il faut donc une cliente pour vendre, et il en vient une **tous les 50 sous gagnés en français**, plus une première, curieuse, qui attend dès le début. Une tournée sans faute rapporte 170 sous, donc trois clientes. L'examen du jour, 180 sous, en fait venir trois ou quatre de plus. Chacune achète un seul vêtement.
 
 **Quand tout est acheté**, il y a toujours une cliente : les sous ne servent plus à rien, alors on laisse coudre librement. La nuit, il n'y en a aucune.
 
@@ -1917,7 +1919,6 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 - **L'examen blanc n'est pas le vrai DALF.** On y écrit un essai, mais pas de synthèse entière, et il n'y a pas d'oral devant un jury. Voir [ses limites](#lacadémie--un-examen-blanc).
 - **Les phrases doivent encore être relues par un professeur.** Elles ont été écrites pour le projet. Chaque page de dictionnaire a été ouverte, mais elle explique le mot ou le connecteur, pas la phrase ni le conseil de méthode. À la gazette, et pour les trente textes courts de la bibliothèque, les textes sont inventés, et la plupart des liens parlent seulement du même thème.
 - **Des pages « En savoir plus » n'ont pas été relues.** Pour 15 thèmes des textes courts, le site refuse les outils automatiques. L'adresse et le titre viennent d'une recherche. Il faut ouvrir ces liens une fois à la main : ceux de vie-publique.fr, education.gouv.fr, solidarites.gouv.fr et info.gouv.fr.
-- **Le nombre de séries payées est écrit deux fois** : dans `SeriesAllowance` côté Symfony, et dans `DailyTickets` côté React, pour dessiner les tickets. Si on change l'un, il faut changer l'autre.
 - **Un essai est noté par celle qui l'écrit.** La grille aide, mais elle ne remplace pas un professeur.
 - **Le brouillon d'un essai reste sur un seul appareil.** Il est dans le navigateur, pas sur le serveur.
 - **Une série ratée compte aussi.** Même sans gagner un sou, elle utilise une des trois séries du jour.

@@ -209,7 +209,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
-| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…). `isMadeForReview()` est vrai au champ, où réviser est payé en entier | `PickerSelector`, `SeriesPricer`, `Activity`, `AppFixtures`, `ExerciseImporter`, `QuestRepository` |
+| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…). `isMadeForReview()` est vrai au champ, où réviser est payé en entier ; `isPartOfRound()` dit s'il compte dans la tournée ; `isExam()` et `getPaidSeriesPerDay()` donnent sa limite du jour | `PickerSelector`, `SeriesPricer`, `SeriesAllowance`, `SeriesStarter`, `VillageRound`, `QuestResponse`, `Activity`, `AppFixtures`, `ExerciseImporter`, `QuestRepository` |
 | `PayRate` | Ce que rapporte une série : entier, moitié ou rien. `apply()` calcule | `SeriesAllowance`, `SeriesPricer`, `Series` |
 | `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
 | `Color` | Les quatorze couleurs de fil, de tissu et de boutons | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `RemoveMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `MaterialRemover`, `MaterialStock`, `UserMaterialRepository`, `GarmentPlan`, `MaterialNeed` |
@@ -355,7 +355,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `Night`, ce qui se passe quand le lieu est fermé ; `SceneProps`, ce que reçoit un décor | `bridge.ts`, `market.ts`, `cafe.ts`, `library.ts`, `gazette.ts`, `mill.ts`, `stage.ts`, `radio.ts`, `field.ts`, `academy.ts`, `games.ts`, `ExercisePage`, `village/hosts.ts`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene`, `LibraryScene`, `GazetteScene`, `MillScene`, `StageScene`, `RadioScene`, `FieldScene`, `AcademyScene` |
+| `ExerciseGame.ts` | Les types : `ExerciseGame`, tout ce qui change d'un lieu à l'autre ; `Host`, l'habitant ; `Night`, ce qui se passe quand le lieu est fermé ; `SceneProps`, ce que reçoit un décor ; `isTraining()` : s'entraîne-t-on sans être payé ? | `bridge.ts`, `market.ts`, `cafe.ts`, `library.ts`, `gazette.ts`, `mill.ts`, `stage.ts`, `radio.ts`, `field.ts`, `academy.ts`, `games.ts`, `ExercisePage`, `village/hosts.ts`, `SeriesResult`, `BridgeScene`, `MarketScene`, `CafeScene`, `LibraryScene`, `GazetteScene`, `MillScene`, `StageScene`, `RadioScene`, `FieldScene`, `AcademyScene` |
 | `games.ts` | `GAMES` : la liste des lieux d'exercices. Chacun a sa route | `App`, `DialogBox`, `hosts.ts` |
 | `sentence.ts` | Le format des phrases : `parseSentence` les découpe, `getCorrectedSentence` écrit la correction | `ExerciseCard`, `CorrectionCard` |
 | `bridge.ts` | `BRIDGE` : Basile le charpentier, son histoire, ses règles et le décor du pont | `games.ts` |

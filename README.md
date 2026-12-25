@@ -136,14 +136,14 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Estrade : 220 questions pour préparer l’exposé et le débat, dont 40 à rédiger, avec un micro pour se réécouter
 - [x] Radio du village : 50 extraits d’une vraie émission, de 1 min 30 à 3 min, et 3 vidéos, au rythme du DALF
 - [x] Champ des révisions : les questions ratées dans tous les lieux reviennent, jusqu'à la bonne réponse
-- [x] Académie : un examen blanc en 24 questions et un essai de 250 mots, noté sur 100 avec le barème du DALF C1
+- [x] Académie : un examen blanc par jour, en 24 questions et un essai de 250 mots, noté sur 100 avec le barème du DALF C1
 - [x] Vingt essais modèles, et la grille du DALF pour se noter soi-même
 - [x] Questions ouvertes corrigées avec une grille, sans IA, `POST /api/series/{id}/claims`
 - [x] Un habitant et une histoire pour chaque lieu d'exercices
 - [x] Des exercices dans les dix lieux de français du village
 - [x] Tutoriel : l'habitante qui accueille, et les quatre premières étapes, `GET /api/me/tutorial`
 - [x] Trois séries payées par jour et par lieu : la première en entier, les autres à moitié
-- [x] La tournée des dix lieux, puis la nuit sur tout le village pour s’entraîner sans limite, `GET /api/courses/{code}/day` et `POST /api/courses/{code}/day/end`
+- [x] La tournée de huit lieux, puis la nuit sur tout le village pour s’entraîner sans limite, `GET /api/courses/{code}/day` et `POST /api/courses/{code}/day/end`
 - [x] Onglet « Vêtements » : une penderie, et un vêtement commencé peut être abandonné, `DELETE /api/me/creations/{id}`
 - [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
 - [x] Sons : un air par lieu, des bruitages, et des réglages pour les baisser ou les couper
