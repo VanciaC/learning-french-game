@@ -73,7 +73,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `MaterialPurchaseController` | Reçoit « j'achète cette matière » et répond 201 ou 409 | `changeStock()` dans `api/materials.ts` |
 | `MaterialRemovalController` | `sell()` vend une matière, `discard()` la jette ; répond 200 ou 409 | `changeStock()` dans `api/materials.ts` |
 | `PatternController` | Renvoie les modèles, avec l'outil qui manque s'il y en a un | `fetchPatterns()` dans `api/sewing.ts` |
-| `CreationController` | `index()` renvoie les vêtements pas encore vendus, avec leur prix, le nombre permis en cours et les clientes ; `start()` en commence un et répond 201, 404, 409 ou 422 ; `abandon()` en arrête un et rend ses matières | `fetchCreations()`, `startCreation()` et `abandonCreation()` dans `api/sewing.ts` |
+| `CreationController` | `index()` renvoie les vêtements pas encore vendus, avec leur prix, le nombre permis en cours et les clientes ; `start()` en commence un et répond 201, 404, 409 ou 422 ; `abandon()` en jette un | `fetchCreations()`, `startCreation()` et `abandonCreation()` dans `api/sewing.ts` |
 | `GarmentSupplyController` | Reçoit « achète ce qu'il manque pour ce vêtement » et répond 201, 404, 409 ou 422 | `buySupplies()` dans `api/sewing.ts` |
 | `CreationStepController` | Reçoit la note d'une étape et répond 200, 404 ou 409 | `completeStep()` dans `api/sewing.ts` |
 | `CreationSaleController` | Reçoit « je vends ce vêtement » et répond 200, 404 ou 409 | `sellCreation()` dans `api/sewing.ts` |
@@ -106,14 +106,14 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `TutorialTracker` | Où en est la joueuse dans le tutoriel, d'après ce qu'elle a déjà fait | `TutorialController` |
 | `ItemPurchaser` | Vérifie que l'outil n'est pas déjà acheté, retire les sous et garde une trace de l'achat | `ItemPurchaseController` |
 | `MaterialPurchaser` | Vérifie l'outil nécessaire et la place, retire les sous et augmente le stock | `MaterialPurchaseController`, `GarmentSupplier` |
-| `MaterialStock` | `take()` retire une quantité du stock, et supprime la ligne arrivée à zéro ; `add()` en remet | `CreationStarter`, `MaterialRemover`, `CreationAbandoner` |
+| `MaterialStock` | `take()` retire une quantité du stock, et supprime la ligne arrivée à zéro | `CreationStarter`, `MaterialRemover` |
 | `MaterialRemover` | Vend une matière à moitié prix, ou la jette | `MaterialRemovalController` |
 | `GarmentPlanner` | `plan()` rassemble les choix de la joueuse ; `listNeeds()` donne les matières qu'il faut | `CreationController`, `GarmentSupplyController`, `CreationStarter`, `GarmentSupplier` |
 | `GarmentSupplier` | Achète d'un coup tout ce qui manque pour un vêtement, ou rien | `GarmentSupplyController` |
 | `Workbench` | L'établi : combien de vêtements on peut avoir en cours, et s'il est plein | `CreationController`, `CreationStarter` |
 | `WallpaperChanger` | Vérifie que le papier peint est gratuit ou acheté, puis le pose | `WorkshopController` |
 | `CreationStarter` | Vérifie l'outil nécessaire et la place sur l'établi, retire les matières du stock, additionne leur valeur, et crée le vêtement | `CreationController` |
-| `CreationAbandoner` | Arrête un vêtement pas fini et remet ses matières dans le stock | `CreationController` |
+| `CreationAbandoner` | Jette un vêtement pas fini : ses matières sont perdues | `CreationController` |
 | `GarmentPricer` | Le prix d'un vêtement fini : la valeur de ses matières, un taux selon la qualité, et 10 % de plus avec le mannequin | `CreationController`, `CreationStepController`, `CreationSeller` |
 | `Clientele` | Combien de clientes attendent, et les sous à gagner en français avant la prochaine. Aucune la nuit, toujours une quand tout est acheté | `CreationController`, `CreationSaleController`, `CreationSeller` |
 | `CreationSeller` | Vérifie que le vêtement est fini, pas encore vendu, et qu'une cliente attend, puis le vend et verse les sous | `CreationSaleController` |
@@ -305,7 +305,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `useQuests.ts` | Charge les quêtes d'un parcours et garde le message d'erreur | `VillagePage` |
 | `useSeries.ts` | Charge la série d'un lieu, en commence une, envoie les réponses, et dit quelle phrase afficher. `isAtWelcome` dit si on est à l'accueil du lieu, `isNight` si la série n'est plus payée, `hasNothingToDo` si le lieu n'a rien à proposer. Avec `showsCorrections` à faux, passe à la suite sans corriger | `ExercisePage` |
-| `useDay.ts` | Dit s'il fait nuit et quels lieux manquent, et laisse tomber la nuit | `VillagePage`, `ShopPage`, `WorkshopPage` |
+| `useDay.ts` | Dit s'il fait nuit et quels lieux manquent, laisse tomber la nuit, et dit si elle vient de tomber ici (`isNightFalling`) | `VillagePage`, `ShopPage`, `WorkshopPage`, `SewingGamePage`, `LessonsPage` |
 | `useGarments.ts` | Charge les vêtements ; en vend un, ou en abandonne un | `WorkshopPage` |
 | `useTutorial.ts` | Charge les étapes du tutoriel. En cas de panne, ne dit rien : on joue sans | `VillagePage` |
 | `useTypewriter.ts` | Fait apparaître un texte peu à peu : `said`, `unsaid`, `isTalking` et `finish()` | `Speech` |
@@ -323,6 +323,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | --- | --- | --- |
 | `places.ts` | Les douze lieux : nom, texte, position de la porte, zone cliquable et, si on peut y entrer, `path`, l'adresse de sa page | `VillagePage`, `VillageMap`, `DialogBox`, `exits.ts`, `useSeries`, `Quest.ts` |
 | `course.ts` | `COURSE_CODE` : le parcours joué, `fr-c1` | `VillagePage`, `useSeries` |
+| `lastDay.ts` | La dernière journée connue : un écran s'ouvre directement de jour ou de nuit | `useDay`, `useSeries`, `AuthProvider` |
 | `exits.ts` | `getExits()` : les sorties d'une page, d'après son adresse. Le village, et un raccourci entre l'atelier et la mercerie | `Topbar` |
 | `hosts.ts` | `getHost()` : qui parle devant un lieu | `DialogBox` |
 | `clock.ts` | `getHandPixels()` : les pixels d'une aiguille à une heure donnée | `PixelClock` |
@@ -419,6 +420,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce ; `FREE_WALLPAPERS`, les gratuits | `WorkshopRoom`, `WallpaperPicker`, `WallpaperList`, `WorkshopPage`, `useWorkshop`, `api/workshop.ts`, `WorkshopItem.ts` |
 | `corners.ts` | Les quatre onglets de l'atelier : code, nom et image | `WorkshopPage`, `WorkshopRoom` |
+| `storage.ts` | Où se range chaque modèle (cintre, patère, étagère, tapis de coupe), et `getSpot()`, sa place dans le décor | `GarmentRack` |
 | `shelf.ts` | `listCoupons()` : un coupon par tissu en stock, trente au plus ; `getPlace()` : la place de chacun sur les planches | `ShelfStock` |
 | `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel`, `purchase.ts` |
 | `purchase.ts` | `getPurchase()` : le prix des matières qui manquent, et ce qui empêche de les acheter | `SewingPanel` |
@@ -472,7 +474,7 @@ Chaque composant a son dossier, avec son CSS.
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les repères de quête, la flèche du tutoriel, l'horloge et l'héroïne | `VillagePage` |
 | `DialogBox/DialogBox.tsx` | L'habitant du lieu choisi présente sa quête, avec son gain et les tickets du jour. « En chemin… », puis « Entrer » à l'arrivée. Si le lieu est fermé, un bouton grisé et la porte de nuit | `VillagePage` |
-| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse, ou suit la variable `--night-light` du décor | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
 | `Ambience/Ambience.tsx` | Dessine les petites choses qui bougent par-dessus un décor, douze fois par seconde | `RoomLayout`, `VillageMap` |
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
 | `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages, ou la connexion. Un bruit de pièces quand le solde change | `App` |
@@ -525,7 +527,7 @@ Chaque composant a son dossier, avec son CSS.
 | `SeriesResult/SeriesResult.tsx` | La fin d'une série : score, mot de l'habitant, sous gagnés, tickets qui restent, une fiche par correction et le bouton « Nouveaux exercices », ou celui de la nuit si le lieu vient de fermer. Avec `isExam`, le relevé de notes remplace le score | `ExercisePage` |
 | `CoinPile/CoinPile.tsx` | Le tas de pièces gagnées. Elles tombent une par une, et des étincelles brillent pour un sans-faute | `SeriesResult` |
 | `Tabs/Tabs.tsx` | Des onglets, quels que soient leurs noms, avec une image si on en donne une | `ShopPage`, `WorkshopPage`, `SewingPanel`, `StoragePanel` |
-| `WorkshopRoom/WorkshopRoom.tsx` | Affiche le papier peint et les meubles posés. L'étagère, le bocal et la machine à coudre ouvrent un onglet | `WorkshopPage` |
+| `WorkshopRoom/WorkshopRoom.tsx` | Affiche le papier peint et les meubles posés, et la nuit, la lune à la fenêtre. L'étagère, le bocal et la machine à coudre ouvrent un onglet | `WorkshopPage` |
 | `ShelfStock/ShelfStock.tsx` | Dessine les tissus en stock sur l'étagère, avec leur couleur et leur matière | `WorkshopRoom` |
 | `StoragePanel/StoragePanel.tsx` | L'onglet « Réserve » : ce qu'on a en stock, et de quoi le vendre ou le jeter | `WorkshopPage` |
 | `DecorAisle/DecorAisle.tsx` | Le rayon « Déco » de la mercerie : papiers peints et décorations | `ShopPage` |
@@ -538,7 +540,7 @@ Chaque composant a son dossier, avec son CSS.
 | `GarmentIcon/GarmentIcon.tsx` | Dessine un vêtement avec son tissu, ses couleurs et ses défauts | `SewingScene`, `PatternPicker`, `GarmentsPanel` |
 | `QualityEffect/QualityEffect.tsx` | Les étoiles, les mouches ou les fumées autour d'un vêtement fini, selon sa qualité | `SewingScene` |
 | `GarmentsPanel/GarmentsPanel.tsx` | L'onglet « Vêtements » : la penderie, et le vêtement choisi. Continuer, abandonner ou vendre, les clientes et la dernière vente | `WorkshopPage` |
-| `GarmentRack/GarmentRack.tsx` | La penderie : tous les vêtements sur leur cintre, commencés ou finis | `GarmentsPanel` |
+| `GarmentRack/GarmentRack.tsx` | La penderie : chaque vêtement fini dans son rangement, et un tapis de coupe par vêtement qu'on peut garder en cours | `WorkshopPage` |
 | `GarmentPreview/GarmentPreview.tsx` | Un vêtement sur son cintre, dessiné selon son avancée et sa qualité | `GarmentRack`, `GarmentsPanel` |
 | `ConfirmButton/ConfirmButton.tsx` | Un bouton qui demande confirmation avant un geste définitif | `GarmentsPanel`, `EssayEditor` |
 | `ClientQueue/ClientQueue.tsx` | Les clientes qui attendent, six dessinées au plus, et les sous à gagner en français avant la prochaine | `GarmentsPanel` |

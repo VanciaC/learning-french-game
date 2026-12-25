@@ -784,6 +784,12 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 
 **À l'écran**, la carte de nuit est une deuxième image. Les animations changent avec elle : fenêtres allumées, phare, lucioles, ronflements. `ambiences.ts` les décrit toujours comme des données : il y a une liste pour le jour et une pour la nuit.
 
+**La nuit ne tombe qu'une fois.** L'animation se joue quand on appuie sur le bouton, et jamais en revenant d'un lieu. `lastDay.ts` garde dans `sessionStorage` la dernière réponse du serveur : chaque écran s'ouvre tout de suite de jour ou de nuit, puis vérifie. Sans cette mémoire, on verrait un éclair de jour à chaque changement de page. On l'efface à la déconnexion.
+
+**La lumière d'une pièce est une image.** `RoomLayout` multiplie le décor par une couleur : le blanc ne change rien, le bleu assombrit. Dans l'atelier, au lieu d'un bleu uni, chaque décor donne sa propre image avec la variable CSS `--night-light`, dorée autour de la lanterne et bleue dans les coins. Un nouveau décor n'a donc qu'une ligne de CSS à écrire. Le temps et l'avancement d'un mini-jeu restent en pleine lumière.
+
+**Sur un téléphone, la boîte de dialogue a une taille fixe**, la même pour tous les lieux, et la carte s'arrête où elle commence. Avant, un texte long recouvrait la moitié du village. `display: contents` efface les deux blocs de la boîte sans changer le HTML, et une seule grille range le portrait, le titre, le gain et le bouton. Téléphone couché, la boîte passe à droite.
+
 ### La solution n'est envoyée qu'après la réponse
 
 Tout ce qui arrive dans le navigateur peut être lu, même si React ne l'affiche pas. `SeriesExerciseResponse` laisse donc `solution`, `explanation` et `source` à `null` tant que la phrase n'a pas de réponse. Les choix sont aussi rangés par ordre alphabétique : si la bonne réponse était toujours la première, on le verrait vite.
@@ -1017,9 +1023,15 @@ Sans limite, coudre à la chaîne rapporterait plus que réviser, et le jeu perd
 
 **Contre la double vente**, `CreationSeller` verrouille la joueuse, **puis** relit le vêtement avec `refresh()`. Sans cette relecture, la deuxième requête garderait en mémoire un vêtement pas encore vendu, chargé avant le verrou, et le paierait une deuxième fois. `Creation::sell()` refuse ensuite un vêtement déjà vendu ou pas fini : l'entité protège sa propre règle.
 
-### Abandonner un vêtement rend ses matières
+### Abandonner un vêtement perd ses matières
 
-`CreationAbandoner` fait l'inverse de `CreationStarter`. Il refait la même liste avec `GarmentPlan::fromCreation()` et `listNeeds()`, puis remet chaque matière dans le stock avec `MaterialStock::add()`. La liste n'est écrite qu'une fois : ce qu'on prend et ce qu'on rend ne peuvent pas être différents. Un vêtement fini ne s'abandonne pas (409) : il se vend.
+Le tissu est coupé et le fil est cousu : on ne les récupère pas. `CreationAbandoner` supprime donc seulement le vêtement, et l'établi retrouve une place. Rendre les matières aurait permis de recommencer un mini-jeu raté sans rien payer, et la note n'aurait plus rien voulu dire. Le bouton annonce la perte, en sous, avant de demander une confirmation. Un vêtement fini ne s'abandonne pas (409) : il se vend.
+
+### Chaque vêtement a son rangement
+
+Une robe va sur un cintre, un chouchou sur une patère, un coussin sur l'étagère. `workshop/storage.ts` est un simple tableau : pour chaque modèle, son rangement et la ligne de son dessin qui le touche. Pour le chouchou, c'est le haut du trou, donc la patère passe vraiment dedans. Ajouter un modèle demande une ligne, sans toucher au composant.
+
+**Rien ne reste dehors.** `getSpot()` écarte les vêtements normalement tant qu'il y a de la place, puis les serre, comme sur une vraie tringle. Avant, le cinquième vêtement fini disparaissait derrière un « + 1 ». Sur l'établi, il y a un tapis de coupe par vêtement qu'on peut garder en cours : un seul au début, cinq avec l'étagère à tissus et le panier à bobines.
 
 ### Pourquoi React envoie le nom de l'étape
 
