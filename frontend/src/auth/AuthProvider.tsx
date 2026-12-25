@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { fetchMe, login } from '../api/auth'
+import type { Hero } from '../types/Hero'
 import type { User } from '../types/User'
 import { AuthContext } from './AuthContext'
 
@@ -40,5 +41,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser((current) => current && { ...current, coins })
   }
 
-  return <AuthContext value={{ user, loading, signIn, signOut, updateCoins }}>{children}</AuthContext>
+  function updateHero(hero: Hero) {
+    setUser((current) => current && { ...current, hero })
+  }
+
+  return <AuthContext value={{ user, loading, signIn, signOut, updateCoins, updateHero }}>{children}</AuthContext>
 }

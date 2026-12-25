@@ -4,8 +4,15 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import App from './App'
 import { AuthProvider } from './auth/AuthProvider'
+import { FIRST_LOOKS } from './hero/looks'
+import type { User } from './types/User'
 
-const USER = { id: 1, email: 'joueuse@example.com', coins: 15 }
+const USER: User = {
+  id: 1,
+  email: 'joueuse@example.com',
+  coins: 15,
+  hero: { name: 'Lou', gender: 'woman', look: FIRST_LOOKS.woman },
+}
 
 afterEach(() => {
   cleanup()
@@ -116,4 +123,57 @@ it('met les sorties d’un lieu dans la barre du haut', async () => {
 
   expect(await screen.findByRole('link', { name: 'Retour au village' })).toHaveAttribute('href', '/')
   expect(screen.getByRole('link', { name: 'Aller : Atelier' })).toHaveAttribute('href', '/atelier')
+})
+
+it('fait connaissance avec Lucette avant d’ouvrir le village', async () => {
+  const hero = { name: 'Sam', gender: 'man', look: FIRST_LOOKS.man }
+  localStorage.setItem('token', 'faux-token')
+  mockApi({ '/api/me': { status: 200, body: { ...USER, hero: null } }, '/api/me/hero': { status: 201, body: hero } })
+  renderApp('/')
+
+  fireEvent.click(await screen.findByRole('button', { name: /Bonjour, Lucette/ }))
+  fireEvent.click(screen.getByRole('button', { name: /Et ça mène où/ }))
+  fireEvent.click(screen.getByRole('button', { name: /Ça me plaît/ }))
+  fireEvent.change(screen.getByLabelText(/Je m’appelle/), { target: { value: ' Sam ' } })
+  fireEvent.click(screen.getByRole('button', { name: 'C’est mon prénom' }))
+
+  expect(screen.getByRole('figure')).toHaveTextContent('Enchantée, Sam')
+  expect(screen.getByRole('button', { name: /C’est bien moi/ })).toBeDisabled()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Un homme' }))
+  fireEvent.click(screen.getByRole('button', { name: 'En pics' }))
+  fireEvent.click(screen.getByRole('button', { name: /C’est bien moi/ }))
+
+  expect(await screen.findByText(/Te voilà arrivé chez toi, Sam/)).toBeInTheDocument()
+  expect(fetch).toHaveBeenCalledWith('/api/me/hero', expect.objectContaining({
+    method: 'POST',
+    body: JSON.stringify({ ...hero, look: { ...hero.look, haircut: 'spiky' } }),
+  }))
+
+  fireEvent.click(screen.getByRole('button', { name: 'Entrer au village' }))
+
+  expect(screen.getByRole('button', { name: 'Mon atelier' })).toBeInTheDocument()
+})
+
+it('change de look depuis les réglages, sans pouvoir changer de genre', async () => {
+  localStorage.setItem('token', 'faux-token')
+  const updated = { ...USER.hero, name: 'Louise' }
+  mockApi({ '/api/me': { status: 200, body: USER }, '/api/me/hero': { status: 200, body: updated } })
+  renderApp('/')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Changer de look', hidden: true }))
+
+  expect(screen.queryByRole('button', { name: 'Un homme' })).not.toBeInTheDocument()
+
+  fireEvent.change(screen.getByLabelText('Mon prénom'), { target: { value: 'Louise' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Tresses' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mon atelier' }))
+
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  expect(screen.getByRole('figure')).toHaveTextContent('Louise')
+  expect(fetch).toHaveBeenCalledWith('/api/me/hero', expect.objectContaining({
+    method: 'PATCH',
+    body: JSON.stringify({ name: 'Louise', look: { ...FIRST_LOOKS.woman, haircut: 'braids' } }),
+  }))
 })

@@ -7,7 +7,7 @@ export const GAZETTE: ExerciseGame = {
   title: 'La gazette',
   host: { name: 'Solange', job: 'rédactrice en chef', portrait: solange },
   story:
-    'Le journal part à l’imprimerie ce soir, et ma une est vide ! Mes reporters me rapportent toujours deux témoignages qui se répondent, jamais une synthèse. Trouve ce qui les relie, ce qui les sépare, et laisse tes opinions au vestiaire. Ici, on rapporte, on ne juge pas.',
+    '{name}, tu tombes à pic ! Le journal part à l’imprimerie ce soir, et ma une est vide ! Mes reporters me rapportent toujours deux témoignages qui se répondent, jamais une synthèse. Trouve ce qui les relie, ce qui les sépare, et laisse tes opinions au vestiaire. Ici, on rapporte, on ne juge pas.',
   rules: [
     'Lis les deux documents du dossier. Ils parlent du même sujet, mais pas avec le même regard.',
     'Six questions suivent les étapes de la synthèse du DALF : la problématique, l’accord, l’écart, le tri, la reformulation et le plan.',
@@ -20,7 +20,7 @@ export const GAZETTE: ExerciseGame = {
     story: 'La rédaction est vide, et la caisse aussi. Si tu veux avancer sur les dossiers de demain, garde une lampe allumée et prends ton temps.',
   },
   comments: {
-    perfect: 'Une une sans une tache ! On double le tirage, et tu signes l’éditorial.',
+    perfect: 'Une une sans une tache ! On double le tirage, et c’est {name} qui signe l’éditorial.',
     good: 'Ça part à l’imprimerie. Relis les corrections des taches, elles t’aideront pour demain.',
     hard: 'De l’encre partout, mais c’est le métier qui rentre. Relis les deux documents avec les corrections.',
   },

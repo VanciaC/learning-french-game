@@ -23,7 +23,7 @@ type StepGameProps = {
 }
 
 function getComment(score: number): string {
-  if (score >= 90) return 'Du travail de couturière !'
+  if (score >= 90) return 'Digne d’une maison de couture !'
   if (score >= 70) return 'Très propre, bravo.'
   if (score >= 50) return 'Ça tient, même si ça se voit un peu.'
 

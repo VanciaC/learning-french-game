@@ -1,0 +1,116 @@
+.welcome {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: 110px 12px 28px;
+}
+
+.welcome-map {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.welcome-box {
+  box-sizing: border-box;
+  display: grid;
+  gap: 18px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 18px 20px 20px;
+  border: 6px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
+  background: var(--paper);
+}
+
+.welcome-box > .main-button {
+  justify-self: end;
+}
+
+.welcome-box form {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.welcome-box form input {
+  margin-top: 8px;
+}
+
+.welcome-genders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.welcome-genders button {
+  width: 116px;
+  padding: 0 0 7px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: inset 0 -4px 0 var(--paper-edge);
+  line-height: 1;
+}
+
+.welcome-genders button[aria-pressed='true'] {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px var(--ink);
+}
+
+.welcome-genders p {
+  flex: 1 1 260px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.welcome-back {
+  padding: 4px 18px 8px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: inset 0 -5px 0 var(--paper-edge);
+}
+
+@media (max-width: 640px) {
+  .welcome {
+    padding: 84px 11px 14px;
+  }
+
+  .welcome-box {
+    padding: 12px;
+    border-width: 4px;
+  }
+
+  .welcome-box > .main-button,
+  .welcome-actions > * {
+    flex: 1 1 100%;
+    justify-self: stretch;
+  }
+
+  .welcome-box form {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-genders button {
+    width: 96px;
+  }
+
+  .welcome-genders p {
+    font-size: 21px;
+  }
+}

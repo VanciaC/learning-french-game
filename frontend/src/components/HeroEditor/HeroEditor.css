@@ -1,0 +1,111 @@
+.hero-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 22px;
+  text-align: left;
+}
+
+.hero-mirror {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.hero-frame {
+  margin: 3px;
+  border: 6px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink);
+  background: #8fb7b4;
+}
+
+.hero-stroll {
+  display: grid;
+  place-items: center;
+  margin: 0 3px;
+  padding: 12px 0;
+  border: 3px solid var(--ink);
+  background: linear-gradient(#8bb560 62%, #dcbf8c 62%);
+}
+
+.hero-stroll span {
+  width: 48px;
+  height: 66px;
+  background-size: 300% 100%;
+  image-rendering: pixelated;
+  animation: hero-stroll 0.5s steps(1) infinite;
+}
+
+.hero-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 16px 20px;
+}
+
+.hero-options > :first-child {
+  grid-column: 1 / -1;
+}
+
+.hero-options h3 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.hero-haircuts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.hero-haircuts button {
+  min-height: 0;
+  padding: 2px 2px 7px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--paper-edge);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.hero-haircuts button[aria-pressed='true'] {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px var(--ink);
+}
+
+@keyframes hero-stroll {
+  0%, 100% { background-position: 50% 0; }
+  50% { background-position: 100% 0; }
+}
+
+@media (max-width: 760px) {
+  .hero-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .hero-mirror {
+    grid-template-columns: 128px 1fr;
+  }
+
+  .hero-stroll {
+    margin-block: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-haircuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stroll span {
+    animation: none;
+  }
+}

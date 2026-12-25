@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { useTypewriter } from '../../hooks/useTypewriter'
+import { useHero } from '../../hero/HeroContext'
+import { personalize } from '../../hero/personalize'
 import { useSound } from '../../sound/SoundContext'
 import './Speech.css'
 
@@ -7,6 +9,7 @@ type SpeechProps = {
   name: string
   job?: string
   portrait: string
+  /** Peut contenir « {name} » et « {venue|venu} » : le personnage s'adresse à la personne qui joue. */
   text: string
 }
 
@@ -21,8 +24,10 @@ function getVoice(name: string): number {
 }
 
 /** Un personnage qui parle : son portrait s'anime tant que le texte s'écrit. Un clic affiche tout. */
-function Speech({ name, job, portrait, text }: SpeechProps) {
+function Speech({ name, job, portrait, text: writtenText }: SpeechProps) {
   const { playEffect } = useSound()
+  const { hero } = useHero()
+  const text = personalize(writtenText, hero)
   const { said, unsaid, isTalking, finish } = useTypewriter(text)
 
   // Une syllabe de temps en temps, plus ou moins aiguë selon le personnage.

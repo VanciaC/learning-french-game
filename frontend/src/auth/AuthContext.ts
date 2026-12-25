@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { Hero } from '../types/Hero'
 import type { User } from '../types/User'
 
 type AuthContextValue = {
@@ -7,6 +8,7 @@ type AuthContextValue = {
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => void
   updateCoins: (coins: number) => void
+  updateHero: (hero: Hero) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

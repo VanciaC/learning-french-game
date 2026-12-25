@@ -90,7 +90,7 @@
 .cafe-hero {
   width: 7.5%;
   aspect-ratio: 16 / 22;
-  background-image: url('../../assets/village/hero.png');
+  background-image: var(--hero-sprite);
   transition: left 0.7s steps(14), top 0.7s steps(14);
 }
 

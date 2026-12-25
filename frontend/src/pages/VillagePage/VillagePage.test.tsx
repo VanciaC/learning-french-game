@@ -92,8 +92,7 @@ it('fait entrer sur le pont pour jouer sa quête', async () => {
   expect(screen.getByRole('link', { name: 'Entrer' })).toHaveAttribute('href', '/pont')
 })
 
-it('accueille une nouvelle joueuse et lui montre la première étape', async () => {
-  const open = vi.spyOn(HTMLElement.prototype, 'showPopover')
+it('montre la première étape à une nouvelle tête', async () => {
   mockApi()
   renderVillage()
 
@@ -104,11 +103,9 @@ it('accueille une nouvelle joueuse et lui montre la première étape', async () 
 
   expect(screen.getByRole('heading', { name: 'Gagne tes premiers sous' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'M’y conduire' })).not.toBeInTheDocument()
-  expect(open).toHaveBeenCalledOnce()
 })
 
-it('conduit l’héroïne au lieu de l’étape suivante, sans répéter l’accueil', async () => {
-  const open = vi.spyOn(HTMLElement.prototype, 'showPopover')
+it('conduit l’héroïne au lieu de l’étape suivante', async () => {
   mockApi({ tutorial: { ...NEWCOMER, learn: true } })
   renderVillage()
 
@@ -117,7 +114,6 @@ it('conduit l’héroïne au lieu de l’étape suivante, sans répéter l’acc
 
   expect(screen.getByRole('heading', { name: 'La mercerie' })).toBeInTheDocument()
   expect(screen.queryByRole('heading', { name: 'Achète du tissu et du fil' })).not.toBeInTheDocument()
-  expect(open).not.toHaveBeenCalled()
 })
 
 it('range le tutoriel quand tout est fait, mais garde l’aide', async () => {
@@ -127,7 +123,7 @@ it('range le tutoriel quand tout est fait, mais garde l’aide', async () => {
   await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' })
 
   expect(screen.queryByRole('button', { name: /Premiers pas/ })).not.toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Bienvenue au village !' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Comment marche le village' })).toBeInTheDocument()
 })
 
 it('laisse jouer même si le tutoriel ne charge pas', async () => {
