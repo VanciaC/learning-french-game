@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { completeStep } from '../../api/sewing'
 import type { GameInfo } from '../../minigames/games'
 import { MAX_WITH_BIG_MISTAKE } from '../../minigames/score'
+import { useSound } from '../../sound/SoundContext'
 import type { Item } from '../../types/Item'
 import type { Creation } from '../../types/Sewing'
 import { STEP_NAMES, type SewingStep } from '../../workshop/steps'
@@ -30,8 +31,9 @@ function getComment(score: number): string {
 }
 
 function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
+  const { playEffect, playNotes } = useSound()
   const hasTool = tool?.owned ?? false
-  const createGame = () => info.create({ garment: creation, hasTool })
+  const createGame = () => info.create({ garment: creation, hasTool, playNotes })
 
   const [game, setGame] = useState(createGame)
   const [phase, setPhase] = useState<Phase>('ready')
@@ -59,6 +61,7 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
   function finish(finalScore: number) {
     setScore(finalScore)
     setPhase('finished')
+    playEffect(finalScore >= 50 ? 'right' : 'wrong')
     if (!isPractice) save(finalScore)
   }
 
@@ -67,6 +70,7 @@ function StepGame({ creation, step, info, tool, onNext }: StepGameProps) {
   return (
     <RoomLayout
       title={STEP_NAMES[step]}
+      placeId="workshop"
       room={
         <MiniGameCanvas
           game={game}

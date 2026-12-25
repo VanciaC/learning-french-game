@@ -9,6 +9,7 @@ import ShopRoom from '../../components/ShopRoom/ShopRoom'
 import Tabs from '../../components/Tabs/Tabs'
 import { useShop } from '../../hooks/useShop'
 import type { ItemCode } from '../../shop/goods'
+import { useMusic } from '../../sound/SoundContext'
 
 type Aisle = 'tools' | 'materials' | 'decor'
 
@@ -19,6 +20,7 @@ const AISLES: { id: Aisle; name: string }[] = [
 ]
 
 function ShopPage() {
+  useMusic('shop')
   const { user, updateCoins } = useAuth()
   const { items, error, buying, buy } = useShop(updateCoins)
   const [selectedCode, setSelectedCode] = useState<ItemCode>('scissors')
@@ -35,6 +37,7 @@ function ShopPage() {
   return (
     <RoomLayout
       title="La mercerie"
+      placeId="shop"
       room={<ShopRoom items={items} selectedCode={selectedCode} onSelect={handleSelect} />}
     >
       <Tabs label="Rayons" options={AISLES} selectedId={aisle} onSelect={setAisle} />

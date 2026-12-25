@@ -1,7 +1,8 @@
-import type { CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import type { SceneProps } from '../../exercises/ExerciseGame'
 import { parseTurn } from '../../exercises/transcript'
 import { useSpeech } from '../../hooks/useSpeech'
+import { useSound } from '../../sound/SoundContext'
 import DeskLayout from '../DeskLayout/DeskLayout'
 import RadioShow from '../RadioShow/RadioShow'
 import './RadioScene.css'
@@ -12,6 +13,14 @@ const REELS = 6
 function RadioScene({ exercises, document }: SceneProps) {
   const turns = document?.paragraphs.map(parseTurn) ?? []
   const { canSpeak, isPlaying, play, stop } = useSpeech(turns)
+  const { setQuiet } = useSound()
+
+  // On coupe la musique pendant l'émission, et on la rend en partant.
+  useEffect(() => {
+    setQuiet(isPlaying)
+    return () => setQuiet(false)
+  }, [isPlaying, setQuiet])
+
   const answered = exercises.filter(({ answer }) => answer !== null).length
 
   const studio = (

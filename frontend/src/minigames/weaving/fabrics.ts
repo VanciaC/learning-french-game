@@ -1,20 +1,24 @@
+import type { Pedal } from './draft'
+
 export type Feel = {
-  /** Multiplie la vitesse de la navette selon le chemin fait, de 0 (départ) à 1 (zone verte). */
-  getPace: (ratio: number) => number
+  /** Les coups de peigne après chaque pédale, en croches : un rang en compte huit, et la pédale tombe sur la première. */
+  beats: Record<Pedal, number[]>
+  /** La place de la deuxième croche dans le temps : 0,5 la met au milieu, plus grand la fait traîner. */
+  swing: number
   /** L'épaisseur des fils, en pixels. */
   thread: number
 }
 
-/** Chaque tissu a son caractère : ce n'est pas seulement plus ou moins vite. */
+/** Chaque tissu a son rythme : ce n'est pas seulement plus ou moins vite. */
 const FEELS: Record<string, Feel> = {
-  /** Régulier du début à la fin. */
-  cotton: { getPace: () => 1, thread: 2 },
-  /** Raide : la navette avance par à-coups. */
-  linen: { getPace: (ratio) => 1 + 0.6 * Math.sin(ratio * 6 * Math.PI), thread: 2 },
-  /** Duveteux : la navette s'accroche au milieu, puis repart d'un coup. */
-  merino: { getPace: (ratio) => (ratio > 0.4 && ratio < 0.6 ? 0.35 : 1.25), thread: 3 },
-  /** Glissant : la navette part doucement et accélère jusqu'au bout. */
-  silk: { getPace: (ratio) => 0.6 + 0.75 * ratio, thread: 1 },
+  /** Régulier : tout tombe sur les temps. */
+  cotton: { beats: { left: [4], right: [4, 6] }, swing: 0.5, thread: 2 },
+  /** Raide : des coups secs, serrés à droite. */
+  linen: { beats: { left: [2, 4], right: [4, 5, 6] }, swing: 0.5, thread: 2 },
+  /** Duveteux : ça se balance, comme un air de jazz. */
+  merino: { beats: { left: [4, 7], right: [3, 4] }, swing: 0.64, thread: 3 },
+  /** Glissant : presque tout tombe entre les temps. */
+  silk: { beats: { left: [3, 6], right: [3, 5, 7] }, swing: 0.5, thread: 1 },
 }
 
 export function getFeel(fabric: string): Feel {

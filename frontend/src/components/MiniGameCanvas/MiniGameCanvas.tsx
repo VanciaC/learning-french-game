@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import type { MiniGame, Point } from '../../minigames/MiniGame'
+import { useSound } from '../../sound/SoundContext'
 import './MiniGameCanvas.css'
 
 const WIDTH = 320
@@ -25,10 +26,13 @@ function getPoint(event: MouseEvent<HTMLCanvasElement>): Point {
 }
 
 function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProps) {
+  const { startSong } = useSound()
+  /** Un jeu de rythme compte lui-même, en musique. */
+  const wholeCountdown = game.music ? 0 : COUNTDOWN
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [percent, setPercent] = useState(0)
   const [seconds, setSeconds] = useState(() => Math.ceil(game.secondsLeft))
-  const [countdown, setCountdown] = useState(COUNTDOWN)
+  const [countdown, setCountdown] = useState(wholeCountdown)
   const finish = useEffectEvent(onFinish)
 
   const isPlaying = isRunning && countdown === 0
@@ -42,11 +46,26 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
     if (!isRunning) return
 
     canvas.focus()
+    const song = game.music ? startSong(game.music) : null
     let previous = performance.now()
-    let wait = COUNTDOWN
-    let frame = requestAnimationFrame(function tick(now) {
+    let heard = 0
+    let wait = wholeCountdown
+
+    /** Avec de la musique, on avance de ce qu'on a entendu : le jeu et l'air restent ensemble. */
+    function getElapsed(now: number): number {
+      if (song) {
+        const start = heard
+        heard = Math.max(heard, song.getTime())
+        return heard - start
+      }
+
       const elapsed = Math.min(LONGEST_FRAME, Math.max(0, now - previous) / 1000)
       previous = now
+      return elapsed
+    }
+
+    let frame = requestAnimationFrame(function tick(now) {
+      const elapsed = getElapsed(now)
 
       if (wait > 0) {
         wait = Math.max(0, wait - elapsed)
@@ -61,15 +80,18 @@ function MiniGameCanvas({ game, isRunning, label, onFinish }: MiniGameCanvasProp
       setSeconds(Math.ceil(game.secondsLeft))
 
       if (game.score !== null) {
-        setCountdown(COUNTDOWN)
+        setCountdown(wholeCountdown)
         finish(game.score)
         return
       }
       frame = requestAnimationFrame(tick)
     })
 
-    return () => cancelAnimationFrame(frame)
-  }, [game, isRunning])
+    return () => {
+      cancelAnimationFrame(frame)
+      song?.stop()
+    }
+  }, [game, isRunning, startSong, wholeCountdown])
 
   return (
     <div className={isRunning ? 'mini-game is-running' : 'mini-game'}>

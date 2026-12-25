@@ -2,10 +2,13 @@ import type { ReactNode } from 'react'
 import mapImage from '../../assets/village/map.png'
 import { GUIDE } from '../../tutorial/guide'
 import Speech from '../Speech/Speech'
+import { useMusic } from '../../sound/SoundContext'
 import './Entrance.css'
 
 /** L'entrée du village, avant de se connecter : le jeu se présente, à côté du formulaire. */
 function Entrance({ children }: { children: ReactNode }) {
+  useMusic('village')
+
   return (
     <div className="entrance">
       <img className="entrance-map" src={mapImage} alt="" />

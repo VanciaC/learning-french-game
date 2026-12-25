@@ -6,8 +6,10 @@ import { useCreation } from '../hooks/useCreation'
 import { GAMES } from '../minigames/games'
 import { getFlaws } from '../workshop/flaws'
 import { getQualityLevel } from '../workshop/quality'
+import { useMusic } from '../sound/SoundContext'
 
 function SewingGamePage() {
+  useMusic('workshop')
   const { id } = useParams()
   const { creation, setCreation, tools, error } = useCreation(Number(id))
 
@@ -35,6 +37,7 @@ function SewingGamePage() {
   return (
     <RoomLayout
       title={creation.name}
+      placeId="workshop"
       room={<SewingScene garment={creation} flaws={getFlaws(creation)} quality={creation.quality} />}
     >
       {level && (

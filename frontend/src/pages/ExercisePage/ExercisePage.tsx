@@ -8,6 +8,7 @@ import SeriesResult from '../../components/SeriesResult/SeriesResult'
 import Speech from '../../components/Speech/Speech'
 import type { ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
+import { useMusic } from '../../sound/SoundContext'
 import './ExercisePage.css'
 
 type RulesProps = {
@@ -33,6 +34,8 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
   const { quest, series, paidSeriesLeft, isAtWelcome, isNight, hasNothingToDo, current, error, busy, start, answer, next } =
     useSeries({ placeId, showsCorrections: !game.isExam, onCoinsChange: updateCoins })
 
+  useMusic(isNight ? 'night' : placeId)
+
   const story = isNight ? night.story : game.story
   const rules = quest && <Rules game={game} rewardCoins={quest.rewardCoins} />
 
@@ -50,6 +53,7 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
   return (
     <RoomLayout
       title={title}
+      placeId={placeId}
       isNight={isNight}
       room={<Scene key={series?.id} exercises={exercises} current={shown} document={(shown ?? exercises[0])?.document ?? null} />}
       help={isPlaying && (

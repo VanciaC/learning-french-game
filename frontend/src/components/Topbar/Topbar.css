@@ -94,7 +94,7 @@
   }
 
   .topbar nav {
-    gap: clamp(6px, 2vw, 12px);
+    gap: clamp(5px, 1.6vw, 12px);
     font-size: clamp(17px, 5vw, 21px);
   }
 
@@ -123,7 +123,7 @@
   }
 }
 
-/* Dans un lieu, sur mobile, les sorties prennent la place du titre. On se déconnecte depuis le village. */
+/* Dans un lieu, sur mobile, les sorties prennent la place du titre. On se déconnecte depuis les réglages. */
 @media (max-width: 640px) {
   .topbar-inside {
     justify-content: space-between;
@@ -131,7 +131,7 @@
   }
 
   .topbar-inside h1,
-  .topbar-inside button {
+  .topbar .topbar-signout {
     display: none;
   }
 

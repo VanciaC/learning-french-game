@@ -3,6 +3,7 @@ import mapImage from '../../assets/village/map.png'
 import type { Quest } from '../../types/Quest'
 import { getPlace, MAP, PLACES, type PlaceId } from '../../village/places'
 import type { Walk } from '../../village/useWalk'
+import Ambience from '../Ambience/Ambience'
 import PixelClock from '../PixelClock/PixelClock'
 import './VillageMap.css'
 
@@ -85,6 +86,7 @@ function VillageMap({ quests, selectedId, guidedId, walk, onSelect }: VillageMap
         >
           <div className={walk.facingLeft ? 'hero-sprite hero-left' : 'hero-sprite'} />
         </div>
+        <Ambience id="village" width={MAP.width} />
       </div>
     </div>
   )

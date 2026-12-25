@@ -2,6 +2,7 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { MiniGame } from '../../minigames/MiniGame'
+import { SoundContext, type SoundContextValue } from '../../sound/SoundContext'
 import MiniGameCanvas from './MiniGameCanvas'
 
 const FRAME = 50
@@ -77,4 +78,23 @@ it('donne la note quand la partie est finie', () => {
   game.score = 80
   advance(0.05)
   expect(onFinish).toHaveBeenCalledWith(80)
+})
+
+it('suit l’horloge de la musique dans un jeu de rythme', () => {
+  const song = { getTime: vi.fn(() => 0), stop: vi.fn() }
+  const sound = { startSong: () => song } as unknown as SoundContextValue
+  const game = { ...createGame(), music: { notes: [], duration: 10 } }
+  const canvas = <MiniGameCanvas game={game} isRunning label="Mini-jeu" onFinish={vi.fn()} />
+  const { unmount } = render(<SoundContext value={sound}>{canvas}</SoundContext>)
+
+  song.getTime.mockReturnValue(0.3)
+  advance(0.05)
+  expect(game.update).toHaveBeenLastCalledWith(0.3)
+
+  song.getTime.mockReturnValue(0.5)
+  advance(0.05)
+  expect(game.update.mock.lastCall?.[0]).toBeCloseTo(0.2)
+
+  unmount()
+  expect(song.stop).toHaveBeenCalled()
 })

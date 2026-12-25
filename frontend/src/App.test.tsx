@@ -82,7 +82,7 @@ it('déconnecte la joueuse et supprime le token', async () => {
   mockApi({ '/api/me': { status: 200, body: USER } })
   renderApp('/')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Déconnexion' }))
+  fireEvent.click((await screen.findAllByRole('button', { name: 'Déconnexion' }))[0])
 
   expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBeNull()

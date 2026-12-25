@@ -11,10 +11,12 @@ import { getPlace, type PlaceId } from '../../village/places'
 import { useWalk } from '../../village/useWalk'
 import { useLocation } from 'react-router'
 import { COURSE_CODE } from '../../village/course'
+import { useMusic } from '../../sound/SoundContext'
 
 const START: PlaceId = 'bridge'
 
 function VillagePage() {
+  useMusic('village')
   const { quests, error } = useQuests(COURSE_CODE)
   const progress = useTutorial()
   const location = useLocation()
