@@ -13,11 +13,16 @@ use App\Enum\ItemCategory;
 use App\Enum\MaterialType;
 use App\Enum\Place;
 use App\Enum\SewingStep;
+use App\Service\ExerciseImporter;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(private readonly ExerciseImporter $exerciseImporter)
+    {
+    }
+
     public function load(ObjectManager $manager): void
     {
         $course = new Course(Course::DEFAULT_CODE, 'fr', 'C1', 'DALF');
@@ -137,5 +142,7 @@ class AppFixtures extends Fixture
         }
 
         $manager->flush();
+
+        $this->exerciseImporter->import();
     }
 }
