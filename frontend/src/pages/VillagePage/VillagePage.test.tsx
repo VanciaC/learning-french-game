@@ -46,6 +46,17 @@ it('affiche la quête du lieu choisi', async () => {
   expect(screen.getByText(/150 sous/)).toBeInTheDocument()
 })
 
+it('laisse l’habitant demander de l’aide, par le prénom du personnage', async () => {
+  mockApi()
+  renderVillage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'La gazette, encore 3 séries payées' }))
+
+  expect(screen.getByText('Solange')).toBeInTheDocument()
+  expect(screen.getByText(/vite, on boucle ce soir/)).toBeInTheDocument()
+  expect(screen.queryByText(/\{name\}/)).not.toBeInTheDocument()
+})
+
 it('présente un lieu sans quête', async () => {
   mockApi()
   renderVillage()

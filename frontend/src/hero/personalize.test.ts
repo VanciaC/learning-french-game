@@ -7,8 +7,8 @@ const say = (text: string, listener: Listener) => joinPieces(personalize(text, l
 it('glisse le prénom et accorde le texte', () => {
   const text = 'Te voilà {installée|installé}, {name} ! {Prête|Prêt} ?'
 
-  expect(say(text, { name: 'Lou', gender: 'woman' })).toBe('Te voilà installée, Lou ! Prête ?')
-  expect(say(text, { name: 'Sam', gender: 'man' })).toBe('Te voilà installé, Sam ! Prêt ?')
+  expect(say(text, { name: 'Lou', gender: 'woman' })).toBe('Te voilà installée, Lou\u00a0! Prête\u00a0?')
+  expect(say(text, { name: 'Sam', gender: 'man' })).toBe('Te voilà installé, Sam\u00a0! Prêt\u00a0?')
 })
 
 it('ne met en valeur que le prénom, même s’il ressemble à un autre mot', () => {
@@ -21,7 +21,7 @@ it('coupe la phrase au milieu du prénom sans le perdre', () => {
   const pieces = personalize('Hé, {name} !', { name: 'Camille', gender: 'woman' })
 
   expect(slicePieces(pieces, 0, 7)).toEqual([{ text: 'Hé, ', isName: false }, { text: 'Cam', isName: true }])
-  expect(slicePieces(pieces, 7, 99)).toEqual([{ text: 'ille', isName: true }, { text: ' !', isName: false }])
+  expect(slicePieces(pieces, 7, 99)).toEqual([{ text: 'ille', isName: true }, { text: '\u00a0!', isName: false }])
 })
 
 // Une accolade oubliée s'afficherait telle quelle à l'écran.

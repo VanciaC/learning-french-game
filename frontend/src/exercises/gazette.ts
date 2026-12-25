@@ -7,9 +7,9 @@ export const GAZETTE: ExerciseGame = {
   title: 'La gazette',
   host: { name: 'Solange', job: 'rédactrice en chef', portrait: solange },
   story:
-    '{name}, tu tombes à pic ! Le journal part à l’imprimerie ce soir, et ma une est vide ! Mes reporters me rapportent toujours deux témoignages qui se répondent, jamais une synthèse. Trouve ce qui les relie, ce qui les sépare, et laisse tes opinions au vestiaire. Ici, on rapporte, on ne juge pas.',
+    '{name}, tu tombes à pic ! Le journal part à l’imprimerie ce soir, et ma une est vide ! Mes reporters me rapportent des témoignages qui se répondent, jamais une synthèse. Trouve ce qui les relie, ce qui les sépare, et laisse tes opinions au vestiaire. Ici, on rapporte, on ne juge pas.',
   rules: [
-    'Lis les deux documents du dossier. Ils parlent du même sujet, mais pas avec le même regard.',
+    'Lis tous les documents du dossier. Ils parlent du même sujet, mais pas avec le même regard.',
     'Six questions suivent les étapes de la synthèse du DALF : la problématique, l’accord, l’écart, le tri, la reformulation et le plan.',
     'Une synthèse reste neutre : pas d’avis personnel, pas de phrase recopiée, et jamais un document résumé après l’autre.',
     'Une bonne réponse imprime un article à la une. Une erreur fait une tache d’encre, et tu lis pourquoi.',
@@ -22,7 +22,7 @@ export const GAZETTE: ExerciseGame = {
   comments: {
     perfect: 'Une une sans une tache ! On double le tirage, et c’est {name} qui signe l’éditorial.',
     good: 'Ça part à l’imprimerie. Relis les corrections des taches, elles t’aideront pour demain.',
-    hard: 'De l’encre partout, mais c’est le métier qui rentre. Relis les deux documents avec les corrections.',
+    hard: 'De l’encre partout, mais c’est le métier qui rentre. Relis le dossier avec les corrections.',
   },
   isSpoken: false,
   Scene: GazetteScene,

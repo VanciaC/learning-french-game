@@ -14,6 +14,7 @@ export type Piece = { text: string; isName: boolean }
  */
 export function personalize(text: string, { name, gender }: Listener): Piece[] {
   return text
+    .replace(/ (?=[!?:;»])/g, '\u00a0') // Un « ! » ne passe jamais seul à la ligne.
     .replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, feminine: string, masculine: string) => (gender === 'woman' ? feminine : masculine))
     .split(/(\{name\})/)
     .filter((part) => part !== '')
