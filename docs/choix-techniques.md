@@ -1876,6 +1876,26 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 
 **Un mot long ne doit pas élargir la page.** Une colonne de grille ne descend pas toute seule sous la largeur de son plus long mot. Sur un iPhone SE, « L'entraînement » poussait donc tout le cadre des résultats hors de la feuille. `grid-template-columns: minmax(0, 1fr)` fixe ce minimum à zéro : c'est le texte qui passe à la ligne ([MDN](https://developer.mozilla.org/fr/docs/Web/CSS/minmax)). Le titre était aussi trop gros : `.series-result h3` visait tous les titres du cadre, même celui du petit panneau de nuit. `.series-result > h3` ne vise que le sien.
 
+### Le jeu s'installe comme une appli
+
+**Pourquoi.** On révise plus souvent quand le jeu est à un doigt de distance, avec son icône à côté des autres applis. Une vraie appli demanderait deux codes de plus, un pour l'App Store et un pour Android. Une PWA (« progressive web app ») reste le même site, et le navigateur l'installe.
+
+**Comment ça marche.** Il faut trois choses ([MDN](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)) :
+
+- **Une adresse en HTTPS.** Caddy s'en charge.
+- **Un manifeste.** C'est la carte d'identité de l'appli : son nom, ses icônes, sa couleur, et `display: standalone`, qui cache la barre d'adresse.
+- **Un service worker.** C'est un petit programme que le navigateur garde à côté de la page. Chaque demande passe par lui, et il peut répondre avec un fichier déjà gardé ([MDN](https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API/Using_Service_Workers)). C'est le pattern **Proxy** : la page croit parler au serveur, et un intermédiaire décide.
+
+`vite-plugin-pwa` écrit le manifeste et le service worker à chaque construction, car lui seul connaît le nom des fichiers finis. Tout est réglé dans `vite.config.ts`.
+
+**Ce qui est gardé, et ce qui ne l'est pas.** Les pages, les images et la police sont gardées : 1,3 Mo, et le jeu s'ouvre tout de suite. Les enregistrements de la radio restent en ligne, car ils pèsent 38 Mo. L'API n'est jamais gardée : un solde de sous d'hier serait faux. Sans Internet, le jeu s'ouvre donc, et `OfflineNotice` explique pourquoi on ne peut pas jouer. Quand la connexion revient, `AuthProvider` recharge la joueuse tout seul.
+
+**La mise à jour attend un oui.** Une nouvelle version s'installe à côté de l'ancienne, puis attend. On pourrait recharger la page aussitôt, mais une série en cours serait perdue. `UpdateNotice` pose donc la question. Une appli peut rester ouverte des jours : on cherche aussi une nouvelle version à chaque retour dans le jeu.
+
+**Le bouton « Installer le jeu ».** Chrome et Edge envoient un événement, `beforeinstallprompt`, une seule fois et très tôt. Aucun composant n'est encore affiché. `pwa/installPrompt.ts` le garde donc hors de React, et `InstallButton` le lit avec [`useSyncExternalStore`](https://fr.react.dev/reference/react/useSyncExternalStore), le hook prévu pour les données qui vivent hors de React. C'est le pattern **Observer** : le composant s'abonne, et il est prévenu quand la valeur change. Safari n'a pas cet événement : sur iPhone, le bouton montre [où toucher](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
+
+**À savoir pendant le développement.** Le service worker n'existe pas avec `npm run dev` : sinon il rendrait d'anciens fichiers pendant qu'on code. Pour l'essayer, il faut `npm run build`, puis `npm run preview`.
+
 ### L'animation est confiée au CSS
 
 React donne la position d'arrivée et la durée, et une transition CSS fait le mouvement. Sinon, il faudrait redessiner le composant des dizaines de fois par seconde.
