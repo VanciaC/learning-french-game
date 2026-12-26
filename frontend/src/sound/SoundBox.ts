@@ -4,7 +4,12 @@ import { getFrequency } from './notes'
 import { writeScore, type Note, type Score } from './score'
 import { TUNES, type TuneId } from './tunes'
 
-export type Volumes = { music: number; effects: number }
+export type Volumes = {
+  music: number
+  effects: number
+  /** Les voix de la radio. Elles ne passent pas par la boîte à musique, mais se règlent au même endroit. */
+  voices: number
+}
 
 /** Un accompagnement en train de jouer. */
 export type Song = {
@@ -21,6 +26,10 @@ const TICK_MS = 120
 const FADE = 0.4
 /** Tous les instruments ensemble ne doivent pas dépasser 1, même au volume maximum : au-delà, ça grésille. */
 const MUSIC_LEVEL = 0.8
+/** Ce qui reste de la musique pendant une émission : on la devine, mais on ne perd pas un mot. */
+const QUIET_LEVEL = 0.15
+/** En secondes. La musique s'efface vite devant une voix, et revient sans se presser. */
+const QUIET_FADE = { down: 0.25, up: 0.8 }
 /** La durée du bruit enregistré d'avance, en secondes. */
 const NOISE_DURATION = 1
 
@@ -32,7 +41,7 @@ export class SoundBox {
   private readonly context = new AudioContext()
   private readonly music = this.context.createGain()
   private readonly effects = this.context.createGain()
-  private volumes: Volumes = { music: 0, effects: 0 }
+  private volumes: Volumes = { music: 0, effects: 0, voices: 1 }
   private isQuiet = false
   private tuneId: TuneId | null = null
   private timer: ReturnType<typeof setInterval> | undefined
@@ -63,10 +72,12 @@ export class SoundBox {
     this.applyVolumes()
   }
 
-  /** Coupe la musique le temps d'écouter quelqu'un. */
+  /** Baisse la musique le temps d'écouter quelqu'un, puis la remonte. */
   setQuiet(isQuiet: boolean): void {
+    if (isQuiet === this.isQuiet) return
+
     this.isQuiet = isQuiet
-    this.applyVolumes()
+    this.applyVolumes(isQuiet ? QUIET_FADE.down : QUIET_FADE.up)
   }
 
   playTune(id: TuneId | null): void {
@@ -151,9 +162,10 @@ export class SoundBox {
     bus.gain.setTargetAtTime(0, this.context.currentTime, FADE / 3)
   }
 
-  private applyVolumes(): void {
+  private applyVolumes(musicFade = 0.05): void {
     const now = this.context.currentTime
-    this.music.gain.setTargetAtTime(this.isQuiet ? 0 : this.volumes.music * MUSIC_LEVEL, now, 0.05)
+    const music = this.volumes.music * MUSIC_LEVEL * (this.isQuiet ? QUIET_LEVEL : 1)
+    this.music.gain.setTargetAtTime(music, now, musicFade)
     this.effects.gain.setTargetAtTime(this.volumes.effects, now, 0.05)
   }
 

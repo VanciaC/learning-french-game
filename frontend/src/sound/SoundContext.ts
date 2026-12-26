@@ -18,8 +18,8 @@ export type SoundContextValue = {
 const nothing = () => {}
 
 /** Sans SoundProvider, le jeu est muet mais marche : c'est le cas dans les tests des composants. */
-const SILENCE: SoundContextValue = {
-  volumes: { music: 0, effects: 0 },
+export const SILENCE: SoundContextValue = {
+  volumes: { music: 0, effects: 0, voices: 1 },
   setVolumes: nothing,
   playEffect: nothing,
   playNotes: nothing,
@@ -39,4 +39,14 @@ export function useMusic(id: TuneId | null): void {
   const { playTune } = useSound()
 
   useEffect(() => playTune(id), [id, playTune])
+}
+
+/** Baisse la musique tant que quelqu'un parle, et la remonte ensuite, même si on quitte la page. */
+export function useQuietMusic(isListening: boolean): void {
+  const { setQuiet } = useSound()
+
+  useEffect(() => {
+    setQuiet(isListening)
+    return () => setQuiet(false)
+  }, [isListening, setQuiet])
 }

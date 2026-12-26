@@ -32,6 +32,7 @@ export const INSTRUMENTS = {
   musicBox: { kind: 'tone', harmonics: [1, 0, -0.11, 0, 0.04], attack: 0.015, sustain: 0.3, release: 0.08, gain: 1 },
   soft: { kind: 'tone', harmonics: [1], attack: 0.015, sustain: 0.3, release: 0.08, gain: 1 },
   chimes: { kind: 'tone', harmonics: [1, 0, 0.1, 0.35, 0, 0, 0, 0.08], attack: 0.004, sustain: 0.25, release: 0.7, gain: 0.8 },
+  celesta: { kind: 'tone', harmonics: [1, 0.12, 0, 0.28, 0, 0, 0, 0.04], attack: 0.005, sustain: 0.22, release: 0.9, gain: 0.95 },
   vibraphone: { kind: 'tone', harmonics: [1, 0, 0, 0.2], attack: 0.008, sustain: 0.4, release: 0.5, gain: 0.9 },
   marimba: { kind: 'tone', harmonics: [1, 0, 0, 0.3, 0, 0, 0, 0, 0, 0.06], attack: 0.004, sustain: 0.06, release: 0.12, gain: 1.6 },
   harp: { kind: 'tone', harmonics: [1, 0.45, 0.2, 0.1, 0.05], attack: 0.005, sustain: 0.2, release: 0.5, gain: 0.8 },

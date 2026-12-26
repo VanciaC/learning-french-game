@@ -9,11 +9,11 @@ import { SoundProvider } from './sound/SoundProvider'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <SoundProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <SoundProvider>
           <App />
-        </AuthProvider>
-      </SoundProvider>
+        </SoundProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

@@ -1,6 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
+import { SILENCE, SoundContext } from '../../sound/SoundContext'
+import { SoundProvider } from '../../sound/SoundProvider'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import { joinPieces, personalize } from '../../hero/personalize'
@@ -374,15 +376,46 @@ it('suit le déroulé d’un document court du DALF, avec un temps adapté au no
 
 it('règle le volume pendant l’écoute, et s’en souvient', () => {
   vi.stubGlobal('Audio', FakeAudio)
-  const { unmount } = render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+  const user = { id: 1, email: 'joueuse@example.com', coins: 0, hero: null }
+  const scene = (
+    <AuthContext value={{ user, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn(), updateHero: vi.fn() }}>
+      <SoundProvider>
+        <RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />
+      </SoundProvider>
+    </AuthContext>
+  )
+  const { unmount } = render(scene)
 
   fireEvent.click(screen.getByRole('button', { name: 'Baisser le son' }))
   expect(FakeAudio.last.volume).toBe(0.9)
 
   unmount()
-  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+  render(scene)
   expect(FakeAudio.last.volume).toBe(0.9)
   expect(screen.getByRole('slider', { name: 'Volume' })).toHaveValue('0.9')
+})
+
+it.each([['à la radio', RADIO, 'Lancer l’écoute'], ['au champ', FIELD, 'Écouter'], ['à l’académie', ACADEMY, 'Lancer l’écoute']])('baisse la musique pendant une émission, puis la remonte (%s)', (_, { Scene }, button) => {
+  vi.stubGlobal('Audio', FakeAudio)
+  const setQuiet = vi.fn()
+  const exercise = { ...EXERCISE, place: 'radio' as const, document: SHOW }
+  render(
+    <SoundContext value={{ ...SILENCE, setQuiet }}>
+      <Scene exercises={[exercise]} current={exercise} document={SHOW} />
+    </SoundContext>,
+  )
+  act(() => FakeAudio.last.onloadedmetadata?.())
+  expect(setQuiet).toHaveBeenLastCalledWith(false)
+
+  fireEvent.click(screen.getByRole('button', { name: button }))
+  expect(setQuiet).toHaveBeenLastCalledWith(true)
+
+  // À la fin, le navigateur annonce d'abord une pause.
+  act(() => {
+    FakeAudio.last.onpause?.()
+    FakeAudio.last.onended?.()
+  })
+  expect(setQuiet).toHaveBeenLastCalledWith(false)
 })
 
 it('corrige une réponse rédigée avec la grille, et accepte une idée dite autrement', async () => {

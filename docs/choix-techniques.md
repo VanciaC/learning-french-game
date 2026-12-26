@@ -596,7 +596,9 @@ La bande ne revient pas en arrière. Le compte à rebours, lui, ne bloque rien :
 
 **Un seul endroit parle au lecteur audio.** `useRecording` écoute les événements du navigateur (`onplay`, `onpause`, `ontimeupdate`) au lieu de deviner. Si le casque met la lecture en pause, l'écran le sait.
 
-**Le volume se règle pendant l'écoute.** `VolumeSlider` ne connaît que deux choses : un volume, et une fonction à appeler quand il change. Il sert donc aux deux lecteurs. `useRecording` applique le volume et le garde dans le navigateur, car il dépend de l'appareil, pas du compte. Sur iPhone, Apple ne laisse pas un site [changer le volume](https://developer.apple.com/library/safari/documentation/audiovideo/conceptual/using_html5_audio_video/Device-SpecificConsiderations/Device-SpecificConsiderations.html) : là, on utilise les boutons du téléphone.
+**La musique s'efface devant la voix.** Pendant une émission, elle descend à 15 % de son volume, puis remonte à la fin, à la pause, ou si on quitte la page. Elle baisse vite et remonte plus lentement : un retour brusque ferait sursauter. `useQuietMusic(isListening)` s'en charge, et il est appelé dans `RadioShow`, le composant que partagent la radio, le champ et l'académie. Avant, il était dans `RadioScene` : au champ, la musique jouait par-dessus la voix. Avec une vidéo YouTube, on ne sait pas quand elle tourne, donc la musique reste basse tant que la vidéo est à l'écran.
+
+**Le volume se règle pendant l'écoute.** `VolumeSlider` ne connaît que deux choses : un volume, et une fonction à appeler quand il change. Il sert donc aux deux lecteurs. `useRecording` applique le volume et le confie à `useSound()`, qui le garde avec les autres réglages de la joueuse. Sur iPhone, Apple ne laisse pas un site [changer le volume](https://developer.apple.com/library/safari/documentation/audiovideo/conceptual/using_html5_audio_video/Device-SpecificConsiderations/Device-SpecificConsiderations.html) : là, on utilise les boutons du téléphone.
 
 **Le texte se cache, mais il n'est jamais perdu.** Il s'affiche à la fin, avec le bouton « Je préfère lire le texte », ou tout de suite si le son ne se lance pas. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition. Pour les vidéos, c'est un résumé, et un lien vers la transcription officielle.
 
@@ -1553,7 +1555,7 @@ Dans tous les tissus, la pédale gauche et la droite ont chacune leur rythme. Po
 
 ### De la musique sans aucun fichier audio
 
-**Le problème.** Quatorze airs en MP3 pèseraient plusieurs mégaoctets, et il faudrait vérifier les droits de chacun.
+**Le problème.** Quinze airs en MP3 pèseraient plusieurs mégaoctets, et il faudrait vérifier les droits de chacun.
 
 **La solution.** Le navigateur fabrique le son avec la [Web Audio API](https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API). Les airs sont composés pour le jeu, et écrits comme du texte :
 
@@ -1582,7 +1584,11 @@ Dans `bars`, `1` joue la première note de l'accord, `3` la troisième, et `x` t
 
 **Pourquoi un Context ?** Le son doit survivre au changement de page, et beaucoup de composants s'en servent. C'est la même raison que pour `AuthContext`. Par défaut, il est muet : les tests des composants n'ont rien à préparer.
 
-Le volume est gardé dans le `localStorage`, pas dans le compte : on ne veut pas le même son sur son téléphone et sur son ordinateur.
+**L'écran titre a son air à lui.** `title` reprend le motif du village en plus lent : il commence presque seul, la basse puis la harpe arrivent, et il revient au calme avant de boucler. L'accueil, la connexion et l'inscription jouent le même air, sans coupure d'une page à l'autre.
+
+**Le volume appartient à une joueuse, sur un appareil.** Il est gardé dans le `localStorage`, car on ne veut pas le même son sur son téléphone et sur son ordinateur. Mais la clé contient le numéro du compte : `volumes-3`. Avec une clé commune, baisser le son puis se déconnecter laissait l'accueil muet pour la personne suivante. Sans compte connecté, le jeu joue donc au volume normal, et chacune retrouve son réglage en se connectant. Le volume des voix de la radio et les brouillons d'essai suivent la même règle.
+
+Pour connaître la joueuse, `SoundProvider` est rangé dans `AuthProvider`. Quand elle change, il change de réglages pendant l'affichage, sans passer par un `useEffect` : c'est ce que conseille la [documentation de React](https://fr.react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes).
 
 ### Des décors qui bougent un peu
 

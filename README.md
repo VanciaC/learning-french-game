@@ -150,6 +150,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Personnages qui parlent, corrections en fiches, sorties dans la barre du haut, horloges à l'heure locale
 - [x] Sons : un air par lieu, des bruitages, et des réglages pour les baisser ou les couper
 - [x] Des instruments et un accompagnement propres à chaque lieu
+- [x] Un air pour l'écran titre, et des réglages de son propres à chaque joueuse
 - [x] Tissage en rythme : chaque geste joue une note de la mélodie
 - [x] Petites animations dans les décors
 - [x] Personnage à créer à l'arrivée : prénom, coiffure, couleurs, écharpe et lunettes, `POST` et `PATCH /api/me/hero`

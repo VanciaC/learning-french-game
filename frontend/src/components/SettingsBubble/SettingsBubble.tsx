@@ -47,7 +47,7 @@ function SettingsBubble({ onSignOut, onEditHero }: SettingsBubbleProps) {
           </label>
         ))}
 
-        <button type="button" disabled={isMuted} onClick={() => setVolumes({ music: 0, effects: 0 })}>
+        <button type="button" disabled={isMuted} onClick={() => setVolumes({ ...volumes, music: 0, effects: 0 })}>
           {isMuted ? 'Le son est coupé' : 'Couper tout le son'}
         </button>
         {onEditHero && (

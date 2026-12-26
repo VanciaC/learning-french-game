@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { parseTurn } from '../../exercises/transcript'
 import type { RecordingPlayer } from '../../hooks/useRecording'
+import { useQuietMusic } from '../../sound/SoundContext'
 import type { SeriesDocument } from '../../types/Series'
 import ExamPlayer from '../ExamPlayer/ExamPlayer'
 import FreePlayer from '../FreePlayer/FreePlayer'
@@ -20,6 +21,8 @@ type RadioShowProps = {
 function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
   const { title, genre, paragraphs, publication, introduction } = document
   const video = publication?.video
+  // YouTube ne nous dit pas quand la vidéo tourne : on baisse la musique dès qu'elle est à l'écran.
+  useQuietMusic(player.isPlaying || Boolean(video))
   const [isFree, setIsFree] = useState(false)
   const [wantsText, setWantsText] = useState(false)
   // Le texte vient à la fin, ou tout de suite si l'enregistrement ne se lance pas.

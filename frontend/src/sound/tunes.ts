@@ -1,7 +1,7 @@
 import type { PlaceId } from '../village/places'
 import type { InstrumentId } from './instruments'
 
-export type TuneId = PlaceId | 'village' | 'night'
+export type TuneId = PlaceId | 'title' | 'village' | 'night'
 
 /** Un instrument de l'accompagnement. Il répète ses mesures en suivant les accords. */
 export type Part = {
@@ -32,8 +32,41 @@ export type Tune = {
   parts: Part[]
 }
 
+const repeat = (bar: string, times: number): string[] => Array.from({ length: times }, () => bar)
+
 /** Des airs composés pour le jeu : ils tournent en boucle, sans aucun fichier son. */
 export const TUNES: Record<TuneId, Tune> = {
+  // L’écran titre. L’air du village, en plus large : il commence seul, la harpe se met à couler, puis il revient.
+  title: {
+    tempo: 72, beats: 8, lead: 'celesta',
+    chords: [
+      'D', 'Bm7', 'G', 'A', 'D', 'Bm7', 'Em7', 'A7',
+      'G', 'A', 'F#m', 'Bm', 'G', 'D', 'Em7', 'A7',
+      'D', 'A', 'Bm', 'F#m', 'G', 'Em7', 'A7', 'D',
+    ],
+    melody: [
+      'F#5 - A5 - F#5 - E5 D5', 'D5 - F#5 - B4 - - .', 'B4 - D5 - G5 - F#5 D5', 'E5 - - - C#5 - - .',
+      'F#5 - A5 - D6 - A5 -', 'B5 - - A5 F#5 - - .', 'G5 - F#5 E5 B4 - E5 -', 'E5 - - - - - . .',
+      'G5 - - A5 B5 - - -', 'A5 - - G5 E5 - C#5 -', 'A5 - - G5 F#5 - C#5 -', 'D5 - - E5 F#5 - - .',
+      'G5 - - A5 B5 - D6 -', 'A5 - - - F#5 - D5 -', 'E5 - G5 - B5 - A5 G5', 'A5 - - - - - . .',
+      'F#5 - A5 - F#5 - E5 D5', 'E5 - - - A4 - C#5 -', 'D5 - F#5 - B5 - A5 F#5', 'A5 - - - F#5 - - .',
+      'G5 - - F#5 D5 - B4 -', 'E5 - - D5 B4 - G4 -', 'A4 - - C#5 E5 - G5 -', 'F#5 - - - D5 - - .',
+    ],
+    parts: [
+      { instrument: 'strings', octave: 3, volume: 0.17, bars: ['x - - - - - - -'] },
+      { instrument: 'bass', octave: 2, volume: 0.26, bars: [...repeat('. . . . . . . .', 4), ...repeat('1 - - - - - - -', 4), ...repeat('1 - - - 3 - - -', 16)] },
+      {
+        instrument: 'harp', octave: 3, volume: 0.22,
+        bars: [
+          ...repeat('. . 3 . 5 . 3 .', 8),
+          ...repeat('1 2 3 4 5 6 7 6 5 6 5 4 3 4 3 2', 8),
+          ...repeat('1 . 3 . 5 . 3 .', 8),
+        ],
+      },
+      // Un scintillement, à la fin de chaque phrase.
+      { instrument: 'chimes', octave: 6, volume: 0.07, bars: [...repeat('. . . . . . . .', 3), '. . . . 1 2 3 4'] },
+    ],
+  },
   // L’air du jeu. Ses premières notes, « mi sol mi ré do », reviennent cachées dans l’air de chaque lieu.
   village: {
     tempo: 84, beats: 8, lead: 'musicBox',

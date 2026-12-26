@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useAuth } from '../auth/AuthContext'
 import type { EffectId } from './effects'
 import type { Note, Score } from './score'
 import { SoundBox, type Volumes } from './SoundBox'
@@ -7,10 +8,16 @@ import type { TuneId } from './tunes'
 import { loadVolumes, saveVolumes } from './volumes'
 
 export function SoundProvider({ children }: { children: ReactNode }) {
-  const [volumes, setVolumes] = useState(loadVolumes)
+  const { user } = useAuth()
+  const playerId = user?.id ?? null
+  const [settings, setSettings] = useState(() => ({ playerId, volumes: loadVolumes(playerId) }))
+  // Une autre joueuse, ou plus personne : on change de réglages avant même d'afficher la page.
+  if (settings.playerId !== playerId) setSettings({ playerId, volumes: loadVolumes(playerId) })
+  const { volumes } = settings
+
   const box = useRef<SoundBox | null>(null)
-  /** L'air demandé avant le premier geste, quand la boîte n'existe pas encore. */
-  const wanted = useRef<{ tune: TuneId | null; volumes: Volumes }>({ tune: null, volumes })
+  /** Ce qui est demandé avant le premier geste, quand la boîte n'existe pas encore. */
+  const wanted = useRef<{ tune: TuneId | null; volumes: Volumes; isQuiet: boolean }>({ tune: null, volumes, isQuiet: false })
 
   // La boîte se crée au premier geste : avant, le navigateur interdit le son.
   useEffect(() => {
@@ -18,6 +25,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       if (!box.current) {
         box.current = new SoundBox()
         box.current.setVolumes(wanted.current.volumes)
+        box.current.setQuiet(wanted.current.isQuiet)
         box.current.playTune(wanted.current.tune)
       }
       box.current.wake()
@@ -47,6 +55,11 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  useEffect(() => {
+    wanted.current.volumes = volumes
+    box.current?.setVolumes(volumes)
+  }, [volumes])
+
   // Ces fonctions ne changent jamais : les pages peuvent s'en servir dans leurs effets sans relancer l'air.
   const playTune = useCallback((id: TuneId | null) => {
     wanted.current.tune = id
@@ -55,18 +68,19 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const playEffect = useCallback((id: EffectId, transpose?: number) => box.current?.playEffect(id, transpose), [])
   const playNotes = useCallback((notes: Note[]) => box.current?.playNotes(notes), [])
   const startSong = useCallback((score: Score) => box.current?.startSong(score) ?? null, [])
-  const setQuiet = useCallback((isQuiet: boolean) => box.current?.setQuiet(isQuiet), [])
+  const setQuiet = useCallback((isQuiet: boolean) => {
+    wanted.current.isQuiet = isQuiet
+    box.current?.setQuiet(isQuiet)
+  }, [])
 
   const value = useMemo(() => {
     function changeVolumes(next: Volumes) {
-      wanted.current.volumes = next
-      box.current?.setVolumes(next)
-      setVolumes(next)
-      saveVolumes(next)
+      setSettings({ playerId, volumes: next })
+      if (playerId !== null) saveVolumes(playerId, next)
     }
 
     return { volumes, setVolumes: changeVolumes, playTune, playEffect, playNotes, startSong, setQuiet }
-  }, [volumes, playTune, playEffect, playNotes, startSong, setQuiet])
+  }, [playerId, volumes, playTune, playEffect, playNotes, startSong, setQuiet])
 
   return <SoundContext value={value}>{children}</SoundContext>
 }
