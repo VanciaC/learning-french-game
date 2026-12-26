@@ -484,6 +484,13 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 
 Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des deux côtés : `Wallpaper.php` et `wallpapers.ts`, avec une ligne dans la table `item` s'il est payant. Une étape de couture aussi : `SewingStep.php` et `steps.ts`.
 
+### pwa
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `installPrompt.ts` | `installPrompt` : garde la proposition d'installation du navigateur, et prévient ceux qui s'y abonnent | `main.tsx`, `InstallButton` |
+| `device.ts` | `isInstalled()` : le jeu est-il déjà une appli ? `isAppleMobile()` : est-ce un iPhone ou un iPad ? | `InstallButton` |
+
 ### minigames
 
 | Fichier | Rôle | Utilisé par |
@@ -540,6 +547,9 @@ Chaque composant a son dossier, avec son CSS.
 | `Entrance/Entrance.tsx` | L'entrée du village : le décor de jour ou de nuit, et le logo | `HomePage`, `EntranceForm` |
 | `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `ResetPasswordPage` |
 | `ConfirmationNotice/ConfirmationNotice.tsx` | « Presque fini ! » : le compte attend son lien, et on peut le redemander | `RegisterPage`, `LoginPage` |
+| `InstallButton/InstallButton.tsx` | « Installer le jeu ». Sur iPhone, montre où toucher. Caché si c'est déjà fait | `SettingsBubble` |
+| `OfflineNotice/OfflineNotice.tsx` | Prévient quand Internet est coupé | `App` |
+| `UpdateNotice/UpdateNotice.tsx` | Une nouvelle version est prête : la joueuse choisit quand recharger la page | `App` |
 | `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
 | `NewPassword/NewPassword.tsx` | Un mot de passe à choisir et sa confirmation, comparés à chaque lettre | `RegisterPage`, `ResetPasswordPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
@@ -720,6 +730,9 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `score.test.ts` (`sound/`) | Le la à 440 Hz, les notes tenues, et pour chaque air : des mesures complètes et des temps forts justes |
 | `particles.test.ts` | Chaque particule reste petite et près de sa zone, les lucioles sortent la nuit |
 | `SettingsBubble.test.tsx` | Volume retenu d'une visite à l'autre, réglage abîmé ignoré, son coupé d'un clic |
+| `InstallButton.test.tsx` | Bouton de Chrome utilisé une seule fois, aide sur iPhone, rien une fois installé |
+| `OfflineNotice.test.tsx`, `UpdateNotice.test.tsx` | Message sans Internet, mise à jour seulement si on la demande |
+| `AuthProvider.test.tsx` | Joueuse reconnectée quand Internet revient, jeton refusé oublié |
 | `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil ; ordre des tissus et des vêtements, aide de l'outil, hasard plus petit que l'écart entre deux tissus |
 | `score.test.ts` | Note bloquée à 49 après une grosse erreur, jamais sous 50 sinon, gestes ratés comptés |
 | `DifficultyMeter.test.tsx` | Le niveau affiché, avec et sans l'outil |

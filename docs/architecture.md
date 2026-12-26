@@ -78,6 +78,7 @@ frontend/src/
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, les séries d'exercices, la mercerie, l'atelier, la couture.
 ├── sound/          Le son : les airs, les bruitages, les volumes, et la boîte qui les joue.
 ├── ambience/       Les petites animations du décor : pétales, reflets, lucioles.
+├── pwa/            L'installation comme une appli : la proposition du navigateur, et l'appareil utilisé.
 ├── types/          La forme des données reçues de l'API.
 └── assets/         Les images.
 ```

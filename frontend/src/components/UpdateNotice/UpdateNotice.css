@@ -1,0 +1,34 @@
+.update-notice {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px 16px;
+  border: 5px solid var(--wood);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--paper-edge);
+  background: var(--paper);
+}
+
+.update-notice p {
+  flex-basis: 100%;
+}
+
+.update-notice button {
+  flex: 1;
+  min-height: 44px;
+  padding: 2px 12px 5px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 25%), inset 0 3px 0 rgb(255 255 255 / 20%);
+  color: var(--cream);
+}
+
+.update-notice .update-later {
+  background: var(--paper-edge);
+  color: var(--ink);
+}

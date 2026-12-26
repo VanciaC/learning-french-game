@@ -12,16 +12,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(() => localStorage.getItem(TOKEN_KEY) !== null)
 
   useEffect(() => {
-    const token = localStorage.getItem(TOKEN_KEY)
-    if (!token) return
+    function loadUser() {
+      const token = localStorage.getItem(TOKEN_KEY)
+      if (!token) return
 
-    fetchMe(token)
-      .then((me) => {
-        if (!me) localStorage.removeItem(TOKEN_KEY)
-        setUser(me)
-      })
-      .catch(() => setUser(null))
-      .finally(() => setLoading(false))
+      fetchMe(token)
+        .then((me) => {
+          if (!me) localStorage.removeItem(TOKEN_KEY)
+          setUser(me)
+          window.removeEventListener('online', loadUser)
+        })
+        // Sans réseau, le jeton reste gardé : on réessaie dès qu'Internet revient.
+        .catch(() => window.addEventListener('online', loadUser))
+        .finally(() => setLoading(false))
+    }
+
+    loadUser()
+
+    return () => window.removeEventListener('online', loadUser)
   }, [])
 
   async function signIn(email: string, password: string) {

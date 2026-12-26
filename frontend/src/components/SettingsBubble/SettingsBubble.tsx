@@ -2,6 +2,7 @@ import { useId } from 'react'
 import gear from '../../assets/ui/gear.png'
 import { useSound } from '../../sound/SoundContext'
 import type { Volumes } from '../../sound/SoundBox'
+import InstallButton from '../InstallButton/InstallButton'
 import './SettingsBubble.css'
 
 const SLIDERS: { id: keyof Volumes; name: string }[] = [
@@ -55,6 +56,7 @@ function SettingsBubble({ onSignOut, onEditHero }: SettingsBubbleProps) {
             Changer de look
           </button>
         )}
+        <InstallButton />
         <button type="button" className="settings-signout" onClick={onSignOut}>Déconnexion</button>
       </section>
     </>

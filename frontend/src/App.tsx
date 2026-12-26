@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router'
 import RequireAuth from './auth/RequireAuth'
+import OfflineNotice from './components/OfflineNotice/OfflineNotice'
 import Topbar from './components/Topbar/Topbar'
+import UpdateNotice from './components/UpdateNotice/UpdateNotice'
 import ConfirmEmailPage from './pages/ConfirmEmailPage'
 import LoginPage from './pages/LoginPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
@@ -43,6 +45,8 @@ function App() {
           <Route path="/nouveau-mot-de-passe/:token" element={<ResetPasswordPage />} />
         </Routes>
       </main>
+      <OfflineNotice />
+      <UpdateNotice />
     </>
   )
 }
