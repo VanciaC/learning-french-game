@@ -168,4 +168,5 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Mise en ligne automatique à chaque merge dans `main`, si la CI est verte
 - [x] Jeu à installer comme une appli (PWA), avec un message sans Internet et une mise à jour qui attend un oui
 - [x] Mots enregistrés : on sélectionne un mot ou une expression n'importe où, et le carnet le garde avec sa définition, `GET`, `POST`, `PATCH` et `DELETE /api/me/words`
+- [x] Filtres du carnet : vocabulaire ou expressions, à revoir ou sus, et le lieu où le mot a été gardé
 - [x] Dictionnaire dans le jeu : 37 000 mots et 24 000 expressions, tirés du [Wiktionnaire](https://fr.wiktionary.org) (CC BY-SA 4.0)
