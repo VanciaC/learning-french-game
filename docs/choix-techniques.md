@@ -1874,6 +1874,8 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 - **Les boutons restent assez grands pour un doigt** : 40 px de haut dans l'en-tête, 44 px dans la boîte de dialogue.
 - **Le bouton de la boîte prend toute la largeur** : il est facile à atteindre avec les deux mains.
 
+**Un mot long ne doit pas élargir la page.** Une colonne de grille ne descend pas toute seule sous la largeur de son plus long mot. Sur un iPhone SE, « L'entraînement » poussait donc tout le cadre des résultats hors de la feuille. `grid-template-columns: minmax(0, 1fr)` fixe ce minimum à zéro : c'est le texte qui passe à la ligne ([MDN](https://developer.mozilla.org/fr/docs/Web/CSS/minmax)). Le titre était aussi trop gros : `.series-result h3` visait tous les titres du cadre, même celui du petit panneau de nuit. `.series-result > h3` ne vise que le sien.
+
 ### L'animation est confiée au CSS
 
 React donne la position d'arrivée et la durée, et une transition CSS fait le mouvement. Sinon, il faudrait redessiner le composant des dizaines de fois par seconde.

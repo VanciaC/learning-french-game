@@ -45,7 +45,9 @@
 }
 
 .item-details .main-button {
+  box-sizing: border-box;
   flex: 1 0 auto;
+  max-width: 100%;
 }
 
 @media (max-width: 480px) {
