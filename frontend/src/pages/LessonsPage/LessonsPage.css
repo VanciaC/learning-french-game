@@ -41,7 +41,6 @@
 }
 
 .lesson-sheet {
-  scroll-margin-top: 14cqw;
   display: grid;
   gap: 10px;
   padding: 16px 20px 20px;
@@ -103,4 +102,14 @@
 .lesson-practice {
   text-align: center;
   text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .room-reading .lesson-sheet ul {
+    display: block;
+  }
+
+  .room-reading .lesson-sheet li + li {
+    margin-top: 6px;
+  }
 }
