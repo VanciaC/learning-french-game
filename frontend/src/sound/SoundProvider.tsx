@@ -16,8 +16,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const { volumes } = settings
 
   const box = useRef<SoundBox | null>(null)
-  /** L'air demandé avant le premier geste, quand la boîte n'existe pas encore. */
-  const wanted = useRef<{ tune: TuneId | null; volumes: Volumes }>({ tune: null, volumes })
+  /** Ce qui est demandé avant le premier geste, quand la boîte n'existe pas encore. */
+  const wanted = useRef<{ tune: TuneId | null; volumes: Volumes; isQuiet: boolean }>({ tune: null, volumes, isQuiet: false })
 
   // La boîte se crée au premier geste : avant, le navigateur interdit le son.
   useEffect(() => {
@@ -25,6 +25,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       if (!box.current) {
         box.current = new SoundBox()
         box.current.setVolumes(wanted.current.volumes)
+        box.current.setQuiet(wanted.current.isQuiet)
         box.current.playTune(wanted.current.tune)
       }
       box.current.wake()
@@ -67,7 +68,10 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const playEffect = useCallback((id: EffectId, transpose?: number) => box.current?.playEffect(id, transpose), [])
   const playNotes = useCallback((notes: Note[]) => box.current?.playNotes(notes), [])
   const startSong = useCallback((score: Score) => box.current?.startSong(score) ?? null, [])
-  const setQuiet = useCallback((isQuiet: boolean) => box.current?.setQuiet(isQuiet), [])
+  const setQuiet = useCallback((isQuiet: boolean) => {
+    wanted.current.isQuiet = isQuiet
+    box.current?.setQuiet(isQuiet)
+  }, [])
 
   const value = useMemo(() => {
     function changeVolumes(next: Volumes) {

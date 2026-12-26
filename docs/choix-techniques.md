@@ -596,6 +596,8 @@ La bande ne revient pas en arrière. Le compte à rebours, lui, ne bloque rien :
 
 **Un seul endroit parle au lecteur audio.** `useRecording` écoute les événements du navigateur (`onplay`, `onpause`, `ontimeupdate`) au lieu de deviner. Si le casque met la lecture en pause, l'écran le sait.
 
+**La musique s'efface devant la voix.** Pendant une émission, elle descend à 15 % de son volume, puis remonte à la fin, à la pause, ou si on quitte la page. Elle baisse vite et remonte plus lentement : un retour brusque ferait sursauter. `useQuietMusic(isListening)` s'en charge, et il est appelé dans `RadioShow`, le composant que partagent la radio, le champ et l'académie. Avant, il était dans `RadioScene` : au champ, la musique jouait par-dessus la voix. Avec une vidéo YouTube, on ne sait pas quand elle tourne, donc la musique reste basse tant que la vidéo est à l'écran.
+
 **Le volume se règle pendant l'écoute.** `VolumeSlider` ne connaît que deux choses : un volume, et une fonction à appeler quand il change. Il sert donc aux deux lecteurs. `useRecording` applique le volume et le confie à `useSound()`, qui le garde avec les autres réglages de la joueuse. Sur iPhone, Apple ne laisse pas un site [changer le volume](https://developer.apple.com/library/safari/documentation/audiovideo/conceptual/using_html5_audio_video/Device-SpecificConsiderations/Device-SpecificConsiderations.html) : là, on utilise les boutons du téléphone.
 
 **Le texte se cache, mais il n'est jamais perdu.** Il s'affiche à la fin, avec le bouton « Je préfère lire le texte », ou tout de suite si le son ne se lance pas. Personne n'est donc bloqué : ni sans haut-parleur, ni avec un problème d'audition. Pour les vidéos, c'est un résumé, et un lien vers la transcription officielle.
