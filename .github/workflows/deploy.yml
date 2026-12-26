@@ -1,0 +1,51 @@
+name: Deploy
+
+# Attend que la CI ait fini sur main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+# Une seule mise en ligne à la fois, jamais coupée au milieu.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+# Le job parle seulement au VPS : il n'a besoin d'aucun droit sur le dépôt.
+permissions: {}
+
+jobs:
+  deploy:
+    # Seulement si la CI est verte, et après un vrai merge. Une PR ne met jamais rien en ligne.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - name: Préparer la clé SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "Il manque DEPLOY_SSH_KEY ou DEPLOY_KNOWN_HOSTS dans l'environnement production." >&2
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          # Une clé copiée depuis Windows peut contenir des fins de ligne que SSH refuse.
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+
+      - name: Demander au VPS de se mettre à jour
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: >
+          ssh -i ~/.ssh/deploy_key
+          -o IdentitiesOnly=yes
+          -o StrictHostKeyChecking=yes
+          -o ServerAliveInterval=30
+          "ubuntu@$DEPLOY_HOST" "$SHA"
