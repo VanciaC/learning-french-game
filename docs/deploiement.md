@@ -22,7 +22,7 @@ Le jeu, lui, vit dans trois conteneurs :
 
 **Pourquoi un réseau commun ?** Docker met chaque projet dans son propre réseau : par défaut, les deux applications ne se voient pas. Le réseau `proxy` est une porte entre elles, et seuls Caddy et `web` y sont branchés. La base du jeu reste hors de portée de l'autre application, et l'inverse aussi.
 
-**Pourquoi aucun port ouvert ?** Un port publié par Docker est accessible depuis tout Internet, même quand un pare-feu comme ufw semble le bloquer ([documentation de Docker](https://docs.docker.com/engine/network/port-publishing/)). Ici, il faut passer par Caddy, donc par le HTTPS.
+**Pourquoi aucun port ouvert ?** Un port publié par Docker est accessible depuis tout Internet, même quand un pare-feu comme ufw semble le bloquer ([documentation de Docker](https://docs.docker.com/engine/network/packet-filtering-firewalls/)). Ici, il faut passer par Caddy, donc par le HTTPS.
 
 **Pourquoi le HTTPS est obligatoire ?** Sans lui, les mots de passe voyagent en clair. Et à l'estrade, le navigateur refuse le micro sur une page qui n'est pas sûre.
 

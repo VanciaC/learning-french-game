@@ -139,7 +139,7 @@ it('connecte la joueuse et affiche ses sous', async () => {
 
   submitForm('Se connecter')
 
-  expect(await screen.findByText(/15 sous/)).toBeInTheDocument()
+  expect(await screen.findByRole('navigation', { name: 'Compte' })).toHaveTextContent('15 sous')
   expect(localStorage.getItem('token')).toBe('faux-token')
 })
 

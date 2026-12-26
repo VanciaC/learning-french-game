@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import notebookIcon from '../../assets/ui/notebook.png'
 import { useAuth } from '../../auth/AuthContext'
+import { useNotebook } from '../../notebook/NotebookContext'
 import { useSound } from '../../sound/SoundContext'
 import { getExits } from '../../village/exits'
 import Coins from '../Coins/Coins'
@@ -14,6 +16,7 @@ function Topbar() {
   const [isEditingHero, setIsEditingHero] = useState(false)
   const { pathname } = useLocation()
   const { playEffect } = useSound()
+  const { open: openNotebook } = useNotebook()
   const coins = user?.coins
   const previousCoins = useRef(coins)
 
@@ -46,6 +49,9 @@ function Topbar() {
         )}
         <nav aria-label="Compte">
           <Coins amount={user.coins} />
+          <button type="button" className="notebook-button" aria-label="Mon carnet" title="Mon carnet" onClick={openNotebook}>
+            <img src={notebookIcon} alt="" width={26} height={26} />
+          </button>
           <SettingsBubble onSignOut={signOut} onEditHero={user.hero ? () => setIsEditingHero(true) : undefined} />
           <button type="button" className="topbar-signout" onClick={signOut}>Déconnexion</button>
         </nav>

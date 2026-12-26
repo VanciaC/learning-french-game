@@ -31,7 +31,15 @@ export default defineConfig({
         // Les enregistrements de la radio pèsent 38 Mo : ils restent en ligne.
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         // Ces adresses ne sont pas des pages du jeu.
-        navigateFallbackDenylist: [/^\/api\//, /^\/recordings\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/recordings\//, /^\/dictionary\//],
+        // Le dictionnaire pèse 14 Mo : l'appareil ne garde que les morceaux déjà consultés.
+        runtimeCaching: [
+          {
+            urlPattern: /\/dictionary\//,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'dictionary' },
+          },
+        ],
       },
     }),
   ],

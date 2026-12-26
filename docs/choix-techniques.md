@@ -800,7 +800,7 @@ Le nombre de séries est **calculé, jamais stocké** : `SeriesAllowance` compte
 
 ### Le carnet : ce que je sais déjà
 
-**Le besoin.** Les sous disent qu'on a joué, pas ce qu'on a appris. Le carnet, un onglet de l'atelier, montre les 67 thèmes de français du parcours, rangés en huit catégories. Chaque thème est une pièce de tissu : cousue quand il est su, rayée quand il est à reprendre, vide quand il reste à découvrir.
+**Le besoin.** Les sous disent qu'on a joué, pas ce qu'on a appris. Le carnet, dans son onglet « Mes progrès », montre les 67 thèmes de français du parcours, rangés en huit catégories. Chaque thème est une pièce de tissu : cousue quand il est su, rayée quand il est à reprendre, vide quand il reste à découvrir.
 
 **Rien de nouveau n'est enregistré.** Toutes les réponses sont déjà dans `series_exercise`. Le carnet les relit et calcule. Il est donc juste dès le premier jour, même pour les comptes créés avant lui, et il ne peut pas se contredire avec les séries.
 
@@ -1895,6 +1895,36 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 **Le bouton « Installer le jeu ».** Chrome et Edge envoient un événement, `beforeinstallprompt`, une seule fois et très tôt. Aucun composant n'est encore affiché. `pwa/installPrompt.ts` le garde donc hors de React, et `InstallButton` le lit avec [`useSyncExternalStore`](https://fr.react.dev/reference/react/useSyncExternalStore), le hook prévu pour les données qui vivent hors de React. C'est le pattern **Observer** : le composant s'abonne, et il est prévenu quand la valeur change. Safari n'a pas cet événement : sur iPhone, le bouton montre [où toucher](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
 
 **À savoir pendant le développement.** Le service worker n'existe pas avec `npm run dev` : sinon il rendrait d'anciens fichiers pendant qu'on code. Pour l'essayer, il faut `npm run build`, puis `npm run preview`.
+
+### Garder un mot sans quitter son texte
+
+**Pourquoi.** On apprend un mot quand on le rencontre dans une phrase, puis quand on le retrouve plus tard. Le carnet garde donc trois choses : le mot, son sens dans cette phrase, et la phrase elle-même.
+
+**Le geste est celui du téléphone.** Pour choisir un mot, un appui long suffit, et le navigateur sait déjà le faire. `WordPicker` écoute l'événement [`selectionchange`](https://developer.mozilla.org/fr/docs/Web/API/Document/selectionchange_event) et propose « Garder ». Rien n'est ajouté aux textes : la bibliothèque, la gazette ou une leçon marchent sans le savoir. Au café et au marché, un bouton apparaît aussi après chaque correction.
+
+**La réponse reste secrète.** Pendant une question, `ExerciseCard` pose `data-unanswered` sur son cadre. La fiche garde alors le mot sans montrer sa définition.
+
+**Le carnet est une boîte de dialogue, pas une page.** On l'ouvre depuis la barre du haut, n'importe où, et on retrouve sa série comme on l'a laissée. Une page aurait fait perdre la question en cours. « Mes progrès » a quitté l'atelier pour le rejoindre.
+
+**La définition est sous un rabat.** Se forcer à se souvenir avant de vérifier aide à retenir. On soulève le rabat, puis on dit « Je le sais » ou « À revoir ». Il n'y a ni note ni sous : c'est un carnet, pas un exercice.
+
+**Un état partagé, avec un Provider.** La barre du haut ouvre le carnet, une correction y ajoute un mot, et le livre l'affiche. `NotebookProvider` tient la liste une seule fois, et `useNotebook()` la donne à qui en a besoin. C'est le même pattern que `AuthProvider`. Sa clé est le numéro du compte : une autre joueuse sur le même ordinateur ne voit jamais les mots de la première.
+
+### Un dictionnaire sans serveur
+
+**D'où viennent les définitions.** Du [Wiktionnaire](https://fr.wiktionary.org), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : on peut les copier, à condition de les citer. Deux jeux de données publics les donnent déjà triées : [les mots et leurs formes](https://huggingface.co/datasets/verbarium/french-dictionary-clean-enriched), et [les expressions](https://huggingface.co/datasets/FrancescoPeriti/Dbnary-fr). `scripts/dictionary-extra.json` ajoute les expressions du jeu qui manquaient, avec la définition que le jeu donnait déjà. Le Wiktionnaire est écrit par des bénévoles : la fiche propose aussi un lien vers le [CNRTL](https://www.cnrtl.fr), le portail lexical du CNRS, et on peut toujours écrire sa propre définition.
+
+**Pourquoi pas une table MySQL.** Le dictionnaire ne change jamais et ne dépend de personne. Des fichiers JSON suffisent, et nginx les sert sans réveiller PHP. Mais un seul fichier pèserait 14 Mo.
+
+**Comment trouver le bon morceau.** C'est l'idée d'une **table de hachage**. Un petit calcul transforme chaque mot en un nombre entre 0 et 511. Le script range le mot dans ce fichier, et le navigateur refait le même calcul pour le retrouver. Il charge donc une vingtaine de kilo-octets au lieu de 14 Mo. Le calcul existe deux fois, en Python et en TypeScript : un test vérifie qu'ils donnent le même résultat.
+
+**Retrouver « broyer du noir » en touchant « noir ».** `lookUp()` cherche les expressions rangées sous « noir », puis `matchExpression()` regarde si l'une d'elles est dans la phrase. « Broie » est une forme de « broyer », donc l'expression est reconnue même conjuguée. « Son vin » vaut aussi « mon vin ». L'expression passe devant : dans « il broie du noir », la couleur n'aide pas.
+
+**Ses limites.** Quelques mots très récents manquent. Un mot peut aussi avoir un sens ancien en premier : la joueuse choisit celui qui va avec sa phrase.
+
+### « Ou » n'est pas « où »
+
+MySQL compare les textes sans regarder les accents. Avec la contrainte « un mot une seule fois par carnet », garder « ou » aurait interdit « où ». La colonne `text` de `SavedWord` utilise donc la [collation](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) `utf8mb4_bin`, qui compare lettre par lettre.
 
 ### L'animation est confiée au CSS
 
