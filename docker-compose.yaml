@@ -1,6 +1,8 @@
 services:
   php:
-    build: ./backend
+    build:
+      context: ./backend
+      target: dev
     user: "1000:1000"
     environment:
       COMPOSER_HOME: /tmp/composer

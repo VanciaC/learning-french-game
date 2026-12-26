@@ -1,0 +1,10 @@
+vendor/
+var/
+tests/
+public/bundles/
+config/jwt/*.pem
+.env.local
+.env.*.local
+.phpunit.cache/
+.php-cs-fixer.cache
+Dockerfile

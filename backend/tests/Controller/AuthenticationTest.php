@@ -49,6 +49,21 @@ class AuthenticationTest extends WebTestCase
         $this->assertResponseStatusCodeSame(401);
     }
 
+    public function testLoginStopsAfterFiveWrongPasswords(): void
+    {
+        // Une adresse à part : le compteur ne doit pas gêner les autres tests, ni un second lancement.
+        $server = ['REMOTE_ADDR' => sprintf('203.0.113.%d', random_int(1, 254))];
+        $email = uniqid().'@example.com';
+
+        for ($attempt = 1; $attempt <= 5; ++$attempt) {
+            $this->client->jsonRequest('POST', '/api/login', ['email' => $email, 'password' => 'faux'], $server);
+            $this->assertResponseStatusCodeSame(401);
+        }
+
+        $this->client->jsonRequest('POST', '/api/login', ['email' => $email, 'password' => 'faux'], $server);
+        $this->assertResponseStatusCodeSame(429);
+    }
+
     public function testMeRequiresToken(): void
     {
         $this->client->request('GET', '/api/me');

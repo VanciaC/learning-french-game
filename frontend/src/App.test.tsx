@@ -109,6 +109,15 @@ it('affiche une erreur si le mot de passe est faux', async () => {
   expect(localStorage.getItem('token')).toBeNull()
 })
 
+it('demande d’attendre après trop d’essais', async () => {
+  mockApi({ '/api/login': { status: 429, body: {} } })
+  renderApp('/login')
+
+  submitForm('Se connecter')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Trop d’essais')
+})
+
 it('déconnecte la joueuse et supprime le token', async () => {
   localStorage.setItem('token', 'faux-token')
   mockApi({ '/api/me': { status: 200, body: USER } })

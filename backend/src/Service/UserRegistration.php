@@ -26,7 +26,7 @@ final readonly class UserRegistration
         }
 
         $course = $this->em->getRepository(Course::class)->findOneBy(['code' => Course::DEFAULT_CODE])
-            ?? throw new \LogicException('Parcours introuvable : as-tu chargé les fixtures ?');
+            ?? throw new \LogicException('Parcours introuvable : as-tu lancé app:game:install ?');
 
         $user = new User();
         $user->setEmail($email);

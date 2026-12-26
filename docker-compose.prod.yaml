@@ -1,0 +1,78 @@
+# La production. En développement, c'est docker-compose.yaml.
+# On passe par scripts/deploy.sh, qui lit les réglages dans .env.prod.
+name: defilenmots
+
+x-defaults: &defaults
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  web:
+    <<: *defaults
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    # Aucun port ouvert : le Caddy du VPS lui parle par le réseau proxy, sous le nom « defilenmots ».
+    networks:
+      default:
+      proxy:
+        aliases:
+          - defilenmots
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1/api/hello
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      - php
+
+  php:
+    <<: *defaults
+    build:
+      context: backend
+      target: prod
+    environment:
+      APP_SECRET: ${APP_SECRET:?}
+      DATABASE_URL: mysql://app:${DB_PASSWORD:?}@db:3306/app?serverVersion=8.4&charset=utf8mb4
+      JWT_PASSPHRASE: ${JWT_PASSPHRASE:?}
+      FRONT_URL: ${FRONT_URL:?}
+      DEFAULT_URI: ${FRONT_URL:?}
+      MAILER_DSN: ${MAILER_DSN:?}
+      MAILER_FROM: ${MAILER_FROM:?}
+    volumes:
+      - jwt_keys:/var/www/html/config/jwt
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    <<: *defaults
+    image: mysql:8.4
+    # Sans ses statistiques internes, MySQL prend beaucoup moins de mémoire.
+    command: --performance-schema=OFF
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: MYSQL_PWD="$$MYSQL_PASSWORD" mysqladmin ping -h 127.0.0.1 -uapp
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+# Partagé avec le Caddy de l'autre application. scripts/deploy.sh le crée s'il manque.
+networks:
+  proxy:
+    name: proxy
+    external: true
+
+volumes:
+  db_data:
+  jwt_keys:

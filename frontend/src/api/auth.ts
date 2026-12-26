@@ -21,6 +21,7 @@ export async function login(email: string, password: string): Promise<string> {
   })
 
   if (res.status === 401) throw new Error('Email ou mot de passe incorrect')
+  if (res.status === 429) throw new Error('Trop d’essais. Attends cinq minutes, puis réessaie.')
   if (!res.ok) throw new Error('Une erreur est survenue, réessaie plus tard')
 
   const data: { token: string } = await res.json()

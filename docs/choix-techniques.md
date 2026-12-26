@@ -840,6 +840,14 @@ Tout ce qui arrive dans le navigateur peut être lu, même si React ne l'affiche
 
 **Une limite à connaître.** Un token de connexion déjà donné reste valable jusqu'à sa fin, même après un changement de mot de passe, car l'API ne garde aucune session.
 
+### Cinq essais, puis on attend
+
+Sans limite, un programme peut essayer des milliers de mots de passe à la minute. Après cinq erreurs sur un même compte, depuis la même adresse, la connexion se ferme cinq minutes. C'est `login_throttling`, une option de Symfony : deux lignes dans `security.yaml`, et le composant `symfony/rate-limiter`.
+
+**Un événement pour changer la réponse.** Par défaut, l'API répondrait 401, comme pour un mauvais mot de passe, et la joueuse continuerait d'essayer pour rien. Le bundle Lexik annonce chaque échec avec un événement. `TooManyLoginsListener` l'écoute, et répond 429, « trop de requêtes », seulement dans ce cas. C'est le pattern **Observer** : celui qui annonce ne connaît pas ceux qui écoutent, donc on ajoute une réaction sans modifier le bundle. Dans Laravel, c'est la même chose avec les events et les listeners.
+
+**Reconnaître chaque joueuse.** En ligne, toutes les requêtes arrivent par Caddy, le serveur web du VPS, donc avec son adresse. La vraie est dans l'en-tête `X-Forwarded-For`. `trusted_proxies` dit à Symfony de la croire, mais seulement si elle vient d'un serveur du réseau privé : sinon, n'importe qui pourrait en inventer une nouvelle à chaque essai.
+
 ### Commencer un vêtement : tout ou rien
 
 Un vêtement en deux couleurs retire jusqu'à quatre lignes de stock : le tissu, la deuxième couleur, le fil et les boutons.
@@ -2020,7 +2028,7 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 - **Au champ, une petite série compte comme une grande.** Corriger une seule erreur rapporte 2 sous, mais utilise une des trois séries payées du jour. Mieux vaut attendre d'avoir six erreurs.
 - **La limite du jour est comptée par quête.** Aujourd'hui, un lieu n'a qu'une quête, donc c'est pareil. S'il en avait deux, il aurait deux limites.
 - **Une phrase retirée d'un fichier reste en base.** L'import crée et met à jour, mais ne supprime rien.
-- **Le parcours `fr-c1` n'existe que dans les fixtures.** Sans lui, l'inscription échoue. Il faudra le créer dans une migration avant le déploiement, car charger les fixtures vide la base.
+- **Changer un prix ou un texte demande encore une migration.** `app:game:install` crée ce qui manque, mais ne modifie pas ce qui existe.
 - **Huit lieux ont leurs exercices, et le champ reprend les erreurs.** En trente séries nouvelles, la bibliothèque, la gazette et la radio rapportent environ 900 sous chacune, et plus depuis qu'elles ont plus de trente séries, le pont, le moulin et l'estrade 600 chacun, le marché et le café 300 chacun. Comme trois séries sont payées par jour, il faut au moins dix jours pour tout gagner dans un lieu. Ensuite, réviser rapporte par jour jusqu'à 45 sous dans les trois premières, 30 au pont, au moulin et à l'estrade, 15 dans les deux autres, et 30 au champ. Un examen blanc rapporte jusqu'à 90 sous, et 45 si toutes ses questions sont déjà vues.
 - **Ne rien repasser donne 50.** Il n'y a pas de brûlure, donc pas de grosse erreur. Dans les autres jeux, ne rien faire bloque la note.
 - **Au tricot, le clavier est plus facile que la souris.** On ne vise pas les ronds, donc leur taille ne joue pas : le tissu, le vêtement et l'outil changent seulement le temps.
@@ -2029,7 +2037,6 @@ Une idée est aussi notée pour plus tard : **du rythme dans les autres mini-jeu
 - **Les défauts ne connaissent que la note.** Un repassage enregistré avant la règle des grosses erreurs peut montrer une brûlure sans raison. Les traces apparaissent dès qu'une étape est ratée, donc aussi sur un vêtement en cours.
 - **Pas de verrou quand on enregistre une note.** `CreationStepController` ne verrouille rien : deux envois au même instant peuvent réussir tous les deux, et la dernière note reste. Le vêtement n'avance que d'une étape, mais la note compte maintenant pour le prix. Il faudra ajouter le même verrou que pour la vente.
 - **Le fil ne dépend pas encore des révisions.** La règle « du fil si on a révisé » n'est pas codée.
-- **La plupart des outils, des décorations et des matières, et tous les modèles, n'existent que dans les fixtures**, comme le parcours. Seuls les ajouts récents sont aussi dans les migrations. Sans les fixtures, la mercerie et l'atelier sont presque vides.
 - **L'étagère ne montre que les tissus.** Le fil et les boutons se voient dans l'onglet « Réserve ».
 - **Chaque meuble a une place fixe.** On peut le poser ou le ranger, pas le déplacer dans la pièce.
 - **Le bouton « Entrer » est une règle d'affichage.** En tapant `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie`, `/mercerie` ou `/atelier` dans le navigateur, on entre sans marcher. Ça ne donne aucun avantage.

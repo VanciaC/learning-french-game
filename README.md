@@ -161,4 +161,6 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Carnet : les 67 thèmes de français, sus, à reprendre ou à découvrir, `GET /api/courses/{code}/progress`
 - [x] Un portrait de nuit pour chaque habitant, selon son lieu
 - [ ] Correction des textes écrits par IA
-- [ ] Déploiement
+- [x] Version de production : `./scripts/deploy.sh`, testée par la CI, et [son guide](docs/deploiement.md)
+- [x] Cinq essais de connexion, puis cinq minutes d'attente
+- [ ] Mise en ligne

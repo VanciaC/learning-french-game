@@ -18,6 +18,7 @@ Cette documentation explique comment l'application est construite, à quoi sert 
 | Savoir à quoi sert une classe, un composant ou une route | [classes.md](classes.md) |
 | Comprendre pourquoi on a codé comme ça | [choix-techniques.md](choix-techniques.md) |
 | Comprendre comment l'héroïne se déplace sur la carte | [deplacement.md](deplacement.md) |
+| Mettre le jeu en ligne, ou à jour | [deploiement.md](deploiement.md) |
 | Installer et lancer le projet | [README du projet](../README.md) |
 
 Pour relire le code vite, le meilleur point de départ est le trajet « afficher les quêtes », dans [architecture.md](architecture.md#le-trajet-dune-requête--afficher-les-quêtes). Il est court, et il traverse presque toutes les couches de l'application. Pour voir les règles du jeu à l'œuvre, lire ensuite [« faire une série d'exercices »](architecture.md#le-trajet-dune-série--six-phrases).
