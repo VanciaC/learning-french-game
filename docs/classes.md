@@ -4,9 +4,9 @@
 
 | Route | Accès | Réponse | Erreurs |
 | --- | --- | --- | --- |
-| `GET /api/hello` | Public | 200 : un message de test | |
+| `GET /api/hello` | Public | 200 : un message. Docker s'en sert pour savoir si le jeu répond | |
 | `POST /api/register` | Public | 201 : `id`, `email` | 409 email déjà utilisé, 422 données invalides |
-| `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe |
+| `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe, 429 trop d'essais |
 | `POST /api/password-resets` | Public | 202, que le compte existe ou non : le lien part par mail | 422 email invalide, 503 le mail n'est pas parti |
 | `PUT /api/password` | Public, avec le code du lien | 204 : le mot de passe est changé | 410 lien périmé ou déjà utilisé, 422 mot de passe trop court |
 | `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` et `hero`, son personnage ou `null` | 401 |
@@ -96,7 +96,8 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 | `PasswordResetMailer` | Écrit et envoie le mail avec le lien | `PasswordResetter` |
 | `RewardPayer` | Ajoute les sous au porte-monnaie et au total gagné en français. À appeler avec la joueuse verrouillée | `AnswerRecorder` |
 | `DocumentImporter` | Lit les fichiers de `data/documents/` ; crée les textes, ou met à jour ceux qui existent, et les renvoie rangés par code | `ExerciseImporter` |
-| `ExerciseImporter` | Fait importer les textes, puis lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `AppFixtures` |
+| `ExerciseImporter` | Fait importer les textes, puis lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `GameInstaller` |
+| `GameInstaller` | Remplit une base vide : le parcours `fr-c1`, ses dix activités et leurs dix quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints et les douze modèles, puis les exercices. Ce qui existe déjà n'est pas touché | `InstallGameCommand`, `AppFixtures` |
 | `SeriesStarter` | Vérifie qu'aucune série n'est en cours et que le lieu est ouvert, puis en crée une | `SeriesController` |
 | `ExercisePicker` | **Interface** : une façon de composer une série, avec `pick()` | `BankPicker`, `MistakePicker`, `ExamPicker`, `PickerSelector`, `SeriesPricer` |
 | `BankPicker` | Puise dans la réserve du lieu : les phrases jamais vues, puis les ratées, puis les réussies. Avec un texte, prend six de ses questions. `pickForExam()` préfère une série où l'on rédige | `PickerSelector`, `ExamPicker` |
@@ -224,15 +225,15 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
-| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…). `isMadeForReview()` est vrai au champ, où réviser est payé en entier ; `isPartOfRound()` dit s'il compte dans la tournée ; `isExam()` et `getPaidSeriesPerDay()` donnent sa limite du jour | `PickerSelector`, `SeriesPricer`, `SeriesAllowance`, `SeriesStarter`, `VillageRound`, `QuestResponse`, `Activity`, `AppFixtures`, `ExerciseImporter`, `QuestRepository` |
+| `Place` | Les dix lieux du jeu (pont, bibliothèque, radio…). `isMadeForReview()` est vrai au champ, où réviser est payé en entier ; `isPartOfRound()` dit s'il compte dans la tournée ; `isExam()` et `getPaidSeriesPerDay()` donnent sa limite du jour | `PickerSelector`, `SeriesPricer`, `SeriesAllowance`, `SeriesStarter`, `VillageRound`, `QuestResponse`, `Activity`, `GameInstaller`, `ExerciseImporter`, `QuestRepository` |
 | `PayRate` | Ce que rapporte une série : entier, moitié ou rien. `apply()` calcule | `SeriesAllowance`, `SeriesPricer`, `Series` |
 | `ThemeState` | Où en est un thème : à découvrir, à reprendre ou su | `ThemeResult`, `ThemeAnalyzer`, `ThemeResponse` |
-| `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `AppFixtures` |
+| `Difficulty` | Révision (1), entraînement (2), examen (3). Le nombre multiplie le gain | `Activity`, `GameInstaller` |
 | `Color` | Les quatorze couleurs de fil, de tissu et de boutons | `UserMaterial`, `Creation`, `BuyMaterialRequest`, `RemoveMaterialRequest`, `StartCreationRequest`, `CreationResponse`, `MaterialPurchaser`, `MaterialRemover`, `MaterialStock`, `UserMaterialRepository`, `GarmentPlan`, `MaterialNeed` |
-| `ItemCategory` | Outil, décoration ou papier peint | `Item`, `ItemController`, `AppFixtures` |
+| `ItemCategory` | Outil, décoration ou papier peint | `Item`, `ItemController`, `GameInstaller` |
 | `Wallpaper` | Les huit papiers peints. `isFree()` : crème, sauge et rose sont gratuits, les autres s'achètent | `User`, `WorkshopRequest`, `WallpaperChanger` |
-| `MaterialType` | Tissu, fil ou boutons. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `GarmentPlanner`, `Workbench`, `UserMaterialRepository`, `AppFixtures` |
-| `SewingStep` | Les sept étapes : coupe, piqûre, tricot, broderie, boutons, repassage, tissage | `Pattern`, `Creation`, `PatternResponse`, `CreationResponse`, `CompleteStepRequest`, `AppFixtures` |
+| `MaterialType` | Tissu, fil ou boutons. `getCapacityWith()` calcule la place selon les outils de la joueuse | `Material`, `MaterialController`, `MaterialPurchaser`, `GarmentPlanner`, `Workbench`, `UserMaterialRepository`, `GameInstaller` |
+| `SewingStep` | Les sept étapes : coupe, piqûre, tricot, broderie, boutons, repassage, tissage | `Pattern`, `Creation`, `PatternResponse`, `CreationResponse`, `CompleteStepRequest`, `GameInstaller` |
 | `Gender` | Femme ou homme | `Hero`, `Haircut`, `CreateHeroRequest`, `HeroResponse` |
 | `Haircut` | Les dix coiffures, cinq par genre. `suits()` dit si une coiffure va avec un genre | `Look`, `Hero` |
 | `HairColor`, `SkinTone`, `Outfit`, `Scarf` | Les couleurs : cinq de cheveux, quatre de peau, cinq de vêtement, cinq d’écharpe | `Look` |
@@ -277,12 +278,19 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Rôle |
 | --- | --- |
 | `ImportExercisesCommand` | `app:exercises:import` : met à jour les textes et les phrases en base à partir des fichiers JSON, sans doublon et sans toucher aux comptes |
+| `InstallGameCommand` | `app:game:install` : ajoute ce qui manque au jeu, sans rien effacer. Lancée à chaque mise en ligne |
+
+### EventListener
+
+| Classe | Rôle |
+| --- | --- |
+| `TooManyLoginsListener` | Répond 429 au lieu de 401 après trop d'essais de connexion, pour que la page l'explique |
 
 ### DataFixtures
 
 | Classe | Rôle |
 | --- | --- |
-| `AppFixtures` | Crée le parcours `fr-c1`, ses dix activités et leurs dix quêtes, les douze outils et les six matières de la mercerie, les onze décorations, les cinq papiers peints en vente et les douze modèles de couture, puis importe les exercices. **La charger vide toute la base**, comptes compris |
+| `AppFixtures` | Vide la base, puis appelle `GameInstaller`. **Tout est effacé**, comptes compris. Seulement en développement |
 
 ## Front : `frontend/src`
 

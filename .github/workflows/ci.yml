@@ -73,8 +73,9 @@ jobs:
 
       - name: Écrire des réglages d'essai
         run: |
-          sed -e "s|^\(APP_SECRET\|DB_PASSWORD\|JWT_PASSPHRASE\)=$|\1=$(openssl rand -hex 32)|" \
-              -e "s|^MAILER_DSN=.*|MAILER_DSN=smtp://mailpit:1025|" .env.prod.example > .env.prod
+          cp .env.prod.example .env.prod
+          for name in APP_SECRET DB_PASSWORD JWT_PASSPHRASE; do sed -i "s/^$name=$/$name=$(openssl rand -hex 32)/" .env.prod; done
+          sed -i 's|^MAILER_DSN=.*|MAILER_DSN=smtp://mailpit:1025|' .env.prod
 
       - name: Première mise en ligne
         run: ./scripts/deploy.sh

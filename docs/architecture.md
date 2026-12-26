@@ -35,7 +35,7 @@ React appelle `/api/...` sans préciser de serveur. Dans `frontend/vite.config.t
 
 Pour le navigateur, tout vient donc de `localhost:5173`. Cela évite les blocages CORS, c'est-à-dire la protection du navigateur contre les appels vers un autre site.
 
-Ce proxy n'existe qu'en développement. En production, il faudra que le serveur web joue ce rôle.
+Ce proxy n'existe qu'en développement. En production, c'est nginx qui sert React et passe `/api` à PHP : voir [deploiement.md](deploiement.md).
 
 ## Où se range le code
 
@@ -51,7 +51,8 @@ backend/src/
 ├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses, le contenu d'un exercice.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
 ├── Exception/      Les refus prévus (email déjà pris, lien périmé, série pas finie, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
-├── Command/        Les commandes à lancer dans le terminal : importer les exercices.
+├── EventListener/  Ce qui réagit à un événement de Symfony : trop d'essais de connexion.
+├── Command/        Les commandes à lancer dans le terminal : installer le jeu, importer les exercices.
 └── DataFixtures/   Les données de départ.
 ```
 
@@ -477,7 +478,7 @@ sequenceDiagram
 3. `PasswordResetMailer` écrit le mail avec les deux modèles Twig de `backend/templates/emails/`, et le confie à Symfony Mailer.
 4. Le lien ouvre `ResetPasswordPage`, qui renvoie le code avec le nouveau mot de passe.
 
-En développement, le mail n'arrive dans aucune vraie boîte : il s'arrête dans Mailpit, sur http://localhost:8025. L'adresse du serveur de mail est dans la variable `MAILER_DSN`. En production, il suffira de la changer, sans toucher au code.
+En développement, le mail n'arrive dans aucune vraie boîte : il s'arrête dans Mailpit, sur http://localhost:8025. L'adresse du serveur de mail est dans la variable `MAILER_DSN`. En production, elle pointe vers Brevo, sans toucher au code.
 
 Les raisons de ces choix sont dans [choix-techniques.md](choix-techniques.md#mot-de-passe-oublié--un-lien-pas-un-mot-de-passe).
 
