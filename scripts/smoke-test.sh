@@ -22,7 +22,7 @@ expect() {
 
 # post <code attendu> <ce qu'on vérifie> <route> <json>
 post() {
-    expect "$1" "$2" -H 'Content-Type: application/json' -H 'X-Forwarded-For: 203.0.113.7' -d "$4" "$url$3"
+    expect "$1" "$2" -H 'Content-Type: application/json' -d "$4" "$url$3"
 }
 
 expect 200 "la page d’accueil" "$url/"

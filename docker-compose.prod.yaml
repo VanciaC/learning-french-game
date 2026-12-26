@@ -16,9 +16,12 @@ services:
     build:
       context: .
       dockerfile: docker/web/Dockerfile
-    # 127.0.0.1 : seul le serveur web du VPS peut lui parler. C'est lui qui s'occupe du HTTPS.
-    ports:
-      - "127.0.0.1:${HTTP_PORT:-8085}:80"
+    # Aucun port ouvert : le Caddy du VPS lui parle par le réseau proxy, sous le nom « defilenmots ».
+    networks:
+      default:
+      proxy:
+        aliases:
+          - defilenmots
     healthcheck:
       test: wget -q -O /dev/null http://127.0.0.1/api/hello
       interval: 10s
@@ -63,6 +66,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+# Partagé avec le Caddy de l'autre application. scripts/deploy.sh le crée s'il manque.
+networks:
+  proxy:
+    name: proxy
+    external: true
 
 volumes:
   db_data:

@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 compose=./scripts/compose-prod.sh
 console="$compose run --rm -T php php bin/console"
 
+docker network inspect proxy > /dev/null 2>&1 || docker network create proxy > /dev/null
+
 echo "== Construire les images"
 $compose build
 
@@ -23,4 +25,4 @@ $compose up -d --wait --remove-orphans
 # Les anciennes images du jeu, et seulement celles du jeu.
 docker image prune -f --filter label=com.docker.compose.project=defilenmots > /dev/null
 
-echo "Le jeu est en ligne."
+echo "Le jeu tourne."

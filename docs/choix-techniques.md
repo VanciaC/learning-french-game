@@ -846,7 +846,7 @@ Sans limite, un programme peut essayer des milliers de mots de passe à la minut
 
 **Un événement pour changer la réponse.** Par défaut, l'API répondrait 401, comme pour un mauvais mot de passe, et la joueuse continuerait d'essayer pour rien. Le bundle Lexik annonce chaque échec avec un événement. `TooManyLoginsListener` l'écoute, et répond 429, « trop de requêtes », seulement dans ce cas. C'est le pattern **Observer** : celui qui annonce ne connaît pas ceux qui écoutent, donc on ajoute une réaction sans modifier le bundle. Dans Laravel, c'est la même chose avec les events et les listeners.
 
-**Reconnaître chaque joueuse.** En ligne, toutes les requêtes arrivent par le serveur web du VPS, donc avec son adresse. La vraie est dans l'en-tête `X-Forwarded-For`. `trusted_proxies` dit à Symfony de la croire, mais seulement si elle vient d'un serveur du réseau privé : sinon, n'importe qui pourrait en inventer une nouvelle à chaque essai.
+**Reconnaître chaque joueuse.** En ligne, toutes les requêtes arrivent par Caddy, le serveur web du VPS, donc avec son adresse. La vraie est dans l'en-tête `X-Forwarded-For`. `trusted_proxies` dit à Symfony de la croire, mais seulement si elle vient d'un serveur du réseau privé : sinon, n'importe qui pourrait en inventer une nouvelle à chaque essai.
 
 ### Commencer un vêtement : tout ou rien
 

@@ -5,24 +5,26 @@ Le jeu tourne sur un VPS, à côté d'une autre application. Ce guide explique c
 ## Comment ça s'emboîte
 
 ```
-navigateur ──HTTPS──▶ serveur web du VPS ──▶ web (nginx + React) ──▶ php (Symfony) ──▶ db (MySQL)
-                              │                      dans Docker, projet « defilenmots »
-                              └──▶ l'autre application
+navigateur ──HTTPS──▶ Caddy ──réseau « proxy »──▶ web (nginx + React) ──▶ php (Symfony) ──▶ db (MySQL)
+                        │                          dans Docker, projet « defilenmots »
+                        └──▶ l'autre application
 ```
 
-Le serveur web du VPS est le seul à écouter Internet. Il regarde le nom demandé, et envoie chaque visite à la bonne application. C'est aussi lui qui s'occupe du HTTPS. On appelle ça un **proxy inverse**.
+Caddy est le serveur web de l'autre application, et le seul à écouter Internet. Il regarde le nom demandé, et envoie chaque visite à la bonne application. C'est aussi lui qui s'occupe du HTTPS. On appelle ça un **proxy inverse**.
 
 Le jeu, lui, vit dans trois conteneurs :
 
-| Conteneur | Rôle | Visible de l'extérieur |
+| Conteneur | Rôle | Qui peut lui parler |
 | --- | --- | --- |
-| `web` | Sert les fichiers de React et les enregistrements, et passe `/api` à PHP | Seulement depuis le VPS, sur `127.0.0.1:8085` |
-| `php` | Symfony, avec son code et ses dépendances dans l'image | Non |
-| `db` | MySQL. Les données sont dans le volume `defilenmots_db_data` | Non |
+| `web` | Sert les fichiers de React et les enregistrements, et passe `/api` à PHP | Caddy, par le réseau `proxy`, sous le nom `defilenmots` |
+| `php` | Symfony, avec son code et ses dépendances dans l'image | `web` seulement |
+| `db` | MySQL. Les données sont dans le volume `defilenmots_db_data` | `php` seulement |
 
-**Pourquoi `127.0.0.1` devant le port ?** Un port publié par Docker est ouvert à tout Internet, même quand un pare-feu comme ufw semble le bloquer ([documentation de Docker](https://docs.docker.com/engine/network/port-publishing/)). Avec `127.0.0.1`, il faut passer par le serveur web du VPS, donc par le HTTPS.
+**Pourquoi un réseau commun ?** Docker met chaque projet dans son propre réseau : par défaut, les deux applications ne se voient pas. Le réseau `proxy` est une porte entre elles, et seuls Caddy et `web` y sont branchés. La base du jeu reste hors de portée de l'autre application, et l'inverse aussi.
 
-**Pourquoi le HTTPS est obligatoire ici ?** Sans lui, les mots de passe voyagent en clair. Et à l'estrade, le navigateur refuse le micro sur une page qui n'est pas sûre.
+**Pourquoi aucun port ouvert ?** Un port publié par Docker est accessible depuis tout Internet, même quand un pare-feu comme ufw semble le bloquer ([documentation de Docker](https://docs.docker.com/engine/network/port-publishing/)). Ici, il faut passer par Caddy, donc par le HTTPS.
+
+**Pourquoi le HTTPS est obligatoire ?** Sans lui, les mots de passe voyagent en clair. Et à l'estrade, le navigateur refuse le micro sur une page qui n'est pas sûre.
 
 ## Avant de commencer
 
@@ -60,42 +62,40 @@ Lancer :
 ./scripts/deploy.sh
 ```
 
-Vérifier que le jeu répond, sur le VPS :
+Vérifier que les trois conteneurs tournent. `web` doit être « healthy » :
 
 ```bash
-curl http://127.0.0.1:8085/api/hello
+./scripts/compose-prod.sh ps
 ```
 
-### Le serveur web du VPS
+### Brancher Caddy
 
-Si c'est nginx, créer `/etc/nginx/sites-available/defilenmots` :
+À faire une seule fois, dans **l'autre application**.
 
-```nginx
-server {
-    listen 80;
-    server_name uchi.defilenmots.wakaba.fr;
+Dans son `Caddyfile`, ajouter le nom du jeu, en dehors des autres blocs :
 
-    location / {
-        proxy_pass http://127.0.0.1:8085;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+```
+uchi.defilenmots.wakaba.fr {
+    reverse_proxy defilenmots:80
 }
 ```
 
-L'activer, après avoir vérifié qu'il ne contient pas d'erreur :
+Dans son fichier Docker Compose, brancher le service de Caddy sur les deux réseaux, le sien et `proxy` :
 
-```bash
-sudo ln -s /etc/nginx/sites-available/defilenmots /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
+```yaml
+services:
+  web:
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    name: proxy
+    external: true
 ```
 
-Demander le certificat HTTPS, gratuit et renouvelé tout seul :
-
-```bash
-sudo certbot --nginx -d uchi.defilenmots.wakaba.fr
-```
+Au redémarrage, Caddy demande le certificat HTTPS tout seul, puis le renouvelle ([documentation de Caddy](https://caddyserver.com/docs/automatic-https)). Il faut que le sous-domaine pointe déjà vers le VPS. Caddy transmet aussi l'adresse de chaque visiteuse au jeu ([`reverse_proxy`](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)).
 
 ### Les mails avec Brevo
 
@@ -153,10 +153,10 @@ gunzip -c backups/LA-COPIE.sql.gz | ./scripts/compose-prod.sh exec -T db sh -c '
 
 | Ce que je vois | Où regarder |
 | --- | --- |
-| « 502 Bad Gateway » | `./scripts/compose-prod.sh ps`, puis `./scripts/compose-prod.sh logs web php` |
+| « 502 Bad Gateway », ou une page vide | `./scripts/compose-prod.sh ps`, puis `./scripts/compose-prod.sh logs web php` |
 | Une erreur dans le jeu | `./scripts/compose-prod.sh logs --tail 100 php` |
 | « Le mail n'est pas parti » | `mailer:test`, plus haut : il affiche la réponse de Brevo |
-| Le port 8085 est déjà pris | Changer `HTTP_PORT` dans `.env.prod`, relancer, et changer aussi le serveur web |
+| Le navigateur dit que la page n'est pas sûre | Les journaux de Caddy : le sous-domaine ne pointe peut-être pas encore vers le VPS |
 
 **À ne jamais lancer en ligne** : `doctrine:fixtures:load`, qui vide la base, et `docker compose down -v`, qui efface les données et les clés. La première n'est d'ailleurs pas installée en production.
 

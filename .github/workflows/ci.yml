@@ -83,7 +83,12 @@ jobs:
       - name: Une fausse boîte mail
         run: docker run -d --name mailpit --network defilenmots_default -p 8025:8025 axllent/mailpit:v1.35
 
-      - run: ./scripts/smoke-test.sh http://127.0.0.1:8085
+      - name: Un Caddy devant, comme sur le VPS
+        run: |
+          docker run -d --name caddy --network proxy -p 8080:80 caddy:2-alpine caddy reverse-proxy --from :80 --to defilenmots:80
+          curl -s -o /dev/null --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/
+
+      - run: ./scripts/smoke-test.sh http://127.0.0.1:8080
 
       - name: Le mail porte la bonne adresse
         run: |
@@ -92,7 +97,7 @@ jobs:
       - name: Deuxième mise en ligne, sans perdre le compte
         run: |
           ./scripts/deploy.sh
-          curl -sf -H 'Content-Type: application/json' -d '{"email":"essai@example.com","password":"motdepasse123"}' http://127.0.0.1:8085/api/login | jq -e .token > /dev/null
+          curl -sf -H 'Content-Type: application/json' -d '{"email":"essai@example.com","password":"motdepasse123"}' http://127.0.0.1:8080/api/login | jq -e .token > /dev/null
           ls -l backups
 
       - if: failure()
