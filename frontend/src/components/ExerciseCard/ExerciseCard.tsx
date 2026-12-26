@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { getLearnedWord } from '../../exercises/learnedWord'
 import { parseSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import { getPlace } from '../../village/places'
@@ -7,6 +8,7 @@ import ClaimButton from '../ClaimButton/ClaimButton'
 import EssayEditor from '../EssayEditor/EssayEditor'
 import Explanation from '../Explanation/Explanation'
 import IdeaList from '../IdeaList/IdeaList'
+import KeepWordButton from '../KeepWordButton/KeepWordButton'
 import OpenAnswer from '../OpenAnswer/OpenAnswer'
 import './ExerciseCard.css'
 
@@ -34,10 +36,11 @@ function getVerdict({ correct, ideas, solution }: SeriesExercise): string {
 function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, onAnswer, onClaim, onNext, practice }: ExerciseCardProps) {
   const { ideasNeeded, ideas, minWords } = exercise
   const isAnswered = exercise.answer !== null
+  const learned = isAnswered ? getLearnedWord(exercise) : null
   const { before, expression, hasGap, after } = parseSentence(exercise.sentence)
 
   return (
-    <section className="exercise">
+    <section className="exercise" data-unanswered={isAnswered ? undefined : true}>
       <p className="exercise-position">
         Question {position} sur {total}
         {showsPlace && ` · ${getPlace(exercise.place).name}`}
@@ -74,6 +77,7 @@ function ExerciseCard({ exercise, position, total, isSpoken, showsPlace, busy, o
               </>
             )}
             <Explanation exercise={exercise} />
+            {learned && <KeepWordButton {...learned} />}
             {practice}
             <button type="button" className="main-button" onClick={onNext}>
               {position === total ? 'Voir le résultat' : 'Question suivante'}

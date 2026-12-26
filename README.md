@@ -167,3 +167,5 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Mise en ligne, sur [uchi.de-fil-en-mots.wakaba.fr](https://uchi.de-fil-en-mots.wakaba.fr)
 - [x] Mise en ligne automatique à chaque merge dans `main`, si la CI est verte
 - [x] Jeu à installer comme une appli (PWA), avec un message sans Internet et une mise à jour qui attend un oui
+- [x] Mots enregistrés : on sélectionne un mot ou une expression n'importe où, et le carnet le garde avec sa définition, `GET`, `POST`, `PATCH` et `DELETE /api/me/words`
+- [x] Dictionnaire dans le jeu : 37 000 mots et 24 000 expressions, tirés du [Wiktionnaire](https://fr.wiktionary.org) (CC BY-SA 4.0)

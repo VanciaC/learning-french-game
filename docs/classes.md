@@ -16,6 +16,10 @@
 | `PATCH /api/me/hero` | Connectée | 200 : comme à la création. Le genre ne change pas | 401, 404 pas encore de personnage, 422 comme à la création |
 | `GET /api/courses/{code}/quests` | Connectée | 200 : liste de quêtes | 401, 404 parcours inconnu |
 | `GET /api/courses/{code}/progress` | Connectée | 200 : tous les thèmes du parcours, avec `place`, `theme`, `state` (`new`, `weak` ou `known`), `rate` et `answersLeft` | 401, 404 parcours inconnu |
+| `GET /api/me/words` | Connectée | 200 : les mots du carnet, le dernier gardé en premier | 401 |
+| `POST /api/me/words` | Connectée | 201 : le mot gardé, avec `definition`, `nature`, `context` et `place` | 401, 409 déjà dans le carnet, 422 |
+| `PATCH /api/me/words/{id}` | Connectée | 200 : la définition réécrite, le mot su ou à revoir | 401, 404 mot inconnu ou d'une autre joueuse, 422 |
+| `DELETE /api/me/words/{id}` | Connectée | 204 | 401, 404 |
 | `GET /api/me/tutorial` | Connectée | 200 : `learn`, `supply`, `sew` et `sell`, vrai pour chaque étape déjà faite | 401 |
 | `GET /api/quests/{id}/series` | Connectée | 200 : `series`, la dernière série de cette quête ou `null`, et `paidSeriesLeft` | 401, 404 quête inconnue |
 | `POST /api/quests/{id}/series` | Connectée | 201 : `series`, six phrases au plus, ou 24 à l'académie, et `paidSeriesLeft` | 401, 403 parcours non suivi, 404 quête inconnue, ou rien à proposer, 409 série déjà en cours |
@@ -73,6 +77,7 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | `SeriesController` | `latest()` renvoie la dernière série, `start()` en commence une, `answer()` reçoit une réponse, `claim()` la réclame ; traduit les refus en 403, 404, 409 ou 422 | `api/series.ts` |
 | `DayController` | `show()` dit s'il fait nuit et quels lieux manquent à la tournée ; `end()` laisse tomber la nuit, ou répond 409 | `api/day.ts` |
 | `ProgressController` | Renvoie le carnet : où en est la joueuse, thème par thème | `api/progress.ts` |
+| `SavedWordController` | Les mots du carnet : `list()`, `save()`, `update()` et `remove()`. `findMine()` cache les mots des autres | `api/words.ts` |
 | `ItemController` | Renvoie les objets, tous ou d'une seule catégorie, avec ceux déjà achetés | `fetchItems()` dans `api/items.ts`, `fetchWorkshopItems()` dans `api/workshop.ts` |
 | `UserItemController` | Pose ou range un objet déjà acheté | `moveItem()` dans `api/workshop.ts` |
 | `WorkshopController` | Donne le papier peint de l'atelier, ou le change et répond 200 ou 409 | `fetchWorkshop()` et `changeWallpaper()` dans `api/workshop.ts` |
@@ -157,6 +162,7 @@ Une entité correspond à une table de la base.
 | `User` | Une joueuse : email, mot de passe haché, sous, papier peint | `earnCoins()` et `spendCoins()` sont les seules façons de changer le solde |
 | `ResetPasswordRequest` | Une demande de nouveau mot de passe : la joueuse, l'empreinte du code et la date de fin | Le bundle la crée et l'efface. Le code lui-même n'est jamais enregistré |
 | `Hero` | Le personnage d’un compte : prénom, genre, apparence | `changeLook()` refuse une coiffure qui ne va pas avec le genre ; aucune méthode ne change le genre |
+| `SavedWord` | Un mot ou une expression gardé dans le carnet, avec sa phrase et son lieu | Un mot une seule fois par compte ; `markAsKnown()` et `markForReview()` changent son état |
 | `Look` | L’apparence : coiffure, cheveux, peau, vêtement, écharpe, lunettes | Un embeddable : ses colonnes sont dans la table `hero`. On le remplace, on ne le modifie pas |
 | `Course` | Un parcours : langue, niveau, examen | `DEFAULT_CODE` vaut `fr-c1` |
 | `Activity` | Une activité d'un parcours, dans un lieu | `getReward()` calcule le gain ; un lieu ne sert qu'une fois par parcours |
@@ -211,6 +217,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `CreateHeroRequest` | Ce qu’on accepte pour créer un personnage : un prénom de 20 caractères au plus, un genre, une apparence | `HeroController` |
 | `UpdateHeroRequest` | La même chose, sans le genre | `HeroController` |
 | `HeroResponse` | Ce qu’on renvoie pour un personnage | `HeroController`, `MeController` |
+| `SaveWordRequest`, `UpdateWordRequest` | Ce qu’on accepte pour garder un mot, puis pour changer sa définition ou son état | `SavedWordController` |
+| `SavedWordResponse` | Ce qu’on renvoie pour un mot du carnet | `SavedWordController` |
 | `TutorialResponse` | Ce qu'on renvoie pour le tutoriel : ses quatre étapes, faites ou non | `TutorialController`, `TutorialTracker` |
 | `AnswerRequest` | Ce qu'on accepte pour répondre : une phrase et un choix | `SeriesController` |
 | `ClaimRequest` | Ce qu’on accepte pour réclamer une réponse : une phrase | `SeriesController` |
@@ -326,6 +334,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `confirmation.ts` | `confirmEmail()`, `askConfirmationMail()` : confirme le compte, ou redemande le mail | `ConfirmEmailPage`, `ConfirmationNotice` |
 | `password.ts` | `askNewPassword()`, `changePassword()` : demande le lien du mail, puis enregistre le nouveau mot de passe | `ForgotPasswordPage`, `ResetPasswordPage` |
 | `progress.ts` | `fetchProgress()` : où en est la joueuse, thème par thème | `useProgress` |
+| `words.ts` | `fetchWords()`, `saveWord()`, `updateWord()`, `removeWord()` : les mots du carnet | `NotebookProvider` |
 | `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts`, `tutorial.ts` |
 | `tutorial.ts` | `fetchTutorial()` | `useTutorial` |
 | `hero.ts` | Crée le personnage, ou change son prénom et son apparence | `WelcomePage`, `HeroDialog` |
@@ -352,7 +361,7 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `useSeries.ts` | Charge la série d'un lieu, en commence une, envoie les réponses, et dit quelle phrase afficher. `isAtWelcome` dit si on est à l'accueil du lieu, `isNight` si la série n'est plus payée, `hasNothingToDo` si le lieu n'a rien à proposer. Avec `showsCorrections` à faux, passe à la suite sans corriger | `ExercisePage` |
 | `useDay.ts` | Dit s'il fait nuit et quels lieux manquent, laisse tomber la nuit, et dit si elle vient de tomber ici (`isNightFalling`) | `VillagePage`, `ShopPage`, `WorkshopPage`, `SewingGamePage`, `LessonsPage` |
 | `useGarments.ts` | Charge les vêtements ; en vend un, ou en abandonne un | `WorkshopPage` |
-| `useProgress.ts` | Charge le carnet | `WorkshopPage` |
+| `useProgress.ts` | Charge le carnet | `ProgressSection` |
 | `useTutorial.ts` | Charge les étapes du tutoriel. En cas de panne, ne dit rien : on joue sans | `VillagePage` |
 | `useTypewriter.ts` | Fait apparaître un texte peu à peu : `said`, `unsaid`, `isTalking` et `finish()` | `Speech` |
 | `useRecording.ts` | Lit un enregistrement : lecture, pause, vitesse, position, volume, et combien de fois il est allé au bout | `RadioScene`, `ExerciseDocument` |
@@ -423,11 +432,31 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `newspaper.ts` | Le format d’un article : `parseArticle()` sépare le titre, la signature et le texte | `GazetteFile` |
 | `time.ts` | `formatTime()` : 65 secondes s’écrivent 1:05 | `Countdown`, `FreePlayer` |
 
+### dictionary
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `text.ts` | `normalize()`, `getWords()`, `getSpellings()` : met un texte sous la forme où il est rangé | tout le dossier |
+| `buckets.ts` | `loadBucket()` : calcule le numéro du fichier d'un mot, et ne le charge qu'une fois | `lookUp.ts` |
+| `matchExpression.ts` | Retrouve une expression dans une phrase, même conjuguée | `lookUp.ts` |
+| `lookUp.ts` | `lookUp()` : les sens d'un mot, et les expressions de la phrase qui passent par lui | `WordCard` |
+
+### notebook
+
+| Fichier | Rôle | Utilisé par |
+| --- | --- | --- |
+| `NotebookProvider.tsx` | Garde les mots du compte connecté, et dit si le carnet ou une fiche est ouvert | `App` |
+| `NotebookContext.ts` | `useNotebook()` : lire les mots, ouvrir le carnet, garder, modifier, retirer. Sans provider, un carnet vide | `Topbar`, `WordPicker`, `WordCard`, `KeepWordButton`, le carnet |
+| `selection.ts` | `readSelection()` : le mot sélectionné, sa phrase, et si la question attend encore sa réponse | `WordPicker` |
+| `senses.ts` | `listSenses()` : les sens à proposer, l'explication de l'exercice en premier | `WordCard` |
+| `wordFilter.ts` | `filterWords()` : tous, à revoir ou sus, avec une recherche sans accents | `WordSection` |
+| `highlight.ts` | `findExpression()` : coupe la phrase autour du mot, pour le surligner | `WordPages` |
+
 ### progress
 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
-| `chapters.ts` | Les huit catégories du carnet : lieu, couleurs, et nom français de chaque thème | `ProgressWall`, `ProgressPanel`, `WorkshopPage` |
+| `chapters.ts` | Les huit catégories du carnet : lieu, couleurs, et nom français de chaque thème | `ProgressWall`, `ProgressPanel`, `ProgressSection` |
 | `themes.ts` | Trier les thèmes, les compter par état, trouver le prochain à travailler | `ProgressWall`, `ProgressPanel`, `ProgressBar` |
 
 ### lessons
@@ -473,7 +502,7 @@ L'API donne le nom, le prix et l'effet ; React donne l'image et la place. Le `co
 | --- | --- | --- |
 | `furniture.ts` | Chaque meuble, du fond de la pièce vers l'avant : image et place dans l'atelier | `WorkshopRoom`, `FurnitureList`, `WorkshopItem.ts` |
 | `wallpapers.ts` | Les papiers peints : nom, couleur du bouton et image de la pièce ; `FREE_WALLPAPERS`, les gratuits | `WorkshopRoom`, `WallpaperPicker`, `WallpaperList`, `WorkshopPage`, `useWorkshop`, `api/workshop.ts`, `WorkshopItem.ts` |
-| `corners.ts` | Les six onglets de l'atelier : code, nom et image, et ceux qu'un lien peut ouvrir | `WorkshopPage`, `WorkshopRoom` |
+| `corners.ts` | Les cinq onglets de l'atelier : code, nom et image, et ceux qu'un lien peut ouvrir | `WorkshopPage`, `WorkshopRoom` |
 | `storage.ts` | Où se range chaque modèle (cintre, patère, étagère, tapis de coupe), et `getSpot()`, sa place dans le décor | `GarmentRack` |
 | `shelf.ts` | `listCoupons()` : un coupon par tissu en stock, trente au plus ; `getPlace()` : la place de chacun sur les planches | `ShelfStock` |
 | `needs.ts` | `getNeeds()` : les matières qu'il faut ; `countSpools()` : le nombre de bobines ; `hasButtons()` : si le modèle a des boutons ; `getObstacle()` : ce qui empêche de commencer, ou `null` | `SewingPanel`, `purchase.ts` |
@@ -548,6 +577,16 @@ Chaque composant a son dossier, avec son CSS.
 | `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `ResetPasswordPage` |
 | `ConfirmationNotice/ConfirmationNotice.tsx` | « Presque fini ! » : le compte attend son lien, et on peut le redemander | `RegisterPage`, `LoginPage` |
 | `InstallButton/InstallButton.tsx` | « Installer le jeu ». Sur iPhone, montre où toucher. Caché si c'est déjà fait | `SettingsBubble` |
+| `Notebook/NotebookLayer.tsx` | Affiche par-dessus la page ce qui est ouvert : le bouton « Garder », la fiche d'un mot, le carnet | `App` |
+| `Notebook/Notebook.tsx` | Le carnet : ses deux onglets et son bouton « Fermer » | `NotebookLayer` |
+| `Notebook/WordSection.tsx`, `ProgressSection.tsx` | Les deux onglets : les mots enregistrés, et les progrès par thème | `Notebook` |
+| `WordBook/WordBook.tsx` | Le livre à feuilleter, ou le mode d'emploi quand il est vide | `WordSection` |
+| `WordBook/WordPages.tsx` | Une double page : le mot, sa phrase, et la définition sous son rabat | `WordBook` |
+| `WordList/WordList.tsx` | La recherche, les filtres et la liste des mots | `WordSection` |
+| `WordPicker/WordPicker.tsx` | Le bouton « Garder » qui apparaît quand un mot est sélectionné | `NotebookLayer` |
+| `WordCard/WordCard.tsx` | La fiche d'un mot : choisir un sens, ou écrire le sien | `NotebookLayer` |
+| `WordCard/DictionaryLinks.tsx` | La source des définitions, et le lien vers le CNRTL | `WordCard` |
+| `KeepWordButton/KeepWordButton.tsx` | Garder le mot travaillé, après une correction du café ou du marché | `ExerciseCard`, `CorrectionCard` |
 | `OfflineNotice/OfflineNotice.tsx` | Prévient quand Internet est coupé | `App` |
 | `UpdateNotice/UpdateNotice.tsx` | Une nouvelle version est prête : la joueuse choisit quand recharger la page | `App` |
 | `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
@@ -610,8 +649,8 @@ Chaque composant a son dossier, avec son CSS.
 | `QualityEffect/QualityEffect.tsx` | Les étoiles, les mouches ou les fumées autour d'un vêtement fini, selon sa qualité | `SewingScene` |
 | `GarmentsPanel/GarmentsPanel.tsx` | L'onglet « Vêtements » : la penderie, et le vêtement choisi. Continuer, abandonner ou vendre, les clientes et la dernière vente | `WorkshopPage` |
 | `GarmentRack/GarmentRack.tsx` | La penderie : chaque vêtement fini dans son rangement, et un tapis de coupe par vêtement qu'on peut garder en cours | `WorkshopPage` |
-| `ProgressWall/ProgressWall.tsx` | Le mur du carnet : une pièce de tissu par thème de la catégorie choisie | `WorkshopPage` |
-| `ProgressPanel/ProgressPanel.tsx` | L'onglet « Carnet » : le total, la prochaine étape et les huit catégories | `WorkshopPage` |
+| `ProgressWall/ProgressWall.tsx` | Le mur du carnet : une pièce de tissu par thème de la catégorie choisie | `ProgressSection` |
+| `ProgressPanel/ProgressPanel.tsx` | L'onglet « Mes progrès » : le total, la prochaine étape et les huit catégories | `ProgressSection` |
 | `ProgressPanel/ProgressBar.tsx` | La barre unie puis rayée : su, puis à reprendre | `ProgressPanel` |
 | `GarmentPreview/GarmentPreview.tsx` | Un vêtement sur son cintre, dessiné selon son avancée et sa qualité | `GarmentRack`, `GarmentsPanel` |
 | `ConfirmButton/ConfirmButton.tsx` | Un bouton qui demande confirmation avant un geste définitif | `GarmentsPanel`, `EssayEditor` |
@@ -677,6 +716,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `PasswordResetterTest` | Une demande est effacée quand le mail ne part pas |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
 | `HeroControllerTest` | Personnage créé, une seule fois, retrouvé dans `/api/me`, coiffure et prénom refusés, apparence changée sans toucher au genre |
+| `SavedWordControllerTest` | Mot gardé avec sa phrase, une seule fois, « ou » et « où » séparés, carnet privé, mot appris, retiré, demande vérifiée |
 | `QuestControllerTest` | Liste des quêtes et séries encore payées, token obligatoire, parcours inconnu |
 | `TutorialControllerTest` | Rien de fait au départ, une étape cochée par une série finie, par du tissu et du fil, par un vêtement fini puis vendu ; le compte d'une autre ne compte pas |
 | `SeriesControllerTest` | Six phrases nouvelles sans la solution, série reprise, une seule à la fois, solution après la réponse, première réponse gardée, choix inconnu, série d'une autre, gain et quête terminée, aucune phrase revue trop tôt, trois séries payées par jour, erreurs reprises au champ jusqu'à la bonne réponse, les 24 questions de l'examen dans l'ordre des épreuves, import sans doublon |
@@ -731,6 +771,9 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `particles.test.ts` | Chaque particule reste petite et près de sa zone, les lucioles sortent la nuit |
 | `SettingsBubble.test.tsx` | Volume retenu d'une visite à l'autre, réglage abîmé ignoré, son coupé d'un clic |
 | `InstallButton.test.tsx` | Bouton de Chrome utilisé une seule fois, aide sur iPhone, rien une fois installé |
+| `Notebook.test.tsx` | Définition cachée, mot suivant, mot su, retrait confirmé, progrès, sens choisi, réponse gardée secrète, définition à soi |
+| `lookUp.test.ts`, `matchExpression.test.ts` | Expressions conjuguées, formes d'un mot, mot inconnu, et le même fichier que le script Python |
+| `selection.test.ts`, `wordFilter.test.ts` | Phrase autour du mot, sélections ignorées, recherche sans accents, surlignage |
 | `OfflineNotice.test.tsx`, `UpdateNotice.test.tsx` | Message sans Internet, mise à jour seulement si on la demande |
 | `AuthProvider.test.tsx` | Joueuse reconnectée quand Internet revient, jeton refusé oublié |
 | `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil ; ordre des tissus et des vêtements, aide de l'outil, hasard plus petit que l'écart entre deux tissus |
@@ -752,3 +795,5 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | Fichier | Rôle |
 | --- | --- |
 | `scripts/refill-stock.sh` | Pour tester la couture en local : **efface tous les vêtements**, puis remet du fil, des tissus et des boutons à chaque compte |
+| `scripts/build-dictionary.py` | Refait le dictionnaire du jeu dans `frontend/public/dictionary`, à partir des données du Wiktionnaire. Le début du fichier dit où les télécharger |
+| `scripts/dictionary-extra.json` | Les expressions du jeu qui manquent au Wiktionnaire |

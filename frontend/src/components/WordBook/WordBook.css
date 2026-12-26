@@ -1,0 +1,264 @@
+/* Une couverture de cuir, deux pages lignées, et une reliure au milieu. */
+.word-book {
+  box-sizing: border-box;
+  width: min(62vw, calc((100svh - 118px) * 1.35));
+  padding: 16px 16px 12px;
+  border: 4px solid var(--ink);
+  background: #a2452f;
+  box-shadow: inset 0 -8px 0 #7c3224, inset 0 5px 0 #c56a50, 0 8px 0 rgb(0 0 0 / 25%);
+}
+
+.word-pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: min(520px, calc(100svh - 230px));
+  border: 3px solid var(--ink);
+  background: #fdf4dc;
+  animation: word-turn 0.2s steps(4) backwards;
+}
+
+@keyframes word-turn {
+  from {
+    clip-path: inset(0 50%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.word-page {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px 26px;
+  background: repeating-linear-gradient(transparent 0 33px, #ead9ae 33px 35px);
+}
+
+.word-page:first-child:not(:only-child) {
+  border-right: 3px dashed #b99a68;
+}
+
+.word-page-help {
+  grid-column: 1 / -1;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.word-page h3 {
+  margin: 0;
+  color: var(--brick);
+  font-size: clamp(32px, 3.4vw, 50px);
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.word-page strong {
+  color: var(--brick);
+  font-weight: 400;
+}
+
+.word-nature {
+  width: fit-content;
+  padding: 1px 10px 4px;
+  background: var(--teal);
+  color: var(--cream);
+  font-size: 20px;
+}
+
+.word-page blockquote {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border-left: 5px solid var(--gold);
+  background: #fdf4dc;
+}
+
+.word-page mark {
+  background: var(--gold);
+  color: inherit;
+}
+
+.word-origin {
+  margin-top: auto;
+  color: #6b4634;
+  font-size: 20px;
+}
+
+/* Le tampon « Su ! », posé un peu de travers. */
+.word-stamp {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 0 10px 4px;
+  border: 3px solid #4d7a3a;
+  color: #4d7a3a;
+  transform: rotate(6deg);
+}
+
+/* Le rabat est une pièce de tissu cousue sur la page. */
+.word-flap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+  border: 3px solid var(--ink);
+  outline: 2px dashed var(--cream);
+  outline-offset: -12px;
+  background: repeating-conic-gradient(var(--teal) 0 25%, #3b5d5f 0 50%) 0 0 / 28px 28px;
+  color: var(--cream);
+  font-size: 28px;
+}
+
+.word-flap small {
+  font-size: 20px;
+}
+
+.word-flap:hover {
+  filter: brightness(1.1);
+}
+
+.word-definition {
+  padding: 4px 8px 8px;
+  background: #fdf4dc;
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.word-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.word-verdict button,
+.word-draft button,
+.word-book-turn button {
+  min-height: 44px;
+  padding: 4px 14px 8px;
+  border: 3px solid var(--ink);
+  background: #4d7a3a;
+  box-shadow: inset 0 -5px 0 #38592a;
+  color: var(--cream);
+}
+
+.word-verdict button {
+  flex: 1 1 110px;
+}
+
+.word-verdict .word-quiet,
+.word-draft .word-quiet {
+  background: var(--gold);
+  box-shadow: inset 0 -5px 0 #d9a441;
+  color: var(--ink);
+}
+
+.word-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.word-edit > button,
+.word-edit .confirm-button {
+  min-height: 36px;
+  padding: 2px 6px 4px;
+  border: 0;
+  background: #fdf4dc;
+  box-shadow: none;
+  color: var(--brick-dark);
+  font-size: 20px;
+  text-decoration: underline;
+}
+
+.word-draft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.word-draft textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--cream);
+  color: inherit;
+  font: inherit;
+}
+
+.word-book-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0 8px;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+/* Une flèche et un mot, toujours sur une ligne. */
+.word-book-turn button {
+  white-space: nowrap;
+  background: var(--paper);
+  box-shadow: inset 0 -5px 0 var(--paper-edge);
+  color: var(--ink);
+}
+
+.word-book :focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Sur un téléphone, les deux pages se lisent l'une sous l'autre. */
+@media (max-width: 860px) {
+  .word-book {
+    width: 100%;
+    padding: 9px 9px 8px;
+  }
+
+  .word-pages {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .word-page {
+    padding: 14px 14px 16px;
+  }
+
+  .word-page:first-child:not(:only-child) {
+    border-right: 0;
+    border-bottom: 3px dashed #b99a68;
+  }
+
+  .word-definition {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .word-book-turn {
+    font-size: 20px;
+  }
+
+  .word-book-turn button {
+    padding-inline: 8px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-pages {
+    animation: none;
+  }
+}

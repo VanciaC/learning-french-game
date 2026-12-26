@@ -1,0 +1,36 @@
+.word-picker {
+  position: fixed;
+  z-index: 4;
+  bottom: 18px;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  min-height: 48px;
+  padding: 6px 18px 9px;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  background: var(--brick);
+  box-shadow: inset 0 -5px 0 var(--brick-dark), inset 0 3px 0 var(--brick-light), 0 5px 0 rgb(58 42 46 / 35%);
+  color: var(--cream);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: word-picker-in 0.18s steps(3) backwards;
+}
+
+.word-picker strong {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+@keyframes word-picker-in {
+  from {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-picker {
+    animation: none;
+  }
+}

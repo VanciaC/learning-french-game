@@ -14,9 +14,11 @@ type ProgressPanelProps = {
   chapter: Chapter
   isNight: boolean
   onSelect: (chapter: Chapter) => void
+  /** On part s'entraîner : le carnet se referme, même si on est déjà dans ce lieu. */
+  onLeave: () => void
 }
 
-function ProgressPanel({ themes, chapter, isNight, onSelect }: ProgressPanelProps) {
+function ProgressPanel({ themes, chapter, isNight, onSelect, onLeave }: ProgressPanelProps) {
   const total = countStates(themes)
   const next = findNextTheme(getChapterThemes(themes, chapter))
 
@@ -69,7 +71,7 @@ function ProgressPanel({ themes, chapter, isNight, onSelect }: ProgressPanelProp
             <small>Repasse de temps en temps, pour ne pas perdre la main.</small>
           </p>
         )}
-        <Link className="main-button" to={getPlace(chapter.placeId).path ?? '/'}>S’entraîner <span className="visually-hidden">{chapter.where}</span></Link>
+        <Link className="main-button" to={getPlace(chapter.placeId).path ?? '/'} onClick={onLeave}>S’entraîner <span className="visually-hidden">{chapter.where}</span></Link>
       </div>
 
       {CHAPTER_GROUPS.map(({ name, chapters }) => (

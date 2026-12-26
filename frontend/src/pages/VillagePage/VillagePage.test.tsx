@@ -53,7 +53,7 @@ it('affiche la quête du lieu choisi', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'La gazette, encore 3 séries' }))
 
   expect(screen.getByRole('heading', { name: 'Synthèse express' })).toBeInTheDocument()
-  expect(screen.getByText(/150 sous/)).toBeInTheDocument()
+  expect(document.body).toHaveTextContent('150 sous')
 })
 
 it('laisse l’habitant demander de l’aide, par le prénom du personnage', async () => {

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import RequireAuth from './auth/RequireAuth'
+import NotebookLayer from './components/Notebook/NotebookLayer'
 import OfflineNotice from './components/OfflineNotice/OfflineNotice'
 import Topbar from './components/Topbar/Topbar'
 import UpdateNotice from './components/UpdateNotice/UpdateNotice'
@@ -15,12 +16,13 @@ import WorkshopPage from './pages/WorkshopPage/WorkshopPage'
 import SewingGamePage from './pages/SewingGamePage'
 import { GAMES } from './exercises/games'
 import ExercisePage from './pages/ExercisePage/ExercisePage'
+import { NotebookProvider } from './notebook/NotebookProvider'
 import { LESSONS_PATH } from './lessons/lessons'
 import { getPlace } from './village/places'
 
 function App() {
   return (
-    <>
+    <NotebookProvider>
       <Topbar />
       <main>
         <Routes>
@@ -47,7 +49,8 @@ function App() {
       </main>
       <OfflineNotice />
       <UpdateNotice />
-    </>
+      <NotebookLayer />
+    </NotebookProvider>
   )
 }
 

@@ -1,8 +1,10 @@
+import { getLearnedWord } from '../../exercises/learnedWord'
 import { getCorrectedSentence } from '../../exercises/sentence'
 import type { SeriesExercise } from '../../types/Series'
 import ClaimButton from '../ClaimButton/ClaimButton'
 import Explanation from '../Explanation/Explanation'
 import IdeaList from '../IdeaList/IdeaList'
+import KeepWordButton from '../KeepWordButton/KeepWordButton'
 import './CorrectionCard.css'
 
 type CorrectionCardProps = {
@@ -21,6 +23,7 @@ function getExpectedLabel({ correct, ideas }: SeriesExercise): string {
 /** Une question corrigée. Tout ce qui la concerne tient dans son cadre. */
 function CorrectionCard({ exercise, position, busy, onClaim }: CorrectionCardProps) {
   const { sentence, answer, solution, correct, ideas, ideasNeeded } = exercise
+  const learned = getLearnedWord(exercise)
   const isGap = sentence.includes('___')
 
   return (
@@ -45,6 +48,7 @@ function CorrectionCard({ exercise, position, busy, onClaim }: CorrectionCardPro
       {ideas && ideasNeeded !== null && <IdeaList ideas={ideas} needed={ideasNeeded} />}
       {ideas && !correct && <ClaimButton busy={busy} onClaim={onClaim} />}
       <Explanation exercise={exercise} />
+      {learned && <KeepWordButton {...learned} />}
     </li>
   )
 }

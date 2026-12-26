@@ -1,0 +1,64 @@
+/* Le carnet prend tout l'écran, comme un lieu. */
+.notebook {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  background: #5c3d30;
+  color: var(--ink);
+}
+
+.notebook-bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
+  max-width: 1500px;
+  height: 0;
+  margin: 0 auto;
+  padding: 14px clamp(8px, 2vw, 28px) 0;
+}
+
+.notebook-bar .tabs {
+  flex: 1 1 0;
+  max-width: 520px;
+}
+
+.notebook-bar button {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 2px 8px 5px;
+  border: 3px solid var(--ink);
+  font-size: clamp(18px, 5vw, 24px);
+  line-height: 1;
+}
+
+.notebook-bar .notebook-close {
+  margin-left: auto;
+  padding-inline: 14px;
+  background: var(--brick);
+  box-shadow: inset 0 -4px 0 var(--brick-dark), inset 0 3px 0 var(--brick-light);
+  color: var(--cream);
+}
+
+.notebook .room-layout {
+  min-height: 100dvh;
+  padding-top: 84px;
+}
+
+/* La barre reste en haut pendant qu'on défile : sans cette marge, elle cacherait le livre. */
+.notebook .word-book {
+  scroll-margin-top: 78px;
+}
+
+@media (min-width: 861px) {
+  .notebook .room-layout {
+    height: 100dvh;
+  }
+}

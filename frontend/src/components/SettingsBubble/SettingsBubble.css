@@ -1,8 +1,10 @@
-.topbar .settings-button {
+.topbar .settings-button,
+.topbar .notebook-button {
   padding: 2px 6px 5px;
 }
 
-.settings-button img {
+.settings-button img,
+.notebook-button img {
   image-rendering: pixelated;
 }
 

@@ -5,7 +5,7 @@ function Coins({ amount }: { amount: number }) {
   return (
     <span className="coins">
       <img src={coinIcon} alt="" width={16} height={16} />
-      {amount} {amount > 1 ? 'sous' : 'sou'}
+      {amount} <span className="coins-unit">{amount > 1 ? 'sous' : 'sou'}</span>
     </span>
   )
 }

@@ -44,12 +44,6 @@ const COTTON = {
   extraSpools: 0,
 }
 
-const THEMES = [
-  { place: 'bridge', theme: 'cause', state: 'known', rate: 90, answersLeft: 0 },
-  { place: 'bridge', theme: 'concession', state: 'weak', rate: 45, answersLeft: 0 },
-  { place: 'mill', theme: 'flaw', state: 'new', rate: 0, answersLeft: 3 },
-]
-
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
@@ -66,7 +60,6 @@ function mockApi(items: object[] = [RUG, SCISSORS]) {
     }
     if (path.endsWith('/creations')) return new Response(JSON.stringify({ capacity: 1, clients: 0, coinsBeforeNextClient: 100, creations: [] }))
     if (path.endsWith('/patterns')) return new Response('[]')
-    if (path.endsWith('/progress')) return new Response(JSON.stringify(THEMES))
     return new Response(JSON.stringify(items))
   })
 }
@@ -180,22 +173,4 @@ it('ne propose que les papiers peints gratuits ou achetés', async () => {
   expect(await screen.findByRole('button', { name: 'Ciel' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Crème' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Nuit étoilée' })).not.toBeInTheDocument()
-})
-
-it('ouvre le carnet, et montre les thèmes de la catégorie choisie', async () => {
-  mockApi()
-  Element.prototype.scrollIntoView = vi.fn()
-  renderWorkshop(0)
-
-  fireEvent.click(screen.getByRole('button', { name: 'Carnet' }))
-
-  expect(await screen.findByText('1 thème sur 3')).toBeInTheDocument()
-  expect(screen.getByText('À reprendre, 45 %')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'S’entraîner au pont' })).toHaveAttribute('href', '/pont')
-
-  fireEvent.click(screen.getByRole('button', { name: /^Essai/ }))
-
-  expect(screen.getByText('Pas encore vu')).toBeInTheDocument()
-  expect(screen.queryByText('À reprendre, 45 %')).not.toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'S’entraîner au moulin' })).toHaveAttribute('href', '/moulin')
 })

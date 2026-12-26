@@ -74,7 +74,9 @@ frontend/src/
 ├── shop/           Les outils (image et place), les couleurs, le calcul du stock.
 ├── workshop/       Les meubles de l'atelier (image et place), les papiers peints, les onglets, ce qu'on voit sur l'étagère, les étapes de couture, le calcul des matières nécessaires et de leur prix.
 ├── minigames/      Les mini-jeux : le contrat commun, la liste des jeux, et ce qu'ils partagent, et un dossier par jeu.
-├── progress/       Le carnet : les catégories, leurs thèmes, et ce qu'il reste à apprendre.
+├── progress/       Les progrès du carnet : les catégories, leurs thèmes, et ce qu'il reste à apprendre.
+├── notebook/       Les mots du carnet : la sélection dans la page, les sens proposés, la recherche.
+├── dictionary/     Le dictionnaire : trouver un mot, même conjugué, et l'expression qui le contient.
 ├── hooks/          La logique réutilisable qui n'affiche rien : les quêtes, les séries d'exercices, la mercerie, l'atelier, la couture.
 ├── sound/          Le son : les airs, les bruitages, les volumes, et la boîte qui les joue.
 ├── ambience/       Les petites animations du décor : pétales, reflets, lucioles.
@@ -104,6 +106,7 @@ Une différence compte plus que les autres. Avec Eloquent, l'objet s'enregistre 
 ```mermaid
 erDiagram
     USER |o--o| HERO : "incarne"
+    USER ||--o{ SAVED_WORD : "garde"
     USER ||--o{ RESET_PASSWORD_REQUEST : "demande"
     COURSE ||--o{ ACTIVITY : "contient"
     ACTIVITY ||--o{ QUEST : "regroupe"
@@ -238,6 +241,7 @@ erDiagram
 
 En mots :
 
+- un **mot gardé** (`SavedWord`) appartient à un compte : le mot, sa définition, et la phrase où la joueuse l'a rencontré ;
 - un **personnage** (`Hero`) appartient à un compte. Un compte neuf n'en a pas encore ;
 - un **parcours** (`Course`) est une langue, un niveau et un examen : `fr-c1` pour le DALF C1 ;
 - il contient des **activités** (`Activity`), chacune dans un lieu différent ;
