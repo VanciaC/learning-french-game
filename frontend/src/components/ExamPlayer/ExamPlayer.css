@@ -50,3 +50,18 @@
   font-size: 21px;
   line-height: 1.3;
 }
+
+/* Dans un texte qu'on tourne page par page, des blocs simples se coupent mieux qu'une grille. */
+@media (max-width: 860px) {
+  .room-reading :is(.exam-player, .exam-questions) {
+    display: block;
+  }
+
+  .room-reading .exam-player > * + * {
+    margin-top: 12px;
+  }
+
+  .room-reading .exam-questions li + li {
+    margin-top: 6px;
+  }
+}

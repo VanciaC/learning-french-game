@@ -429,6 +429,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `essay.ts` | `countWords()` : les mots d'un essai ; le brouillon gardé dans le navigateur ; la copie blanche | `EssayEditor`, `EssayReview` |
 | `transcript.ts` | Le format d’une émission : `parseTurn()` sépare le nom et la réplique | `RadioShow` |
 | `listening.ts` | `getRhythm()` : le temps pour lire et pour répondre, selon le nombre de questions ; `getQuestions()` : celles d’une émission | `ExamPlayer`, `RadioScene`, `AcademyScene`, `FieldScene` |
+| `reading.ts` | `getDocumentName()` : le nom de l'onglet qui montre le document, selon le lieu | `ExercisePage` |
 | `newspaper.ts` | Le format d’un article : `parseArticle()` sépare le titre, la signature et le texte | `GazetteFile` |
 | `time.ts` | `formatTime()` : 65 secondes s’écrivent 1:05 | `Countdown`, `FreePlayer` |
 
@@ -564,7 +565,8 @@ Chaque composant a son dossier, avec son CSS.
 | --- | --- | --- |
 | `VillageMap/VillageMap.tsx` | Affiche la carte, les lieux cliquables, les repères de quête, la flèche du tutoriel, l'horloge et l'héroïne | `VillagePage` |
 | `DialogBox/DialogBox.tsx` | L'habitant du lieu choisi présente sa quête, avec son gain et les tickets du jour. « En chemin… », puis « Entrer » à l'arrivée. Si le lieu est fermé, un bouton grisé et la porte de nuit. À la mercerie, la nuit, une sonnette | `VillagePage` |
-| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse, ou suit la variable `--night-light` du décor | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `RoomLayout/RoomLayout.tsx` | La mise en page d'une pièce : l'image à gauche avec ses petites animations, le panneau à droite et, avec `help`, une aide à côté du titre. Avec `isNight`, la lumière baisse, ou suit la variable `--night-light` du décor. Avec `reading`, le document et le panneau ont chacun leur onglet sur téléphone | `ExercisePage`, `ShopPage`, `WorkshopPage`, `StepGame`, `SewingGamePage` |
+| `PagedText/PagedText.tsx` | Sur téléphone, un long texte à tourner page par page. Sur grand écran, il ne change rien | `DocumentPage`, `RadioShow`, `GazetteFile`, `LessonsPage` |
 | `Ambience/Ambience.tsx` | Dessine les petites choses qui bougent par-dessus un décor, douze fois par seconde | `RoomLayout`, `VillageMap` |
 | `InfoBubble/InfoBubble.tsx` | Le bouton « ? », avec un texte si on en donne un (`label`), et la bulle qu'il ouvre. Avec `opensAtStart`, elle s'ouvre toute seule | `ExercisePage`, `VillagePage` |
 | `Topbar/Topbar.tsx` | La barre du haut : le titre, les sorties du lieu, le solde et les réglages. Rien tant qu'on n'est pas connectée. Un bruit de pièces quand le solde change | `App` |
@@ -742,6 +744,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `RubricTest` | Sans base de données : assez d’idées ou non, lesquelles manquent, un indice est un début de mot |
 | `VillageDayTest` | Sans base de données : la journée change à 4 h, et la nuit de la veille ne compte plus |
 | `EssayEditor.test.tsx`, `EssayReview.test.tsx`, `essay.test.ts` | Mots comptés comme au DALF, brouillon retrouvé, copie blanche confirmée, essai validé à la main |
+| `PagedText.test.tsx`, `RoomLayout.test.tsx` | Les pages comptées, la page retrouvée après avoir été cachée, les onglets pour lire ou répondre |
 | `EssaySheet.test.tsx`, `Explanation.test.tsx`, `LessonsPage.test.tsx`, `SpeakAloud.test.tsx` | L’essai qui se remplit, les raisons des mauvaises réponses, une fiche ouverte, le micro accordé ou refusé |
 | `personalize.test.ts` | Le prénom à sa place, l’accord au féminin et au masculin, une phrase coupée au milieu du prénom |
 | `exam.test.ts` | Les notes sur 25, le total, le diplôme refusé sous 50 ou avec une épreuve sous 5 |

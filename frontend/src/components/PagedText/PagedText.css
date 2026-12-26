@@ -1,0 +1,103 @@
+/* Sur un grand écran, ces boîtes n'existent pas : le texte garde la mise en page de son lieu. */
+.paged-text,
+.paged-viewport,
+.paged-columns {
+  display: contents;
+}
+
+.paged-stop,
+.paged-buttons {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .room-reading .paged-text {
+    --margin: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .room-reading .paged-viewport {
+    position: relative;
+    flex: 1;
+    display: block;
+    min-height: 0;
+    overflow: auto hidden;
+    border: 3px solid var(--ink);
+    background: var(--cream);
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* L'espace entre deux colonnes vaut deux marges : chaque page tombe pile dans l'écran. */
+  .room-reading .paged-columns {
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    padding: 10px var(--margin);
+    columns: 1;
+    column-gap: calc(2 * var(--margin));
+    column-fill: auto;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .room-reading .paged-stop {
+    position: absolute;
+    top: 0;
+    display: block;
+    width: 100%;
+    height: 1px;
+    pointer-events: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .room-reading .paged-buttons {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cream);
+    font-size: 21px;
+  }
+
+  .paged-buttons button {
+    min-width: 72px;
+    min-height: 44px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    box-shadow: inset 0 -4px 0 var(--paper-edge);
+    color: var(--ink);
+  }
+
+  /* La feuille, c'est maintenant la page. Et Safari ne sait couper en colonnes que des blocs simples. */
+  .room-reading .paged-columns > article {
+    display: block;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .room-reading .paged-columns > article > * + * {
+    margin-top: 10px;
+  }
+
+  .room-reading .paged-columns :is(h3, h4, dt) {
+    break-after: avoid;
+  }
+
+  .room-reading .paged-columns :is(h3, h4, li, button, iframe) {
+    break-inside: avoid;
+  }
+}
