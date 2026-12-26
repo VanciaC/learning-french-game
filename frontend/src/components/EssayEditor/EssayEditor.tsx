@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react'
+import { useAuth } from '../../auth/AuthContext'
 import { BLANK_COPY, countWords, deleteDraft, MAX_ESSAY_LENGTH, readDraft, saveDraft } from '../../exercises/essay'
 import ConfirmButton from '../ConfirmButton/ConfirmButton'
 import './EssayEditor.css'
@@ -13,17 +14,18 @@ type EssayEditorProps = {
 /** La feuille d'examen : on y écrit seul, sans aide ni correction. */
 function EssayEditor({ exerciseId, minWords, busy, onAnswer }: EssayEditorProps) {
   const id = useId()
-  const [text, setText] = useState(() => readDraft(exerciseId))
+  const playerId = useAuth().user?.id ?? 0
+  const [text, setText] = useState(() => readDraft(playerId, exerciseId))
   const words = countWords(text)
   const isLongEnough = words >= minWords
 
   function write(value: string) {
     setText(value)
-    saveDraft(exerciseId, value)
+    saveDraft(playerId, exerciseId, value)
   }
 
   function hand(answer: string) {
-    deleteDraft(exerciseId)
+    deleteDraft(playerId, exerciseId)
     onAnswer(answer)
   }
 

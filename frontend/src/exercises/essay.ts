@@ -12,19 +12,20 @@ export function isBlankCopy(answer: string | null): boolean {
   return answer === BLANK_COPY
 }
 
-function getKey(exerciseId: number): string {
-  return `essay-${exerciseId}`
+/** Chacune son brouillon : deux joueuses peuvent partager le même ordinateur. */
+function getKey(playerId: number, exerciseId: number): string {
+  return `essay-${playerId}-${exerciseId}`
 }
 
 /** Le brouillon reste dans le navigateur : une page rechargée ne fait pas perdre une heure de travail. */
-export function readDraft(exerciseId: number): string {
-  return localStorage.getItem(getKey(exerciseId)) ?? ''
+export function readDraft(playerId: number, exerciseId: number): string {
+  return localStorage.getItem(getKey(playerId, exerciseId)) ?? ''
 }
 
-export function saveDraft(exerciseId: number, text: string) {
-  localStorage.setItem(getKey(exerciseId), text)
+export function saveDraft(playerId: number, exerciseId: number, text: string) {
+  localStorage.setItem(getKey(playerId, exerciseId), text)
 }
 
-export function deleteDraft(exerciseId: number) {
-  localStorage.removeItem(getKey(exerciseId))
+export function deleteDraft(playerId: number, exerciseId: number) {
+  localStorage.removeItem(getKey(playerId, exerciseId))
 }

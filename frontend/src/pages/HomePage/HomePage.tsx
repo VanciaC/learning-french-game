@@ -6,9 +6,9 @@ import Entrance from '../../components/Entrance/Entrance'
 import './HomePage.css'
 
 const PROMISES = [
-  { image: solange, title: 'Apprends', text: 'un jeu de français par lieu' },
-  { image: coin, title: 'Gagne', text: 'des sous à chaque bonne réponse' },
-  { image: garments, title: 'Couds', text: 'des vêtements pour tes clientes' },
+  { image: solange, title: 'Révise ton français', text: 'dans les dix lieux du village' },
+  { image: coin, title: 'Gagne des sous', text: 'avec tes bonnes réponses' },
+  { image: garments, title: 'Couds des vêtements', text: 'et vends-les à tes clientes' },
 ]
 
 function HomePage() {

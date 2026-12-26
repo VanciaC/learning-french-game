@@ -4,7 +4,12 @@ import { getFrequency } from './notes'
 import { writeScore, type Note, type Score } from './score'
 import { TUNES, type TuneId } from './tunes'
 
-export type Volumes = { music: number; effects: number }
+export type Volumes = {
+  music: number
+  effects: number
+  /** Les voix de la radio. Elles ne passent pas par la boîte à musique, mais se règlent au même endroit. */
+  voices: number
+}
 
 /** Un accompagnement en train de jouer. */
 export type Song = {
@@ -32,7 +37,7 @@ export class SoundBox {
   private readonly context = new AudioContext()
   private readonly music = this.context.createGain()
   private readonly effects = this.context.createGain()
-  private volumes: Volumes = { music: 0, effects: 0 }
+  private volumes: Volumes = { music: 0, effects: 0, voices: 1 }
   private isQuiet = false
   private tuneId: TuneId | null = null
   private timer: ReturnType<typeof setInterval> | undefined

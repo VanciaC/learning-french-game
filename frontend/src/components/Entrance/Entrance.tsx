@@ -19,7 +19,7 @@ function Entrance({ isHome = false, children }: EntranceProps) {
   const hour = new Date().getHours()
   const isDark = hour < SUNRISE || hour >= SUNSET
 
-  useMusic(isDark ? 'night' : 'village')
+  useMusic('title')
 
   return (
     <div className={isHome ? 'entrance entrance-home' : 'entrance'}>

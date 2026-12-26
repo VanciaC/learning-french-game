@@ -1,18 +1,24 @@
 import type { Volumes } from './SoundBox'
 
-const KEY = 'volumes'
-const DEFAULT: Volumes = { music: 0.35, effects: 0.5 }
+export const DEFAULT_VOLUMES: Volumes = { music: 0.35, effects: 0.5, voices: 1 }
 
-/** Le volume dépend de l'appareil, pas du compte : on le garde dans le navigateur. */
-export function loadVolumes(): Volumes {
+/** Chaque joueuse a ses réglages, sur chaque appareil : baisser le son ne le baisse pas pour la suivante. */
+function getKey(playerId: number): string {
+  return `volumes-${playerId}`
+}
+
+/** Sans compte connecté, le jeu joue au volume normal. */
+export function loadVolumes(playerId: number | null): Volumes {
+  if (playerId === null) return DEFAULT_VOLUMES
+
   try {
-    return { ...DEFAULT, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
+    return { ...DEFAULT_VOLUMES, ...JSON.parse(localStorage.getItem(getKey(playerId)) ?? '{}') }
   } catch {
     // Un réglage illisible ne doit pas empêcher de jouer.
-    return DEFAULT
+    return DEFAULT_VOLUMES
   }
 }
 
-export function saveVolumes(volumes: Volumes): void {
-  localStorage.setItem(KEY, JSON.stringify(volumes))
+export function saveVolumes(playerId: number, volumes: Volumes): void {
+  localStorage.setItem(getKey(playerId), JSON.stringify(volumes))
 }

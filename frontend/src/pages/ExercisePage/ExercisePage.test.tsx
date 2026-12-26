@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router'
+import { SoundProvider } from '../../sound/SoundProvider'
 import { afterEach, expect, it, vi } from 'vitest'
 import { AuthContext } from '../../auth/AuthContext'
 import { joinPieces, personalize } from '../../hero/personalize'
@@ -374,13 +375,21 @@ it('suit le déroulé d’un document court du DALF, avec un temps adapté au no
 
 it('règle le volume pendant l’écoute, et s’en souvient', () => {
   vi.stubGlobal('Audio', FakeAudio)
-  const { unmount } = render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+  const user = { id: 1, email: 'joueuse@example.com', coins: 0, hero: null }
+  const scene = (
+    <AuthContext value={{ user, loading: false, signIn: vi.fn(), signOut: vi.fn(), updateCoins: vi.fn(), updateHero: vi.fn() }}>
+      <SoundProvider>
+        <RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />
+      </SoundProvider>
+    </AuthContext>
+  )
+  const { unmount } = render(scene)
 
   fireEvent.click(screen.getByRole('button', { name: 'Baisser le son' }))
   expect(FakeAudio.last.volume).toBe(0.9)
 
   unmount()
-  render(<RADIO.Scene exercises={[EXERCISE]} current={EXERCISE} document={SHOW} />)
+  render(scene)
   expect(FakeAudio.last.volume).toBe(0.9)
   expect(screen.getByRole('slider', { name: 'Volume' })).toHaveValue('0.9')
 })

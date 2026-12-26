@@ -19,7 +19,7 @@ const nothing = () => {}
 
 /** Sans SoundProvider, le jeu est muet mais marche : c'est le cas dans les tests des composants. */
 const SILENCE: SoundContextValue = {
-  volumes: { music: 0, effects: 0 },
+  volumes: { music: 0, effects: 0, voices: 1 },
   setVolumes: nothing,
   playEffect: nothing,
   playNotes: nothing,
