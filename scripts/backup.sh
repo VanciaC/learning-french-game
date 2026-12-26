@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copie la base de production dans backups/, et garde les 14 dernières copies.
+# Copie la base de production dans backups/, et garde celles des 14 derniers jours.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,5 +13,5 @@ file="backups/$(date +%Y-%m-%d-%H%M%S).sql.gz"
     | gzip > "$file.tmp"
 mv "$file.tmp" "$file"
 
-ls -1t backups/*.sql.gz | tail -n +15 | xargs -r rm --
+find backups -name '*.sql.gz' -mtime +14 -delete
 echo "Base copiée dans $file"

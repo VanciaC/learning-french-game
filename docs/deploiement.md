@@ -119,11 +119,15 @@ Pour envoyer un mail d'essai :
 
 ## Mettre à jour
 
+Merger une PR dans `main` suffit : le jeu se met à jour tout seul, en quelques minutes. Voir [la mise en ligne automatique](#la-mise-en-ligne-automatique).
+
+À la main, depuis le VPS, c'est aussi possible :
+
 ```bash
 git pull && ./scripts/deploy.sh
 ```
 
-Le script fait toujours la même chose, la première fois comme les suivantes :
+Dans les deux cas, `deploy.sh` fait toujours la même chose, la première fois comme les suivantes :
 
 1. **Construire les images.** Le jeu en ligne continue de tourner pendant ce temps. Si la construction échoue, rien n'a changé.
 2. **Copier la base** dans `backups/`.
@@ -133,6 +137,44 @@ Le script fait toujours la même chose, la première fois comme les suivantes :
 
 Le jeu est coupé quelques secondes à la dernière étape. Pour deux joueuses, ça suffit. Un grand site garderait l'ancienne version ouverte en attendant la nouvelle.
 
+## La mise en ligne automatique
+
+```
+merge dans main ──▶ CI (tests + mise en ligne d'essai) ──verte──▶ Deploy ──SSH──▶ deploy-commit.sh ──▶ deploy.sh
+                              sur GitHub                          sur GitHub                    sur le VPS
+```
+
+| Morceau | Ce qu'il fait |
+| --- | --- |
+| `.github/workflows/deploy.yml` | Attend la fin de la CI sur `main`. Si elle est verte, se connecte au VPS et lui envoie le numéro du commit |
+| Une clé SSH réservée à ça | GitHub a la partie privée, dans ses secrets. Le VPS a la partie publique, dans `~/.ssh/authorized_keys` |
+| `scripts/deploy-commit.sh` | Vérifie que ce commit est bien dans `main`, avance le code jusqu'à lui, puis lance `deploy.sh` |
+
+**La clé ne sait faire qu'une chose.** Dans `authorized_keys`, elle est précédée de `restrict,command="…/deploy-commit.sh"`. Quoi que GitHub demande, le VPS lance ce script et rien d'autre ([manuel d'OpenSSH](https://man.openbsd.org/sshd#AUTHORIZED_KEYS_FILE_FORMAT)). Une clé volée permettrait donc seulement de remettre en ligne ce qui est déjà dans `main`.
+
+**Une PR ne met jamais rien en ligne.** Le dépôt est public : n'importe qui peut proposer du code. `deploy.yml` ne réagit qu'à un `push` sur `main`, donc à un merge.
+
+**Si la CI est rouge, rien ne bouge.** Le jeu en ligne reste à la version d'avant. Pareil si la construction échoue sur le VPS.
+
+### Les réglages, à faire une fois
+
+Sur le VPS, créer la clé, et l'autoriser pour ce seul script :
+
+```bash
+ssh-keygen -t ed25519 -N "" -C github-defilenmots -f ~/github-defilenmots
+printf '\nrestrict,command="%s/defilenmots/scripts/deploy-commit.sh" %s\n' "$HOME" "$(cat ~/github-defilenmots.pub)" >> ~/.ssh/authorized_keys
+```
+
+Sur GitHub, dans **Settings → Environments**, créer `production`, le limiter à la branche `main`, et y ajouter trois secrets :
+
+| Secret | Valeur |
+| --- | --- |
+| `DEPLOY_HOST` | L'adresse IP du VPS |
+| `DEPLOY_SSH_KEY` | Tout le contenu de `~/github-defilenmots`, première et dernière lignes comprises |
+| `DEPLOY_KNOWN_HOSTS` | Ce qu'affiche `ssh-keyscan -t ed25519 IP-DU-VPS`. GitHub s'en sert pour vérifier qu'il parle au bon serveur |
+
+Puis effacer la clé privée du VPS, qui n'en a pas besoin : `rm ~/github-defilenmots`.
+
 ## Sauvegarder
 
 `deploy.sh` copie la base à chaque mise à jour. Pour une copie chaque nuit à 4 h 30, ouvrir `crontab -e` et ajouter, avec le bon chemin :
@@ -141,7 +183,7 @@ Le jeu est coupé quelques secondes à la dernière étape. Pour deux joueuses, 
 30 4 * * * /home/ubuntu/defilenmots/scripts/backup.sh
 ```
 
-Les 14 dernières copies sont gardées. Elles restent sur le VPS : si le disque meurt, elles meurent avec lui. De temps en temps, il faut en rapatrier une.
+Les copies des 14 derniers jours sont gardées. Elles restent sur le VPS : si le disque meurt, elles meurent avec lui. De temps en temps, il faut en rapatrier une.
 
 Remettre une copie en place **remplace tout ce qui a été joué depuis** :
 

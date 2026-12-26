@@ -163,4 +163,5 @@ docker compose exec front npm run lint      # vérifie React
 - [ ] Correction des textes écrits par IA
 - [x] Version de production : `./scripts/deploy.sh`, testée par la CI, et [son guide](docs/deploiement.md)
 - [x] Cinq essais de connexion, puis cinq minutes d'attente
-- [ ] Mise en ligne
+- [x] Mise en ligne, sur [uchi.de-fil-en-mots.wakaba.fr](https://uchi.de-fil-en-mots.wakaba.fr)
+- [x] Mise en ligne automatique à chaque merge dans `main`, si la CI est verte
