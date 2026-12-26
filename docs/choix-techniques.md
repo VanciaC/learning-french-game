@@ -834,17 +834,33 @@ Tout ce qui arrive dans le navigateur peut être lu, même si React ne l'affiche
 
 **Un mail toutes les cinq minutes au plus** pour un même compte, sinon on pourrait remplir la boîte de quelqu'un. Si le mail ne part pas, `PasswordResetter` efface la demande : sans cela, la joueuse devrait attendre cinq minutes un lien qu'elle n'a jamais reçu.
 
-**Deux services, deux raisons de changer.** `PasswordResetter` connaît les règles, `PasswordResetMailer` connaît le mail. Changer le texte ou le dessin du mail ne touche pas aux règles. C'est le S de SOLID.
+**Deux services, deux raisons de changer.** `PasswordResetter` connaît les règles, `PlayerMailer` connaît le mail. Changer le texte ou le dessin du mail ne touche pas aux règles. C'est le S de SOLID.
 
 **`MailerInterface` et non un service de mail précis.** Le code demande « envoie ce mail », sans savoir par qui. `MAILER_DSN` choisit : Mailpit en développement, rien du tout pendant les tests, un vrai service en production. C'est le D de SOLID : dépendre d'un contrat, pas d'un outil.
 
 **Une limite à connaître.** Un token de connexion déjà donné reste valable jusqu'à sa fin, même après un changement de mot de passe, car l'API ne garde aucune session.
 
+### Confirmer son adresse : un lien signé
+
+**Pourquoi confirmer ?** Sans cela, on peut s'inscrire avec une faute de frappe, ou avec l'adresse de quelqu'un d'autre. Le jour où on oublie son mot de passe, le lien part alors dans la mauvaise boîte. Ouvrir le mail prouve que l'adresse est la bonne.
+
+**Une signature à la place d'une table.** Le lien contient le numéro du compte, une date de fin et une signature. Elle est calculée à partir du reste du lien et de `APP_SECRET`, que seul le serveur connaît. Changer un chiffre dans l'adresse rend la signature fausse. Il n'y a donc rien à enregistrer ni à nettoyer. C'est `UriSigner`, déjà dans Symfony ([documentation](https://symfony.com/doc/7.4/routing.html#signing-uris)). Dans Laravel, ce sont les *signed URLs*.
+
+**Pourquoi pas la même chose pour le mot de passe ?** Parce que ce lien-là doit servir **une seule fois**, et il faut une trace en base pour s'en souvenir. Confirmer deux fois ne change rien : l'action est **idempotente**. C'est même utile, car certaines boîtes mail ouvrent les liens avant nous pour les vérifier.
+
+**Un gardien à la connexion.** `ConfirmedEmailChecker` remplit le contrat `UserCheckerInterface` de Symfony ([documentation](https://symfony.com/doc/7.4/security/user_checkers.html)) : le code de la connexion ne change pas, on lui ajoute une règle. Elle passe **après** le mot de passe. Sinon, il suffirait d'essayer une adresse pour apprendre qu'un compte existe.
+
+**Un nouveau mot de passe confirme aussi l'adresse.** Il faut ouvrir un mail pour le changer, donc la preuve est déjà faite.
+
+**Les comptes d'avant sont confirmés par la migration.** Ils n'ont jamais reçu de lien : sans cela, leurs joueuses seraient bloquées dehors.
+
+**Une limite à connaître.** Si le serveur de mail tombe, plus personne ne peut s'inscrire. Les joueuses déjà confirmées, elles, ne voient aucune différence.
+
 ### Cinq essais, puis on attend
 
 Sans limite, un programme peut essayer des milliers de mots de passe à la minute. Après cinq erreurs sur un même compte, depuis la même adresse, la connexion se ferme cinq minutes. C'est `login_throttling`, une option de Symfony : deux lignes dans `security.yaml`, et le composant `symfony/rate-limiter`.
 
-**Un événement pour changer la réponse.** Par défaut, l'API répondrait 401, comme pour un mauvais mot de passe, et la joueuse continuerait d'essayer pour rien. Le bundle Lexik annonce chaque échec avec un événement. `TooManyLoginsListener` l'écoute, et répond 429, « trop de requêtes », seulement dans ce cas. C'est le pattern **Observer** : celui qui annonce ne connaît pas ceux qui écoutent, donc on ajoute une réaction sans modifier le bundle. Dans Laravel, c'est la même chose avec les events et les listeners.
+**Un événement pour changer la réponse.** Par défaut, l'API répondrait 401, comme pour un mauvais mot de passe, et la joueuse continuerait d'essayer pour rien. Le bundle Lexik annonce chaque échec avec un événement. `LoginFailureListener` l'écoute, et répond 429, « trop de requêtes », seulement dans ce cas. C'est le pattern **Observer** : celui qui annonce ne connaît pas ceux qui écoutent, donc on ajoute une réaction sans modifier le bundle. Dans Laravel, c'est la même chose avec les events et les listeners.
 
 **Reconnaître chaque joueuse.** En ligne, toutes les requêtes arrivent par Caddy, le serveur web du VPS, donc avec son adresse. La vraie est dans l'en-tête `X-Forwarded-For`. `trusted_proxies` dit à Symfony de la croire, mais seulement si elle vient d'un serveur du réseau privé : sinon, n'importe qui pourrait en inventer une nouvelle à chaque essai.
 

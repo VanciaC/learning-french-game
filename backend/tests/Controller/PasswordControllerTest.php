@@ -4,11 +4,11 @@ namespace App\Tests\Controller;
 
 use App\Entity\ResetPasswordRequest;
 use App\Entity\User;
-use App\Service\UserRegistration;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class PasswordControllerTest extends WebTestCase
 {
@@ -23,7 +23,12 @@ class PasswordControllerTest extends WebTestCase
         $this->client = static::createClient();
 
         $this->getManager()->createQuery('DELETE FROM '.User::class.' u')->execute();
-        static::getContainer()->get(UserRegistration::class)->register(self::EMAIL, self::OLD_PASSWORD);
+
+        $user = (new User())->setEmail(self::EMAIL);
+        $user->setPassword(static::getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($user, self::OLD_PASSWORD));
+        $user->confirmEmail();
+        $this->getManager()->persist($user);
+        $this->getManager()->flush();
     }
 
     public function testSendsALinkThatChangesThePasswordOnce(): void

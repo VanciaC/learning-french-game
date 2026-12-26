@@ -9,7 +9,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 
-final readonly class PasswordResetMailer
+/** Écrit à une joueuse. Chaque mail du jeu contient un lien vers une page. */
+final readonly class PlayerMailer
 {
     public function __construct(
         private MailerInterface $mailer,
@@ -18,16 +19,20 @@ final readonly class PasswordResetMailer
     ) {
     }
 
-    public function send(User $user, #[\SensitiveParameter] string $token): void
+    /**
+     * @param string $template Le nom du modèle dans templates/emails, sans son extension
+     * @param string $path     L'adresse de la page, à partir de la racine du jeu
+     */
+    public function send(User $user, string $subject, string $template, #[\SensitiveParameter] string $path): void
     {
         $email = (new TemplatedEmail())
             ->to((string) $user->getEmail())
-            ->subject('Ton nouveau mot de passe')
-            ->htmlTemplate('emails/password_reset.html.twig')
-            ->textTemplate('emails/password_reset.txt.twig')
+            ->subject($subject)
+            ->htmlTemplate("emails/$template.html.twig")
+            ->textTemplate("emails/$template.txt.twig")
             ->context([
                 'name' => $user->getHero()?->getName(),
-                'link' => rtrim($this->frontUrl, '/').'/nouveau-mot-de-passe/'.$token,
+                'link' => rtrim($this->frontUrl, '/').$path,
             ]);
 
         try {

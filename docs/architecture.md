@@ -44,14 +44,15 @@ Ce proxy n'existe qu'en développement. En production, c'est nginx qui sert Reac
 ```
 backend/src/
 ├── Controller/     Reçoit la requête HTTP, renvoie la réponse. Pas de règle métier ici.
-├── Service/        Les règles du jeu : inscrire, changer un mot de passe oublié, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
+├── Service/        Les règles du jeu : inscrire, confirmer une adresse, changer un mot de passe oublié, tirer une série d'exercices et la payer, acheter ou vendre une matière, préparer, commencer et vendre un vêtement.
 ├── Entity/         Les objets enregistrés en base.
 ├── Repository/     Les requêtes vers la base.
 ├── Dto/            La forme des données qui entrent et qui sortent.
 ├── ValueObject/    Les petits objets de calcul, jamais enregistrés : un vêtement prévu, une ligne de la liste de courses, le contenu d'un exercice.
 ├── Enum/           Les listes de valeurs fixes (lieux, difficultés, couleurs, types de matière, étapes de couture).
 ├── Exception/      Les refus prévus (email déjà pris, lien périmé, série pas finie, phrase déjà corrigée, mauvaise étape, établi plein, pas de cliente, pas assez de sous ou de matières).
-├── EventListener/  Ce qui réagit à un événement de Symfony : trop d'essais de connexion.
+├── EventListener/  Ce qui réagit à un événement de Symfony : un refus de connexion.
+├── Security/       Qui a le droit de se connecter.
 ├── Command/        Les commandes à lancer dans le terminal : installer le jeu, importer les exercices.
 └── DataFixtures/   Les données de départ.
 ```
@@ -452,7 +453,32 @@ L'API est « stateless » : elle ne garde aucune session. La joueuse doit donc p
 
 ### S'inscrire
 
-`RegisterPage` demande le mot de passe deux fois. `NewPassword` compare les deux à chaque lettre, et le bouton reste grisé tant qu'ils sont différents. La confirmation ne part pas à l'API : elle sert seulement à repérer une faute de frappe, et l'API n'a rien à vérifier de plus. Une fois le compte créé, la page appelle `signIn()` tout de suite : la joueuse vient d'écrire son mot de passe deux fois, on ne le lui redemande pas.
+`RegisterPage` demande le mot de passe deux fois. `NewPassword` compare les deux à chaque lettre, et le bouton reste grisé tant qu'ils sont différents. La confirmation ne part pas à l'API : elle sert seulement à repérer une faute de frappe, et l'API n'a rien à vérifier de plus.
+
+```mermaid
+sequenceDiagram
+    participant J as Joueuse
+    participant R as React
+    participant A as API
+    participant M as Mail
+    J->>R: son email et son mot de passe
+    R->>A: POST /api/register
+    A->>A: crée le compte, pas encore confirmé
+    A->>M: le lien signé /confirmer-mon-compte
+    A-->>R: 201
+    R-->>J: « Presque fini ! »
+    J->>R: ouvre le lien
+    R->>A: PUT /api/confirmation (le lien entier)
+    A->>A: vérifie la signature et la date, confirme le compte
+    A-->>R: 204, ou 410 si le lien ne marche plus
+    R-->>J: la page de connexion
+```
+
+1. `UserRegistration` crée le compte et envoie le mail **dans la même transaction**. Si le mail ne part pas, le compte n'est pas gardé, et on peut réessayer.
+2. Tant que le lien n'est pas ouvert, `ConfirmedEmailChecker` refuse la connexion avec une 403. `LoginPage` propose alors de renvoyer le mail.
+3. `ConfirmEmailPage` n'a pas de bouton : elle envoie le lien à l'API dès qu'elle s'ouvre, puis passe à la connexion.
+
+Les raisons de ces choix sont dans [choix-techniques.md](choix-techniques.md#confirmer-son-adresse--un-lien-signé).
 
 ### Mot de passe oublié
 
@@ -475,7 +501,7 @@ sequenceDiagram
 
 1. `PasswordController` reçoit la demande, et `PasswordResetter` cherche le compte. Pas de compte : il s'arrête là, sans le dire.
 2. Le bundle `symfonycasts/reset-password-bundle` fabrique le code et garde une ligne dans `reset_password_request`.
-3. `PasswordResetMailer` écrit le mail avec les deux modèles Twig de `backend/templates/emails/`, et le confie à Symfony Mailer.
+3. `PlayerMailer` écrit le mail avec les deux modèles Twig de `backend/templates/emails/`, et le confie à Symfony Mailer.
 4. Le lien ouvre `ResetPasswordPage`, qui renvoie le code avec le nouveau mot de passe.
 
 En développement, le mail n'arrive dans aucune vraie boîte : il s'arrête dans Mailpit, sur http://localhost:8025. L'adresse du serveur de mail est dans la variable `MAILER_DSN`. En production, elle pointe vers Brevo, sans toucher au code.
@@ -492,11 +518,11 @@ Côté API, dans `backend/config/packages/security.yaml` :
 
 ```yaml
 access_control:
-    - { path: ^/api/(login|register|password|password-resets|hello)$, roles: PUBLIC_ACCESS }
+    - { path: ^/api/(login|register|password|password-resets|confirmation|confirmation-mails|hello)$, roles: PUBLIC_ACCESS }
     - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 ```
 
-Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf cinq adresses. Une nouvelle route est protégée sans rien ajouter.
+Seule la première règle qui correspond s'applique. Tout est donc fermé par défaut, sauf sept adresses. Une nouvelle route est protégée sans rien ajouter.
 
 Côté React, `RequireAuth` montre la page d'accueil, `HomePage`, aux visiteuses, et ramène les autres adresses vers elle. C'est pour le confort : **la vraie barrière est l'API**, car tout ce qui tourne dans le navigateur peut être contourné.
 

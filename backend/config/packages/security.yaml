@@ -23,6 +23,7 @@ security:
             login_throttling:
                 max_attempts: 5
                 interval: '5 minutes'
+            user_checker: App\Security\ConfirmedEmailChecker
             json_login:
                 check_path: /api/login
                 username_path: email
@@ -40,7 +41,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/api/(login|register|password|password-resets|hello)$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/(login|register|password|password-resets|confirmation|confirmation-mails|hello)$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

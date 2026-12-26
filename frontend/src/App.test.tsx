@@ -54,17 +54,61 @@ function submitForm(buttonName: string) {
   fireEvent.click(screen.getByRole('button', { name: buttonName }))
 }
 
-it('entre directement au village après l’inscription', async () => {
-  mockApi({
-    '/api/register': { status: 201, body: {} },
-    '/api/login': { status: 200, body: { token: 'faux-token' } },
-    '/api/me': { status: 200, body: { ...USER, hero: null } },
-  })
+it('demande d’ouvrir le lien du mail après l’inscription', async () => {
+  mockApi({ '/api/register': { status: 201, body: {} }, '/api/confirmation-mails': { status: 202, body: null } })
   renderApp('/register')
 
   submitForm('Créer mon compte')
 
-  expect(await screen.findByRole('button', { name: /Bonjour, Lucette/ })).toBeInTheDocument()
+  expect(await screen.findByText(/un mail vient de partir/)).toBeInTheDocument()
+  expect(screen.getByText(USER.email)).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Renvoyer le mail' }))
+  expect(await screen.findByText(/C’est reparti/)).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Aller à la connexion' }))
+  expect(await screen.findByRole('heading', { name: 'Te revoilà !' })).toBeInTheDocument()
+})
+
+it('prévient si le mail de confirmation n’est pas parti', async () => {
+  mockApi({ '/api/register': { status: 503, body: {} } })
+  renderApp('/register')
+
+  submitForm('Créer mon compte')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Le mail de confirmation n’est pas parti')
+})
+
+it('confirme le compte avec le lien du mail, puis mène à la connexion', async () => {
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }))
+  renderApp('/confirmer-mon-compte?_hash=abc&compte=1')
+
+  expect(await screen.findByText(/bien créé et confirmé/)).toBeInTheDocument()
+  expect(fetchMock).toHaveBeenCalledWith('/api/confirmation', expect.objectContaining({
+    method: 'PUT',
+    body: JSON.stringify({ link: '/confirmer-mon-compte?_hash=abc&compte=1' }),
+  }))
+})
+
+it('explique quoi faire quand le lien de confirmation est trop vieux', async () => {
+  mockApi({ '/api/confirmation': { status: 410, body: {} } })
+  renderApp('/confirmer-mon-compte?compte=1')
+
+  expect(await screen.findByText(/je t’en enverrai un autre/)).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Aller à la connexion' }))
+  expect(await screen.findByRole('heading', { name: 'Te revoilà !' })).toBeInTheDocument()
+})
+
+it('propose de renvoyer le mail à une joueuse qui n’a pas confirmé', async () => {
+  mockApi({ '/api/login': { status: 403, body: {} } })
+  renderApp('/login')
+
+  submitForm('Se connecter')
+
+  expect(await screen.findByText(/attend sa confirmation/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Renvoyer le mail' })).toBeInTheDocument()
+  expect(localStorage.getItem('token')).toBeNull()
 })
 
 it('n’inscrit personne tant que les deux mots de passe sont différents', () => {

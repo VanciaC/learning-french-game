@@ -5,8 +5,8 @@ namespace App\Tests\Service;
 use App\Entity\User;
 use App\Exception\MailNotSentException;
 use App\Repository\UserRepository;
-use App\Service\PasswordResetMailer;
 use App\Service\PasswordResetter;
+use App\Service\PlayerMailer;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;
@@ -31,7 +31,7 @@ class PasswordResetterTest extends TestCase
         $resetter = new PasswordResetter(
             $users,
             $links,
-            new PasswordResetMailer($mailer, 'http://localhost:5173'),
+            new PlayerMailer($mailer, 'http://localhost:5173'),
             $this->createStub(UserPasswordHasherInterface::class),
         );
 

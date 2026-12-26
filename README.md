@@ -158,6 +158,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Carte : une étiquette par lieu, avec les séries qui restent
 - [x] Page d'accueil « De fil en mots », de jour ou de nuit, et inscription avec confirmation du mot de passe
 - [x] Mot de passe oublié : un lien par mail, valable une heure, `POST /api/password-resets` et `PUT /api/password`
+- [x] Confirmation de l'adresse à l'inscription : un lien signé par mail, `PUT /api/confirmation`
 - [x] Carnet : les 67 thèmes de français, sus, à reprendre ou à découvrir, `GET /api/courses/{code}/progress`
 - [x] Un portrait de nuit pour chaque habitant, selon son lieu
 - [ ] Correction des textes écrits par IA

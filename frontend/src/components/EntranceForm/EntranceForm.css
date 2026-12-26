@@ -60,6 +60,10 @@
   text-underline-offset: 4px;
 }
 
+.entrance-email {
+  overflow-wrap: anywhere;
+}
+
 .entrance-form .entrance-forgot {
   justify-self: end;
   margin: -12px -10px -10px;
