@@ -48,6 +48,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $nightFellAt = null;
 
+    /** Null tant que la joueuse n'a pas ouvert le lien reçu par mail. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $emailConfirmedAt = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -127,6 +131,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         // @deprecated, to be removed when upgrading to Symfony 8
+    }
+
+    public function hasConfirmedEmail(): bool
+    {
+        return null !== $this->emailConfirmedAt;
+    }
+
+    /** Ouvrir le lien deux fois ne change rien : la première date reste. */
+    public function confirmEmail(): void
+    {
+        $this->emailConfirmedAt ??= new \DateTimeImmutable();
     }
 
     public function getCoins(): int

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vérifie une version de production toute neuve : la page, un compte, les quêtes, un mail.
-# Pour la CI seulement : il crée un compte et se trompe exprès de mot de passe.
+# Pour la CI seulement, avec Mailpit sur le port 8025 : il crée un compte et se trompe exprès de mot de passe.
 set -euo pipefail
 
 url=${1:?Donne l’adresse à vérifier}
@@ -31,6 +31,11 @@ expect 200 "un enregistrement de la radio" "$url/recordings/show-01.mp3"
 expect 401 "l’API refuse une inconnue" "$url/api/me"
 
 post 201 "l’inscription" /api/register "$account"
+post 403 "pas de connexion sans confirmer l’adresse" /api/login "$account"
+
+link=$(curl -sf http://127.0.0.1:8025/api/v1/message/latest | jq -r .Text | grep -o '/confirmer-mon-compte[^[:space:]]*')
+expect 204 "le lien du mail confirme le compte" -X PUT -H 'Content-Type: application/json' -d "{\"link\":\"$link\"}" "$url/api/confirmation"
+
 post 200 "la connexion" /api/login "$account"
 token=$(jq -r .token /tmp/smoke-body)
 

@@ -30,6 +30,8 @@ class AuthenticationTest extends WebTestCase
                 ->hashPassword($user, self::PASSWORD)
         );
 
+        $user->confirmEmail();
+
         $em->persist($user);
         $em->flush();
     }

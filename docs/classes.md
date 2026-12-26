@@ -5,8 +5,10 @@
 | Route | Accès | Réponse | Erreurs |
 | --- | --- | --- | --- |
 | `GET /api/hello` | Public | 200 : un message. Docker s'en sert pour savoir si le jeu répond | |
-| `POST /api/register` | Public | 201 : `id`, `email` | 409 email déjà utilisé, 422 données invalides |
-| `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe, 429 trop d'essais |
+| `POST /api/register` | Public | 201 : `id`, `email` | 409 email déjà utilisé, 422 données invalides, 503 le mail n'est pas parti |
+| `POST /api/login` | Public | 200 : `token` | 401 mauvais email ou mot de passe, 403 adresse pas encore confirmée, 429 trop d'essais |
+| `POST /api/confirmation-mails` | Public | 202, que le compte existe ou non : un nouveau lien part par mail | 422 email invalide, 503 le mail n'est pas parti |
+| `PUT /api/confirmation` | Public, avec le lien signé | 204 : le compte est confirmé | 410 lien périmé ou modifié |
 | `POST /api/password-resets` | Public | 202, que le compte existe ou non : le lien part par mail | 422 email invalide, 503 le mail n'est pas parti |
 | `PUT /api/password` | Public, avec le code du lien | 204 : le mot de passe est changé | 410 lien périmé ou déjà utilisé, 422 mot de passe trop court |
 | `GET /api/me` | Connectée | 200 : `id`, `email`, `coins` et `hero`, son personnage ou `null` | 401 |
@@ -62,7 +64,8 @@ Un contrôleur reçoit la requête, appelle la bonne classe et renvoie la répon
 | Classe | Rôle | Appelé par |
 | --- | --- | --- |
 | `HelloController` | Vérifie que l'API répond | Personne dans le front, utile pour tester |
-| `RegisterController` | Reçoit une inscription et traduit le résultat en 201 ou 409 | `register()` dans `api/auth.ts` |
+| `RegisterController` | Reçoit une inscription et traduit le résultat en 201, 409 ou 503 | `register()` dans `api/auth.ts` |
+| `ConfirmationController` | `sendAgain()` renvoie le lien (202 ou 503), `confirm()` confirme le compte (204 ou 410) | `api/confirmation.ts` |
 | `PasswordController` | `ask()` envoie un lien (202 ou 503), `change()` enregistre le nouveau mot de passe (204, 410 ou 422) | `api/password.ts` |
 | `MeController` | Renvoie la joueuse connectée et son solde | `fetchMe()` dans `api/auth.ts` |
 | `HeroController` | `create()` crée le personnage du compte, `update()` change son prénom et son apparence ; répond 201, 200, 404, 409 ou 422 | `api/hero.ts` |
@@ -91,9 +94,11 @@ Un service contient une règle du jeu, sans rien savoir du HTTP.
 
 | Classe | Rôle | Utilisé par |
 | --- | --- | --- |
-| `UserRegistration` | Crée le compte, hache le mot de passe et inscrit au parcours par défaut | `RegisterController` |
+| `UserRegistration` | Crée le compte, hache le mot de passe, inscrit au parcours par défaut et envoie le lien de confirmation. Si le mail ne part pas, rien n'est gardé | `RegisterController` |
+| `EmailConfirmation` | Envoie le lien, le renvoie trois fois au plus par quart d'heure, et confirme le compte | `UserRegistration`, `ConfirmationController` |
+| `ConfirmationLink` | Fabrique le lien signé, et vérifie qu'il vient bien du jeu | `EmailConfirmation` |
 | `PasswordResetter` | Les règles du mot de passe oublié : envoyer un lien sans dire si le compte existe, puis changer le mot de passe | `PasswordController` |
-| `PasswordResetMailer` | Écrit et envoie le mail avec le lien | `PasswordResetter` |
+| `PlayerMailer` | Écrit et envoie les mails du jeu, avec leur modèle et leur lien | `PasswordResetter`, `EmailConfirmation` |
 | `RewardPayer` | Ajoute les sous au porte-monnaie et au total gagné en français. À appeler avec la joueuse verrouillée | `AnswerRecorder` |
 | `DocumentImporter` | Lit les fichiers de `data/documents/` ; crée les textes, ou met à jour ceux qui existent, et les renvoie rangés par code | `ExerciseImporter` |
 | `ExerciseImporter` | Fait importer les textes, puis lit les fichiers de `data/exercises/` ; crée les phrases, ou met à jour celles qui existent | `ImportExercisesCommand`, `GameInstaller` |
@@ -199,6 +204,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | `RegisterRequest` | Ce qu'on accepte à l'inscription, avec ses règles de validation | `RegisterController` |
 | `ThemeResponse` | Une ligne du carnet : le lieu, le thème, son état, le taux et les réponses qui manquent | `ProgressBook` |
 | `ForgotPasswordRequest` | L'email de celle qui a oublié son mot de passe | `PasswordController` |
+| `ConfirmationMailRequest` | L'email de celle qui attend son lien | `ConfirmationController` |
+| `ConfirmEmailRequest` | Le lien reçu par mail | `ConfirmationController` |
 | `NewPasswordRequest` | Le code du lien et le nouveau mot de passe, 8 caractères au moins | `PasswordController` |
 | `QuestResponse` | Ce qu'on renvoie pour une quête, avec `completed` et `paidSeriesLeft` | `QuestController` |
 | `CreateHeroRequest` | Ce qu’on accepte pour créer un personnage : un prénom de 20 caractères au plus, un genre, une apparence | `HeroController` |
@@ -243,8 +250,9 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Classe | Veut dire | Devient |
 | --- | --- | --- |
 | `EmailAlreadyUsedException` | Un compte existe déjà avec cet email | 409 |
-| `ExpiredLinkException` | Le lien du mail a plus d'une heure, ou a déjà servi | 410 |
+| `ExpiredLinkException` | Le lien du mail est trop vieux, a été modifié, ou a déjà servi | 410 |
 | `MailNotSentException` | Le serveur de mail ne répond pas | 503 |
+| `UnconfirmedEmailException` | Le mot de passe est bon, mais l'adresse n'est pas confirmée | 403 |
 | `HeroAlreadyCreatedException` | Le compte a déjà son personnage | 409 |
 | `HaircutMismatchException` | Cette coiffure ne va pas avec le genre du personnage | 422 |
 | `NotEnrolledException` | La joueuse ne suit pas le parcours de cette quête | 403 |
@@ -284,7 +292,13 @@ Un DTO est un objet qui ne fait que transporter des données.
 
 | Classe | Rôle |
 | --- | --- |
-| `TooManyLoginsListener` | Répond 429 au lieu de 401 après trop d'essais de connexion, pour que la page l'explique |
+| `LoginFailureListener` | Donne leur propre code à deux refus de connexion : 429 après trop d'essais, 403 si l'adresse n'est pas confirmée |
+
+### Security
+
+| Classe | Rôle |
+| --- | --- |
+| `ConfirmedEmailChecker` | À la connexion, après le mot de passe, refuse un compte pas encore confirmé |
 
 ### DataFixtures
 
@@ -308,6 +322,8 @@ Un DTO est un objet qui ne fait que transporter des données.
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `auth.ts` | `register()`, `login()`, `fetchMe()` : appelle l'API et traduit les erreurs en messages | `RegisterPage`, `AuthProvider` |
+| `json.ts` | `sendJson()` : envoie du JSON à l'API | `auth.ts`, `password.ts`, `confirmation.ts` |
+| `confirmation.ts` | `confirmEmail()`, `askConfirmationMail()` : confirme le compte, ou redemande le mail | `ConfirmEmailPage`, `ConfirmationNotice` |
 | `password.ts` | `askNewPassword()`, `changePassword()` : demande le lien du mail, puis enregistre le nouveau mot de passe | `ForgotPasswordPage`, `ResetPasswordPage` |
 | `progress.ts` | `fetchProgress()` : où en est la joueuse, thème par thème | `useProgress` |
 | `authFetch.ts` | Envoie une requête avec le token de la joueuse connectée, et du JSON si besoin | `quests.ts`, `series.ts`, `items.ts`, `materials.ts`, `workshop.ts`, `sewing.ts`, `tutorial.ts` |
@@ -523,6 +539,7 @@ Chaque composant a son dossier, avec son CSS.
 | `OptionPicker/OptionPicker.tsx` | Une rangée de choix, avec une couleur ou un nom | `HeroEditor` |
 | `Entrance/Entrance.tsx` | L'entrée du village : le décor de jour ou de nuit, et le logo | `HomePage`, `EntranceForm` |
 | `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `ResetPasswordPage` |
+| `ConfirmationNotice/ConfirmationNotice.tsx` | « Presque fini ! » : le compte attend son lien, et on peut le redemander | `RegisterPage`, `LoginPage` |
 | `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
 | `NewPassword/NewPassword.tsx` | Un mot de passe à choisir et sa confirmation, comparés à chaque lettre | `RegisterPage`, `ResetPasswordPage` |
 | `TutorialNotice/TutorialNotice.tsx` | L'étoile du tutoriel et le nombre d'étapes qui restent. Un clic ouvre la fiche, avec « M'y conduire » | `VillagePage` |
@@ -617,7 +634,8 @@ Chaque composant a son dossier, avec son CSS.
 | `LoginPage.tsx` | Formulaire de connexion | `/login` |
 | `ForgotPasswordPage.tsx` | Demande l'email, puis dit que le lien est parti | `/mot-de-passe-oublie` |
 | `ResetPasswordPage.tsx` | Le nouveau mot de passe, écrit deux fois | `/nouveau-mot-de-passe/:token`, depuis le mail |
-| `RegisterPage.tsx` | Formulaire d'inscription, puis entrée directe au village | `/register` |
+| `RegisterPage.tsx` | Formulaire d'inscription, puis l'invitation à ouvrir le mail | `/register` |
+| `ConfirmEmailPage.tsx` | Confirme le compte toute seule, puis mène à la connexion | `/confirmer-mon-compte`, depuis le mail |
 
 Les pages `/`, `/pont`, `/marche`, `/cafe`, `/bibliotheque`, `/gazette`, `/moulin`, `/estrade`, `/radio`, `/champ`, `/academie`, `/mercerie`, `/atelier` et `/atelier/creations/:id` sont réservées aux joueuses connectées.
 
@@ -644,6 +662,8 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `HelloControllerTest` | L'API répond |
 | `RegisterControllerTest` | Compte créé et inscrit à `fr-c1`, email déjà pris, données invalides |
 | `PasswordControllerTest` | Lien reçu et mot de passe changé, lien déjà utilisé ou périmé, même réponse pour un email inconnu, un seul mail à la fois |
+| `ConfirmationControllerTest` | Lien ouvert une ou deux fois, modifié, périmé, compte effacé, trois mails au plus, même réponse pour un email inconnu |
+| `UserRegistrationTest` | Aucun compte n'est gardé quand le mail ne part pas |
 | `PasswordResetterTest` | Une demande est effacée quand le mail ne part pas |
 | `AuthenticationTest` | Connexion, mauvais mot de passe, `/api/me` avec et sans token |
 | `HeroControllerTest` | Personnage créé, une seule fois, retrouvé dans `/api/me`, coiffure et prénom refusés, apparence changée sans toucher au genre |
@@ -662,7 +682,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `CreationTest` | Sans base de données : ordre des étapes, qualité et ses plafonds, étape refusée deux fois |
 | `CreationSaleControllerTest` | Vente payée et cliente partie, vêtement retiré de la liste, deuxième vente refusée, vêtement pas fini, pas de cliente, vêtement d'un autre compte |
 | `GarmentPricerTest` | Sans base de données : un prix pour chaque palier de qualité, les 10 % du mannequin, pas de prix si le vêtement n'est pas fini |
-| `App.test.tsx` | Accueil d'une visiteuse, inscription qui entre au village, mots de passe différents refusés, connexion, déconnexion, rechargement, arrivée au village et création du personnage |
+| `App.test.tsx` | Accueil d'une visiteuse, inscription, lien de confirmation et mail renvoyé, mots de passe différents refusés, connexion, déconnexion, rechargement, arrivée au village et création du personnage |
 | `VillagePage.test.tsx` | Quête du lieu choisi, lieu sans quête, API en panne, bouton « Entrer » actif à l'arrivée, retour devant le lieu quitté, entrée sur le pont, accueil d'une nouvelle joueuse, étape suivante du tutoriel, lieu fermé et porte de nuit, village qui marche sans le tutoriel |
 | `ExercisePage.test.tsx` | L'histoire de chaque lieu, les clients du marché au bon étal, les tasses du café servies ou renversées, le texte de la bibliothèque visible pendant les questions, les articles de la gazette et sa une, les ailes du moulin qui tournent ou s'arrêtent, le public de l'estrade qui applaudit ou s'endort, l'émission écoutée sans voir le texte, puis lue à la fin ou si le son ne se lance pas, la vidéo, le retour de cinq secondes, la réponse rédigée et l'idée réclamée, les récoltes du champ, le lieu d'où vient une erreur et le message quand il n'y en a plus, l'examen sans correction puis ses notes, les vitraux colorés à la fin, le sens d'une expression demandé, série commencée, règles rangées dans la bulle, correction et résultat, nouvelle série seulement sur demande, explication des bonnes réponses, lieu fermé et travail de nuit, accueil à chaque retour, API en panne |
 | `night.test.ts` | Chaque habitant a un portrait de jour et un de nuit, tous différents |

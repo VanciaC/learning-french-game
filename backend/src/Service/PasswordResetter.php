@@ -15,7 +15,7 @@ final readonly class PasswordResetter
     public function __construct(
         private UserRepository $users,
         private ResetPasswordHelperInterface $links,
-        private PasswordResetMailer $mailer,
+        private PlayerMailer $mailer,
         private UserPasswordHasherInterface $hasher,
     ) {
     }
@@ -39,7 +39,7 @@ final readonly class PasswordResetter
         }
 
         try {
-            $this->mailer->send($user, $token);
+            $this->mailer->send($user, 'Ton nouveau mot de passe', 'password_reset', '/nouveau-mot-de-passe/'.$token);
         } catch (MailNotSentException $exception) {
             // Sans mail, la demande ne sert à rien, et elle bloquerait la suivante.
             $this->links->removeResetRequest($token);
@@ -56,6 +56,8 @@ final readonly class PasswordResetter
             throw new ExpiredLinkException();
         }
 
+        // Le lien est arrivé dans sa boîte : l'adresse est bien la sienne.
+        $user->confirmEmail();
         $this->users->upgradePassword($user, $this->hasher->hashPassword($user, $password));
         $this->links->removeResetRequest($token);
     }

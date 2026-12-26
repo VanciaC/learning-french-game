@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Dto\RegisterRequest;
 use App\Exception\EmailAlreadyUsedException;
+use App\Exception\MailNotSentException;
 use App\Service\UserRegistration;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -22,6 +23,8 @@ class RegisterController extends AbstractController
             $user = $registration->register($request->email, $request->password);
         } catch (EmailAlreadyUsedException) {
             return $this->json(['error' => 'Cet email est déjà utilisé'], Response::HTTP_CONFLICT);
+        } catch (MailNotSentException) {
+            return $this->json(['error' => 'Le mail n’est pas parti'], Response::HTTP_SERVICE_UNAVAILABLE);
         }
 
         return $this->json(

@@ -442,9 +442,14 @@ class SeriesControllerTest extends WebTestCase
     {
         $credentials = ['email' => $email, 'password' => 'motdepasse123'];
         $this->client->jsonRequest('POST', '/api/register', $credentials);
+
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->getRepository(User::class)->findOneBy(['email' => $email])->confirmEmail();
+        $em->flush();
+
         $this->client->jsonRequest('POST', '/api/login', $credentials);
 
-        return $this->responseData()['token'];
+return $this->responseData()['token'];
     }
 
     private function start(): array

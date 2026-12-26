@@ -16,6 +16,7 @@ final readonly class UserRegistration
         private UserRepository $users,
         private UserPasswordHasherInterface $hasher,
         private EntityManagerInterface $em,
+        private EmailConfirmation $confirmation,
     ) {
     }
 
@@ -32,9 +33,14 @@ final readonly class UserRegistration
         $user->setEmail($email);
         $user->setPassword($this->hasher->hashPassword($user, $password));
 
-        $this->em->persist($user);
-        $this->em->persist(new Enrollment($user, $course));
-        $this->em->flush();
+        // Tout ou rien : si le mail ne part pas, le compte n'est pas gardé, et on peut réessayer.
+        $this->em->wrapInTransaction(function () use ($user, $course): void {
+            $this->em->persist($user);
+            $this->em->persist(new Enrollment($user, $course));
+            $this->em->flush();
+
+            $this->confirmation->sendTo($user);
+        });
 
         return $user;
     }

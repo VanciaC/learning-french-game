@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { register } from '../api/auth'
-import { useAuth } from '../auth/AuthContext'
+import ConfirmationNotice from '../components/ConfirmationNotice/ConfirmationNotice'
 import EntranceForm from '../components/EntranceForm/EntranceForm'
 import NewPassword from '../components/NewPassword/NewPassword'
 
@@ -9,14 +9,22 @@ function RegisterPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmation, setConfirmation] = useState('')
-  const { signIn } = useAuth()
+  const [isRegistered, setIsRegistered] = useState(false)
   const navigate = useNavigate()
 
-  /** Le mot de passe vient d'être écrit deux fois : on ne le redemande pas pour entrer. */
   async function handleSubmit() {
     await register(email, password)
-    await signIn(email, password)
-    navigate('/')
+    setIsRegistered(true)
+  }
+
+  if (isRegistered) {
+    return (
+      <ConfirmationNotice
+        email={email}
+        talk="Ton compte est créé, et un mail vient de partir. Clique sur son lien, et tu pourras te connecter."
+        onLeave={() => navigate('/login')}
+      />
+    )
   }
 
   return (
