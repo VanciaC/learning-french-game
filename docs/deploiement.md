@@ -70,12 +70,12 @@ Vérifier que les trois conteneurs tournent. `web` doit être « healthy » :
 
 ### Brancher Caddy
 
-À faire une seule fois, dans **l'autre application**.
+À faire une seule fois, dans **l'autre application**, et après la première mise en ligne du jeu : c'est elle qui crée le réseau `proxy`.
 
 Dans son `Caddyfile`, ajouter le nom du jeu, en dehors des autres blocs :
 
 ```
-uchi.defilenmots.wakaba.fr {
+uchi.de-fil-en-mots.wakaba.fr {
     reverse_proxy defilenmots:80
 }
 ```

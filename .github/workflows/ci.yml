@@ -92,7 +92,7 @@ jobs:
 
       - name: Le mail porte la bonne adresse
         run: |
-          curl -s http://127.0.0.1:8025/api/v1/message/latest | jq -e '.Text | contains("https://uchi.defilenmots.wakaba.fr/nouveau-mot-de-passe/")'
+          curl -s http://127.0.0.1:8025/api/v1/message/latest | jq -e '.Text | contains("https://uchi.de-fil-en-mots.wakaba.fr/nouveau-mot-de-passe/")'
 
       - name: Deuxième mise en ligne, sans perdre le compte
         run: |
