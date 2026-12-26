@@ -108,6 +108,22 @@ it('range un mot su, et laisse la place au suivant', async () => {
   expect(screen.getByRole('heading', { name: 'néanmoins' })).toBeInTheDocument()
 })
 
+it('croise les filtres, et les efface', async () => {
+  words = [STAKE, { ...YET, text: 'broyer du noir', nature: 'expression', known: true }]
+  renderGame()
+  click('Ouvrir')
+  fireEvent.click(await screen.findByRole('button', { name: 'Expressions 1' }))
+
+  expect(screen.getByRole('heading', { name: 'broyer du noir' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'À revoir 0' })).toBeInTheDocument()
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Rencontrés' }), { target: { value: 'library' } })
+  expect(screen.getByText('Page blanche')).toBeInTheDocument()
+
+  click('Effacer les filtres')
+  expect(screen.getByRole('heading', { name: 'enjeu' })).toBeInTheDocument()
+})
+
 it('demande avant de retirer un mot', async () => {
   renderGame()
   click('Ouvrir')

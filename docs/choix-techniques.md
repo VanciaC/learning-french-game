@@ -1922,6 +1922,16 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 
 **Ses limites.** Quelques mots très récents manquent. Un mot peut aussi avoir un sens ancien en premier : la joueuse choisit celui qui va avec sa phrase.
 
+### Des filtres qui se combinent
+
+Le carnet trie les mots selon quatre critères : vocabulaire ou expression, à revoir ou su, le lieu de la rencontre, et la recherche. Ils tiennent dans un seul objet, `WordFilter`, où `null` veut dire « tous ». `filterWords()` garde un mot quand il passe les quatre critères.
+
+L'intérêt d'un seul objet : effacer les filtres, c'est remettre `NO_FILTER`, et un nouveau critère s'ajoute dans un seul fichier. Tout se passe dans le navigateur, car la liste entière est déjà chargée : pas de requête, donc pas d'attente.
+
+Chaque bouton affiche le nombre de mots qu'il montrera. Ce nombre vient de la même fonction, appelée avec ce critère en plus des autres : il ne peut pas contredire la liste. On sait ainsi avant de toucher qu'un filtre ne donnera rien.
+
+`FilterRow` est un composant générique, `FilterRow<Id>` : il accepte n'importe quelle série de choix, et TypeScript vérifie que `onSelect` reçoit bien un choix de cette série. La documentation de TypeScript l'explique : [Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html).
+
 ### « Ou » n'est pas « où »
 
 MySQL compare les textes sans regarder les accents. Avec la contrainte « un mot une seule fois par carnet », garder « ou » aurait interdit « où ». La colonne `text` de `SavedWord` utilise donc la [collation](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) `utf8mb4_bin`, qui compare lettre par lettre.

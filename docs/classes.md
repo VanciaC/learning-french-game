@@ -449,7 +449,7 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `NotebookContext.ts` | `useNotebook()` : lire les mots, ouvrir le carnet, garder, modifier, retirer. Sans provider, un carnet vide | `Topbar`, `WordPicker`, `WordCard`, `KeepWordButton`, le carnet |
 | `selection.ts` | `readSelection()` : le mot sélectionné, sa phrase, et si la question attend encore sa réponse | `WordPicker` |
 | `senses.ts` | `listSenses()` : les sens à proposer, l'explication de l'exercice en premier | `WordCard` |
-| `wordFilter.ts` | `filterWords()` : tous, à revoir ou sus, avec une recherche sans accents | `WordSection` |
+| `wordFilter.ts` | `WordFilter` (nature, état, lieu, recherche ; `null` = tous) ; `filterWords()` les combine, `getKind()` dit vocabulaire ou expression | `WordSection`, `WordList`, `WordFilters` |
 | `highlight.ts` | `findExpression()` : coupe la phrase autour du mot, pour le surligner | `WordPages` |
 
 ### progress
@@ -583,6 +583,8 @@ Chaque composant a son dossier, avec son CSS.
 | `WordBook/WordBook.tsx` | Le livre à feuilleter, ou le mode d'emploi quand il est vide | `WordSection` |
 | `WordBook/WordPages.tsx` | Une double page : le mot, sa phrase, et la définition sous son rabat | `WordBook` |
 | `WordList/WordList.tsx` | La recherche, les filtres et la liste des mots | `WordSection` |
+| `WordList/WordFilters.tsx` | Les filtres, avec le nombre de mots que chacun montrera | `WordList` |
+| `WordList/FilterRow.tsx` | Une rangée de boutons dont un seul est choisi | `WordFilters` |
 | `WordPicker/WordPicker.tsx` | Le bouton « Garder » qui apparaît quand un mot est sélectionné | `NotebookLayer` |
 | `WordCard/WordCard.tsx` | La fiche d'un mot : choisir un sens, ou écrire le sien | `NotebookLayer` |
 | `WordCard/DictionaryLinks.tsx` | La source des définitions, et le lien vers le CNRTL | `WordCard` |
@@ -773,7 +775,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `InstallButton.test.tsx` | Bouton de Chrome utilisé une seule fois, aide sur iPhone, rien une fois installé |
 | `Notebook.test.tsx` | Définition cachée, mot suivant, mot su, retrait confirmé, progrès, sens choisi, réponse gardée secrète, définition à soi |
 | `lookUp.test.ts`, `matchExpression.test.ts` | Expressions conjuguées, formes d'un mot, mot inconnu, et le même fichier que le script Python |
-| `selection.test.ts`, `wordFilter.test.ts` | Phrase autour du mot, sélections ignorées, recherche sans accents, surlignage |
+| `selection.test.ts`, `wordFilter.test.ts` | Phrase autour du mot, sélections ignorées, recherche sans accents, filtres combinés, surlignage |
 | `OfflineNotice.test.tsx`, `UpdateNotice.test.tsx` | Message sans Internet, mise à jour seulement si on la demande |
 | `AuthProvider.test.tsx` | Joueuse reconnectée quand Internet revient, jeton refusé oublié |
 | `difficulty.test.ts` | Marge et vitesse selon le vêtement, le tissu et l'outil ; ordre des tissus et des vêtements, aide de l'outil, hasard plus petit que l'écart entre deux tissus |

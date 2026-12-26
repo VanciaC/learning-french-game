@@ -24,6 +24,84 @@
   overflow-wrap: anywhere;
 }
 
+.word-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.filter-row button {
+  --mark: transparent;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px 8px 7px;
+  border: 3px solid var(--paper-edge);
+  background: linear-gradient(var(--mark), var(--mark)) bottom / 100% 5px no-repeat #fdf4dc;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.filter-row small {
+  color: #6b4634;
+  font-size: 18px;
+}
+
+.filter-row button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background-color: var(--gold);
+}
+
+/* La même couleur sur le filtre et sur le bord des mots : on relie les deux d'un coup d'œil. */
+.filter-row .filter-vocabulary {
+  --mark: var(--teal);
+}
+
+.filter-row .filter-expression {
+  --mark: var(--brick);
+}
+
+.word-list li .word-vocabulary {
+  border-left: 9px solid var(--teal);
+}
+
+.word-list li .word-expression {
+  border-left: 9px solid var(--brick);
+}
+
+.word-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.word-place select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 8px 7px;
+  border: 3px solid var(--paper-edge);
+  border-radius: 0;
+  background: #fdf4dc;
+  color: inherit;
+  font: inherit;
+}
+
+.word-filters-reset {
+  justify-self: start;
+  min-height: 40px;
+  padding: 2px 0 4px;
+  border: 0;
+  background: none;
+  color: var(--brick-dark);
+  text-decoration: underline;
+}
+
 .word-list ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -58,6 +136,31 @@
 }
 
 .word-list li button[aria-current='true'] {
-  border-color: var(--ink);
+  border-block-color: var(--ink);
+  border-right-color: var(--ink);
   background: var(--gold);
+}
+
+@media (max-width: 420px) {
+  .filter-row {
+    gap: 4px;
+  }
+
+  .filter-row button {
+    padding-inline: 4px;
+    font-size: 18px;
+  }
+
+  .filter-row small {
+    font-size: 16px;
+  }
+
+  .word-place {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+
+  .word-place select {
+    flex-basis: 160px;
+  }
 }

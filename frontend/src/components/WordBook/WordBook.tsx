@@ -36,7 +36,7 @@ function WordBook({ words, hasWords, position, onTurn, ref }: WordBookProps) {
         <div className="word-pages">
           <section className="word-page word-page-help">
             <h3>{hasWords ? 'Page blanche' : 'Ton carnet t’attend'}</h3>
-            {hasWords ? <p>Aucun mot ne correspond. Change de liste, ou efface ta recherche.</p> : (
+            {hasWords ? <p>Aucun mot avec ces filtres. Efface-les pour tout revoir.</p> : (
               <>
                 <p>Un mot te résiste, n’importe où dans le jeu ?</p>
                 <p>Sur un téléphone, <strong>appuie longtemps dessus</strong>. Sur un ordinateur, <strong>double-clique</strong>.</p>
