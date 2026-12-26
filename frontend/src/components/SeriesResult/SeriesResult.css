@@ -1,5 +1,7 @@
 .series-result {
   display: grid;
+  /* minmax(0, …) : un mot trop long passe à la ligne, il n'élargit pas la colonne. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 10px;
   padding: 12px 14px 14px;
@@ -8,7 +10,7 @@
   text-align: center;
 }
 
-.series-result h3 {
+.series-result > h3 {
   margin: 0;
   font-size: 48px;
   font-weight: 400;
@@ -21,7 +23,8 @@
 
 .series-result .speech,
 .series-result .daily-tickets,
-.series-result .main-button {
+.series-result .main-button,
+.series-result .night-notice {
   box-sizing: border-box;
   width: 100%;
 }
