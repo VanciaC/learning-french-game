@@ -64,3 +64,35 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  # Construit et lance la vraie version de production, avec le même script que sur le VPS.
+  production:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Écrire des réglages d'essai
+        run: |
+          sed -e "s|^\(APP_SECRET\|DB_PASSWORD\|JWT_PASSPHRASE\)=$|\1=$(openssl rand -hex 32)|" \
+              -e "s|^MAILER_DSN=.*|MAILER_DSN=smtp://mailpit:1025|" .env.prod.example > .env.prod
+
+      - name: Première mise en ligne
+        run: ./scripts/deploy.sh
+
+      - name: Une fausse boîte mail
+        run: docker run -d --name mailpit --network defilenmots_default -p 8025:8025 axllent/mailpit:v1.35
+
+      - run: ./scripts/smoke-test.sh http://127.0.0.1:8085
+
+      - name: Le mail porte la bonne adresse
+        run: |
+          curl -s http://127.0.0.1:8025/api/v1/message/latest | jq -e '.Text | contains("https://uchi.defilenmots.wakaba.fr/nouveau-mot-de-passe/")'
+
+      - name: Deuxième mise en ligne, sans perdre le compte
+        run: |
+          ./scripts/deploy.sh
+          curl -sf -H 'Content-Type: application/json' -d '{"email":"essai@example.com","password":"motdepasse123"}' http://127.0.0.1:8085/api/login | jq -e .token > /dev/null
+          ls -l backups
+
+      - if: failure()
+        run: ./scripts/compose-prod.sh logs --tail 60

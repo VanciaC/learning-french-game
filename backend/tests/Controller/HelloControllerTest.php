@@ -13,7 +13,7 @@ final class HelloControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertJsonStringEqualsJsonString(
-            '{"message": "Bonjour Nina"}',
+            '{"message": "Bonjour"}',
             $client->getResponse()->getContent()
         );
     }

@@ -8,6 +8,12 @@ framework:
     #esi: true
     #fragments: true
 
+when@prod:
+    framework:
+        # Le jeu est derrière deux serveurs web. Sans ça, toutes les joueuses auraient la même adresse IP.
+        trusted_proxies: 'private_ranges'
+        trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
+
 when@test:
     framework:
         test: true

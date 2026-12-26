@@ -42,7 +42,8 @@ final class MaterialController extends AbstractController
                     $ownedItemCodes,
                     $stock[$material->getId()] ?? [],
                 ),
-                $em->getRepository(Material::class)->findBy([], ['id' => 'ASC']),
+                // Le fil, les tissus du moins cher au plus cher, puis les boutons.
+                $em->getRepository(Material::class)->findBy([], ['type' => 'DESC', 'price' => 'ASC']),
             ),
         ]);
     }
