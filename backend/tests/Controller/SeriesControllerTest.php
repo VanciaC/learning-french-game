@@ -449,7 +449,7 @@ class SeriesControllerTest extends WebTestCase
 
         $this->client->jsonRequest('POST', '/api/login', $credentials);
 
-return $this->responseData()['token'];
+        return $this->responseData()['token'];
     }
 
     private function start(): array
