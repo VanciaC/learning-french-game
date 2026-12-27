@@ -430,6 +430,8 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | `transcript.ts` | Le format d’une émission : `parseTurn()` sépare le nom et la réplique | `RadioShow` |
 | `listening.ts` | `getRhythm()` : le temps pour lire et pour répondre, selon le nombre de questions ; `getQuestions()` : celles d’une émission | `ExamPlayer`, `RadioScene`, `AcademyScene`, `FieldScene` |
 | `reading.ts` | `getDocumentName()` : le nom de l'onglet qui montre le document, selon le lieu | `ExercisePage` |
+| `explanation.ts` | `parseExplanation()` : sépare l'explication et les lignes « ✗ autre réponse : raison » | `Explanation`, `learnedWord.ts` |
+| `learnedWord.ts` | `getLearnedWords()` : les mots qu'une phrase corrigée apprend, avec leur explication, leur phrase et leur lieu | `KeepWords` |
 | `newspaper.ts` | Le format d’un article : `parseArticle()` sépare le titre, la signature et le texte | `GazetteFile` |
 | `time.ts` | `formatTime()` : 65 secondes s’écrivent 1:05 | `Countdown`, `FreePlayer` |
 
@@ -448,9 +450,9 @@ Dix lieux correspondent à l'enum `Place` du back. Les deux autres, l'atelier et
 | --- | --- | --- |
 | `NotebookProvider.tsx` | Garde les mots du compte connecté, et dit si le carnet ou une fiche est ouvert | `App` |
 | `NotebookContext.ts` | `useNotebook()` : lire les mots, ouvrir le carnet, garder, modifier, retirer. Sans provider, un carnet vide | `Topbar`, `WordPicker`, `WordCard`, `KeepWordButton`, le carnet |
-| `selection.ts` | `readSelection()` : le mot sélectionné, sa phrase, et si la question attend encore sa réponse | `WordPicker` |
-| `senses.ts` | `listSenses()` : les sens à proposer, l'explication de l'exercice en premier | `WordCard` |
-| `wordFilter.ts` | `WordFilter` (nature, état, lieu, recherche ; `null` = tous) ; `filterWords()` les combine, `getKind()` dit vocabulaire ou expression | `WordSection`, `WordList`, `WordFilters` |
+| `selection.ts` | `readSelection()` : le mot sélectionné, sa phrase, son lieu (`data-place`), et si la question attend encore sa réponse | `WordPicker` |
+| `senses.ts` | `listSenses()` : les sens à proposer, l'explication de l'exercice en premier ; `CONNECTOR`, la nature des connecteurs | `WordCard`, `wordFilter.ts`, `learnedWord.ts` |
+| `wordFilter.ts` | `WordFilter` (nature, état, lieu, recherche ; `null` = tous) ; `filterWords()` les combine, `getKind()` dit vocabulaire, expression ou connecteur | `WordSection`, `WordList`, `WordFilters` |
 | `highlight.ts` | `findExpression()` : coupe la phrase autour du mot, pour le surligner | `WordPages` |
 
 ### progress
@@ -592,7 +594,8 @@ Chaque composant a son dossier, avec son CSS.
 | `WordPicker/WordPicker.tsx` | Le bouton « Garder » qui apparaît quand un mot est sélectionné | `NotebookLayer` |
 | `WordCard/WordCard.tsx` | La fiche d'un mot : choisir un sens, ou écrire le sien | `NotebookLayer` |
 | `WordCard/DictionaryLinks.tsx` | La source des définitions, et le lien vers le CNRTL | `WordCard` |
-| `KeepWordButton/KeepWordButton.tsx` | Garder le mot travaillé, après une correction du café ou du marché | `ExerciseCard`, `CorrectionCard` |
+| `KeepWordButton/KeepWordButton.tsx` | Un bouton pour garder un mot, qui devient « Dans mon carnet » | `KeepWords` |
+| `KeepWordButton/KeepWords.tsx` | Après une correction : le mot à garder, les autres réponses, ou comment sélectionner un mot | `ExerciseCard`, `CorrectionCard` |
 | `OfflineNotice/OfflineNotice.tsx` | Prévient quand Internet est coupé | `App` |
 | `UpdateNotice/UpdateNotice.tsx` | Une nouvelle version est prête : la joueuse choisit quand recharger la page | `App` |
 | `PasswordField/PasswordField.tsx` | Un mot de passe, avec un bouton pour le voir ou le cacher | `LoginPage`, `NewPassword` |
@@ -805,3 +808,4 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `scripts/refill-stock.sh` | Pour tester la couture en local : **efface tous les vêtements**, puis remet du fil, des tissus et des boutons à chaque compte |
 | `scripts/build-dictionary.py` | Refait le dictionnaire du jeu dans `frontend/public/dictionary`, à partir des données du Wiktionnaire. Le début du fichier dit où les télécharger |
 | `scripts/dictionary-extra.json` | Les expressions du jeu qui manquent au Wiktionnaire |
+| `scripts/dictionary-connectors.json` | Les 89 connecteurs du pont, avec leur sens |

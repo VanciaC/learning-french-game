@@ -23,6 +23,7 @@ import pyarrow.parquet as parquet
 ROOT = Path(__file__).parent.parent
 OUTPUT = ROOT / 'frontend/public/dictionary'
 EXTRA = ROOT / 'scripts/dictionary-extra.json'
+CONNECTORS = ROOT / 'scripts/dictionary-connectors.json'
 
 BUCKETS = 512
 MIN_FREQUENCY = 2.0
@@ -154,6 +155,17 @@ def read_expressions(folder: Path) -> dict[str, list]:
     return entries
 
 
+def add_connectors(expressions: dict, words: dict) -> None:
+    """Les connecteurs, expliqués avec les mots du pont. Le Wiktionnaire n'a ni « bien que » ni « à moins que »."""
+    for title, definition in json.loads(CONNECTORS.read_text()).items():
+        key = normalize(title)
+        entries = (expressions if ' ' in key else words).setdefault(key, [])
+        connector = ['connecteur', [definition]]
+        # « Or » et « car » sont aussi des noms : on ne sait pas lequel elle a touché, le nom reste devant.
+        is_noun = any(nature.startswith('nom') for nature, _ in entries)
+        entries.insert(len(entries) if is_noun else 0, connector)
+
+
 def index_expressions(expressions: dict, forms: dict) -> dict[str, list[str]]:
     """Range chaque expression sous ses mots importants : on la retrouve en touchant un seul mot."""
     index = defaultdict(set)
@@ -171,6 +183,7 @@ def main() -> None:
     words = read_words(folder)
     forms = read_forms(folder, words)
     expressions = read_expressions(folder)
+    add_connectors(expressions, words)
 
     buckets = [{'entries': {}, 'forms': {}, 'expressions': {}} for _ in range(BUCKETS)]
     for part, content in (

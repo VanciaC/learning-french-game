@@ -66,6 +66,14 @@
   --mark: var(--brick);
 }
 
+.filter-row .filter-connector {
+  --mark: #d9a441;
+}
+
+.word-list li .word-connector {
+  border-left: 9px solid #d9a441;
+}
+
 .word-list li .word-vocabulary {
   border-left: 9px solid var(--teal);
 }

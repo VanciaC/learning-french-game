@@ -18,11 +18,14 @@ function getChoiceClass({ solution, answer }: SeriesExercise, choice: string): s
 function ChoiceList({ exercise, isCompact, disabled, onAnswer }: ChoiceListProps) {
   return (
     <div className={isCompact ? 'exercise-choices' : 'exercise-choices exercise-choices-long'} role="group" aria-label="Réponses">
-      {exercise.choices.map((choice) => (
+      {exercise.choices.map((choice) => exercise.answer !== null ? (
+        // Le texte d'un bouton ne se sélectionne pas. Une fois répondu, on doit pouvoir en garder un mot.
+        <p key={choice} className={getChoiceClass(exercise, choice)}>{choice}</p>
+      ) : (
         <button
           key={choice}
           type="button"
-          className={getChoiceClass(exercise, choice)}
+          className="choice"
           disabled={disabled}
           onClick={() => onAnswer(choice)}
         >

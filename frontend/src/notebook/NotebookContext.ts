@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { NewWord, SavedWord } from '../types/SavedWord'
+import type { PlaceId } from '../village/places'
 
 /** Un mot touché dans le jeu. */
 export type PickedText = {
@@ -9,6 +10,10 @@ export type PickedText = {
   isSecret: boolean
   /** L'explication du jeu, quand le mot vient d'une correction. */
   lesson?: string
+  /** Sa nature, quand le jeu la connaît déjà. */
+  nature?: string | null
+  /** Le lieu de l'exercice : au champ et à l'académie, ce n'est pas celui de la page. */
+  place?: PlaceId
 }
 
 export type Notebook = {

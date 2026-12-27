@@ -1,8 +1,9 @@
 import { normalize } from '../dictionary/text'
+import { CONNECTOR } from './senses'
 import type { SavedWord } from '../types/SavedWord'
 import type { PlaceId } from '../village/places'
 
-export type WordKind = 'vocabulary' | 'expression'
+export type WordKind = 'vocabulary' | 'expression' | 'connector'
 export type WordState = 'review' | 'known'
 
 /** null veut dire « tous » : ce critère ne trie rien. */
@@ -17,6 +18,9 @@ export const NO_FILTER: WordFilter = { kind: null, state: null, place: null, sea
 
 /** Avec une définition à soi, le mot n'a pas de nature : plusieurs mots font alors une expression. */
 export function getKind({ nature, text }: SavedWord): WordKind {
+  // « Cependant » est un adverbe pour le dictionnaire : seul celui du jeu le range avec les connecteurs.
+  if (nature === CONNECTOR || nature?.startsWith('conjonction')) return 'connector'
+
   return nature === 'expression' || (nature === null && text.includes(' ')) ? 'expression' : 'vocabulary'
 }
 

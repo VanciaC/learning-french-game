@@ -7,6 +7,7 @@ const KINDS: { id: WordKind | null; name: string }[] = [
   { id: null, name: 'Tout' },
   { id: 'vocabulary', name: 'Vocabulaire' },
   { id: 'expression', name: 'Expressions' },
+  { id: 'connector', name: 'Connecteurs' },
 ]
 
 const STATES: { id: WordState | null; name: string }[] = [
@@ -29,7 +30,7 @@ function WordFilters({ words, filter, onChange }: WordFiltersProps) {
   return (
     <div className="word-filters">
       <FilterRow
-        label="Vocabulaire ou expressions"
+        label="Vocabulaire, expressions ou connecteurs"
         options={KINDS.map((option) => ({ ...option, count: count({ kind: option.id }) }))}
         selectedId={filter.kind}
         onSelect={(kind) => onChange({ ...filter, kind })}
