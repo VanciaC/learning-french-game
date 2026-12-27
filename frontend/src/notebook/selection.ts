@@ -1,4 +1,5 @@
 import { getWords } from '../dictionary/text'
+import { PLACES } from '../village/places'
 import type { PickedText } from './NotebookContext'
 
 const MAX_WORDS = 14
@@ -28,9 +29,12 @@ export function readSelection(selection: Selection | null): PickedText | null {
   const element = anchorNode instanceof Element ? anchorNode : anchorNode.parentElement
   if (!element || element.closest(IGNORED)) return null
 
+  const origin = element.closest<HTMLElement>('[data-place]')?.dataset.place
+
   return {
     text,
     sentence: findSentence(text, element.closest(BLOCKS)?.textContent ?? text),
     isSecret: element.closest('[data-unanswered]') !== null,
+    place: PLACES.find(({ id }) => id === origin)?.id,
   }
 }

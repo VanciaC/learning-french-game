@@ -1920,7 +1920,7 @@ La couleur du manifeste (`theme_color`) est le brun des pièces : si une barre r
 
 **Pourquoi.** On apprend un mot quand on le rencontre dans une phrase, puis quand on le retrouve plus tard. Le carnet garde donc trois choses : le mot, son sens dans cette phrase, et la phrase elle-même.
 
-**Le geste est celui du téléphone.** Pour choisir un mot, un appui long suffit, et le navigateur sait déjà le faire. `WordPicker` écoute l'événement [`selectionchange`](https://developer.mozilla.org/fr/docs/Web/API/Document/selectionchange_event) et propose « Garder ». Rien n'est ajouté aux textes : la bibliothèque, la gazette ou une leçon marchent sans le savoir. Au café et au marché, un bouton apparaît aussi après chaque correction.
+**Le geste est celui du téléphone.** Pour choisir un mot, un appui long suffit, et le navigateur sait déjà le faire. `WordPicker` écoute l'événement [`selectionchange`](https://developer.mozilla.org/fr/docs/Web/API/Document/selectionchange_event) et propose « Garder ». Rien n'est ajouté aux textes : la bibliothèque, la gazette ou une leçon marchent sans le savoir. Un bouton apparaît aussi après chaque correction, dans tous les lieux qui apprennent un mot précis.
 
 **La réponse reste secrète.** Pendant une question, `ExerciseCard` pose `data-unanswered` sur son cadre. La fiche garde alors le mot sans montrer sa définition.
 
@@ -1929,6 +1929,18 @@ La couleur du manifeste (`theme_color`) est le brun des pièces : si une barre r
 **La définition est sous un rabat.** Se forcer à se souvenir avant de vérifier aide à retenir. On soulève le rabat, puis on dit « Je le sais » ou « À revoir ». Il n'y a ni note ni sous : c'est un carnet, pas un exercice.
 
 **Un état partagé, avec un Provider.** La barre du haut ouvre le carnet, une correction y ajoute un mot, et le livre l'affiche. `NotebookProvider` tient la liste une seule fois, et `useNotebook()` la donne à qui en a besoin. C'est le même pattern que `AuthProvider`. Sa clé est le numéro du compte : une autre joueuse sur le même ordinateur ne voit jamais les mots de la première.
+
+### Garder un mot dans tous les lieux
+
+**Chaque lieu apprend autre chose.** Le pont apprend un connecteur, le café une expression, le marché un mot, la scène une réplique. À la bibliothèque, à la radio et à la gazette, la question porte souvent sur tout le texte : aucun mot précis à proposer. `getLearnedWords()` répond à une seule question : « qu'est-ce que cette phrase apprend ? » Elle rend une liste, qui peut être vide. `KeepWords` l'affiche sans connaître les lieux.
+
+**Garder aussi les autres réponses.** Au pont, l'explication dit déjà pourquoi « puisque » ne va pas. Ces mots valent la peine d'être gardés : ils ont leur propre bouton. Ils n'emportent pas la phrase, car ils n'y vont pas.
+
+**Quand il n'y a pas de mot à proposer**, une ligne rappelle le geste : un appui long. Les réponses se sélectionnent aussi. Avant, c'étaient des boutons désactivés, et on ne peut pas sélectionner le texte d'un bouton de façon fiable. Une fois la question corrigée, il n'y a plus rien à cliquer : `ChoiceList` les écrit donc dans de simples paragraphes.
+
+**Le lieu suit le mot.** Au champ et à l'Académie, une phrase vient d'un autre lieu. Le cadre de l'exercice porte donc `data-place`, et `readSelection()` le lit avec [`closest()`](https://developer.mozilla.org/fr/docs/Web/API/Element/closest). Un mot du café revu au champ reste rangé au café.
+
+**Les connecteurs dans le dictionnaire.** « Bien que » ou « en revanche » ont leur nature à eux, `connecteur`, et leur filtre dans le carnet. Leur sens vient des explications du pont, dans `scripts/dictionary-connectors.json`. On les reconnaît ainsi n'importe où, dans un article comme dans une leçon. Quand le mot est aussi un nom, comme « or », le sens du Wiktionnaire passe devant.
 
 ### Un dictionnaire sans serveur
 
@@ -1944,7 +1956,7 @@ La couleur du manifeste (`theme_color`) est le brun des pièces : si une barre r
 
 ### Des filtres qui se combinent
 
-Le carnet trie les mots selon quatre critères : vocabulaire ou expression, à revoir ou su, le lieu de la rencontre, et la recherche. Ils tiennent dans un seul objet, `WordFilter`, où `null` veut dire « tous ». `filterWords()` garde un mot quand il passe les quatre critères.
+Le carnet trie les mots selon quatre critères : vocabulaire, expression ou connecteur, à revoir ou su, le lieu de la rencontre, et la recherche. Ils tiennent dans un seul objet, `WordFilter`, où `null` veut dire « tous ». `filterWords()` garde un mot quand il passe les quatre critères.
 
 L'intérêt d'un seul objet : effacer les filtres, c'est remettre `NO_FILTER`, et un nouveau critère s'ajoute dans un seul fichier. Tout se passe dans le navigateur, car la liste entière est déjà chargée : pas de requête, donc pas d'attente.
 

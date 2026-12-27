@@ -78,6 +78,13 @@
   box-shadow: inset 0 -4px 0 var(--paper-edge);
 }
 
+/* Répondu, le choix devient un texte, avec la même allure. */
+p.choice {
+  box-sizing: border-box;
+  align-content: center;
+  text-align: center;
+}
+
 .choice:hover:enabled {
   background: var(--gold);
 }

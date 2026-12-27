@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import { useLocation } from 'react-router'
 import { lookUp, type Finding } from '../../dictionary/lookUp'
 import { useNotebook, type PickedText } from '../../notebook/NotebookContext'
-import { listSenses, type Sense } from '../../notebook/senses'
+import { CONNECTOR, listSenses, type Sense } from '../../notebook/senses'
 import { findLearningPlace } from '../../village/learningPlace'
 import DictionaryLinks from './DictionaryLinks'
 import './WordCard.css'
@@ -45,7 +45,7 @@ function WordCard({ picked }: { picked: PickedText }) {
   const close = () => pick(null)
 
   function getDefinition(): { definition: string; nature: string | null } {
-    if (choice === 'own') return { definition: ownDefinition.trim(), nature: null }
+    if (choice === 'own') return { definition: ownDefinition.trim(), nature: picked.nature ?? null }
     // Elle n'a pas pu choisir le sens : on garde tous ceux du mot.
     if (picked.isSecret) {
       const all = (senses ?? []).filter((sense) => sense.title === choice.title).map(({ definition }) => definition)
@@ -53,7 +53,7 @@ function WordCard({ picked }: { picked: PickedText }) {
       return { definition: all.join(' / ').slice(0, 600), nature: choice.nature }
     }
 
-    return { definition: choice.definition, nature: choice.isLesson ? null : choice.nature }
+    return { definition: choice.definition, nature: choice.isLesson ? picked.nature ?? null : choice.nature }
   }
 
   async function keep(event: SubmitEvent<HTMLFormElement>) {
@@ -61,10 +61,10 @@ function WordCard({ picked }: { picked: PickedText }) {
     setBusy(true)
     setError(null)
     try {
-      // Cherché depuis le carnet, le mot n'a ni phrase ni lieu.
+      // Sans phrase, le mot a été cherché depuis le carnet, ou c'est une mauvaise réponse.
       const origin = picked.sentence === picked.text
-        ? { context: null, place: null }
-        : { context: picked.sentence, place: findLearningPlace(pathname) }
+        ? { context: null, place: picked.place ?? null }
+        : { context: picked.sentence, place: picked.place ?? findLearningPlace(pathname) }
       await save({ text: title, ...getDefinition(), ...origin })
       setSavedText(title)
     } catch (err) {
@@ -139,7 +139,7 @@ function WordCard({ picked }: { picked: PickedText }) {
         <form onSubmit={keep}>
           <h2 className="ribbon">{picked.text}</h2>
           {renderChoices()}
-          {senses && !picked.isSecret && <DictionaryLinks title={title} isFound={senses.some(({ isLesson }) => !isLesson)} />}
+          {senses && !picked.isSecret && <DictionaryLinks title={title} isFound={senses.some(({ isLesson, nature }) => !isLesson && nature !== CONNECTOR)} />}
           {error && <p role="alert">{error}</p>}
           <div className="word-card-actions">
             <button type="submit" className="main-button" disabled={busy || senses === null || known !== undefined}>

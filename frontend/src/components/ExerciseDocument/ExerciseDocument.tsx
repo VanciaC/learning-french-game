@@ -4,6 +4,7 @@ import type { PlaceId } from '../../village/places'
 import DocumentPage from '../DocumentPage/DocumentPage'
 import GazetteFile from '../GazetteFile/GazetteFile'
 import RadioShow from '../RadioShow/RadioShow'
+import './ExerciseDocument.css'
 
 type ExerciseDocumentProps = {
   place: PlaceId
@@ -15,7 +16,12 @@ type ExerciseDocumentProps = {
 }
 
 /** Le texte d'un exercice venu d'un autre lieu, présenté comme dans ce lieu. */
-function ExerciseDocument({ place, document, questions, isKnown }: ExerciseDocumentProps) {
+function ExerciseDocument(props: ExerciseDocumentProps) {
+  // Un mot gardé ici se range avec le lieu d'où vient le texte.
+  return <div className="exercise-document" data-place={props.place}><PlaceDocument {...props} /></div>
+}
+
+function PlaceDocument({ place, document, questions, isKnown }: ExerciseDocumentProps) {
   if (place === 'radio') return <RadioPlayer key={document.title} document={document} questions={questions} isKnown={isKnown} />
   if (place === 'gazette') return <GazetteFile key={document.title} document={document} />
 

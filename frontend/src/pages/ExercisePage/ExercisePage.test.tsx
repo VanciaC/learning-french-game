@@ -161,7 +161,9 @@ it('corrige la réponse, puis montre le résultat', async () => {
   expect(await screen.findByRole('heading', { name: 'C’était « donc »' })).toBeInTheDocument()
   expect(screen.getByText(ANSWERED.explanation!)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /Académie française/ })).toHaveAttribute('href', ANSWERED.source)
-  expect(screen.getByRole('button', { name: 'pourtant' })).toBeDisabled()
+  // Du texte, et plus un bouton : on peut en sélectionner un mot.
+  expect(screen.getByText('pourtant', { selector: '.choice' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Garder « donc » dans mon carnet' })).toBeInTheDocument()
   expect(updateCoins).toHaveBeenCalledWith(42)
 
   fireEvent.click(screen.getByRole('button', { name: 'Voir le résultat' }))

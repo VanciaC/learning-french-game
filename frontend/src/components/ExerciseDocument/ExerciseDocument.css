@@ -1,0 +1,4 @@
+/* Cette boîte dit seulement d'où vient le texte : elle ne change pas la mise en page. */
+.exercise-document {
+  display: contents;
+}
