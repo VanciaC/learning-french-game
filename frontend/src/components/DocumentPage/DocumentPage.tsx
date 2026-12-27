@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import type { Publication, SeriesDocument } from '../../types/Series'
+import PagedText from '../PagedText/PagedText'
 import './DocumentPage.css'
 
 /** Un paragraphe qui commence ainsi est un intertitre. */
@@ -10,16 +11,18 @@ function DocumentPage({ document }: { document: SeriesDocument }) {
   const { title, genre, paragraphs, publication } = document
 
   return (
-    <article className="document-page">
-      <p className="document-genre">{genre}</p>
-      <h3>{title}</h3>
-      {publication && <DocumentCredit publication={publication} />}
-      {paragraphs.map((paragraph, index) => (
-        <Fragment key={index}>
-          {paragraph.startsWith(HEADING) ? <h4>{paragraph.slice(HEADING.length)}</h4> : <p>{paragraph}</p>}
-        </Fragment>
-      ))}
-    </article>
+    <PagedText key={title}>
+      <article className="document-page">
+        <p className="document-genre">{genre}</p>
+        <h3>{title}</h3>
+        {publication && <DocumentCredit publication={publication} />}
+        {paragraphs.map((paragraph, index) => (
+          <Fragment key={index}>
+            {paragraph.startsWith(HEADING) ? <h4>{paragraph.slice(HEADING.length)}</h4> : <p>{paragraph}</p>}
+          </Fragment>
+        ))}
+      </article>
+    </PagedText>
   )
 }
 

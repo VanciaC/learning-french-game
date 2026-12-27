@@ -5,6 +5,7 @@ import { useQuietMusic } from '../../sound/SoundContext'
 import type { SeriesDocument } from '../../types/Series'
 import ExamPlayer from '../ExamPlayer/ExamPlayer'
 import FreePlayer from '../FreePlayer/FreePlayer'
+import PagedText from '../PagedText/PagedText'
 import RadioVideo from '../RadioVideo/RadioVideo'
 import './RadioShow.css'
 
@@ -29,45 +30,47 @@ function RadioShow({ document, player, questions, isOver }: RadioShowProps) {
   const showsText = isOver || wantsText || !(player.canPlay || video)
 
   return (
-    <article className="radio-show" aria-label={title}>
-      <p className="radio-genre">{genre}</p>
-      <h3>{title}</h3>
-      {introduction && <p className="radio-introduction">{introduction}</p>}
+    <PagedText>
+      <article className="radio-show" aria-label={title}>
+        <p className="radio-genre">{genre}</p>
+        <h3>{title}</h3>
+        {introduction && <p className="radio-introduction">{introduction}</p>}
 
-      {video && <RadioVideo id={video} title={title} />}
+        {video && <RadioVideo id={video} title={title} />}
 
-      {player.canPlay && (isOver || isFree
-        ? <FreePlayer player={player} />
-        : <ExamPlayer player={player} questions={questions} onLeave={() => setIsFree(true)} />
-      )}
+        {player.canPlay && (isOver || isFree
+          ? <FreePlayer player={player} />
+          : <ExamPlayer player={player} questions={questions} onLeave={() => setIsFree(true)} />
+        )}
 
-      {!player.canPlay && !video && <p>L’enregistrement ne se lance pas. Lis l’émission à la place.</p>}
+        {!player.canPlay && !video && <p>L’enregistrement ne se lance pas. Lis l’émission à la place.</p>}
 
-      {showsText ? (
-        <dl className="radio-transcript">
-          {paragraphs.map(parseTurn).map(({ speaker, text }, index) => (
-            <div key={index}>
-              <dt>{speaker}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <button type="button" className="radio-link" onClick={() => setWantsText(true)}>
-          {video ? 'Je préfère lire un résumé' : 'Je préfère lire le texte'}
-        </button>
-      )}
+        {showsText ? (
+          <dl className="radio-transcript">
+            {paragraphs.map(parseTurn).map(({ speaker, text }, index) => (
+              <div key={index}>
+                <dt>{speaker}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <button type="button" className="radio-link" onClick={() => setWantsText(true)}>
+            {video ? 'Je préfère lire un résumé' : 'Je préfère lire le texte'}
+          </button>
+        )}
 
-      {video && isOver && (
-        <a className="radio-link" href={publication.source} target="_blank" rel="noreferrer">Lire la transcription complète</a>
-      )}
+        {video && isOver && (
+          <a className="radio-link" href={publication.source} target="_blank" rel="noreferrer">Lire la transcription complète</a>
+        )}
 
-      {publication && (
-        <p className="radio-credit">
-          De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={publication.source} target="_blank" rel="noreferrer">{publication.author}</a>, licence {publication.license}.
-        </p>
-      )}
-    </article>
+        {publication && (
+          <p className="radio-credit">
+            De vraies voix : {video ? 'une vidéo de' : 'un extrait de'} <a href={publication.source} target="_blank" rel="noreferrer">{publication.author}</a>, licence {publication.license}.
+          </p>
+        )}
+      </article>
+    </PagedText>
   )
 }
 

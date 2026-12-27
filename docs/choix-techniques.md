@@ -1876,6 +1876,18 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 
 **Un mot long ne doit pas élargir la page.** Une colonne de grille ne descend pas toute seule sous la largeur de son plus long mot. Sur un iPhone SE, « L'entraînement » poussait donc tout le cadre des résultats hors de la feuille. `grid-template-columns: minmax(0, 1fr)` fixe ce minimum à zéro : c'est le texte qui passe à la ligne ([MDN](https://developer.mozilla.org/fr/docs/Web/CSS/minmax)). Le titre était aussi trop gros : `.series-result h3` visait tous les titres du cadre, même celui du petit panneau de nuit. `.series-result > h3` ne vise que le sien.
 
+### Lire ou répondre, sans défiler sans fin
+
+**Le problème.** Sur téléphone, le texte et les questions étaient l'un sous l'autre. Un article de 1 800 mots faisait des dizaines d'écrans : pour vérifier un passage, il fallait tout remonter, puis tout redescendre.
+
+**Deux onglets.** Quand un lieu a un document, `RoomLayout` reçoit `reading` et affiche deux onglets fixes en bas de l'écran : le document, et la question. Un nouveau document s'ouvre toujours en premier. Ensuite on reste sur les questions tant que le document ne change pas. L'onglet caché n'est pas retiré de la page, seulement masqué en CSS : l'émission continue de jouer pendant qu'on répond, et chaque onglet retrouve sa place. Sur grand écran, les onglets n'existent pas, car tout est déjà visible.
+
+**Des pages plutôt qu'une zone qui défile.** Une zone qui défile dans la page aurait la même longueur, et on y perd vite son repère. Une page a un numéro : « c'était page 3 » se retrouve d'un geste.
+
+**Le navigateur coupe le texte lui-même.** `PagedText` ne compte ni les mots ni les lignes. Il demande des colonnes CSS aussi larges que l'écran et d'une hauteur fixe : le texte qui dépasse passe dans la colonne suivante, donc à la page suivante ([MDN, colonnes](https://developer.mozilla.org/fr/docs/Web/CSS/column-fill)). La même solution marche pour un article, une émission ou une leçon, sur tous les écrans. `scroll-snap` arrête le doigt pile sur une page ([MDN](https://developer.mozilla.org/fr/docs/Web/CSS/scroll-snap-type)). Une colonne n'est pas un élément, donc des repères invisibles, un par page, servent de points d'arrêt.
+
+**Compter les pages.** Un [`ResizeObserver`](https://developer.mozilla.org/fr/docs/Web/API/ResizeObserver) prévient quand la place change : téléphone tourné, ou texte de nouveau visible. C'est le pattern **Observer**, comme pour le bouton d'installation. `PagedText` recompte alors ses pages et revient à la dernière lue.
+
 ### Le jeu s'installe comme une appli
 
 **Pourquoi.** On révise plus souvent quand le jeu est à un doigt de distance, avec son icône à côté des autres applis. Une vraie appli demanderait deux codes de plus, un pour l'App Store et un pour Android. Une PWA (« progressive web app ») reste le même site, et le navigateur l'installe.
@@ -1893,6 +1905,8 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 **La mise à jour attend un oui.** Une nouvelle version s'installe à côté de l'ancienne, puis attend. On pourrait recharger la page aussitôt, mais une série en cours serait perdue. `UpdateNotice` pose donc la question. Une appli peut rester ouverte des jours : on cherche aussi une nouvelle version à chaque retour dans le jeu.
 
 **Le bouton « Installer le jeu ».** Chrome et Edge envoient un événement, `beforeinstallprompt`, une seule fois et très tôt. Aucun composant n'est encore affiché. `pwa/installPrompt.ts` le garde donc hors de React, et `InstallButton` le lit avec [`useSyncExternalStore`](https://fr.react.dev/reference/react/useSyncExternalStore), le hook prévu pour les données qui vivent hors de React. C'est le pattern **Observer** : le composant s'abonne, et il est prévenu quand la valeur change. Safari n'a pas cet événement : sur iPhone, le bouton montre [où toucher](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
+
+**Si l'adresse du site reste affichée en haut, sur Android.** Le manifeste demande `standalone`, donc une appli bien installée ne la montre pas. Une icône créée autrement, par exemple par un simple raccourci, peut la garder. On la supprime, puis on installe le jeu avec le bouton des réglages. La couleur du manifeste (`theme_color`) est le brun des pièces : la barre de l'heure et de la batterie se fond dans le décor.
 
 **À savoir pendant le développement.** Le service worker n'existe pas avec `npm run dev` : sinon il rendrait d'anciens fichiers pendant qu'on code. Pour l'essayer, il faut `npm run build`, puis `npm run preview`.
 

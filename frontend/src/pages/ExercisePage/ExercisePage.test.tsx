@@ -261,7 +261,7 @@ it('présente les articles du dossier un par un, et compose la une', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Document 2' }))
   expect(screen.getByRole('heading', { name: 'Le bruit' })).toBeInTheDocument()
   expect(screen.getByText('On apprend moins vite.')).toBeInTheDocument()
-  expect(screen.queryByText('Je dors mieux.')).not.toBeInTheDocument()
+  expect(screen.getByText('Je dors mieux.')).not.toBeVisible()
   expect(screen.getByRole('img', { name: 'La une : 2 articles posés sur 2' })).toBeInTheDocument()
   expect(container.querySelectorAll('.gazette-blot')).toHaveLength(1)
 })

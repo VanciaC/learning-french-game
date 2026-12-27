@@ -114,3 +114,78 @@
     padding-top: 76px;
   }
 }
+
+/* Lire ou répondre : sur téléphone, deux onglets restent sous le pouce. Sur un grand écran, tout est déjà visible. */
+.room-tabs {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .room-reading {
+    padding-bottom: 84px;
+  }
+
+  .room-tabs {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    display: block;
+    padding: 8px 12px 10px;
+    border-top: 4px solid var(--ink);
+    background: var(--wood);
+  }
+
+  .room-tabs button {
+    min-height: 48px;
+  }
+
+  /* On répond : le décor montre l'avancée, le document attend dans son onglet. */
+  .room-reading-panel :is(.desk, .field-document, .essay-sheet) {
+    display: none;
+  }
+
+  /* Un décor presque carré repousserait la question hors de l'écran. */
+  .room-reading-panel .room-scene:has(.mill-scene, .field-scene) {
+    width: 62%;
+  }
+
+  /* On lit : le document prend tout l'écran, et la page elle-même ne défile plus. */
+  .room-reading-document {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 8px;
+  }
+
+  .room-reading-document :is(.room-panel, .ambience, .desk-wall, .field-ground, .mill-ground) {
+    display: none;
+  }
+
+  .room-reading-document :is(.room-scene, .desk-layout, .desk, .field-scene, .field-document, .mill-scene) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    box-shadow: none;
+  }
+
+  .room-reading-document .essay-sheet {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  /* Ces messages se posent d'habitude en bas de l'écran : ils laissent la place aux onglets. */
+  body:has(.room-tabs) :is(.offline-notice, .word-picker, .update-notice) {
+    bottom: 84px;
+  }
+}

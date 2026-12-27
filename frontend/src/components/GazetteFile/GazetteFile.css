@@ -7,6 +7,13 @@
   height: 100%;
 }
 
+.gazette-sheet:not([hidden]) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .gazette-page {
   flex: 1;
   min-height: 0;
@@ -67,12 +74,37 @@
 }
 
 @media (max-width: 860px) {
-  .gazette-page {
-    max-height: 56svh;
-    padding: 10px 14px 16px;
-  }
-
   .gazette-page h3 {
     font-size: 32px;
+  }
+
+  .gazette-file .tabs button {
+    padding-inline: 0;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  /* Dans une page qu'on tourne, seule la feuille autour a un bord. */
+  .room-reading .gazette-file .paged-viewport {
+    background: #f3ead2;
+  }
+
+  .room-reading .gazette-file {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .room-reading .gazette-page {
+    overflow: visible;
+  }
+
+  .room-reading .gazette-columns {
+    display: block;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .room-reading .gazette-columns p + p {
+    margin-top: 10px;
   }
 }

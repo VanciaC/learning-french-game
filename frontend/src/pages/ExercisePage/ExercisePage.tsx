@@ -8,6 +8,7 @@ import RoomLayout from '../../components/RoomLayout/RoomLayout'
 import RuleList from '../../components/RuleList/RuleList'
 import SeriesResult from '../../components/SeriesResult/SeriesResult'
 import Speech from '../../components/Speech/Speech'
+import { getDocumentName } from '../../exercises/reading'
 import { getPortrait, isTraining, type ExerciseGame } from '../../exercises/ExerciseGame'
 import { useSeries } from '../../hooks/useSeries'
 import { useMusic } from '../../sound/SoundContext'
@@ -53,6 +54,9 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
   const isPlaying = !isAtWelcome && !hasNothingToDo
   const exercises = isPlaying && series ? series.exercises : []
   const shown = isPlaying ? current : null
+  // À la fin, le texte reste sous les corrections, sauf si la série en a mélangé plusieurs.
+  const read = shown ?? (game.isExam || game.isReview ? null : exercises[0])
+  const document = read?.document ?? null
 
   function getStory(): string {
     if (isClosed) return night.closed
@@ -71,7 +75,12 @@ function ExercisePage({ game }: { game: ExerciseGame }) {
       title={title}
       placeId={placeId}
       isNight={isNight}
-      room={<Scene key={series?.id} exercises={exercises} current={shown} document={(shown ?? exercises[0])?.document ?? null} />}
+      room={<Scene key={series?.id} exercises={exercises} current={shown} document={document} />}
+      reading={read && document && {
+        id: document.title,
+        name: getDocumentName(read.place),
+        panelName: shown ? `Question ${exercises.indexOf(shown) + 1}` : 'Corrections',
+      }}
       help={isPlaying && (
         <InfoBubble title="Comment jouer" label="Comment jouer" portrait={getPortrait(host, isNight)}>
           {rules}
