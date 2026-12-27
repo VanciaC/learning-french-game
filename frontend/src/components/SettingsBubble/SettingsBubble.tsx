@@ -2,6 +2,7 @@ import { useId } from 'react'
 import gear from '../../assets/ui/gear.png'
 import { useSound } from '../../sound/SoundContext'
 import type { Volumes } from '../../sound/SoundBox'
+import FullscreenButton from '../FullscreenButton/FullscreenButton'
 import InstallButton from '../InstallButton/InstallButton'
 import './SettingsBubble.css'
 
@@ -56,6 +57,7 @@ function SettingsBubble({ onSignOut, onEditHero }: SettingsBubbleProps) {
             Changer de look
           </button>
         )}
+        <FullscreenButton />
         <InstallButton />
         <button type="button" className="settings-signout" onClick={onSignOut}>Déconnexion</button>
       </section>

@@ -519,7 +519,8 @@ Les images des outils sont reprises de `goods.ts`. Un papier peint s'ajoute des 
 | Fichier | Rôle | Utilisé par |
 | --- | --- | --- |
 | `installPrompt.ts` | `installPrompt` : garde la proposition d'installation du navigateur, et prévient ceux qui s'y abonnent | `main.tsx`, `InstallButton` |
-| `device.ts` | `isInstalled()` : le jeu est-il déjà une appli ? `isAppleMobile()` : est-ce un iPhone ou un iPad ? | `InstallButton` |
+| `device.ts` | `isInstalled()` : le jeu est-il déjà une appli ? `isFullscreenApp()` : le système cache-t-il déjà ses barres ? `isAppleMobile()` : est-ce un iPhone ou un iPad ? | `InstallButton`, `fullscreen.ts` |
+| `fullscreen.ts` | `fullscreen` : passe en plein écran au premier toucher, retient le choix, et prévient ceux qui s'y abonnent | `main.tsx`, `FullscreenButton` |
 
 ### minigames
 
@@ -578,6 +579,7 @@ Chaque composant a son dossier, avec son CSS.
 | `Entrance/Entrance.tsx` | L'entrée du village : le décor de jour ou de nuit, et le logo | `HomePage`, `EntranceForm` |
 | `EntranceForm/EntranceForm.tsx` | Le cadre des formulaires d'avant le jeu : Lucette, l'envoi, le chargement, l'erreur et les liens | `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `ResetPasswordPage` |
 | `ConfirmationNotice/ConfirmationNotice.tsx` | « Presque fini ! » : le compte attend son lien, et on peut le redemander | `RegisterPage`, `LoginPage` |
+| `FullscreenButton/FullscreenButton.tsx` | « Plein écran », ou en sortir. Caché si le jeu prend déjà tout l'écran | `SettingsBubble` |
 | `InstallButton/InstallButton.tsx` | « Installer le jeu ». Sur iPhone, montre où toucher. Caché si c'est déjà fait | `SettingsBubble` |
 | `Notebook/NotebookLayer.tsx` | Affiche par-dessus la page ce qui est ouvert : le bouton « Garder », la fiche d'un mot, le carnet | `App` |
 | `Notebook/Notebook.tsx` | Le carnet : ses deux onglets et son bouton « Fermer » | `NotebookLayer` |
@@ -775,6 +777,7 @@ Ces types sont écrits à la main : si un DTO de réponse change côté PHP, com
 | `score.test.ts` (`sound/`) | Le la à 440 Hz, les notes tenues, et pour chaque air : des mesures complètes et des temps forts justes |
 | `particles.test.ts` | Chaque particule reste petite et près de sa zone, les lucioles sortent la nuit |
 | `SettingsBubble.test.tsx` | Volume retenu d'une visite à l'autre, réglage abîmé ignoré, son coupé d'un clic |
+| `fullscreen.test.ts` | Plein écran au premier toucher, jamais forcé dans un onglet ni après en être sortie, choix retenu |
 | `InstallButton.test.tsx` | Bouton de Chrome utilisé une seule fois, aide sur iPhone, rien une fois installé |
 | `Notebook.test.tsx` | Définition cachée, mot suivant, mot su, retrait confirmé, progrès, sens choisi, réponse gardée secrète, définition à soi |
 | `lookUp.test.ts`, `matchExpression.test.ts` | Expressions conjuguées, formes d'un mot, mot inconnu, et le même fichier que le script Python |

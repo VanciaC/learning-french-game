@@ -167,6 +167,7 @@ docker compose exec front npm run lint      # vérifie React
 - [x] Mise en ligne, sur [uchi.de-fil-en-mots.wakaba.fr](https://uchi.de-fil-en-mots.wakaba.fr)
 - [x] Mise en ligne automatique à chaque merge dans `main`, si la CI est verte
 - [x] Jeu à installer comme une appli (PWA), avec un message sans Internet et une mise à jour qui attend un oui
+- [x] Plein écran sur Android, et plus de rechargement quand on glisse vers le bas
 - [x] Mots enregistrés : on sélectionne un mot ou une expression n'importe où, et le carnet le garde avec sa définition, `GET`, `POST`, `PATCH` et `DELETE /api/me/words`
 - [x] Filtres du carnet : vocabulaire ou expressions, à revoir ou sus, et le lieu où le mot a été gardé
 - [x] Sur téléphone, les longs textes se tournent page par page, et un onglet mène à la question sans défiler

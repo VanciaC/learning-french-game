@@ -1895,7 +1895,7 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 **Comment ça marche.** Il faut trois choses ([MDN](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)) :
 
 - **Une adresse en HTTPS.** Caddy s'en charge.
-- **Un manifeste.** C'est la carte d'identité de l'appli : son nom, ses icônes, sa couleur, et `display: standalone`, qui cache la barre d'adresse.
+- **Un manifeste.** C'est la carte d'identité de l'appli : son nom, ses icônes, sa couleur, et `display`, qui cache la barre d'adresse.
 - **Un service worker.** C'est un petit programme que le navigateur garde à côté de la page. Chaque demande passe par lui, et il peut répondre avec un fichier déjà gardé ([MDN](https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API/Using_Service_Workers)). C'est le pattern **Proxy** : la page croit parler au serveur, et un intermédiaire décide.
 
 `vite-plugin-pwa` écrit le manifeste et le service worker à chaque construction, car lui seul connaît le nom des fichiers finis. Tout est réglé dans `vite.config.ts`.
@@ -1906,7 +1906,13 @@ Sur téléphone, la boîte de dialogue du village a une hauteur minimale pour la
 
 **Le bouton « Installer le jeu ».** Chrome et Edge envoient un événement, `beforeinstallprompt`, une seule fois et très tôt. Aucun composant n'est encore affiché. `pwa/installPrompt.ts` le garde donc hors de React, et `InstallButton` le lit avec [`useSyncExternalStore`](https://fr.react.dev/reference/react/useSyncExternalStore), le hook prévu pour les données qui vivent hors de React. C'est le pattern **Observer** : le composant s'abonne, et il est prévenu quand la valeur change. Safari n'a pas cet événement : sur iPhone, le bouton montre [où toucher](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
 
-**Si l'adresse du site reste affichée en haut, sur Android.** Le manifeste demande `standalone`, donc une appli bien installée ne la montre pas. Une icône créée autrement, par exemple par un simple raccourci, peut la garder. On la supprime, puis on installe le jeu avec le bouton des réglages. La couleur du manifeste (`theme_color`) est le brun des pièces : la barre de l'heure et de la batterie se fond dans le décor.
+**Tout l'écran sur Android.** Le manifeste demande `display: fullscreen` : Android cache alors toutes ses barres. Un iPhone ne connaît pas ce mode et retombe sur `standalone` ([MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/display)). Mais selon la façon dont l'icône a été créée, certains téléphones gardent une barre avec l'adresse du site. `pwa/fullscreen.ts` a donc un deuxième moyen : demander le plein écran à la page elle-même, avec [`requestFullscreen`](https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen).
+
+Un navigateur ne l'accepte qu'après un geste, sinon n'importe quelle publicité prendrait tout l'écran. On attend donc le premier toucher. Dans un onglet ordinaire, rien n'est forcé : un bouton des réglages le propose, et le choix est retenu. Et si la joueuse sort du plein écran par un geste du téléphone, on la laisse tranquille jusqu'à son prochain retour dans le jeu.
+
+La couleur du manifeste (`theme_color`) est le brun des pièces : si une barre reste, elle se fond dans le décor.
+
+**Glisser vers le bas ne recharge plus la page.** Chrome recharge une page qu'on tire vers le bas, et la série en cours se fermait. `overscroll-behavior-y: none`, sur toute la page, coupe ce geste ([MDN](https://developer.mozilla.org/fr/docs/Web/CSS/overscroll-behavior)).
 
 **À savoir pendant le développement.** Le service worker n'existe pas avec `npm run dev` : sinon il rendrait d'anciens fichiers pendant qu'on code. Pour l'essayer, il faut `npm run build`, puis `npm run preview`.
 

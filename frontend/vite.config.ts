@@ -16,7 +16,8 @@ export default defineConfig({
         lang: 'fr',
         id: '/',
         start_url: '/',
-        display: 'standalone',
+        // Android cache toutes ses barres. Un iPhone ne connaît pas ce mode, et retombe sur « standalone ».
+        display: 'fullscreen',
         theme_color: '#5c3d30',
         background_color: '#6a9548',
         icons: [

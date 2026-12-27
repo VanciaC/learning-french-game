@@ -19,6 +19,8 @@
   color: var(--ink);
   background: var(--grass);
   color-scheme: light;
+  /* Glisser vers le bas rechargeait la page, et faisait quitter la série en cours. */
+  overscroll-behavior-y: none;
 }
 
 body {
